@@ -545,74 +545,74 @@ function F(e) {
 	return e && t.push(`${le}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure`), t;
 }
 // server/loyverse.ts
-var I = "https://api.loyverse.com/v1.0", at = 1e4, ot = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, L = class extends Error {
+var at = "https://api.loyverse.com/v1.0", ot = 1e4, st = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, I = class extends Error {
 	constructor(e, t) {
 		super(t), this.name = "LoyverseApiError", this.status = e;
 	}
 };
-function R(e) {
+function ct(e) {
 	let t = e?.trim();
-	if (!t) throw new L(503, "El token de Loyverse no está configurado en el servidor.");
+	if (!t) throw new I(503, "El token de Loyverse no está configurado en el servidor.");
 	return t;
 }
-function z(e, t) {
+function L(e, t) {
 	if (typeof e != "string") return;
 	let n = e.trim();
 	if (n) return n.slice(0, t);
 }
-function st(e) {
+function lt(e) {
 	let t = typeof e?.name == "string" ? e.name.trim().slice(0, 120) : "", n = typeof e?.email == "string" ? e.email.trim().toLowerCase() : "";
-	if (t.length < 2) throw new L(400, "El nombre debe tener al menos 2 caracteres.");
-	if (!n || n.length > 254 || !ot.test(n)) throw new L(400, "El correo electrónico no tiene un formato válido.");
+	if (t.length < 2) throw new I(400, "El nombre debe tener al menos 2 caracteres.");
+	if (!n || n.length > 254 || !st.test(n)) throw new I(400, "El correo electrónico no tiene un formato válido.");
 	let r = {
 		name: t,
 		email: n
-	}, i = z(e.id, 128), a = z(e.phone_number, 32), o = z(e.note, 255), s = z(e.customer_code, 40);
+	}, i = L(e.id, 128), a = L(e.phone_number, 32), o = L(e.note, 255), s = L(e.customer_code, 40);
 	return i && (r.id = i), a && (r.phone_number = a), o && (r.note = o), s && (r.customer_code = s), typeof e.total_points == "number" && Number.isFinite(e.total_points) && (r.total_points = Math.max(0, Math.round(e.total_points))), r;
 }
-function B(e) {
-	return e === 401 || e === 403 ? new L(502, "Error de autorización con el servicio de Loyverse.") : e === 429 ? new L(429, "Demasiadas solicitudes a Loyverse. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new L(400, "Loyverse rechazó los datos enviados.") : new L(502, "No se pudo completar la operación con Loyverse.");
+function ut(e) {
+	return e === 401 || e === 403 ? new I(502, "Error de autorización con el servicio de Loyverse.") : e === 429 ? new I(429, "Demasiadas solicitudes a Loyverse. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new I(400, "Loyverse rechazó los datos enviados.") : new I(502, "No se pudo completar la operación con Loyverse.");
 }
-async function ct(e, t, n) {
+async function dt(e, t, n) {
 	try {
 		return await e(t, {
 			...n,
-			signal: AbortSignal.timeout(at)
+			signal: AbortSignal.timeout(ot)
 		});
 	} catch (e) {
-		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new L(504, "Tiempo de espera agotado al contactar Loyverse.") : new L(502, "No se pudo conectar con el servicio de Loyverse.");
+		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new I(504, "Tiempo de espera agotado al contactar Loyverse.") : new I(502, "No se pudo conectar con el servicio de Loyverse.");
 	}
 }
-async function lt(e, t, n = fetch) {
-	let r = R(e), i = typeof t == "string" ? t.trim().toLowerCase() : "";
-	if (!i || i.length > 254 || !ot.test(i)) throw new L(400, "El correo electrónico no tiene un formato válido.");
-	let a = await ct(n, `${I}/customers?email=${encodeURIComponent(i)}`, {
+async function en(e, t, n = fetch) {
+	let r = ct(e), i = typeof t == "string" ? t.trim().toLowerCase() : "";
+	if (!i || i.length > 254 || !st.test(i)) throw new I(400, "El correo electrónico no tiene un formato válido.");
+	let a = await dt(n, `${at}/customers?email=${encodeURIComponent(i)}`, {
 		method: "GET",
 		headers: {
 			Accept: "application/json",
 			Authorization: `Bearer ${r}`
 		}
 	});
-	if (!a.ok) throw B(a.status);
+	if (!a.ok) throw ut(a.status);
 	let o = await a.json();
 	return !Array.isArray(o?.customers) || o.customers.length === 0 ? null : o.customers.find((e) => typeof e.email == "string" && e.email.trim().toLowerCase() === i) ?? o.customers[0];
 }
-async function ut(e, t, n = fetch) {
-	let r = R(e), i = typeof t == "string" ? t.trim() : "";
-	if (!i) throw new L(400, "Identificador de cliente inválido.");
-	let a = await ct(n, `${I}/customers?customer_ids=${encodeURIComponent(i)}`, {
+async function tn(e, t, n = fetch) {
+	let r = ct(e), i = typeof t == "string" ? t.trim() : "";
+	if (!i) throw new I(400, "Identificador de cliente inválido.");
+	let a = await dt(n, `${at}/customers?customer_ids=${encodeURIComponent(i)}`, {
 		method: "GET",
 		headers: {
 			Accept: "application/json",
 			Authorization: `Bearer ${r}`
 		}
 	});
-	if (!a.ok) throw B(a.status);
+	if (!a.ok) throw ut(a.status);
 	let o = await a.json();
 	return !Array.isArray(o?.customers) || o.customers.length === 0 ? null : o.customers.find((e) => e.id === i) ?? o.customers[0];
 }
-async function dt(e, t, n = fetch) {
-	let r = R(e), i = st(t), a = await ct(n, `${I}/customers`, {
+async function nn(e, t, n = fetch) {
+	let r = ct(e), i = lt(t), a = await dt(n, `${at}/customers`, {
 		method: "POST",
 		headers: {
 			Accept: "application/json",
@@ -621,13 +621,13 @@ async function dt(e, t, n = fetch) {
 		},
 		body: JSON.stringify(i)
 	});
-	if (!a.ok) throw B(a.status);
+	if (!a.ok) throw ut(a.status);
 	let o = await a.json();
-	if (!o || typeof o.id != "string" || !o.id) throw new L(502, "Loyverse devolvió una respuesta incompleta.");
+	if (!o || typeof o.id != "string" || !o.id) throw new I(502, "Loyverse devolvió una respuesta incompleta.");
 	return o;
 }
 // server/socialStore.ts
-var en = /* @__PURE__ */ new Set([
+var rn = /* @__PURE__ */ new Set([
 	"Películas",
 	"Series",
 	"Documentales",
@@ -635,24 +635,50 @@ var en = /* @__PURE__ */ new Set([
 	"Biografías",
 	"Libros"
 ]);
-function V(e) {
+function R(e) {
 	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
-function tn(e) {
+var an = 3, on = 4.2, sn = 80, cn = 8192;
+function z(e, t) {
+	let n = Math.max(0, Math.floor(t));
+	return n === 0 ? {
+		avg: 0,
+		count: 0,
+		weighted: 0
+	} : {
+		avg: Math.round(e / n * 10) / 10,
+		count: n,
+		weighted: Math.round((e + an * on) / (n + an) * 100) / 100
+	};
+}
+function B(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim();
 	return t.length < 1 || t.length > 120 ? null : t;
 }
-function nn(e) {
+function V(e) {
+	return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 140) : "";
+}
+function ln(e) {
+	let t = typeof e == "string" ? e : e && typeof e == "object" ? JSON.stringify(e) : null;
+	if (!t || t.length > cn) return null;
+	try {
+		let e = JSON.parse(t);
+		return !e || typeof e != "object" || !Array.isArray(e.events) ? null : JSON.stringify(e);
+	} catch {
+		return null;
+	}
+}
+function un(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 	return t.length < 2 || t.length > 280 ? null : t;
 }
-function rn(e) {
+function dn(e) {
 	let t = typeof e.title == "string" ? e.title.trim().replace(/\s+/g, " ") : "";
 	if (t.length < 3 || t.length > 90) return { error: "El título debe tener entre 3 y 90 caracteres." };
 	let n = typeof e.category == "string" ? e.category.trim() : "";
-	if (!en.has(n)) return { error: "Selecciona una categoría válida." };
+	if (!rn.has(n)) return { error: "Selecciona una categoría válida." };
 	let r = typeof e.note == "string" ? e.note.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim() : "";
 	return r.length > 160 ? { error: "La nota opcional no puede superar los 160 caracteres." } : {
 		title: t,
@@ -663,33 +689,110 @@ function rn(e) {
 function H() {
 	return typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
-function an(e) {
+function er(e) {
+	async function t(t) {
+		if (t.username) try {
+			await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(H(), t.eventType, t.episodeId, t.episodeTitle || "un episodio", t.userId, t.username, t.rating ?? null, Date.now()).run(), await e.prepare(`DELETE FROM social_activity WHERE id NOT IN (SELECT id FROM social_activity ORDER BY created_at DESC LIMIT ${sn})`).run();
+		} catch {}
+	}
 	return {
 		async getSocialSummary(t) {
-			let n = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(), r = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(), i = {};
-			for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (i[e.episode_id] = Number(e.cnt));
-			let a = {};
-			for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (a[e.episode_id] = Number(e.cnt));
-			let o = [];
+			let n = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(), r = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(), i = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY episode_id").all(), a = await e.prepare("SELECT episode_id, SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings GROUP BY episode_id").all(), o = {};
+			for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (o[e.episode_id] = Number(e.cnt));
+			let s = {};
+			for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (s[e.episode_id] = Number(e.cnt));
+			let c = {};
+			for (let e of i.results ?? []) e.episode_id && Number(e.cnt) > 0 && (c[e.episode_id] = Number(e.cnt));
+			let l = {};
+			for (let e of a.results ?? []) {
+				let t = Number(e.cnt ?? 0);
+				e.episode_id && t > 0 && (l[e.episode_id] = z(Number(e.total ?? 0), t));
+			}
+			let u = [], d = [], f = {};
 			if (t) {
 				let n = await e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all();
-				for (let e of n.results ?? []) e.episode_id && o.push(e.episode_id);
+				for (let e of n.results ?? []) e.episode_id && u.push(e.episode_id);
+				let r = await e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all();
+				for (let e of r.results ?? []) e.episode_id && d.push(e.episode_id);
+				let i = await e.prepare("SELECT episode_id, rating FROM episode_ratings WHERE user_id = ?").bind(t).all();
+				for (let e of i.results ?? []) e.episode_id && Number(e.rating) >= 1 && Number(e.rating) <= 5 && (f[e.episode_id] = Number(e.rating));
 			}
 			return {
-				likesByEpisode: i,
-				commentsByEpisode: a,
-				likedEpisodeIds: o
+				likesByEpisode: o,
+				commentsByEpisode: s,
+				recommendationsByEpisode: c,
+				ratingsByEpisode: l,
+				likedEpisodeIds: u,
+				recommendedEpisodeIds: d,
+				myRatingsByEpisode: f
 			};
 		},
-		async toggleEpisodeLike(t, n) {
-			let r = await e.prepare("SELECT 1 AS found FROM episode_likes WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(t, n).first(), i;
-			r ? (await e.prepare("DELETE FROM episode_likes WHERE episode_id = ? AND user_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_likes (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
-			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(t).first();
+		async toggleEpisodeLike(n, r, i, a) {
+			let o = await e.prepare("SELECT 1 AS found FROM episode_likes WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, r).first(), s;
+			o ? (await e.prepare("DELETE FROM episode_likes WHERE episode_id = ? AND user_id = ?").bind(n, r).run(), s = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_likes (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, r, Date.now()).run(), s = !0, i && await t({
+				eventType: "like",
+				episodeId: n,
+				episodeTitle: a ?? "",
+				userId: r,
+				username: i
+			}));
+			let c = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(n).first();
 			return {
-				episodeId: t,
-				liked: i,
-				count: Number(a?.cnt ?? 0)
+				episodeId: n,
+				liked: s,
+				count: Number(c?.cnt ?? 0)
 			};
+		},
+		async toggleEpisodeRecommendation(n, r, i, a) {
+			let o = await e.prepare("SELECT 1 AS found FROM episode_recommendations WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, r).first(), s;
+			o ? (await e.prepare("DELETE FROM episode_recommendations WHERE episode_id = ? AND user_id = ?").bind(n, r).run(), s = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_recommendations (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, r, Date.now()).run(), s = !0, await t({
+				eventType: "recommend",
+				episodeId: n,
+				episodeTitle: a,
+				userId: r,
+				username: i
+			}));
+			let c = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_recommendations WHERE episode_id = ?").bind(n).first();
+			return {
+				episodeId: n,
+				recommended: s,
+				count: Number(c?.cnt ?? 0)
+			};
+		},
+		async rateEpisode(n, r, i, a, o) {
+			let s = Date.now();
+			await e.prepare("INSERT INTO episode_ratings (episode_id, user_id, rating, updated_at)\n           VALUES (?, ?, ?, ?)\n           ON CONFLICT(episode_id, user_id) DO UPDATE SET rating = excluded.rating, updated_at = excluded.updated_at").bind(n, r, a, s).run();
+			let c = await e.prepare("SELECT SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings WHERE episode_id = ?").bind(n).first();
+			return a >= 4 && await t({
+				eventType: "rating",
+				episodeId: n,
+				episodeTitle: o,
+				userId: r,
+				username: i,
+				rating: a
+			}), {
+				episodeId: n,
+				rating: a,
+				stats: z(Number(c?.total ?? a), Number(c?.cnt ?? 1))
+			};
+		},
+		async listRecentActivity(t = 20) {
+			let n = Math.max(1, Math.min(40, Math.floor(t)));
+			return ((await e.prepare("SELECT id, event_type, episode_id, episode_title, username, rating, created_at FROM social_activity ORDER BY created_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
+				id: e.id,
+				eventType: e.event_type,
+				episodeId: e.episode_id,
+				episodeTitle: e.episode_title,
+				username: e.username,
+				rating: e.rating === null || e.rating === void 0 ? null : Number(e.rating),
+				createdAt: Number(e.created_at)
+			}));
+		},
+		async getUserTasteProfile(t) {
+			return (await e.prepare("SELECT profile_json FROM user_taste_profiles WHERE user_id = ? LIMIT 1").bind(t).first())?.profile_json ?? null;
+		},
+		async saveUserTasteProfile(t, n) {
+			await e.prepare("INSERT INTO user_taste_profiles (user_id, profile_json, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET profile_json = excluded.profile_json, updated_at = excluded.updated_at").bind(t, n, Date.now()).run();
 		},
 		async listEpisodeComments(t, n = 50) {
 			let r = Math.max(1, Math.min(100, Math.floor(n)));
@@ -702,20 +805,26 @@ function an(e) {
 				createdAt: Number(e.created_at)
 			}));
 		},
-		async addEpisodeComment({ episodeId: t, userId: n, username: r, body: i }) {
-			let a = H(), o = Date.now();
-			await e.prepare("INSERT INTO episode_comments (id, episode_id, user_id, username, body, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(a, t, n, r, i, o).run();
-			let s = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(t).first();
+		async addEpisodeComment({ episodeId: n, userId: r, username: i, body: a, episodeTitle: o }) {
+			let s = H(), c = Date.now();
+			await e.prepare("INSERT INTO episode_comments (id, episode_id, user_id, username, body, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(s, n, r, i, a, c).run(), await t({
+				eventType: "comment",
+				episodeId: n,
+				episodeTitle: o ?? "",
+				userId: r,
+				username: i
+			});
+			let l = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(n).first();
 			return {
 				comment: {
-					id: a,
-					episodeId: t,
-					userId: n,
-					username: r,
-					body: i,
-					createdAt: o
+					id: s,
+					episodeId: n,
+					userId: r,
+					username: i,
+					body: a,
+					createdAt: c
 				},
-				totalCount: Number(s?.cnt ?? 1)
+				totalCount: Number(l?.cnt ?? 1)
 			};
 		},
 		async deleteEpisodeComment(t, n) {
@@ -739,7 +848,7 @@ function an(e) {
 			return (i.results ?? []).map((e) => ({
 				id: e.id,
 				title: e.title,
-				category: en.has(e.category) ? e.category : "Libros",
+				category: rn.has(e.category) ? e.category : "Libros",
 				note: e.note || "",
 				userId: e.user_id,
 				username: e.username,
@@ -749,8 +858,8 @@ function an(e) {
 			}));
 		},
 		async createTopicRequest({ title: t, category: n, note: r, userId: i, username: a }) {
-			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = V(t);
-			for (let e of o.results ?? []) if (V(e.title) === s) return { duplicate: !0 };
+			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = R(t);
+			for (let e of o.results ?? []) if (R(e.title) === s) return { duplicate: !0 };
 			let c = H(), l = Date.now();
 			return await e.prepare("INSERT INTO topic_requests (id, title, category, note, user_id, username, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(c, t, n, r, i, a, l).run(), await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(c, i, l).run(), {
 				duplicate: !1,
@@ -784,82 +893,154 @@ function an(e) {
 	};
 }
 // server/apiRouter.ts
-var on = 6e4, sn = 1e4, cn = 2e4, ln = 8, un = 6e5, dn = 20, er = 6e4, U = 500, tr = 16384, W = null, nr = 0, G = /* @__PURE__ */ new Map(), K = /* @__PURE__ */ new Map(), rr = function() {
-	let e = /* @__PURE__ */ new Map(), t = [], n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map();
+var tr = 6e4, nr = 1e4, rr = 2e4, ir = 8, ar = 6e5, or = 20, sr = 6e4, U = 500, cr = 16384, W = null, lr = 0, G = /* @__PURE__ */ new Map(), K = /* @__PURE__ */ new Map(), ur = function() {
+	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = [], i = /* @__PURE__ */ new Map(), a = [], o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map();
+	function c(e) {
+		r.unshift({
+			...e,
+			id: H(),
+			createdAt: Date.now()
+		}), r.length > sn && (r.length = sn);
+	}
 	return {
-		async getSocialSummary(n) {
-			let r = {}, i = [];
-			for (let [t, a] of e) a.size > 0 && (r[t] = a.size), n && a.has(n) && i.push(t);
-			let a = {};
-			for (let e of t) a[e.episodeId] = (a[e.episodeId] ?? 0) + 1;
+		async getSocialSummary(r) {
+			let i = {}, o = [];
+			for (let [t, n] of e) n.size > 0 && (i[t] = n.size), r && n.has(r) && o.push(t);
+			let s = {}, c = [];
+			for (let [e, n] of t) n.size > 0 && (s[e] = n.size), r && n.has(r) && c.push(e);
+			let l = {}, u = {};
+			for (let [e, t] of n) {
+				if (t.size === 0) continue;
+				let n = 0;
+				for (let [i, a] of t) n += a, r && i === r && (u[e] = a);
+				l[e] = z(n, t.size);
+			}
+			let d = {};
+			for (let e of a) d[e.episodeId] = (d[e.episodeId] ?? 0) + 1;
 			return {
-				likesByEpisode: r,
-				commentsByEpisode: a,
-				likedEpisodeIds: i
+				likesByEpisode: i,
+				commentsByEpisode: d,
+				recommendationsByEpisode: s,
+				ratingsByEpisode: l,
+				likedEpisodeIds: o,
+				recommendedEpisodeIds: c,
+				myRatingsByEpisode: u
 			};
 		},
-		async toggleEpisodeLike(t, n) {
-			let r = e.get(t), i;
-			return r || (r = /* @__PURE__ */ new Set(), e.set(t, r)), r.has(n) ? (r.delete(n), i = !1) : (r.add(n), i = !0), {
+		async toggleEpisodeLike(t, n, r, i) {
+			let a = e.get(t), o;
+			return a || (a = /* @__PURE__ */ new Set(), e.set(t, a)), a.has(n) ? (a.delete(n), o = !1) : (a.add(n), o = !0, r && c({
+				eventType: "like",
 				episodeId: t,
-				liked: i,
-				count: r.size
+				episodeTitle: i ?? "",
+				username: r,
+				rating: null
+			})), {
+				episodeId: t,
+				liked: o,
+				count: a.size
 			};
 		},
-		async listEpisodeComments(e, n = 50) {
-			return t.filter((t) => t.episodeId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(n))));
+		async toggleEpisodeRecommendation(e, n, r, i) {
+			let a = t.get(e), o;
+			return a || (a = /* @__PURE__ */ new Set(), t.set(e, a)), a.has(n) ? (a.delete(n), o = !1) : (a.add(n), o = !0, c({
+				eventType: "recommend",
+				episodeId: e,
+				episodeTitle: i,
+				username: r,
+				rating: null
+			})), {
+				episodeId: e,
+				recommended: o,
+				count: a.size
+			};
 		},
-		async addEpisodeComment({ episodeId: e, userId: n, username: r, body: i }) {
-			let a = {
+		async rateEpisode(e, t, r, i, a) {
+			let o = n.get(e);
+			o || (o = /* @__PURE__ */ new Map(), n.set(e, o)), o.set(t, i);
+			let s = 0;
+			for (let e of o.values()) s += e;
+			return i >= 4 && c({
+				eventType: "rating",
+				episodeId: e,
+				episodeTitle: a,
+				username: r,
+				rating: i
+			}), {
+				episodeId: e,
+				rating: i,
+				stats: z(s, o.size)
+			};
+		},
+		async listRecentActivity(e = 20) {
+			return r.slice(0, Math.max(1, Math.min(40, Math.floor(e))));
+		},
+		async getUserTasteProfile(e) {
+			return i.get(e) ?? null;
+		},
+		async saveUserTasteProfile(e, t) {
+			i.set(e, t);
+		},
+		async listEpisodeComments(e, t = 50) {
+			return a.filter((t) => t.episodeId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+		},
+		async addEpisodeComment({ episodeId: e, userId: t, username: n, body: r, episodeTitle: i }) {
+			let o = {
 				id: H(),
 				episodeId: e,
-				userId: n,
-				username: r,
-				body: i,
+				userId: t,
+				username: n,
+				body: r,
 				createdAt: Date.now()
 			};
-			return t.push(a), {
-				comment: a,
-				totalCount: t.filter((t) => t.episodeId === e).length
+			return a.push(o), c({
+				eventType: "comment",
+				episodeId: e,
+				episodeTitle: i ?? "",
+				username: n,
+				rating: null
+			}), {
+				comment: o,
+				totalCount: a.filter((t) => t.episodeId === e).length
 			};
 		},
-		async deleteEpisodeComment(e, n) {
-			let r = t.findIndex((t) => t.id === e && t.userId === n);
-			if (r === -1) return {
+		async deleteEpisodeComment(e, t) {
+			let n = a.findIndex((n) => n.id === e && n.userId === t);
+			if (n === -1) return {
 				deleted: !1,
 				episodeId: null
 			};
-			let [i] = t.splice(r, 1);
+			let [r] = a.splice(n, 1);
 			return {
 				deleted: !0,
-				episodeId: i.episodeId
+				episodeId: r.episodeId
 			};
 		},
 		async listTopicRequests(e, t = 60) {
-			let i = [];
-			for (let t of n.values()) {
-				let n = r.get(t.id);
-				i.push({
+			let n = [];
+			for (let t of o.values()) {
+				let r = s.get(t.id);
+				n.push({
 					...t,
-					voteCount: n ? n.size : 0,
-					votedByMe: !!(e && n?.has(e))
+					voteCount: r ? r.size : 0,
+					votedByMe: !!(e && r?.has(e))
 				});
 			}
-			return i.sort((e, t) => t.voteCount - e.voteCount || t.createdAt - e.createdAt), i.slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+			return n.sort((e, t) => t.voteCount - e.voteCount || t.createdAt - e.createdAt), n.slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
-		async createTopicRequest({ title: e, category: t, note: i, userId: a, username: o }) {
-			let s = V(e);
-			for (let e of n.values()) if (V(e.title) === s) return { duplicate: !0 };
+		async createTopicRequest({ title: e, category: t, note: n, userId: r, username: i }) {
+			let a = R(e);
+			for (let e of o.values()) if (R(e.title) === a) return { duplicate: !0 };
 			let c = H(), l = {
 				id: c,
 				title: e,
 				category: t,
-				note: i,
-				userId: a,
-				username: o,
+				note: n,
+				userId: r,
+				username: i,
 				createdAt: Date.now()
 			};
-			return n.set(c, l), r.set(c, /* @__PURE__ */ new Set([a])), {
+			return o.set(c, l), s.set(c, /* @__PURE__ */ new Set([r])), {
 				duplicate: !1,
 				request: {
 					...l,
@@ -869,26 +1050,29 @@ var on = 6e4, sn = 1e4, cn = 2e4, ln = 8, un = 6e5, dn = 20, er = 6e4, U = 500, 
 			};
 		},
 		async toggleTopicVote(e, t) {
-			if (!n.has(e)) return null;
-			let i = r.get(e), a;
-			return i || (i = /* @__PURE__ */ new Set(), r.set(e, i)), i.has(t) ? (i.delete(t), a = !1) : (i.add(t), a = !0), {
+			if (!o.has(e)) return null;
+			let n = s.get(e), r;
+			return n || (n = /* @__PURE__ */ new Set(), s.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0), {
 				requestId: e,
-				voted: a,
-				voteCount: i.size
+				voted: r,
+				voteCount: n.size
 			};
 		},
 		async deleteTopicRequest(e, t) {
-			let i = n.get(e);
-			return !i || i.userId !== t ? { deleted: !1 } : (n.delete(e), r.delete(e), { deleted: !0 });
+			let n = o.get(e);
+			return !n || n.userId !== t ? { deleted: !1 } : (o.delete(e), s.delete(e), { deleted: !0 });
 		}
 	};
 }();
-function ir(e) {
+function dr(e) {
+	return e.DB ? er(e.DB) : ur;
+}
+function ei(e) {
 	let t = new Headers(e);
 	return t.set("X-Content-Type-Options", "nosniff"), t.set("Referrer-Policy", "strict-origin-when-cross-origin"), t.set("Cross-Origin-Resource-Policy", "same-origin"), t.set("Vary", "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site"), t;
 }
 function q(e, t = 200, n) {
-	let r = ir({
+	let r = ei({
 		"Content-Type": "application/json; charset=utf-8",
 		"Cache-Control": n?.cacheControl ?? "no-store"
 	});
@@ -898,12 +1082,12 @@ function q(e, t = 200, n) {
 		headers: r
 	});
 }
-function ar(e, t) {
+function ti(e, t) {
 	if (t.protocol === "https:") return !0;
 	let n = e.headers.get("x-forwarded-proto");
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
-function or(e, t, n, r) {
+function ni(e, t, n, r) {
 	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n === "/api/stream")) return !1;
 	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
 	if (n === "/api/stream") return !!(a === "navigate" || i && i !== "same-origin");
@@ -920,7 +1104,7 @@ function J(e) {
 	let n = e.headers.get("x-forwarded-for");
 	return n ? n.split(",")[0].trim() : "local";
 }
-function sr(e) {
+function ri(e) {
 	if (!(G.size <= U)) {
 		for (let [t, n] of G) n.resetAt <= e && G.delete(t);
 		if (G.size > U) {
@@ -929,14 +1113,14 @@ function sr(e) {
 		}
 	}
 }
-function cr(e) {
+function ii(e) {
 	let t = Date.now();
-	sr(t);
+	ri(t);
 	let n = G.get(e);
 	return !n || n.resetAt <= t ? (G.set(e, {
 		count: 1,
-		resetAt: t + un
-	}), !0) : n.count >= ln ? !1 : (n.count += 1, !0);
+		resetAt: t + ar
+	}), !0) : n.count >= ir ? !1 : (n.count += 1, !0);
 }
 function Y(e) {
 	G.delete(e);
@@ -947,8 +1131,8 @@ function X(e) {
 	let n = K.get(e);
 	return !n || n.resetAt <= t ? (K.set(e, {
 		count: 1,
-		resetAt: t + er
-	}), !0) : n.count >= dn ? !1 : (n.count += 1, !0);
+		resetAt: t + sr
+	}), !0) : n.count >= or ? !1 : (n.count += 1, !0);
 }
 async function Z(e, t) {
 	let n = t.LOYVERSE_API_TOKEN?.trim() || t.SESSION_SECRET?.trim() || "";
@@ -971,7 +1155,7 @@ function Q(e) {
 		history: t
 	};
 }
-function lr(e) {
+function ai(e) {
 	let t = e && typeof e == "object" ? e : {};
 	return {
 		listened: S(t.listened),
@@ -982,9 +1166,9 @@ function lr(e) {
 async function $(e) {
 	try {
 		let t = e.headers.get("content-length");
-		if (t && Number.parseInt(t, 10) > tr) return null;
+		if (t && Number.parseInt(t, 10) > cr) return null;
 		let n = await e.text();
-		if (n.length > tr) return null;
+		if (n.length > cr) return null;
 		if (!n.trim()) return {};
 		let r = JSON.parse(n);
 		return r && typeof r == "object" ? r : null;
@@ -992,9 +1176,9 @@ async function $(e) {
 		return null;
 	}
 }
-async function ur(t = !1) {
+async function oi(t = !1) {
 	let n = Date.now();
-	if (!t && W && n - nr < on) return W;
+	if (!t && W && n - lr < tr) return W;
 	try {
 		let r = {
 			Accept: "application/rss+xml, application/xml, text/xml",
@@ -1003,20 +1187,20 @@ async function ur(t = !1) {
 		t && (r["Cache-Control"] = "no-cache", r.Pragma = "no-cache");
 		let i = await fetch(e, {
 			headers: r,
-			signal: AbortSignal.timeout(sn)
+			signal: AbortSignal.timeout(nr)
 		});
 		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
 		let a = p(await i.text(), e);
 		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
-		return W = a, nr = n, a;
+		return W = a, lr = n, a;
 	} catch (e) {
 		if (W) return W;
 		throw e;
 	}
 }
-async function dr(e, t) {
-	let n = new URL(e.url), { pathname: r } = n, i = e.method.toUpperCase(), a = t.LOYVERSE_API_TOKEN?.trim() || "", o = ar(e, n);
-	if (or(e, n, r, i)) return q({ error: "Solicitud bloqueada por política de origen." }, 403);
+async function si(e, t) {
+	let n = new URL(e.url), { pathname: r } = n, i = e.method.toUpperCase(), a = t.LOYVERSE_API_TOKEN?.trim() || "", o = ti(e, n);
+	if (ni(e, n, r, i)) return q({ error: "Solicitud bloqueada por política de origen." }, 403);
 	if (r === "/api/health" && i === "GET") return q({
 		ok: !0,
 		services: {
@@ -1032,7 +1216,7 @@ async function dr(e, t) {
 			if (e) return e;
 		} catch {}
 		try {
-			let n = await ur(e), i = q({
+			let n = await oi(e), i = q({
 				...n,
 				channel: {
 					...n.channel,
@@ -1060,16 +1244,16 @@ async function dr(e, t) {
 		let r = n.searchParams.get("id")?.trim();
 		if (!r) return q({ error: "Falta el identificador del episodio." }, 400);
 		try {
-			let e = (await ur(!1)).episodes.find((e) => e.id === r);
+			let e = (await oi(!1)).episodes.find((e) => e.id === r);
 			if (!e) return q({ error: "Episodio no encontrado en el catálogo." }, 404);
 			let t = await fetch(e.audioUrl, {
 				headers: { "User-Agent": "EnResumidoWebApp/1.0" },
-				signal: AbortSignal.timeout(cn)
+				signal: AbortSignal.timeout(rr)
 			});
 			if (!t.ok || !t.body) return q({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let n = (t.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (n && !n.startsWith("audio/") && n !== "application/octet-stream") return q({ error: "El origen devolvió un tipo de archivo no permitido." }, 502);
-			let i = ir({
+			let i = ei({
 				"Content-Type": n || e.audioType || "audio/mp4",
 				"Content-Disposition": "inline",
 				"Cache-Control": "private, no-store"
@@ -1087,9 +1271,7 @@ async function dr(e, t) {
 		clearSiteData: !0
 	});
 	if (r.startsWith("/api/social/")) {
-		let a = function(e) {
-			return e.DB ? an(e.DB) : rr;
-		}(t), o = J(e);
+		let a = dr(t), o = J(e);
 		if (r === "/api/social/summary" && i === "GET") {
 			let n = await Z(e, t);
 			return q(await a.getSocialSummary(n?.userId ?? null));
@@ -1098,24 +1280,75 @@ async function dr(e, t) {
 			let n = await Z(e, t);
 			if (!n) return q({ error: "Inicia sesión para dar me gusta." }, 401);
 			if (!X(`like:${n.userId}:${o}`)) return q({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
-			let r = tn((await $(e))?.episodeId);
-			return r ? q(await a.toggleEpisodeLike(r, n.userId)) : q({ error: "Episodio inválido." }, 400);
+			let r = await $(e), i = B(r?.episodeId);
+			if (!i) return q({ error: "Episodio inválido." }, 400);
+			let s = V(r?.episodeTitle);
+			return q(await a.toggleEpisodeLike(i, n.userId, n.username, s));
+		}
+		if (r === "/api/social/recommendations" && i === "POST") {
+			let n = await Z(e, t);
+			if (!n) return q({ error: "Inicia sesión para recomendar audios." }, 401);
+			if (!X(`rec:${n.userId}:${o}`)) return q({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
+			let r = await $(e), i = B(r?.episodeId);
+			if (!i) return q({ error: "Episodio inválido." }, 400);
+			let s = V(r?.episodeTitle);
+			return q(await a.toggleEpisodeRecommendation(i, n.userId, n.username, s));
+		}
+		if (r === "/api/social/ratings" && i === "POST") {
+			let n = await Z(e, t);
+			if (!n) return q({ error: "Inicia sesión para valorar este resumen." }, 401);
+			if (!X(`rate:${n.userId}:${o}`)) return q({ error: "Espera un momento antes de volver a valorar." }, 429);
+			let r = await $(e), i = B(r?.episodeId), s = function(e) {
+				return typeof e != "number" || !Number.isInteger(e) || e < 1 || e > 5 ? null : e;
+			}(r?.rating);
+			if (!i) return q({ error: "Episodio inválido." }, 400);
+			if (s === null) return q({ error: "La valoración debe ser entre 1 y 5 estrellas." }, 400);
+			let c = V(r?.episodeTitle);
+			return q(await a.rateEpisode(i, n.userId, n.username, s, c));
+		}
+		if (r === "/api/social/activity" && i === "GET") {
+			let e = globalThis.caches?.default, t = new Request(new URL("/api/social/activity?v=1", n.origin).toString(), { method: "GET" });
+			if (e) try {
+				let n = await e.match(t);
+				if (n) return n;
+			} catch {}
+			let r = await a.listRecentActivity(20), i = JSON.stringify({
+				events: r,
+				serverTime: Date.now()
+			}), o = new Response(i, {
+				status: 200,
+				headers: new Headers({
+					"Content-Type": "application/json; charset=utf-8",
+					"Cache-Control": "public, max-age=15, s-maxage=15",
+					"X-Content-Type-Options": "nosniff",
+					"Referrer-Policy": "strict-origin-when-cross-origin",
+					"Cross-Origin-Resource-Policy": "same-origin"
+				})
+			});
+			if (e) try {
+				await e.put(t, o.clone());
+			} catch {}
+			return o;
 		}
 		if (r === "/api/social/comments" && i === "GET") {
-			let e = tn(n.searchParams.get("episodeId"));
+			let e = B(n.searchParams.get("episodeId"));
 			return e ? q({ comments: await a.listEpisodeComments(e, 50) }) : q({ error: "Episodio inválido." }, 400);
 		}
 		if (r === "/api/social/comments" && i === "POST") {
 			let n = await Z(e, t);
 			if (!n) return q({ error: "Inicia sesión para comentar." }, 401);
 			if (!X(`comment:${n.userId}:${o}`)) return q({ error: "Espera unos segundos antes de publicar otro comentario." }, 429);
-			let r = await $(e), i = tn(r?.episodeId), s = nn(r?.body);
-			return i ? s ? q(await a.addEpisodeComment({
+			let r = await $(e), i = B(r?.episodeId), s = un(r?.body);
+			if (!i) return q({ error: "Episodio inválido." }, 400);
+			if (!s) return q({ error: "Escribe entre 2 y 280 caracteres." }, 400);
+			let c = V(r?.episodeTitle);
+			return q(await a.addEpisodeComment({
 				episodeId: i,
 				userId: n.userId,
 				username: n.username,
-				body: s
-			}), 201) : q({ error: "Escribe entre 2 y 280 caracteres." }, 400) : q({ error: "Episodio inválido." }, 400);
+				body: s,
+				episodeTitle: c
+			}), 201);
 		}
 		if (r === "/api/social/comments" && i === "DELETE") {
 			let r = await Z(e, t);
@@ -1135,7 +1368,7 @@ async function dr(e, t) {
 			if (!X(`request:${n.userId}:${o}`)) return q({ error: "Espera un momento antes de enviar otra propuesta." }, 429);
 			let r = await $(e);
 			if (!r) return q({ error: "Solicitud inválida." }, 400);
-			let i = rn(r);
+			let i = dn(r);
 			if ("error" in i) return q({ error: i.error }, 400);
 			let s = await a.createTopicRequest({
 				...i,
@@ -1163,6 +1396,22 @@ async function dr(e, t) {
 		}
 		return q({ error: "Ruta social no encontrada." }, 404);
 	}
+	if (r === "/api/account/taste") {
+		let n = await Z(e, t);
+		if (!n) return q({ error: "Inicia sesión para sincronizar tus gustos." }, 401);
+		let r = dr(t);
+		if (i === "GET") {
+			let e = await r.getUserTasteProfile(n.userId);
+			return q({ profile: e ? JSON.parse(e) : null });
+		}
+		if (i === "POST") {
+			let t = J(e);
+			if (!X(`taste:${n.userId}:${t}`)) return q({ error: "Demasiadas sincronizaciones seguidas." }, 429);
+			let i = ln((await $(e))?.profile);
+			return i ? (await r.saveUserTasteProfile(n.userId, i), q({ ok: !0 })) : q({ error: "Perfil de gustos inválido." }, 400);
+		}
+		return q({ error: "Método no permitido." }, 405);
+	}
 	if (!a) return r.startsWith("/api/auth/") || r.startsWith("/api/account/") ? q({ error: "El servicio de cuentas no está disponible en este momento." }, 503) : q({ error: "Ruta API no encontrada." }, 404);
 	let s = nt(a, t.SESSION_SECRET);
 	try {
@@ -1173,8 +1422,8 @@ async function dr(e, t) {
 			if (!v(n)) return q({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
 			if (!x(r)) return q({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
 			let i = y(n), c = `cont:${J(e)}:${i}`;
-			if (!cr(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
-			let l = b(n), u = await lt(a, l);
+			if (!ii(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			let l = b(n), u = await en(a, l);
 			if (u) {
 				if (!await tt(r, u.customer_code)) return q({ error: `Ese nombre ya está en uso. Si es tu cuenta revisa tus 4 dígitos, o prueba con otro nombre (ej. ${n.replace(/\s+/g, "").slice(0, 18)}24).` }, 401);
 				Y(c);
@@ -1189,7 +1438,7 @@ async function dr(e, t) {
 					created: !1
 				}, 200, { setCookie: P(e, o) });
 			}
-			let d = lr(t.initialHistory), f = await dt(a, {
+			let d = ai(t.initialHistory), f = await nn(a, {
 				name: n,
 				email: l,
 				customer_code: await et(r),
@@ -1215,10 +1464,10 @@ async function dr(e, t) {
 			if (!v(n)) return q({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
 			if (!x(r)) return q({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
 			let i = y(n), c = `reg:${J(e)}:${i}`;
-			if (!cr(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			if (!ii(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
 			let l = b(n);
-			if (await lt(a, l)) return q({ error: "Ese nombre de usuario ya está registrado. Inicia sesión con tu clave." }, 409);
-			let u = lr(t.initialHistory), d = await dt(a, {
+			if (await en(a, l)) return q({ error: "Ese nombre de usuario ya está registrado. Inicia sesión con tu clave." }, 409);
+			let u = ai(t.initialHistory), d = await nn(a, {
 				name: n,
 				email: l,
 				customer_code: await et(r),
@@ -1240,8 +1489,8 @@ async function dr(e, t) {
 			let n = _(String(t.username ?? "")), r = typeof t.pin == "string" ? t.pin.trim() : "";
 			if (!v(n) || !x(r)) return q({ error: "Usuario o clave incorrectos." }, 401);
 			let i = y(n), c = `login:${J(e)}:${i}`;
-			if (!cr(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
-			let l = await lt(a, b(n)), u = l ? await tt(r, l.customer_code) : !1;
+			if (!ii(c)) return q({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			let l = await en(a, b(n)), u = l ? await tt(r, l.customer_code) : !1;
 			if (!l || !u) return q({ error: "Usuario o clave incorrectos." }, 401);
 			Y(c);
 			let d = await j({
@@ -1263,7 +1512,7 @@ async function dr(e, t) {
 				authenticated: !1,
 				user: null
 			}, 200, { setCookies: F(o) });
-			let r = await ut(a, n.cid);
+			let r = await tn(a, n.cid);
 			return r ? q({
 				authenticated: !0,
 				user: Q(r)
@@ -1277,14 +1526,14 @@ async function dr(e, t) {
 			if (!n) return q({ error: "Sesión no válida o expirada." }, 401);
 			let r = await $(e);
 			if (!r) return q({ error: "Solicitud inválida." }, 400);
-			let i = await ut(a, n.cid);
+			let i = await tn(a, n.cid);
 			if (!i) return q({ error: "La cuenta ya no existe." }, 401, { setCookies: F(o) });
 			let c = E(i.note), l = Array.isArray(r.listened) ? re(c.listened, S(r.listened)) : c.listened, u = Array.isArray(r.downloaded) ? re(c.downloaded, S(r.downloaded)) : c.downloaded, d = Array.isArray(r.saved) ? S(r.saved) : c.saved, f = +(r.incrementPoints === 1), p = typeof i.total_points == "number" && Number.isFinite(i.total_points) ? Math.max(0, Math.round(i.total_points)) : c.listened.length, m = Math.max(p + f, l.length), h = T({
 				listened: l,
 				saved: d,
 				downloaded: u
 			});
-			return q({ user: Q(await dt(a, {
+			return q({ user: Q(await nn(a, {
 				id: i.id,
 				name: i.name,
 				email: i.email || b(i.name),
@@ -1295,11 +1544,11 @@ async function dr(e, t) {
 		}
 		return q({ error: "Ruta API no encontrada." }, 404);
 	} catch (e) {
-		return e instanceof L ? q({ error: e.message }, e.status) : q({ error: "Ocurrió un error interno en el servidor." }, 500);
+		return e instanceof I ? q({ error: e.message }, e.status) : q({ error: "Ocurrió un error interno en el servidor." }, 500);
 	}
 }
 // server/worker.ts
-var ei = { async fetch(e, t) {
-	return new URL(e.url).pathname.startsWith("/api/") ? dr(e, t) : t.ASSETS.fetch(e);
+var ci = { async fetch(e, t) {
+	return new URL(e.url).pathname.startsWith("/api/") ? si(e, t) : t.ASSETS.fetch(e);
 } };
-export { ei as default };
+export { ci as default };

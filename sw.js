@@ -1,10 +1,14 @@
-const SHELL_CACHE = 'enresumido-shell-v4';
+const SHELL_CACHE = 'enresumido-shell-v5';
 const FEED_CACHE = 'enresumido-feed-v1';
+const COVER_CACHE = 'enresumido-covers-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
+const MAX_CACHED_COVERS = 120;
+let coverWriteCounter = 0;
 
 const PRESERVED_CACHES = new Set([
   SHELL_CACHE,
   FEED_CACHE,
+  COVER_CACHE,
   OFFLINE_AUDIO_CACHE,
 ]);
 
@@ -102,6 +106,31 @@ async function cacheFirstAsset(request) {
   }
 }
 
+async function cacheFirstCover(request) {
+  const cache = await caches.open(COVER_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  try {
+    const response = await fetch(request);
+    // Only cache valid CORS WebP responses (~7-50 KB), never opaque blobs
+    if (response && response.ok && response.type !== 'opaque') {
+      await cache.put(request, response.clone());
+      coverWriteCounter += 1;
+      if (coverWriteCounter % 15 === 0) {
+        const keys = await cache.keys();
+        if (keys.length > MAX_CACHED_COVERS) {
+          const overflow = keys.length - MAX_CACHED_COVERS;
+          await Promise.all(keys.slice(0, overflow).map((k) => cache.delete(k)));
+        }
+      }
+    }
+    return response;
+  } catch {
+    return new Response('', { status: 504 });
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -113,7 +142,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept cross-origin requests (cover images, audio CDN streams) —
+  // Persist resized WebP covers from wsrv.nl locally on device (zero reload across tabs/sessions)
+  if (url.origin === 'https://wsrv.nl') {
+    event.respondWith(cacheFirstCover(request));
+    return;
+  }
+
+  // Never intercept other cross-origin requests (audio CDN streams, fallback covers) —
   // letting the browser handle them directly avoids SW IPC & Cache Storage overhead.
   if (url.origin !== self.location.origin) return;
 
