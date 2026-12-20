@@ -2,69 +2,29 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>EnResumido - Audio Resúmenes de Libros y Artículos</title>
-    <meta name="description" content="Reproductor minimalista de resúmenes de libros y artículos para gente ocupada con soporte RSS, offline y recomendaciones." />
-
-    <!-- PWA & Mobile Web App Manifest -->
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="EnResumido" />
-    <meta name="application-name" content="EnResumido" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
-    <meta name="msapplication-TileColor" content="#000000" />
-    <meta name="format-detection" content="telephone=no" />
-
-    <!-- Browser Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=4.0.12" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=4.0.12" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=4.0.12" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4.0.12" />
-
-    <!-- Apple Safari iOS PWA Icons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4.0.12" />
-    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167.png?v=4.0.12" />
-    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152.png?v=4.0.12" />
-    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120.png?v=4.0.12" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4.0.12" />
-    <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png?v=4.0.12" />
-    <link rel="mask-icon" href="/pwa-maskable.svg?v=4.0.12" color="#000000" />
-    <meta property="og:title" content="EnResumido - Audio Resúmenes" />
-    <meta property="og:description" content="Ideas clave de libros y artículos populares para mentes ocupadas." />
-    <meta property="og:image" content="https://enresumido.com/pwa-512.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnResumido — Biblioteca de Audio</title>
+    <meta
+      name="description"
+      content="Biblioteca de resúmenes en audio estilo lector digital alimentada en vivo por el podcast EnResumido, con reproductor integrado, notas por minuto y temas de lectura."
+    />
+    <meta property="og:title" content="EnResumido — Biblioteca de Audio" />
+    <meta
+      property="og:description"
+      content="Biblioteca de resúmenes en audio estilo lector digital alimentada en vivo por el podcast EnResumido, con reproductor integrado, notas por minuto y temas de lectura."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-      (function() {
-        try {
-          const saved = localStorage.getItem('enresumido_app_settings_v2026') || localStorage.getItem('enresumido_settings_v2') || '{}';
-          const settings = JSON.parse(saved);
-          const theme = settings.theme || 'system';
-          const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          const root = document.documentElement;
-          if (isDark) {
-            root.classList.add('dark');
-            root.setAttribute('data-theme', 'dark');
-            root.style.colorScheme = 'dark';
-          } else {
-            root.classList.remove('dark');
-            root.setAttribute('data-theme', 'light');
-            root.style.colorScheme = 'light';
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <script type="module" crossorigin src="/assets/index-D-E3tzVr.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-lUwtELEE.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-C5Kf4Q17.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D6AmTp9e.css">
   </head>
-  <body class="bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-zinc-100 dark:selection:bg-zinc-100 dark:selection:text-zinc-900 transition-colors">
+  <body>
     <div id="root"></div>
   </body>
 </html>
-
