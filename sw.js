@@ -1,4 +1,4 @@
-const BUILD_VERSION = '3541d582';
+const BUILD_VERSION = 'a1c74ffc';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -23,12 +23,12 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DtG9w2lc.js",
-  "/assets/NotesView-CoguZO75.js",
-  "/assets/RequestsView-Blchbyix.js",
-  "/assets/WelcomeModal-CZYyuzoc.js",
-  "/assets/index-Bg_Wr9bH.css",
-  "/assets/index-D4TKVDlW.js"
+  "/assets/AccountModal-DZ9T2_Gw.js",
+  "/assets/NotesView-BagcHtmW.js",
+  "/assets/RequestsView-DgGBxQzd.js",
+  "/assets/WelcomeModal-CUl49p6H.js",
+  "/assets/index-DcsCYpjn.js",
+  "/assets/index-DoGVh8d7.css"
 ];
 
 self.addEventListener('install', (event) => {
@@ -266,6 +266,7 @@ self.addEventListener('fetch', (event) => {
     pathname.startsWith('/api/auth/') ||
     pathname.startsWith('/api/account/') ||
     pathname.startsWith('/api/social/') ||
+    pathname.startsWith('/api/push/') ||
     pathname === '/api/stream' ||
     pathname === '/api/health' ||
     (pathname === '/api/feed' && searchParams.get('refresh') === '1')
@@ -298,4 +299,111 @@ self.addEventListener('fetch', (event) => {
   ) {
     event.respondWith(cacheFirstAsset(request));
   }
+});
+
+// Background Web Push notifications (works even when the installed PWA is closed)
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: '¡Nuevo audio disponible!',
+    body: 'Abre EnResumido para escucharlo.',
+    url: '/',
+    episodeId: '',
+    tag: 'er-new-audio',
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') {
+        if (typeof parsed.title === 'string' && parsed.title.trim()) {
+          payload.title = parsed.title.trim();
+        }
+        if (typeof parsed.body === 'string' && parsed.body.trim()) {
+          payload.body = parsed.body.trim();
+        }
+        if (typeof parsed.url === 'string' && parsed.url.startsWith('/')) {
+          payload.url = parsed.url;
+        }
+        if (typeof parsed.episodeId === 'string') {
+          payload.episodeId = parsed.episodeId;
+        }
+        if (typeof parsed.tag === 'string' && parsed.tag.trim()) {
+          payload.tag = parsed.tag.trim();
+        }
+      }
+    } catch {
+      try {
+        const text = event.data.text();
+        if (text) payload.body = text.slice(0, 180);
+      } catch {
+        // Keep defaults
+      }
+    }
+  }
+
+  const refreshAndNotifyClients = async () => {
+    try {
+      const res = await fetch('/api/feed?refresh=1', { cache: 'no-store' });
+      if (res && res.ok) {
+        const cache = await caches.open(FEED_CACHE);
+        await cache.put('/api/feed', res.clone());
+      }
+    } catch {
+      // Ignore transient network errors during background push
+    }
+    try {
+      const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const client of allClients) {
+        client.postMessage({
+          type: 'NEW_AUDIO_PUSH',
+          episodeId: payload.episodeId,
+          url: payload.url,
+        });
+      }
+    } catch {
+      // Ignore client messaging errors
+    }
+  };
+
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(payload.title, {
+        body: payload.body,
+        icon: '/pwa-192.png',
+        badge: '/pwa-192.png',
+        tag: payload.tag,
+        renotify: true,
+        data: { url: payload.url, episodeId: payload.episodeId },
+      }),
+      refreshAndNotifyClients(),
+    ])
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const targetUrl =
+    typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/';
+  const episodeId = typeof data.episodeId === 'string' ? data.episodeId : '';
+
+  event.waitUntil(
+    (async () => {
+      const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const client of allClients) {
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          await client.focus();
+          client.postMessage({
+            type: 'OPEN_EPISODE',
+            episodeId,
+            url: targetUrl,
+          });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        await self.clients.openWindow(targetUrl);
+      }
+    })()
+  );
 });
