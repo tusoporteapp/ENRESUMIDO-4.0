@@ -476,7 +476,7 @@ async function G(e, t, n = fetch) {
 	return o;
 }
 // server/apiRouter.ts
-var nt = 3e5, rt = 1e4, it = 2e4, at = 8, ot = 6e5, K = 500, st = 16384, q = null, ct = 0, J = /* @__PURE__ */ new Map();
+var nt = 6e4, rt = 1e4, it = 2e4, at = 8, ot = 6e5, K = 500, st = 16384, q = null, ct = 0, J = /* @__PURE__ */ new Map();
 function lt(e) {
 	let t = new Headers(e);
 	return t.set("X-Content-Type-Options", "nosniff"), t.set("Referrer-Policy", "strict-origin-when-cross-origin"), t.set("Cross-Origin-Resource-Policy", "same-origin"), t.set("Vary", "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site"), t;
@@ -498,8 +498,9 @@ function ut(e, t) {
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
 function dt(e, t, n, r) {
-	if (!(r === "POST" || n.startsWith("/api/account/") || n === "/api/download")) return !1;
-	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase();
+	if (!(r === "POST" || n.startsWith("/api/account/") || n === "/api/stream")) return !1;
+	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
+	if (n === "/api/stream") return !!(a === "navigate" || i && i !== "same-origin");
 	if (i && i !== "same-origin" && i !== "none") return !0;
 	if (r === "POST") {
 		let n = e.headers.get("origin")?.trim();
@@ -569,27 +570,25 @@ async function $(t = !1) {
 	let n = Date.now();
 	if (!t && q && n - ct < nt) return q;
 	try {
-		let t = await fetch(e, {
-			headers: {
-				Accept: "application/rss+xml, application/xml, text/xml",
-				"User-Agent": "EnResumidoWebApp/1.0"
-			},
+		let r = {
+			Accept: "application/rss+xml, application/xml, text/xml",
+			"User-Agent": "EnResumidoWebApp/1.0"
+		};
+		t && (r["Cache-Control"] = "no-cache", r.Pragma = "no-cache");
+		let i = await fetch(e, {
+			headers: r,
 			signal: AbortSignal.timeout(rt)
 		});
-		if (!t.ok) throw Error(`RSS upstream returned HTTP ${t.status}`);
-		let r = l(await t.text(), e);
-		if (r.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
-		return q = r, ct = n, r;
+		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
+		let a = l(await i.text(), e);
+		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
+		return q = a, ct = n, a;
 	} catch (e) {
 		if (q) return q;
 		throw e;
 	}
 }
-function an(e, t, n) {
-	let r = e.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64) || "enresumido-audio", i = "m4a", a = t.toLowerCase(), o = n.toLowerCase();
-	return a.includes(".mp3") || o.includes("mpeg") ? i = "mp3" : a.includes(".wav") || o.includes("wav") ? i = "wav" : (a.includes(".ogg") || o.includes("ogg")) && (i = "ogg"), `${r}.${i}`;
-}
-async function on(e, t) {
+async function an(e, t) {
 	let n = new URL(e.url), { pathname: r } = n, i = e.method.toUpperCase(), a = t.LOYVERSE_API_TOKEN?.trim() || "", o = ut(e, n);
 	if (dt(e, n, r, i)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
 	if (r === "/api/health" && i === "GET") return Y({
@@ -606,7 +605,7 @@ async function on(e, t) {
 			if (e) return e;
 		} catch {}
 		try {
-			let n = Y(await $(e), 200, { cacheControl: "public, max-age=120, s-maxage=300" });
+			let n = Y(await $(e), 200, { cacheControl: "public, max-age=30, s-maxage=60, stale-while-revalidate=60" });
 			if (t) try {
 				await t.put(r, n.clone());
 			} catch {}
@@ -615,7 +614,7 @@ async function on(e, t) {
 			return Y({ error: "No se pudo cargar el catálogo de EnResumido desde el feed RSS." }, 502);
 		}
 	}
-	if (r === "/api/download" && i === "GET") {
+	if (r === "/api/stream" && i === "GET") {
 		let e = n.searchParams.get("id")?.trim();
 		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
 		try {
@@ -625,21 +624,20 @@ async function on(e, t) {
 				headers: { "User-Agent": "EnResumidoWebApp/1.0" },
 				signal: AbortSignal.timeout(it)
 			});
-			if (!n.ok || !n.body) return Y({ error: "No se pudo descargar el audio desde el origen." }, 502);
+			if (!n.ok || !n.body) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let r = (n.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (r && !r.startsWith("audio/") && r !== "application/octet-stream") return Y({ error: "El origen devolvió un tipo de archivo no permitido." }, 502);
-			let i = an(t.title, t.audioUrl, t.audioType), a = lt({
+			let i = lt({
 				"Content-Type": r || t.audioType || "audio/mp4",
-				"Content-Disposition": `attachment; filename="${i}"`,
-				"Content-Security-Policy": "default-src 'none'; sandbox",
-				"Cache-Control": "private, max-age=3600"
-			}), o = n.headers.get("content-length");
-			return o && a.set("Content-Length", o), new Response(n.body, {
+				"Content-Disposition": "inline",
+				"Cache-Control": "private, no-store"
+			}), a = n.headers.get("content-length");
+			return a && i.set("Content-Length", a), new Response(n.body, {
 				status: 200,
-				headers: a
+				headers: i
 			});
 		} catch {
-			return Y({ error: "Error al preparar la descarga del audio." }, 502);
+			return Y({ error: "Error al preparar el audio para escucha offline." }, 502);
 		}
 	}
 	if (r === "/api/auth/logout" && i === "POST") return Y({ ok: !0 }, 200, {
@@ -743,7 +741,7 @@ async function on(e, t) {
 	}
 }
 // server/worker.ts
-var sn = { async fetch(e, t) {
-	return new URL(e.url).pathname.startsWith("/api/") ? on(e, t) : t.ASSETS.fetch(e);
+var on = { async fetch(e, t) {
+	return new URL(e.url).pathname.startsWith("/api/") ? an(e, t) : t.ASSETS.fetch(e);
 } };
-export { sn as default };
+export { on as default };
