@@ -1,4 +1,4 @@
-const BUILD_VERSION = '13c0e436';
+const BUILD_VERSION = '27d36458';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v1';
 const COVER_CACHE = 'enresumido-covers-v1';
@@ -23,12 +23,12 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-BHG1X7IB.js",
-  "/assets/NotesView-BtYCC6Py.js",
-  "/assets/RequestsView-Br4jjEL1.js",
-  "/assets/WelcomeModal-C_mOIOFV.js",
-  "/assets/index-BRRiIXBh.js",
-  "/assets/index-DWgDpV08.css"
+  "/assets/AccountModal-Dm9GZisJ.js",
+  "/assets/NotesView-EOXaMOM_.js",
+  "/assets/RequestsView-B9_QiKvJ.js",
+  "/assets/WelcomeModal-CM8EbDTF.js",
+  "/assets/index-DWgDpV08.css",
+  "/assets/index-NAAHrj5x.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -142,14 +142,21 @@ async function findCachedCoverBySourceUrl(cache, requestUrl) {
 
 async function cacheFirstCover(request) {
   const cache = await caches.open(COVER_CACHE);
-  const cached = await cache.match(request);
+  const cached = await cache.match(request.url);
   if (cached) return cached;
 
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
   try {
-    const response = await fetch(request);
+    const response = await fetch(request.url, {
+      mode: 'cors',
+      credentials: 'omit',
+      signal: controller ? controller.signal : undefined,
+    });
     // Only cache valid CORS WebP responses (~7-50 KB), never opaque blobs
     if (response && response.ok && response.type !== 'opaque') {
-      await cache.put(request, response.clone());
+      await cache.put(request.url, response.clone());
       coverWriteCounter += 1;
       if (coverWriteCounter % 15 === 0) {
         const keys = await cache.keys();
@@ -162,11 +169,13 @@ async function cacheFirstCover(request) {
     }
     const bySource = await findCachedCoverBySourceUrl(cache, request.url);
     if (bySource) return bySource;
-    return response;
+    return new Response('', { status: response ? response.status : 504 });
   } catch {
     const bySource = await findCachedCoverBySourceUrl(cache, request.url);
     if (bySource) return bySource;
     return new Response('', { status: 504 });
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
   }
 }
 
