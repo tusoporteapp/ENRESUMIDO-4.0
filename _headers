@@ -20,6 +20,7 @@
 /sw.js
   Cache-Control: max-age=0, no-cache, no-store, must-revalidate
   Service-Worker-Allowed: /
+  ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https:;
 
 /manifest.webmanifest
