@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'a6aee364';
+const BUILD_VERSION = '2d00a785';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -23,11 +23,11 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-CHSb9lVE.js",
-  "/assets/NotesView-Crd99pPd.js",
-  "/assets/RequestsView-DSXQbv_O.js",
-  "/assets/WelcomeModal-2UvilAVy.js",
-  "/assets/index-Bi3_eJmh.js",
+  "/assets/AccountModal-3HGIJ5Ds.js",
+  "/assets/NotesView-BTxb2ozu.js",
+  "/assets/RequestsView-52D2P-AQ.js",
+  "/assets/WelcomeModal-BXfjss6y.js",
+  "/assets/index-CTg41RId.js",
   "/assets/index-DoGVh8d7.css"
 ];
 
@@ -200,43 +200,82 @@ async function findCachedCoverBySourceUrl(cache, requestUrl) {
   return null;
 }
 
+async function fetchCoverWithRetry(targetUrl, timeoutMs) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const response = await fetch(targetUrl, {
+        mode: 'cors',
+        credentials: 'omit',
+        signal: controller ? controller.signal : undefined,
+      });
+      if (response && response.ok && response.type !== 'opaque') {
+        return response;
+      }
+      const status = response ? response.status : 0;
+      const retryable = status === 429 || status >= 500;
+      if (!retryable || attempt === 1) {
+        return response;
+      }
+    } catch {
+      if (attempt === 1) return null;
+    } finally {
+      if (timeoutId !== null) clearTimeout(timeoutId);
+    }
+    await new Promise((r) => setTimeout(r, 350));
+  }
+  return null;
+}
+
 async function cacheFirstCover(request) {
   const cache = await caches.open(COVER_CACHE);
   const cached = await cache.match(request.url);
   if (cached) return cached;
 
-  const controller = typeof AbortController === 'function' ? new AbortController() : null;
-  const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+  const response = await fetchCoverWithRetry(request.url, 8500);
+  // Only cache valid CORS WebP responses (~7-50 KB), never opaque blobs
+  if (response && response.ok && response.type !== 'opaque') {
+    await cache.put(request.url, response.clone());
+    coverWriteCounter += 1;
+    if (coverWriteCounter % 15 === 0) {
+      const keys = await cache.keys();
+      if (keys.length > MAX_CACHED_COVERS) {
+        const overflow = keys.length - MAX_CACHED_COVERS;
+        await Promise.all(keys.slice(0, overflow).map((k) => cache.delete(k)));
+      }
+    }
+    return response;
+  }
 
-  try {
-    const response = await fetch(request.url, {
-      mode: 'cors',
-      credentials: 'omit',
-      signal: controller ? controller.signal : undefined,
-    });
-    // Only cache valid CORS WebP responses (~7-50 KB), never opaque blobs
-    if (response && response.ok && response.type !== 'opaque') {
-      await cache.put(request.url, response.clone());
-      coverWriteCounter += 1;
-      if (coverWriteCounter % 15 === 0) {
-        const keys = await cache.keys();
-        if (keys.length > MAX_CACHED_COVERS) {
-          const overflow = keys.length - MAX_CACHED_COVERS;
-          await Promise.all(keys.slice(0, overflow).map((k) => cache.delete(k)));
+  const bySource = await findCachedCoverBySourceUrl(cache, request.url);
+  if (bySource) return bySource;
+
+  // For <img> UI loads, transparently fall back to the original HTTPS cover without caching opaque blobs.
+  if (request.mode === 'no-cors') {
+    try {
+      const sourceUrl = new URL(request.url).searchParams.get('url') || '';
+      if (/^https:\/\//i.test(sourceUrl)) {
+        const fallbackCtrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const fallbackTimer = fallbackCtrl ? setTimeout(() => fallbackCtrl.abort(), 8000) : null;
+        try {
+          const fallbackRes = await fetch(sourceUrl, {
+            mode: 'no-cors',
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            signal: fallbackCtrl ? fallbackCtrl.signal : undefined,
+          });
+          if (fallbackRes) return fallbackRes;
+        } finally {
+          if (fallbackTimer !== null) clearTimeout(fallbackTimer);
         }
       }
-      return response;
+    } catch {
+      // Fall through to 504
     }
-    const bySource = await findCachedCoverBySourceUrl(cache, request.url);
-    if (bySource) return bySource;
-    return new Response('', { status: response ? response.status : 504 });
-  } catch {
-    const bySource = await findCachedCoverBySourceUrl(cache, request.url);
-    if (bySource) return bySource;
-    return new Response('', { status: 504 });
-  } finally {
-    if (timeoutId !== null) clearTimeout(timeoutId);
   }
+
+  return new Response('', { status: response ? response.status : 504 });
 }
 
 self.addEventListener('fetch', (event) => {
