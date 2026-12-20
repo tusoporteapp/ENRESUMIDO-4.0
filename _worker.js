@@ -552,7 +552,7 @@ var at = "https://api.loyverse.com/v1.0", ot = 1e4, st = /^[^\s@]+@[^\s@]+\.[^\s
 };
 function ct(e) {
 	let t = e?.trim();
-	if (!t) throw new I(503, "El token de Loyverse no está configurado en el servidor.");
+	if (!t) throw new I(503, "El servicio de cuentas no está disponible en este momento.");
 	return t;
 }
 function L(e, t) {
@@ -571,7 +571,7 @@ function lt(e) {
 	return i && (r.id = i), a && (r.phone_number = a), o && (r.note = o), s && (r.customer_code = s), typeof e.total_points == "number" && Number.isFinite(e.total_points) && (r.total_points = Math.max(0, Math.round(e.total_points))), r;
 }
 function ut(e) {
-	return e === 401 || e === 403 ? new I(502, "Error de autorización con el servicio de Loyverse.") : e === 429 ? new I(429, "Demasiadas solicitudes a Loyverse. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new I(400, "Loyverse rechazó los datos enviados.") : new I(502, "No se pudo completar la operación con Loyverse.");
+	return e === 401 || e === 403 ? new I(502, "Error de autorización con el servicio de cuentas.") : e === 429 ? new I(429, "Demasiadas solicitudes. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new I(400, "Los datos enviados no son válidos.") : new I(502, "No se pudo completar la operación. Intenta de nuevo.");
 }
 async function dt(e, t, n) {
 	try {
@@ -580,7 +580,7 @@ async function dt(e, t, n) {
 			signal: AbortSignal.timeout(ot)
 		});
 	} catch (e) {
-		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new I(504, "Tiempo de espera agotado al contactar Loyverse.") : new I(502, "No se pudo conectar con el servicio de Loyverse.");
+		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new I(504, "Tiempo de espera agotado al conectar con el servidor.") : new I(502, "No se pudo conectar con el servicio de cuentas.");
 	}
 }
 async function en(e, t, n = fetch) {
@@ -623,7 +623,7 @@ async function nn(e, t, n = fetch) {
 	});
 	if (!a.ok) throw ut(a.status);
 	let o = await a.json();
-	if (!o || typeof o.id != "string" || !o.id) throw new I(502, "Loyverse devolvió una respuesta incompleta.");
+	if (!o || typeof o.id != "string" || !o.id) throw new I(502, "El servidor devolvió una respuesta incompleta.");
 	return o;
 }
 // server/socialStore.ts
@@ -1233,7 +1233,7 @@ async function si(e, t) {
 			} catch {}
 			return i;
 		} catch {
-			return q({ error: "No se pudo cargar el catálogo de EnResumido desde el feed RSS." }, 502);
+			return q({ error: "No se pudo cargar el catálogo de EnResumido. Inténtalo de nuevo." }, 502);
 		}
 	}
 	if (r === "/api/stream" && i === "GET") {
