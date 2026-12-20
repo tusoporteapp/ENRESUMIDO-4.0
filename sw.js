@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'ee937ac7';
+const BUILD_VERSION = 'cc90561c';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -24,12 +24,12 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-wN1B5uSE.js",
-  "/assets/NotesView-DnI_BtWe.js",
-  "/assets/RequestsView-LjBAWP-v.js",
-  "/assets/WelcomeModal-DXEyZgLl.js",
-  "/assets/index-Cf6lyUte.js",
-  "/assets/index-DzM2NI9A.css"
+  "/assets/AccountModal-Bs_HQKIn.js",
+  "/assets/NotesView-BxcE-gXZ.js",
+  "/assets/RequestsView-B9H9wV8y.js",
+  "/assets/WelcomeModal-CH5lAvEl.js",
+  "/assets/index-Bhbu_fr_.css",
+  "/assets/index-BniyFVL3.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -406,6 +406,16 @@ self.addEventListener('push', (event) => {
     }
   };
 
+  const updateBadge = async () => {
+    try {
+      if (self.navigator && typeof self.navigator.setAppBadge === 'function') {
+        await self.navigator.setAppBadge(1);
+      }
+    } catch {
+      // Ignore Badging API restrictions
+    }
+  };
+
   event.waitUntil(
     Promise.all([
       self.registration.showNotification(payload.title, {
@@ -417,6 +427,7 @@ self.addEventListener('push', (event) => {
         data: { url: payload.url, episodeId: payload.episodeId },
       }),
       refreshAndNotifyClients(),
+      updateBadge(),
     ])
   );
 });
