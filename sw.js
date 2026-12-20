@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'enresumido-shell-v1';
+const SHELL_CACHE = 'enresumido-shell-v2';
 const FEED_CACHE = 'enresumido-feed-v1';
 const IMAGE_CACHE = 'enresumido-images-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
@@ -143,13 +143,6 @@ async function cacheFirstImage(request) {
   const cache = await caches.open(IMAGE_CACHE);
   const cached = await cache.match(request);
   if (cached) {
-    fetch(request)
-      .then((response) => {
-        if (response && (response.ok || response.type === 'opaque')) {
-          cache.put(request, response.clone()).then(() => trimImageCache(cache)).catch(() => undefined);
-        }
-      })
-      .catch(() => undefined);
     return cached;
   }
 
