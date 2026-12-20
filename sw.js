@@ -1,8 +1,9 @@
-const SHELL_CACHE = 'enresumido-shell-v5';
+const BUILD_VERSION = '13c0e436';
+const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v1';
 const COVER_CACHE = 'enresumido-covers-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
-const MAX_CACHED_COVERS = 120;
+const MAX_CACHED_COVERS = 160;
 let coverWriteCounter = 0;
 
 const PRESERVED_CACHES = new Set([
@@ -21,11 +22,23 @@ const PRECACHE_URLS = [
   '/pwa-512.png',
 ];
 
+const PRECACHE_ASSETS = [
+  "/assets/AccountModal-BHG1X7IB.js",
+  "/assets/NotesView-BtYCC6Py.js",
+  "/assets/RequestsView-Br4jjEL1.js",
+  "/assets/WelcomeModal-C_mOIOFV.js",
+  "/assets/index-BRRiIXBh.js",
+  "/assets/index-DWgDpV08.css"
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => {
+        const urls = [...PRECACHE_URLS, ...PRECACHE_ASSETS];
+        return Promise.allSettled(urls.map((url) => cache.add(url)));
+      })
       .catch(() => undefined)
       .then(() => self.skipWaiting())
   );
@@ -106,6 +119,27 @@ async function cacheFirstAsset(request) {
   }
 }
 
+async function findCachedCoverBySourceUrl(cache, requestUrl) {
+  try {
+    const targetSrc = new URL(requestUrl).searchParams.get('url');
+    if (!targetSrc) return null;
+    const keys = await cache.keys();
+    for (const key of keys) {
+      try {
+        if (new URL(key.url).searchParams.get('url') === targetSrc) {
+          const match = await cache.match(key);
+          if (match) return match;
+        }
+      } catch {
+        // Skip malformed key
+      }
+    }
+  } catch {
+    // Ignore URL parsing errors
+  }
+  return null;
+}
+
 async function cacheFirstCover(request) {
   const cache = await caches.open(COVER_CACHE);
   const cached = await cache.match(request);
@@ -124,9 +158,14 @@ async function cacheFirstCover(request) {
           await Promise.all(keys.slice(0, overflow).map((k) => cache.delete(k)));
         }
       }
+      return response;
     }
+    const bySource = await findCachedCoverBySourceUrl(cache, request.url);
+    if (bySource) return bySource;
     return response;
   } catch {
+    const bySource = await findCachedCoverBySourceUrl(cache, request.url);
+    if (bySource) return bySource;
     return new Response('', { status: 504 });
   }
 }
