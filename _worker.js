@@ -697,34 +697,39 @@ function er(e) {
 	}
 	return {
 		async getSocialSummary(t) {
-			let n = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(), r = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(), i = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY episode_id").all(), a = await e.prepare("SELECT episode_id, SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings GROUP BY episode_id").all(), o = {};
-			for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (o[e.episode_id] = Number(e.cnt));
-			let s = {};
-			for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (s[e.episode_id] = Number(e.cnt));
-			let c = {};
-			for (let e of i.results ?? []) e.episode_id && Number(e.cnt) > 0 && (c[e.episode_id] = Number(e.cnt));
-			let l = {};
+			let [n, r, i, a, o, s, c] = await Promise.all([
+				e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(),
+				e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(),
+				e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY episode_id").all(),
+				e.prepare("SELECT episode_id, SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings GROUP BY episode_id").all(),
+				t ? e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT episode_id, rating FROM episode_ratings WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] })
+			]), l = {};
+			for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (l[e.episode_id] = Number(e.cnt));
+			let u = {};
+			for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (u[e.episode_id] = Number(e.cnt));
+			let d = {};
+			for (let e of i.results ?? []) e.episode_id && Number(e.cnt) > 0 && (d[e.episode_id] = Number(e.cnt));
+			let f = {};
 			for (let e of a.results ?? []) {
 				let t = Number(e.cnt ?? 0);
-				e.episode_id && t > 0 && (l[e.episode_id] = z(Number(e.total ?? 0), t));
+				e.episode_id && t > 0 && (f[e.episode_id] = z(Number(e.total ?? 0), t));
 			}
-			let u = [], d = [], f = {};
-			if (t) {
-				let n = await e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all();
-				for (let e of n.results ?? []) e.episode_id && u.push(e.episode_id);
-				let r = await e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all();
-				for (let e of r.results ?? []) e.episode_id && d.push(e.episode_id);
-				let i = await e.prepare("SELECT episode_id, rating FROM episode_ratings WHERE user_id = ?").bind(t).all();
-				for (let e of i.results ?? []) e.episode_id && Number(e.rating) >= 1 && Number(e.rating) <= 5 && (f[e.episode_id] = Number(e.rating));
-			}
+			let p = [];
+			for (let e of o.results ?? []) e.episode_id && p.push(e.episode_id);
+			let m = [];
+			for (let e of s.results ?? []) e.episode_id && m.push(e.episode_id);
+			let h = {};
+			for (let e of c.results ?? []) e.episode_id && Number(e.rating) >= 1 && Number(e.rating) <= 5 && (h[e.episode_id] = Number(e.rating));
 			return {
-				likesByEpisode: o,
-				commentsByEpisode: s,
-				recommendationsByEpisode: c,
-				ratingsByEpisode: l,
-				likedEpisodeIds: u,
-				recommendedEpisodeIds: d,
-				myRatingsByEpisode: f
+				likesByEpisode: l,
+				commentsByEpisode: u,
+				recommendationsByEpisode: d,
+				ratingsByEpisode: f,
+				likedEpisodeIds: p,
+				recommendedEpisodeIds: m,
+				myRatingsByEpisode: h
 			};
 		},
 		async toggleEpisodeLike(n, r, i, a) {
@@ -1216,7 +1221,7 @@ async function si(e, t) {
 			if (e) return e;
 		} catch {}
 		try {
-			let n = await oi(e), i = q({
+			let n = await oi(e), i = {
 				...n,
 				channel: {
 					...n.channel,
@@ -1227,11 +1232,20 @@ async function si(e, t) {
 					...e,
 					episodeUrl: ""
 				}))
-			}, 200, { cacheControl: "public, max-age=30, s-maxage=60, stale-while-revalidate=60" });
+			}, a = new Response(JSON.stringify(i), {
+				status: 200,
+				headers: new Headers({
+					"Content-Type": "application/json; charset=utf-8",
+					"Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
+					"X-Content-Type-Options": "nosniff",
+					"Referrer-Policy": "strict-origin-when-cross-origin",
+					"Cross-Origin-Resource-Policy": "same-origin"
+				})
+			});
 			if (t) try {
-				await t.put(r, i.clone());
+				await t.put(r, a.clone());
 			} catch {}
-			return i;
+			return a;
 		} catch {
 			return q({ error: "No se pudo cargar el catálogo de EnResumido. Inténtalo de nuevo." }, 502);
 		}

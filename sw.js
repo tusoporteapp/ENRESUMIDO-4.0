@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'b2c676c0';
+const BUILD_VERSION = '36d74b71';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -23,12 +23,12 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-CfDWaQLP.js",
-  "/assets/NotesView-CXeVsFb2.js",
-  "/assets/RequestsView-BzLf5j1d.js",
-  "/assets/WelcomeModal-COdrxkBQ.js",
-  "/assets/index-BZI72VyT.js",
-  "/assets/index-CmbiE5S_.css"
+  "/assets/AccountModal-ByxDPwq2.js",
+  "/assets/NotesView-C3tDXE4k.js",
+  "/assets/RequestsView-zVjOT7DX.js",
+  "/assets/WelcomeModal-CnupOBUx.js",
+  "/assets/index-CsSChk3x.js",
+  "/assets/index-DfnRog-P.css"
 ];
 
 self.addEventListener('install', (event) => {
@@ -65,10 +65,20 @@ self.addEventListener('message', (event) => {
   }
 });
 
+async function fetchWithTimeout(request, timeoutMs) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    return await fetch(request, controller ? { signal: controller.signal } : undefined);
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+  }
+}
+
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetchWithTimeout(request, 3500);
     if (response && response.ok && response.type === 'basic') {
       await cache.put('/index.html', response.clone());
     }
@@ -88,7 +98,7 @@ async function networkFirstShell(request) {
 async function networkFirstFeed(request) {
   const cache = await caches.open(FEED_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetchWithTimeout(request, 4500);
     if (response && response.ok) {
       await cache.put('/api/feed', response.clone());
     }
