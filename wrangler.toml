@@ -2,3 +2,8 @@ name = "enresumido-4-0"
 pages_build_output_dir = "."
 compatibility_date = "2026-08-26"
 compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "enresumido-social"
+database_id = "7d53deab-b2a4-4901-a358-e4c1c59e10ab"
