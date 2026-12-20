@@ -1,0 +1,84 @@
+{
+  "name": "EnResumido — Biblioteca de Audio",
+  "short_name": "EnResumido",
+  "description": "Biblioteca de resúmenes en audio estilo lector digital alimentada en vivo por el podcast EnResumido, con reproductor integrado, notas por minuto y temas de lectura.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#fbf9f5",
+  "theme_color": "#1d4d3e",
+  "orientation": "portrait",
+  "scope": "/",
+  "categories": ["books", "education", "entertainment", "productivity"],
+  "lang": "es",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Biblioteca",
+      "short_name": "Biblioteca",
+      "description": "Explorar todos los resúmenes en audio",
+      "url": "/",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "En curso",
+      "short_name": "En curso",
+      "description": "Retomar audios comenzados y escuchados",
+      "url": "/?tab=in-progress",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Guardados",
+      "short_name": "Guardados",
+      "description": "Tu estantería personal",
+      "url": "/?tab=saved",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Descargados",
+      "short_name": "Descargados",
+      "description": "Audios descargados en tu dispositivo",
+      "url": "/?tab=downloaded",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -599,10 +599,21 @@ async function on(e, t) {
 			loyverseConfigured: !!a
 		}
 	});
-	if (r === "/api/feed" && i === "GET") try {
-		return Y(await $(n.searchParams.get("refresh") === "1"), 200, { cacheControl: "public, max-age=120" });
-	} catch {
-		return Y({ error: "No se pudo cargar el catálogo de EnResumido desde el feed RSS." }, 502);
+	if (r === "/api/feed" && i === "GET") {
+		let e = n.searchParams.get("refresh") === "1", t = globalThis.caches?.default, r = new Request(new URL("/api/feed", n.origin).toString(), { method: "GET" });
+		if (!e && t) try {
+			let e = await t.match(r);
+			if (e) return e;
+		} catch {}
+		try {
+			let n = Y(await $(e), 200, { cacheControl: "public, max-age=120, s-maxage=300" });
+			if (t) try {
+				await t.put(r, n.clone());
+			} catch {}
+			return n;
+		} catch {
+			return Y({ error: "No se pudo cargar el catálogo de EnResumido desde el feed RSS." }, 502);
+		}
 	}
 	if (r === "/api/download" && i === "GET") {
 		let e = n.searchParams.get("id")?.trim();
