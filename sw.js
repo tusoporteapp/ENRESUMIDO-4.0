@@ -1,4 +1,4 @@
-const BUILD_VERSION = '711f286f';
+const BUILD_VERSION = 'ee937ac7';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -24,11 +24,11 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DuhzrhiE.js",
-  "/assets/NotesView-CQgHXWss.js",
-  "/assets/RequestsView-29_C7uOR.js",
-  "/assets/WelcomeModal-Do4Uidi9.js",
-  "/assets/index-BmEj7jau.js",
+  "/assets/AccountModal-wN1B5uSE.js",
+  "/assets/NotesView-DnI_BtWe.js",
+  "/assets/RequestsView-LjBAWP-v.js",
+  "/assets/WelcomeModal-DXEyZgLl.js",
+  "/assets/index-Cf6lyUte.js",
   "/assets/index-DzM2NI9A.css"
 ];
 
