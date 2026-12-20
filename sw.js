@@ -123,7 +123,6 @@ self.addEventListener('fetch', (event) => {
     pathname.startsWith('/api/auth/') ||
     pathname.startsWith('/api/account/') ||
     pathname.startsWith('/api/social/') ||
-    pathname === '/api/cover' ||
     pathname === '/api/stream' ||
     pathname === '/api/health' ||
     (pathname === '/api/feed' && searchParams.get('refresh') === '1')
