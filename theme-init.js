@@ -1,0 +1,40 @@
+(function () {
+  var THEMES = {
+    paper: { bg: '#fbf9f5', ink: '#1c1917' },
+    sepia: { bg: '#f4ebd8', ink: '#32261a' },
+    night: { bg: '#121210', ink: '#ede9e0' },
+  };
+  var theme = 'paper';
+  try {
+    var raw = window.localStorage.getItem('enresumido:theme');
+    if (raw) {
+      var parsed = raw;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        parsed = raw.replace(/^"|"$/g, '');
+      }
+      if (parsed === 'night' || parsed === 'sepia' || parsed === 'paper') {
+        theme = parsed;
+      }
+    }
+  } catch (e) {
+    theme = 'paper';
+  }
+
+  var palette = THEMES[theme] || THEMES.paper;
+  var root = document.documentElement;
+  root.dataset.theme = theme;
+  if (theme === 'night') {
+    root.classList.add('dark');
+  } else {
+    root.classList.remove('dark');
+  }
+  root.style.backgroundColor = palette.bg;
+  root.style.color = palette.ink;
+
+  var meta = document.getElementById('er-theme-color');
+  if (meta) {
+    meta.setAttribute('content', palette.bg);
+  }
+})();

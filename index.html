@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta id="er-theme-color" name="theme-color" content="#fbf9f5" />
+    <script src="/theme-init.js"></script>
     <title>EnResumido — Biblioteca de Audio</title>
     <meta
       name="description"
       content="Biblioteca de resúmenes en audio estilo lector digital alimentada en vivo por el podcast EnResumido, con reproductor integrado, notas por minuto y temas de lectura."
     />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="EnResumido" />
     <meta name="application-name" content="EnResumido" />
 
@@ -40,10 +40,16 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-CTg41RId.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DoGVh8d7.css">
+    <style>.er-boot-splash{color:#1c1917;background-color:#fbf9f5;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,Plus Jakarta Sans,sans-serif;display:flex}html[data-theme=sepia] .er-boot-splash{color:#32261a;background-color:#f4ebd8}html[data-theme=night] .er-boot-splash,html.dark .er-boot-splash{color:#ede9e0;background-color:#121210}.er-boot-logo{border-radius:14px;width:56px;height:56px}.er-boot-title{letter-spacing:-.02em;font-size:18px;font-weight:700}</style>
+    <script type="module" crossorigin src="/assets/index-CTFQMi9v.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DzM2NI9A.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="er-boot-splash" aria-hidden="true">
+        <img class="er-boot-logo" src="/favicon.svg" alt="" width="56" height="56" />
+        <span class="er-boot-title">EnResumido</span>
+      </div>
+    </div>
   </body>
 </html>

@@ -1,4 +1,4 @@
-const BUILD_VERSION = '2d00a785';
+const BUILD_VERSION = '151f5fba';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -16,6 +16,7 @@ const PRESERVED_CACHES = new Set([
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/theme-init.js',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/pwa-192.png',
@@ -23,12 +24,12 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-3HGIJ5Ds.js",
-  "/assets/NotesView-BTxb2ozu.js",
-  "/assets/RequestsView-52D2P-AQ.js",
-  "/assets/WelcomeModal-BXfjss6y.js",
-  "/assets/index-CTg41RId.js",
-  "/assets/index-DoGVh8d7.css"
+  "/assets/AccountModal-D6j_JAIj.js",
+  "/assets/NotesView-Bz1WFSem.js",
+  "/assets/RequestsView-DpI4UC7X.js",
+  "/assets/WelcomeModal-BaPLGFK-.js",
+  "/assets/index-CTFQMi9v.js",
+  "/assets/index-DzM2NI9A.css"
 ];
 
 self.addEventListener('install', (event) => {
@@ -331,8 +332,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin icons, manifest, SVGs
+  // Same-origin boot script, icons, manifest, SVGs
   if (
+    pathname === '/theme-init.js' ||
     pathname === '/manifest.webmanifest' ||
     /\.(?:svg|png|ico|webp|woff2?)$/i.test(pathname)
   ) {
