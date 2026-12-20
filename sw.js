@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'c4797183';
+const BUILD_VERSION = 'feea7326';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -23,11 +23,11 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-C6CNsT34.js",
-  "/assets/NotesView-BahHvDc_.js",
-  "/assets/RequestsView-w447VeCb.js",
-  "/assets/WelcomeModal-BNp5CXK9.js",
-  "/assets/index-0ToirQ3g.js",
+  "/assets/AccountModal-DWqyvSAu.js",
+  "/assets/NotesView-oM112swx.js",
+  "/assets/RequestsView-BZMod04n.js",
+  "/assets/WelcomeModal-CaycKFDS.js",
+  "/assets/index-CMxSFAiT.js",
   "/assets/index-DbYISuso.css"
 ];
 
@@ -37,7 +37,16 @@ self.addEventListener('install', (event) => {
       .open(SHELL_CACHE)
       .then((cache) => {
         const urls = [...PRECACHE_URLS, ...PRECACHE_ASSETS];
-        return Promise.allSettled(urls.map((url) => cache.add(url)));
+        return Promise.allSettled(
+          urls.map((url) =>
+            fetch(new Request(url, { cache: 'reload' })).then((res) => {
+              if (res && res.ok && res.type === 'basic') {
+                return cache.put(url, res);
+              }
+              return undefined;
+            })
+          )
+        );
       })
       .catch(() => undefined)
       .then(() => self.skipWaiting())
@@ -75,11 +84,20 @@ async function fetchWithTimeout(request, timeoutMs) {
   }
 }
 
+function isValidAssetResponse(pathname, response) {
+  if (!response || !response.ok || response.type !== 'basic') return false;
+  const ct = (response.headers.get('content-type') || '').toLowerCase();
+  if (pathname.endsWith('.css')) return ct.includes('text/css');
+  if (pathname.endsWith('.js') || pathname.endsWith('.mjs')) return ct.includes('javascript');
+  return true;
+}
+
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetchWithTimeout(request, 3500);
-    if (response && response.ok && response.type === 'basic') {
+    const response = await fetchWithTimeout(new Request(request, { cache: 'no-cache' }), 4000);
+    const ct = (response.headers.get('content-type') || '').toLowerCase();
+    if (response && response.ok && response.type === 'basic' && ct.includes('text/html')) {
       await cache.put('/index.html', response.clone());
     }
     return response;
@@ -115,18 +133,50 @@ async function networkFirstFeed(request) {
 
 async function cacheFirstAsset(request) {
   const cache = await caches.open(SHELL_CACHE);
+  let pathname = '';
+  try {
+    pathname = new URL(request.url).pathname;
+  } catch {
+    pathname = '';
+  }
+
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached && isValidAssetResponse(pathname, cached)) {
+    return cached;
+  }
 
   try {
     const response = await fetch(request);
-    if (response && response.ok && response.type === 'basic') {
+    if (isValidAssetResponse(pathname, response)) {
       await cache.put(request, response.clone());
+      return response;
     }
-    return response;
   } catch {
-    return new Response('', { status: 504 });
+    // Fall through to CSS safety net or 504
   }
+
+  // CSS safety net: if a stale hashed stylesheet URL misses or returns HTML,
+  // serve the current build's stylesheet so the app never renders unstyled.
+  if (pathname.endsWith('.css')) {
+    const currentCss = PRECACHE_ASSETS.find((asset) => asset.endsWith('.css'));
+    if (currentCss) {
+      const cachedCss = await cache.match(currentCss);
+      if (cachedCss && isValidAssetResponse(currentCss, cachedCss)) {
+        return cachedCss;
+      }
+      try {
+        const freshCss = await fetch(new Request(currentCss, { cache: 'reload' }));
+        if (isValidAssetResponse(currentCss, freshCss)) {
+          await cache.put(currentCss, freshCss.clone());
+          return freshCss;
+        }
+      } catch {
+        // Ignore network failure
+      }
+    }
+  }
+
+  return new Response('', { status: 504 });
 }
 
 async function findCachedCoverBySourceUrl(cache, requestUrl) {
