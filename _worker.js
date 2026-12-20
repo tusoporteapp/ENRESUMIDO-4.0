@@ -1026,7 +1026,7 @@ async function dr(e, t) {
 		}
 	});
 	if (r === "/api/feed" && i === "GET") {
-		let e = n.searchParams.get("refresh") === "1", t = globalThis.caches?.default, r = new Request(new URL("/api/feed", n.origin).toString(), { method: "GET" });
+		let e = n.searchParams.get("refresh") === "1", t = globalThis.caches?.default, r = new Request(new URL("/api/feed?v=2", n.origin).toString(), { method: "GET" });
 		if (!e && t) try {
 			let e = await t.match(r);
 			if (e) return e;
