@@ -1,12 +1,10 @@
-const SHELL_CACHE = 'enresumido-shell-v2';
+const SHELL_CACHE = 'enresumido-shell-v3';
 const FEED_CACHE = 'enresumido-feed-v1';
-const IMAGE_CACHE = 'enresumido-images-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
 
 const PRESERVED_CACHES = new Set([
   SHELL_CACHE,
   FEED_CACHE,
-  IMAGE_CACHE,
   OFFLINE_AUDIO_CACHE,
 ]);
 
@@ -18,8 +16,6 @@ const PRECACHE_URLS = [
   '/pwa-192.png',
   '/pwa-512.png',
 ];
-
-const MAX_IMAGE_ENTRIES = 80;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -51,34 +47,6 @@ self.addEventListener('message', (event) => {
     self.skipWaiting();
   }
 });
-
-async function trimImageCache(cache) {
-  try {
-    const keys = await cache.keys();
-    if (keys.length <= MAX_IMAGE_ENTRIES) return;
-    const overflow = keys.length - MAX_IMAGE_ENTRIES;
-    for (let i = 0; i < overflow; i += 1) {
-      await cache.delete(keys[i]);
-    }
-  } catch {
-    // Ignore trim failures
-  }
-}
-
-function shouldSkipInterception(url) {
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return true;
-  if (url.origin !== self.location.origin) return false;
-
-  const { pathname, searchParams } = url;
-  if (pathname === '/sw.js') return true;
-  if (pathname.startsWith('/api/auth/')) return true;
-  if (pathname.startsWith('/api/account/')) return true;
-  if (pathname.startsWith('/api/social/')) return true;
-  if (pathname === '/api/stream') return true;
-  if (pathname === '/api/health') return true;
-  if (pathname === '/api/feed' && searchParams.get('refresh') === '1') return true;
-  return false;
-}
 
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE);
@@ -118,39 +86,15 @@ async function networkFirstFeed(request) {
   }
 }
 
-async function staleWhileRevalidateShell(request) {
+async function cacheFirstAsset(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request);
-
-  const networkPromise = fetch(request)
-    .then((response) => {
-      if (response && response.ok && response.type === 'basic') {
-        cache.put(request, response.clone()).catch(() => undefined);
-      }
-      return response;
-    })
-    .catch(() => null);
-
-  if (cached) {
-    return cached;
-  }
-  const fresh = await networkPromise;
-  if (fresh) return fresh;
-  return new Response('', { status: 504 });
-}
-
-async function cacheFirstImage(request) {
-  const cache = await caches.open(IMAGE_CACHE);
-  const cached = await cache.match(request);
-  if (cached) {
-    return cached;
-  }
+  if (cached) return cached;
 
   try {
     const response = await fetch(request);
-    if (response && (response.ok || response.type === 'opaque')) {
+    if (response && response.ok && response.type === 'basic') {
       await cache.put(request, response.clone());
-      void trimImageCache(cache);
     }
     return response;
   } catch {
@@ -169,33 +113,46 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (shouldSkipInterception(url)) return;
+  // Never intercept cross-origin requests (cover images, audio CDN streams) —
+  // letting the browser handle them directly avoids SW IPC & Cache Storage overhead.
+  if (url.origin !== self.location.origin) return;
+
+  const { pathname, searchParams } = url;
+  if (
+    pathname === '/sw.js' ||
+    pathname.startsWith('/api/auth/') ||
+    pathname.startsWith('/api/account/') ||
+    pathname.startsWith('/api/social/') ||
+    pathname === '/api/stream' ||
+    pathname === '/api/health' ||
+    (pathname === '/api/feed' && searchParams.get('refresh') === '1')
+  ) {
+    return;
+  }
 
   // Navigation requests (SPA shell)
-  if (request.mode === 'navigate' && url.origin === self.location.origin) {
+  if (request.mode === 'navigate') {
     event.respondWith(networkFirstShell(request));
     return;
   }
 
   // Live catalog feed (non-refresh)
-  if (url.origin === self.location.origin && url.pathname === '/api/feed') {
+  if (pathname === '/api/feed') {
     event.respondWith(networkFirstFeed(request));
     return;
   }
 
-  // Cover images & artwork (local and remote)
-  if (request.destination === 'image') {
-    event.respondWith(cacheFirstImage(request));
+  // Hashed Vite assets (pure Cache-First, zero background refetch)
+  if (pathname.startsWith('/assets/')) {
+    event.respondWith(cacheFirstAsset(request));
     return;
   }
 
-  // Same-origin static assets (JS, CSS, manifest, icons)
+  // Same-origin icons, manifest, SVGs
   if (
-    url.origin === self.location.origin &&
-    (url.pathname.startsWith('/assets/') ||
-      url.pathname === '/manifest.webmanifest' ||
-      /\.(?:js|css|svg|png|ico|webp|woff2?)$/i.test(url.pathname))
+    pathname === '/manifest.webmanifest' ||
+    /\.(?:svg|png|ico|webp|woff2?)$/i.test(pathname)
   ) {
-    event.respondWith(staleWhileRevalidateShell(request));
+    event.respondWith(cacheFirstAsset(request));
   }
 });
