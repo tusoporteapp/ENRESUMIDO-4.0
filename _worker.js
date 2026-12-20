@@ -609,11 +609,22 @@ async function on(e, t) {
 			if (e) return e;
 		} catch {}
 		try {
-			let n = J(await an(e), 200, { cacheControl: "public, max-age=30, s-maxage=60, stale-while-revalidate=60" });
+			let n = await an(e), i = J({
+				...n,
+				channel: {
+					...n.channel,
+					link: "",
+					feedUrl: ""
+				},
+				episodes: n.episodes.map((e) => ({
+					...e,
+					episodeUrl: ""
+				}))
+			}, 200, { cacheControl: "public, max-age=30, s-maxage=60, stale-while-revalidate=60" });
 			if (t) try {
-				await t.put(r, n.clone());
+				await t.put(r, i.clone());
 			} catch {}
-			return n;
+			return i;
 		} catch {
 			return J({ error: "No se pudo cargar el catálogo de EnResumido desde el feed RSS." }, 502);
 		}
