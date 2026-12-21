@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Solid Black Background -->
   <rect width="512" height="512" fill="#000000"/>
-
-  <!-- Main Minimalist Typography: ER -->
-  <text x="256" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="210" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">ER</text>
-
-  <!-- Audio Waveform Sound Waves below ER -->
-  <g fill="#ffffff">
-    <rect x="146" y="325" width="22" height="50" rx="11"/>
-    <rect x="182" y="300" width="22" height="100" rx="11"/>
-    <rect x="218" y="280" width="22" height="140" rx="11"/>
-    <rect x="254" y="265" width="22" height="170" rx="11"/>
-    <rect x="290" y="280" width="22" height="140" rx="11"/>
-    <rect x="326" y="300" width="22" height="100" rx="11"/>
-    <rect x="362" y="325" width="22" height="50" rx="11"/>
-  </g>
-
-  <!-- Minimalist Brand Subtitle -->
-  <text x="256" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">ENRESUMIDO</text>
+  <path fill="#ffffff" fill-rule="evenodd" d="M225 156C167 156 125 198 125 256C125 314 167 356 226 356C265 356 297 338 313 308L280 291C269 310 250 321 226 321C191 321 167 300 163 269H320C321 264 322 258 322 251C322 195 282 156 225 156ZM164 238C170 208 193 190 225 190C256 190 278 208 283 238Z"/>
+  <circle cx="364" cy="332" r="24" fill="#ffffff"/>
 </svg>
