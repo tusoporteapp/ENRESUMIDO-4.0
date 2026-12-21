@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'a24167f1';
+const BUILD_VERSION = 'a08feee6';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,18 +26,20 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-fYYtmO0L.js",
-  "/assets/CommunityView-B5UeFy57.js",
-  "/assets/ListenTogetherBar-C1GUtPHs.js",
-  "/assets/NotesView-CBysqOEc.js",
-  "/assets/PublicProfileModal-Dgyjo7Mv.js",
-  "/assets/RequestsView-CA6MsZ3-.js",
-  "/assets/WelcomeModal-CRMpM6jC.js",
-  "/assets/circle-check-d1hJUA66.js",
-  "/assets/index-D0BsNb-7.css",
-  "/assets/index-HHc6la5I.js",
-  "/assets/notebook-pen-DxpurYpq.js",
-  "/assets/user-check-CUB0DSe2.js"
+  "/assets/AccountModal-B-o42eIn.js",
+  "/assets/CommunityView-CmQVGJkw.js",
+  "/assets/ListenTogetherBar-CpDYriyZ.js",
+  "/assets/NotesView-C3K1BZ9F.js",
+  "/assets/PublicProfileModal-2EdlZhyw.js",
+  "/assets/RequestsView-7ldTFGy9.js",
+  "/assets/RoomInviteIncomingModal-BYrogGyC.js",
+  "/assets/RoomInvitePickerModal-JQh417gq.js",
+  "/assets/WelcomeModal-BpDONT__.js",
+  "/assets/circle-check-DJU34la1.js",
+  "/assets/index-Cqxpz1aB.js",
+  "/assets/index-DVSRw8xg.css",
+  "/assets/notebook-pen-CmBmOLwt.js",
+  "/assets/user-check-DbsMkLM2.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -390,24 +392,38 @@ self.addEventListener('push', (event) => {
     }
   }
 
+  const isRoomInvite =
+    (typeof payload.url === 'string' && payload.url.includes('room=')) ||
+    (typeof payload.tag === 'string' && payload.tag.startsWith('er-room-'));
+
   const refreshAndNotifyClients = async () => {
-    try {
-      const res = await fetch('/api/feed?refresh=1', { cache: 'no-store' });
-      if (res && res.ok) {
-        const cache = await caches.open(FEED_CACHE);
-        await cache.put('/api/feed', res.clone());
+    if (!isRoomInvite) {
+      try {
+        const res = await fetch('/api/feed?refresh=1', { cache: 'no-store' });
+        if (res && res.ok) {
+          const cache = await caches.open(FEED_CACHE);
+          await cache.put('/api/feed', res.clone());
+        }
+      } catch {
+        // Ignore transient network errors during background push
       }
-    } catch {
-      // Ignore transient network errors during background push
     }
     try {
       const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of allClients) {
-        client.postMessage({
-          type: 'NEW_AUDIO_PUSH',
-          episodeId: payload.episodeId,
-          url: payload.url,
-        });
+        client.postMessage(
+          isRoomInvite
+            ? {
+                type: 'ROOM_INVITE_PUSH',
+                episodeId: payload.episodeId,
+                url: payload.url,
+              }
+            : {
+                type: 'NEW_AUDIO_PUSH',
+                episodeId: payload.episodeId,
+                url: payload.url,
+              }
+        );
       }
     } catch {
       // Ignore client messaging errors
