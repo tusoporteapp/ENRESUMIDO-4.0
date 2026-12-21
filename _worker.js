@@ -730,7 +730,7 @@ var or = /* @__PURE__ */ new Set([
 function P(e) {
 	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
-var sr = 3, cr = 4.2, lr = 80, ur = 8192, F = 9e4;
+var sr = 3, cr = 4.2, lr = 80, ur = 8192, F = 15e4;
 function dr(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim();
@@ -2818,8 +2818,8 @@ async function rl(e, t, n) {
 				sessionKey: r,
 				episodeId: o,
 				active: i
-			});
-			if (i && o) {
+			}), u = n?.updateProfile !== !1;
+			if (i && o && u) {
 				let r = await Z(e, t);
 				if (r) {
 					let e = L(n?.episodeTitle) || null;
@@ -2976,15 +2976,16 @@ async function rl(e, t, n) {
 			return J(await s.rateEpisode(i, n.userId, n.username, a, o));
 		}
 		if (i === "/api/social/activity" && a === "GET") {
-			let e = globalThis.caches?.default, t = new Request(new URL("/api/social/activity?v=1", r.origin).toString(), { method: "GET" });
+			let e = globalThis.caches?.default, t = new Request(new URL("/api/social/activity?v=2", r.origin).toString(), { method: "GET" });
 			if (e) try {
 				let n = await e.match(t);
 				if (n) return n;
 			} catch {}
-			let n = await s.listRecentActivity(20), i = JSON.stringify({
+			let [n, i] = await Promise.all([s.listRecentActivity(20), s.getLiveListenersByEpisode()]), a = JSON.stringify({
 				events: n,
+				liveListenersByEpisode: i,
 				serverTime: Date.now()
-			}), a = new Response(i, {
+			}), o = new Response(a, {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
@@ -2995,9 +2996,9 @@ async function rl(e, t, n) {
 				})
 			});
 			if (e) try {
-				await e.put(t, a.clone());
+				await e.put(t, o.clone());
 			} catch {}
-			return a;
+			return o;
 		}
 		if (i === "/api/social/comments" && a === "GET") {
 			let e = I(r.searchParams.get("episodeId"));
@@ -3102,7 +3103,7 @@ async function rl(e, t, n) {
 					y = Math.max(n, t.listened.length);
 				}
 			} catch {}
-			let x = v(y), S = !!(c?.currentEpisodeId && c.lastActiveAt >= Date.now() - 9e4);
+			let x = v(y), S = !!(c?.currentEpisodeId && c.lastActiveAt >= Date.now() - 15e4);
 			return J({ profile: {
 				userId: u,
 				username: d,
