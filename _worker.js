@@ -3358,47 +3358,61 @@ function il(e) {
 	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
 	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
 }
+// src/utils/listenTogether.ts
+var al = [
+	"🔥",
+	"🤯",
+	"🧠",
+	"❤️",
+	"😂"
+], ol = /^[A-Z2-9]{6,12}$/;
+new Set(al);
+function sl(e) {
+	if (!e) return null;
+	let t = e.trim().toUpperCase();
+	return ol.test(t) ? t : null;
+}
 // server/ogRenderer.ts
-function al(e) {
+function cl(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
 }
-function ol(e) {
+function ll(e) {
 	if (!e) return null;
 	let t = e.trim();
 	if (!/^\d+$/.test(t)) return null;
 	let n = Number.parseInt(t, 10);
 	return !Number.isFinite(n) || n < 1 || n > 86400 ? null : n;
 }
-function sl(e, t) {
+function ul(e, t) {
 	return e.replace(t, "");
 }
-function cl(e, t, n, r) {
-	let i = n.replace(/\/$/, ""), a = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, o = `${t.title} — EnResumido`, s = (t.summary || "").replace(/\s+/g, " ").trim(), c = s.length > 140 ? `${s.slice(0, 137).trimEnd()}...` : s, l = a ? ` · Desde ${il(a)}` : "", u = c ? `${t.durationFormatted} · ${t.category}${l} — ${c}` : `${t.durationFormatted} · ${t.category}${l} · Escúchalo en EnResumido`, d = function(e, t) {
+function dl(e, t, n, r, i) {
+	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = sl(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${il(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con voz en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = function(e, t) {
 		let n = e?.trim() || "";
 		return /^https?:\/\//i.test(n) ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=600&h=600&fit=cover&output=jpg&q=82&we` : `${t.replace(/\/$/, "")}/pwa-512.png`;
-	}(t.imageUrl, i), f = d.includes("output=jpg"), p = `${i}/?ep=${encodeURIComponent(t.id)}${a ? `&t=${a}` : ""}`, m = al(o), h = al(u), g = al(d), _ = al(p), v = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${m}</title>`);
-	v = sl(v, /<meta\s+name="description"[^>]*\/?>\s*/gi), v = sl(v, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), v = sl(v, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi);
-	let y = [
-		`<meta name="description" content="${h}" />`,
+	}(t.imageUrl, a), m = p.includes("output=jpg"), h = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, g = cl(c), _ = cl(f), v = cl(p), y = cl(h), b = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${g}</title>`);
+	b = ul(b, /<meta\s+name="description"[^>]*\/?>\s*/gi), b = ul(b, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), b = ul(b, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi);
+	let x = [
+		`<meta name="description" content="${_}" />`,
 		"<meta property=\"og:type\" content=\"article\" />",
 		"<meta property=\"og:site_name\" content=\"EnResumido\" />",
-		`<meta property="og:url" content="${_}" />`,
-		`<meta property="og:title" content="${m}" />`,
-		`<meta property="og:description" content="${h}" />`,
-		`<meta property="og:image" content="${g}" />`,
+		`<meta property="og:url" content="${y}" />`,
+		`<meta property="og:title" content="${g}" />`,
+		`<meta property="og:description" content="${_}" />`,
+		`<meta property="og:image" content="${v}" />`,
 		"<meta property=\"og:image:width\" content=\"600\" />",
 		"<meta property=\"og:image:height\" content=\"600\" />",
-		`<meta property="og:image:type" content="${f ? "image/jpeg" : "image/png"}" />`,
+		`<meta property="og:image:type" content="${m ? "image/jpeg" : "image/png"}" />`,
 		"<meta name=\"twitter:card\" content=\"summary_large_image\" />",
-		`<meta name="twitter:title" content="${m}" />`,
-		`<meta name="twitter:description" content="${h}" />`,
-		`<meta name="twitter:image" content="${g}" />`
+		`<meta name="twitter:title" content="${g}" />`,
+		`<meta name="twitter:description" content="${_}" />`,
+		`<meta name="twitter:image" content="${v}" />`
 	].join("\n    ");
-	return /<\/head>/i.test(v) && (v = v.replace(/<\/head>/i, `    ${y}
-  </head>`)), v;
+	return /<\/head>/i.test(b) && (b = b.replace(/<\/head>/i, `    ${x}
+  </head>`)), b;
 }
 // server/worker.ts
-var ll = { async fetch(e, t, n) {
+var eu = { async fetch(e, t, n) {
 	let r = new URL(e.url);
 	if (r.pathname.startsWith("/api/")) return rl(e, t, n);
 	let i = r.searchParams.get("ep")?.trim();
@@ -3407,10 +3421,10 @@ var ll = { async fetch(e, t, n) {
 		if (n.status === 200 && a.includes("text/html")) try {
 			let e = (await nl(!1)).episodes.find((e) => e.id === i);
 			if (e) {
-				let t = await n.text(), i = ol(r.searchParams.get("t")), a = cl(t, e, r.origin, i), o = new Headers(n.headers);
-				return o.set("Content-Type", "text/html; charset=utf-8"), o.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(a, {
+				let t = await n.text(), i = ll(r.searchParams.get("t")), a = r.searchParams.get("room"), o = dl(t, e, r.origin, i, a), s = new Headers(n.headers);
+				return s.set("Content-Type", "text/html; charset=utf-8"), s.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(o, {
 					status: 200,
-					headers: o
+					headers: s
 				});
 			}
 		} catch {}
@@ -3418,4 +3432,4 @@ var ll = { async fetch(e, t, n) {
 	}
 	return t.ASSETS.fetch(e);
 } };
-export { ll as default };
+export { eu as default };
