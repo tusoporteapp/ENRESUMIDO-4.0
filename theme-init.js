@@ -32,6 +32,18 @@
   }
   root.style.backgroundColor = palette.bg;
   root.style.color = palette.ink;
+  root.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+
+  var applyBodyBg = function () {
+    if (document.body) {
+      document.body.style.backgroundColor = palette.bg;
+      document.body.style.color = palette.ink;
+    }
+  };
+  applyBodyBg();
+  if (!document.body && typeof document.addEventListener === 'function') {
+    document.addEventListener('DOMContentLoaded', applyBodyBg, { once: true });
+  }
 
   var meta = document.getElementById('er-theme-color');
   if (meta) {
