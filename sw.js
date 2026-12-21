@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'ca31bbfe';
+const BUILD_VERSION = 'e0a3dbdc';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -19,21 +19,21 @@ const PRECACHE_URLS = [
   '/theme-init.js',
   '/manifest.webmanifest',
   '/favicon.svg',
-  '/favicon.svg?v=2',
+  '/favicon.svg?v=3',
   '/apple-touch-icon.png',
   '/pwa-192.png',
   '/pwa-512.png',
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-A6DS2TVh.js",
-  "/assets/NotesView-D8nbjd__.js",
-  "/assets/PublicProfileModal-BAAR-y2x.js",
-  "/assets/RequestsView-Cd00ovvt.js",
-  "/assets/WelcomeModal-DNze4VmQ.js",
-  "/assets/circle-check-CPEznz53.js",
-  "/assets/index-GyLsDcz1.css",
-  "/assets/index-QJY9Mzdw.js"
+  "/assets/AccountModal-CKwF9-jz.js",
+  "/assets/NotesView-DYdYV42u.js",
+  "/assets/PublicProfileModal-Bt4FKQC0.js",
+  "/assets/RequestsView-CUvaKtYO.js",
+  "/assets/WelcomeModal-i8xZXkB-.js",
+  "/assets/circle-check-DSJzI4Xt.js",
+  "/assets/index-C4kbkx1j.js",
+  "/assets/index-j9KIj-HX.css"
 ];
 
 self.addEventListener('install', (event) => {
