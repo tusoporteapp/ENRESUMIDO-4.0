@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'e1f0012b';
+const BUILD_VERSION = '36fdf914';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,18 +26,18 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DyvcDghF.js",
-  "/assets/CommunityView-CYBfVOIR.js",
-  "/assets/ListenTogetherBar-VLpiqm6B.js",
-  "/assets/NotesView-CtbQzJR9.js",
-  "/assets/PublicProfileModal-B2nFBbl0.js",
-  "/assets/RequestsView-CNJVCXDf.js",
-  "/assets/WelcomeModal-BDQe6CPT.js",
-  "/assets/circle-check-Cup9uG4b.js",
+  "/assets/AccountModal-p6jDuvAU.js",
+  "/assets/CommunityView-D9Ptu5AV.js",
+  "/assets/ListenTogetherBar-8lfWdzUu.js",
+  "/assets/NotesView-CZRby75T.js",
+  "/assets/PublicProfileModal-CAhLi0Kr.js",
+  "/assets/RequestsView-DGtRqxiZ.js",
+  "/assets/WelcomeModal-CEmFT8GP.js",
+  "/assets/circle-check-C3i9Mx7I.js",
   "/assets/index-D0BsNb-7.css",
-  "/assets/index-DzsBnMCo.js",
-  "/assets/notebook-pen-BFCY4iLL.js",
-  "/assets/user-check-DPYWNfQ6.js"
+  "/assets/index-uWv8seq1.js",
+  "/assets/notebook-pen-BJjDZ4M_.js",
+  "/assets/user-check-Cb8YGAIp.js"
 ];
 
 self.addEventListener('install', (event) => {
