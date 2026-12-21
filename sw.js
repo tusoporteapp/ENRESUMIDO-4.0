@@ -1,4 +1,4 @@
-const BUILD_VERSION = '068b6919';
+const BUILD_VERSION = '5b6bc7c7';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,14 +26,14 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-D2N2foYN.js",
-  "/assets/NotesView-BXa-49nO.js",
-  "/assets/PublicProfileModal-BOVj9iEq.js",
-  "/assets/RequestsView-Diokf_kt.js",
-  "/assets/WelcomeModal-DxMJtlHB.js",
-  "/assets/circle-check-C_TZFp8H.js",
-  "/assets/index-BA6HT7RO.js",
-  "/assets/index-BvwRsLqF.css"
+  "/assets/AccountModal-Dn2oMJXE.js",
+  "/assets/NotesView-BNY4BMOP.js",
+  "/assets/PublicProfileModal-BaIMUVfy.js",
+  "/assets/RequestsView-CXVqwkwA.js",
+  "/assets/WelcomeModal-ADgMJ4sS.js",
+  "/assets/circle-check-DqmedPqb.js",
+  "/assets/index-C5VcQvd-.css",
+  "/assets/index-CVb5bAbs.js"
 ];
 
 self.addEventListener('install', (event) => {
