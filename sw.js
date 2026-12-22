@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'ce97cd07';
+const BUILD_VERSION = '6699d736';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,30 +26,30 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-B-FpAF_v.js",
-  "/assets/AdminModerationModal-DzU9F-sf.js",
-  "/assets/CommunityView-BRAugo3R.js",
-  "/assets/LegalCenterModal-BTmk1PUm.js",
-  "/assets/ListenTogetherBar-GFgHMsQG.js",
-  "/assets/NotesView-IBFYTg9B.js",
-  "/assets/PublicProfileModal-Bs53VZcl.js",
-  "/assets/ReportUserModal-D3y8gWft.js",
-  "/assets/RequestsView-B7RuWT0t.js",
-  "/assets/RoomCreateModal-BOfZhCJk.js",
-  "/assets/RoomInviteIncomingModal-D47w2FQi.js",
-  "/assets/RoomInvitePickerModal-CGPp-hMx.js",
-  "/assets/SafetyAgeGateModal-DMA-8v34.js",
-  "/assets/WelcomeModal-DcbGeMjV.js",
-  "/assets/ban-CTMIUJyV.js",
-  "/assets/circle-check-D262qyo7.js",
-  "/assets/flag-Br6lvCcH.js",
-  "/assets/index-BG6DcW5z.js",
-  "/assets/index-B_tszXmw.css",
-  "/assets/lock-D_VnpGl0.js",
-  "/assets/mic-BZQtIIKH.js",
-  "/assets/notebook-pen-Deebbt4q.js",
-  "/assets/shield-alert-CueQfqRl.js",
-  "/assets/user-check-CYmfyLMZ.js"
+  "/assets/AccountModal-sPD-JQJ_.js",
+  "/assets/AdminModerationModal-DdZRLRy8.js",
+  "/assets/CommunityView-DbAiKJpg.js",
+  "/assets/LegalCenterModal-BV7wjSiR.js",
+  "/assets/ListenTogetherBar-hQhBz6Q-.js",
+  "/assets/NotesView--EjUq42y.js",
+  "/assets/PublicProfileModal-C5fhTOpC.js",
+  "/assets/ReportUserModal-PkF6kwbS.js",
+  "/assets/RequestsView-BlAQxOTb.js",
+  "/assets/RoomCreateModal-CTqVT-ZJ.js",
+  "/assets/RoomInviteIncomingModal-BfdTgiQ0.js",
+  "/assets/RoomInvitePickerModal-Cl07vwqH.js",
+  "/assets/SafetyAgeGateModal-Co4SA5_X.js",
+  "/assets/WelcomeModal-riADaTLo.js",
+  "/assets/ban-CaSLA6DJ.js",
+  "/assets/circle-check-gCsmo5RO.js",
+  "/assets/flag-CQslOPyR.js",
+  "/assets/index-BqXzNi4w.js",
+  "/assets/index-CtQ90lmI.css",
+  "/assets/lock-eldI7Hqo.js",
+  "/assets/mic-D_zT253o.js",
+  "/assets/notebook-pen-DBptlIQ6.js",
+  "/assets/shield-alert-D8wPGw22.js",
+  "/assets/user-check-CiTsHVg7.js"
 ];
 
 self.addEventListener('install', (event) => {
