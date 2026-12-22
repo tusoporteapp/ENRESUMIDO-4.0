@@ -1,4 +1,4 @@
-const BUILD_VERSION = '917308e9';
+const BUILD_VERSION = '92bcc8c4';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,29 +26,29 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-pJplePhl.js",
-  "/assets/AdminModerationModal-u5MZwu2A.js",
-  "/assets/CommunityView-BsusMCgI.js",
-  "/assets/LegalCenterModal-CJI-Att3.js",
-  "/assets/ListenTogetherBar-DNjKv-Gn.js",
-  "/assets/NotesView-Ciwsa4K-.js",
-  "/assets/PublicProfileModal-CKaB-n5P.js",
-  "/assets/ReportUserModal-xQOLqMRH.js",
-  "/assets/RequestsView-zOwMNRpa.js",
-  "/assets/RoomCreateModal-D4adVKDd.js",
-  "/assets/RoomInviteIncomingModal-CB1iW2OC.js",
-  "/assets/RoomInvitePickerModal-D7itrzmQ.js",
-  "/assets/SafetyAgeGateModal-BBrU_oI4.js",
-  "/assets/WelcomeModal-BNBBIw3U.js",
-  "/assets/ban-EFIH3BeR.js",
-  "/assets/circle-check-CYb5BHmv.js",
-  "/assets/flag-CpLxTsFu.js",
-  "/assets/index-CeqhjLVO.js",
+  "/assets/AccountModal-GUpyW4hd.js",
+  "/assets/AdminModerationModal-DQ_Tv5wb.js",
+  "/assets/CommunityView-By4a5oDj.js",
+  "/assets/LegalCenterModal-D_2VOhrD.js",
+  "/assets/ListenTogetherBar-Cig7zZep.js",
+  "/assets/NotesView-Dir1hPYM.js",
+  "/assets/PublicProfileModal-CclotA-6.js",
+  "/assets/ReportUserModal-CDqVx8XZ.js",
+  "/assets/RequestsView-BpWzdACr.js",
+  "/assets/RoomCreateModal-D5knxqNe.js",
+  "/assets/RoomInviteIncomingModal-Cio9_ZqP.js",
+  "/assets/RoomInvitePickerModal-BiZ3_C83.js",
+  "/assets/SafetyAgeGateModal-BNZUl0fb.js",
+  "/assets/WelcomeModal-BBPn6fXg.js",
+  "/assets/ban-D9IxnMTY.js",
+  "/assets/circle-check-D-0E6IMw.js",
+  "/assets/flag-B_egCZmV.js",
+  "/assets/index-C6lk4hkO.js",
   "/assets/index-Cqx5gb0C.css",
-  "/assets/lock-Bl5Imiux.js",
-  "/assets/notebook-pen-Bnt_nqf4.js",
-  "/assets/shield-alert-DTRX1HdG.js",
-  "/assets/user-check-WafnLgYw.js"
+  "/assets/lock-Fsn4wNkk.js",
+  "/assets/notebook-pen-BjPSdKfY.js",
+  "/assets/shield-alert-BpW7Mlof.js",
+  "/assets/user-check-BfbwBSwW.js"
 ];
 
 self.addEventListener('install', (event) => {
