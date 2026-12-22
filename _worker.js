@@ -71,6 +71,13 @@ function s(e) {
 		case "espiritualidad":
 		case "espiritualidades":
 		case "espiritual": return "Espiritualidad";
+		case "estudio":
+		case "estudios":
+		case "curso":
+		case "cursos":
+		case "clase":
+		case "clases":
+		case "aprendizaje": return "Estudio";
 		case "libro":
 		case "libros": return "Libros";
 		default: return null;
@@ -266,8 +273,32 @@ function u(e, t) {
 		"deepak chopra",
 		"el poder del ahora",
 		"un curso de milagros"
+	], _ = [
+		"estudio",
+		"tecnicas de estudio",
+		"aprender ",
+		"aprende ",
+		"curso de",
+		"clase de",
+		"matematicas",
+		"algebra",
+		"calculo",
+		"geometria",
+		"estadistica",
+		"programacion",
+		"python",
+		"javascript",
+		"typescript",
+		"excel",
+		"ingles",
+		"idiomas",
+		"gramatica",
+		"contabilidad",
+		"oratoria",
+		"lectura rapida",
+		"mnemotecnia"
 	];
-	return u.some((e) => a.includes(e)) ? "Películas" : d.some((e) => a.includes(e)) ? "Series" : g.some((e) => a.includes(e)) ? "Espiritualidad" : f.some((e) => a.includes(e)) ? "Libros" : p.some((e) => a.includes(e)) ? "Biografías" : m.some((e) => a.includes(e)) ? "Documentales" : h.some((e) => a.includes(e)) ? "Historia" : u.some((e) => s.includes(e)) ? "Películas" : d.some((e) => s.includes(e)) ? "Series" : g.some((e) => s.includes(e)) ? "Espiritualidad" : f.some((e) => s.includes(e)) ? "Libros" : p.some((e) => s.includes(e)) ? "Biografías" : m.some((e) => s.includes(e)) ? "Documentales" : h.some((e) => s.includes(e)) ? "Historia" : "Libros";
+	return u.some((e) => a.includes(e)) ? "Películas" : d.some((e) => a.includes(e)) ? "Series" : g.some((e) => a.includes(e)) ? "Espiritualidad" : _.some((e) => a.includes(e)) ? "Estudio" : f.some((e) => a.includes(e)) ? "Libros" : p.some((e) => a.includes(e)) ? "Biografías" : m.some((e) => a.includes(e)) ? "Documentales" : h.some((e) => a.includes(e)) ? "Historia" : u.some((e) => s.includes(e)) ? "Películas" : d.some((e) => s.includes(e)) ? "Series" : g.some((e) => s.includes(e)) ? "Espiritualidad" : _.some((e) => s.includes(e)) ? "Estudio" : f.some((e) => s.includes(e)) ? "Libros" : p.some((e) => s.includes(e)) ? "Biografías" : m.some((e) => s.includes(e)) ? "Documentales" : h.some((e) => s.includes(e)) ? "Historia" : "Libros";
 }
 function d(e, t) {
 	let n = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), r = RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${n}>`, "i"), i = e.match(r);
@@ -930,6 +961,7 @@ var ci = /* @__PURE__ */ new Set([
 	"Historia",
 	"Biografías",
 	"Espiritualidad",
+	"Estudio",
 	"Libros"
 ]);
 function R(e) {
@@ -2290,10 +2322,11 @@ var ds = 3e4, ec = 15, tc = 5, nc = 6e5, rc = 1e4, ic = 2e4, ac = "https://docs.
 	Documentales: "Documental",
 	Biografías: "Biografia",
 	Historia: "Otro",
-	Espiritualidad: "Otro"
+	Espiritualidad: "Otro",
+	Estudio: "Otro"
 };
 function uc(e) {
-	let t = new URLSearchParams(), n = lc[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
+	let t = new URLSearchParams(), n = lc[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" || e.category === "Estudio" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
 	return t.set(cc.type, n), t.set(cc.title, i), t.set(cc.creator, s), t;
 }
 async function dc(e) {

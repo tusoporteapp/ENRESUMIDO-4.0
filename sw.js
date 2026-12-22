@@ -1,4 +1,4 @@
-const BUILD_VERSION = '33429ed4';
+const BUILD_VERSION = '865175cd';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,29 +26,29 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DqGq6LvC.js",
-  "/assets/AdminModerationModal-tnMOm_s_.js",
-  "/assets/CommunityView-Du6FSE5W.js",
-  "/assets/LegalCenterModal-tvMU1YYY.js",
-  "/assets/ListenTogetherBar-DotxOZ79.js",
-  "/assets/NotesView-D3yNUMgA.js",
-  "/assets/PublicProfileModal-DoWNw_Ph.js",
-  "/assets/ReportUserModal-BMw4etvZ.js",
-  "/assets/RequestsView-DbJb8mZV.js",
-  "/assets/RoomCreateModal-CmoCeNXd.js",
-  "/assets/RoomInviteIncomingModal-De57y-0v.js",
-  "/assets/RoomInvitePickerModal-w3FRyz8H.js",
-  "/assets/SafetyAgeGateModal-6BSR9Puz.js",
-  "/assets/WelcomeModal-bkmp7A2D.js",
-  "/assets/ban-Buf8PXdK.js",
-  "/assets/circle-check-CtL0VDTe.js",
-  "/assets/flag-Dl9J0lGm.js",
-  "/assets/index-B_LrjyUs.js",
+  "/assets/AccountModal-QHZMsSj0.js",
+  "/assets/AdminModerationModal-CL81GlWJ.js",
+  "/assets/CommunityView-s2s-93wQ.js",
+  "/assets/LegalCenterModal-BquBIVhu.js",
+  "/assets/ListenTogetherBar-Ds4mNEOT.js",
+  "/assets/NotesView-CCesFwP6.js",
+  "/assets/PublicProfileModal-D8dwF4vL.js",
+  "/assets/ReportUserModal-CYMXf1cV.js",
+  "/assets/RequestsView-CYBiDLXC.js",
+  "/assets/RoomCreateModal-D1r-VRdg.js",
+  "/assets/RoomInviteIncomingModal-RFNF-z2k.js",
+  "/assets/RoomInvitePickerModal-B_AXsg_4.js",
+  "/assets/SafetyAgeGateModal-DjxiHj3v.js",
+  "/assets/WelcomeModal-ByDikYpZ.js",
+  "/assets/ban-C9520d1T.js",
+  "/assets/circle-check-CzkkMm4t.js",
+  "/assets/flag-cbgew-1U.js",
+  "/assets/index-BNjbkwO2.js",
   "/assets/index-DwpcxyLt.css",
-  "/assets/lock-Vh9DCrl7.js",
-  "/assets/notebook-pen-DsTU1DHa.js",
-  "/assets/shield-alert-CdDI5j9Q.js",
-  "/assets/user-check-BmFOR4wB.js"
+  "/assets/lock-BvhXSjqL.js",
+  "/assets/notebook-pen-ZAPdo-_E.js",
+  "/assets/shield-alert-B6XM7Zc-.js",
+  "/assets/user-check-Bdnpqo4V.js"
 ];
 
 self.addEventListener('install', (event) => {
