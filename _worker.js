@@ -1981,8 +1981,8 @@ function no(e) {
 			return await e.prepare("INSERT INTO user_sanctions\n           (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             strike_count = excluded.strike_count,\n             voice_banned_until = excluded.voice_banned_until,\n             permanent = excluded.permanent,\n             last_sanction_at = excluded.last_sanction_at,\n             reason = excluded.reason,\n             updated_at = excluded.updated_at").bind(t, s, l, c, o, i.slice(0, 180), o).run(), n(t, o);
 		},
 		async upsertPublicRoom(t) {
-			let n = t.nowMs ?? Date.now(), r = Math.max(1, Math.min(4, Math.floor(t.peerCount || 1)));
-			return await e.prepare("INSERT INTO active_public_rooms\n           (room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(room_id) DO UPDATE SET\n             host_user_id = excluded.host_user_id,\n             host_username = excluded.host_username,\n             host_avatar_seed = excluded.host_avatar_seed,\n             episode_id = excluded.episode_id,\n             episode_title = excluded.episode_title,\n             topic = excluded.topic,\n             peer_count = excluded.peer_count,\n             is_locked = excluded.is_locked,\n             updated_at = excluded.updated_at").bind(t.roomId, t.hostUserId, t.hostUsername, t.hostAvatarSeed, t.episodeId, t.episodeTitle, t.topic, r, 4, +!!t.isLocked, n, n).run(), {
+			let n = t.nowMs ?? Date.now(), r = Math.max(1, Math.min(50, Math.floor(t.peerCount || 1)));
+			return await e.prepare("INSERT INTO active_public_rooms\n           (room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(room_id) DO UPDATE SET\n             host_user_id = excluded.host_user_id,\n             host_username = excluded.host_username,\n             host_avatar_seed = excluded.host_avatar_seed,\n             episode_id = excluded.episode_id,\n             episode_title = excluded.episode_title,\n             topic = excluded.topic,\n             peer_count = excluded.peer_count,\n             max_peers = excluded.max_peers,\n             is_locked = excluded.is_locked,\n             updated_at = excluded.updated_at").bind(t.roomId, t.hostUserId, t.hostUsername, t.hostAvatarSeed, t.episodeId, t.episodeTitle, t.topic, r, 50, +!!t.isLocked, n, n).run(), {
 				roomId: t.roomId,
 				hostUserId: t.hostUserId,
 				hostUsername: t.hostUsername,
@@ -1991,7 +1991,7 @@ function no(e) {
 				episodeTitle: t.episodeTitle,
 				topic: t.topic,
 				peerCount: r,
-				maxPeers: 4,
+				maxPeers: 50,
 				isLocked: t.isLocked,
 				createdAt: n,
 				updatedAt: n
@@ -2013,7 +2013,7 @@ function no(e) {
 					episodeTitle: e.episode_title,
 					topic: e.topic || "",
 					peerCount: Number(e.peer_count ?? 1),
-					maxPeers: Number(e.max_peers ?? 4),
+					maxPeers: Number(e.max_peers ?? 50),
 					isLocked: Number(e.is_locked) === 1,
 					createdAt: Number(e.created_at),
 					updatedAt: Number(e.updated_at)
@@ -2945,8 +2945,8 @@ var dc = 8, el = 6e5, tl = 20, nl = 6e4, rl = 500, il = 16384, al = null, ol = 0
 				episodeId: e.episodeId,
 				episodeTitle: e.episodeTitle,
 				topic: e.topic,
-				peerCount: Math.max(1, Math.min(4, Math.floor(e.peerCount || 1))),
-				maxPeers: 4,
+				peerCount: Math.max(1, Math.min(50, Math.floor(e.peerCount || 1))),
+				maxPeers: 50,
 				isLocked: e.isLocked,
 				createdAt: n?.createdAt ?? t,
 				updatedAt: t
@@ -4318,7 +4318,7 @@ function ad(e, t) {
 	return e.replace(t, "");
 }
 function od(e, t, n, r, i) {
-	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = g(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${nd(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con voz en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = function(e, t) {
+	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = g(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${nd(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con chat y reacciones en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = function(e, t) {
 		let n = e?.trim() || "";
 		return /^https?:\/\//i.test(n) ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=600&h=600&fit=cover&output=jpg&q=82&we` : `${t.replace(/\/$/, "")}/pwa-512.png`;
 	}(t.imageUrl, a), m = p.includes("output=jpg"), h = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, _ = rd(c), v = rd(f), y = rd(p), b = rd(h), x = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${_}</title>`);
