@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'f15d9f68';
+const BUILD_VERSION = 'd779afd7';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,29 +26,29 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-ClrquFII.js",
-  "/assets/AdminModerationModal-Cu6zb-7e.js",
-  "/assets/CommunityView-BuLw3ECd.js",
-  "/assets/LegalCenterModal-w3LEe0QU.js",
-  "/assets/ListenTogetherBar-szXbKJez.js",
-  "/assets/NotesView-HsPMpOfx.js",
-  "/assets/PublicProfileModal-Dj2Qp19i.js",
-  "/assets/ReportUserModal-584cf3gZ.js",
-  "/assets/RequestsView-3Qr5aNY3.js",
-  "/assets/RoomCreateModal-CASBhQYV.js",
-  "/assets/RoomInviteIncomingModal-KA1aECHu.js",
-  "/assets/RoomInvitePickerModal-C92VU4iM.js",
-  "/assets/SafetyAgeGateModal-BnH7ef79.js",
-  "/assets/WelcomeModal-DbUG1YRS.js",
-  "/assets/ban-bM0D-O8I.js",
-  "/assets/circle-check-D8vgv_3c.js",
-  "/assets/flag-B36tyNjl.js",
-  "/assets/index-CD9fqIvM.js",
+  "/assets/AccountModal-DKAPj61a.js",
+  "/assets/AdminModerationModal-Crn6-jjx.js",
+  "/assets/CommunityView-BCuL6Avn.js",
+  "/assets/LegalCenterModal-U5AQLqFK.js",
+  "/assets/ListenTogetherBar-D3gXw2Sy.js",
+  "/assets/NotesView-DMxyleQ4.js",
+  "/assets/PublicProfileModal-Bv2QslBO.js",
+  "/assets/ReportUserModal-QyCZbSDA.js",
+  "/assets/RequestsView-BawPDtDb.js",
+  "/assets/RoomCreateModal-UAOumTS7.js",
+  "/assets/RoomInviteIncomingModal-DBQE38Nj.js",
+  "/assets/RoomInvitePickerModal-BH6W0GaU.js",
+  "/assets/SafetyAgeGateModal-w3eKSM0a.js",
+  "/assets/WelcomeModal-BeYJBuNd.js",
+  "/assets/ban-D-0OFIpO.js",
+  "/assets/circle-check-B5MQT-HF.js",
+  "/assets/flag-ovUR6tpV.js",
+  "/assets/index-BypoVxQa.js",
   "/assets/index-DDdeB794.css",
-  "/assets/lock-DoU068GX.js",
-  "/assets/notebook-pen-Dm2tHZnO.js",
-  "/assets/shield-alert-ynBiYQcU.js",
-  "/assets/user-check-B-iaJIir.js"
+  "/assets/lock-Di70r7bd.js",
+  "/assets/notebook-pen-C4emwxHf.js",
+  "/assets/shield-alert-jAR0khlq.js",
+  "/assets/user-check-JO2B9IKS.js"
 ];
 
 self.addEventListener('install', (event) => {

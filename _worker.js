@@ -349,7 +349,7 @@ function b(e) {
 	return y.test(t) ? t : null;
 }
 // src/utils/safety.ts
-var x = "v1.0-2026", S = 2592e6, C = 5184e6, w = 12e4, T = [
+var x = "v1.0-2026", S = 2592e6, C = 5184e6, w = 24e4, T = [
 	{
 		id: "profanity",
 		label: "Groserías o insultos",
@@ -935,7 +935,7 @@ var li = /* @__PURE__ */ new Set([
 function ui(e) {
 	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
-var di = 3, ea = 4.2, ta = 80, na = 8192, L = 15e4, ra = 18e5;
+var di = 3, ea = 4.2, ta = 80, na = 8192, L = 36e4, ra = 18e5;
 function ia(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim();
@@ -3439,7 +3439,7 @@ async function ad(e, t, n) {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=15, s-maxage=30, stale-while-revalidate=120",
+					"Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
@@ -3487,6 +3487,79 @@ async function ad(e, t, n) {
 		setCookies: er(s),
 		clearSiteData: !0
 	});
+	if (i === "/api/bootstrap" && a === "GET") {
+		let n = J(t), i = r.searchParams.get("scope") === "public", a = globalThis.caches?.default, o = new Request(new URL("/api/bootstrap?scope=public&v=1", r.origin).toString(), { method: "GET" });
+		if (i && a) try {
+			let e = await a.match(o);
+			if (e) return e;
+		} catch {}
+		let s = async () => {
+			let [e, t, r, i] = await Promise.all([
+				n.getSocialSummary(null),
+				n.listCommunityListeners(60),
+				n.listActivePublicRooms(null),
+				n.listRecentActivity(20)
+			]);
+			return {
+				scope: "public",
+				summary: e,
+				community: t,
+				publicRooms: r,
+				activity: {
+					events: i,
+					liveListenersByEpisode: e.liveListenersByEpisode ?? {},
+					serverTime: Date.now()
+				}
+			};
+		};
+		if (i) {
+			let e = await s(), t = new Response(JSON.stringify(e), {
+				status: 200,
+				headers: new Headers({
+					"Content-Type": "application/json; charset=utf-8",
+					"Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
+					"X-Content-Type-Options": "nosniff",
+					"Referrer-Policy": "strict-origin-when-cross-origin",
+					"Cross-Origin-Resource-Policy": "same-origin"
+				})
+			});
+			if (a) try {
+				await a.put(o, t.clone());
+			} catch {}
+			return t;
+		}
+		let c = await Q(e, t);
+		if (!c) return Y(await s());
+		let [l, u, d, f, p, m, h] = await Promise.all([
+			n.getSocialSummary(c.userId),
+			n.listCommunityListeners(60),
+			n.listActivePublicRooms(c.userId),
+			n.listRecentActivity(20),
+			n.listPendingRoomInvites(c.userId),
+			n.listBlockedUsers(c.userId),
+			n.getUserTasteProfile(c.userId)
+		]), g = l.safety?.blockedReason === "underage" ? [] : d, _ = null;
+		if (h) try {
+			_ = JSON.parse(h);
+		} catch {
+			_ = null;
+		}
+		return Y({
+			scope: "user",
+			summary: l,
+			community: u,
+			publicRooms: g,
+			activity: {
+				events: f,
+				liveListenersByEpisode: l.liveListenersByEpisode ?? {},
+				serverTime: Date.now()
+			},
+			pendingRoomInvites: p,
+			blockedUsers: m,
+			isAdmin: F(c.username),
+			tasteProfile: _
+		});
+	}
 	if (i.startsWith("/api/social/")) {
 		let s = J(t), c = X(e);
 		if (i === "/api/social/summary" && a === "GET") {
@@ -3553,7 +3626,7 @@ async function ad(e, t, n) {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=15, s-maxage=15",
+					"Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
@@ -3702,7 +3775,7 @@ async function ad(e, t, n) {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=15, s-maxage=15",
+					"Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
@@ -3816,7 +3889,7 @@ async function ad(e, t, n) {
 					y = Math.max(n, t.listened.length);
 				}
 			} catch {}
-			let x = re(y), S = !!(c?.currentEpisodeId && c.lastActiveAt >= Date.now() - 15e4);
+			let x = re(y), S = !!(c?.currentEpisodeId && c.lastActiveAt >= Date.now() - 36e4);
 			return Y({ profile: {
 				userId: u,
 				username: d,
@@ -3989,7 +4062,18 @@ async function ad(e, t, n) {
 		}
 		if (i === "/api/rooms/public" && a === "GET") {
 			let n = await Q(e, t);
-			return n && (await o.getUserSafetyStatus(n.userId)).blockedReason === "underage" ? Y({ rooms: [] }) : Y({ rooms: await o.listActivePublicRooms(n?.userId ?? null) });
+			if (n) return (await o.getUserSafetyStatus(n.userId)).blockedReason === "underage" ? Y({ rooms: [] }) : Y({ rooms: await o.listActivePublicRooms(n.userId) });
+			let r = await o.listActivePublicRooms(null);
+			return new Response(JSON.stringify({ rooms: r }), {
+				status: 200,
+				headers: new Headers({
+					"Content-Type": "application/json; charset=utf-8",
+					"Cache-Control": "public, max-age=20, s-maxage=30, stale-while-revalidate=60",
+					"X-Content-Type-Options": "nosniff",
+					"Referrer-Policy": "strict-origin-when-cross-origin",
+					"Cross-Origin-Resource-Policy": "same-origin"
+				})
+			});
 		}
 		if (i === "/api/rooms/public" && a === "POST") {
 			let n = await Q(e, t);
