@@ -1,4 +1,4 @@
-const BUILD_VERSION = '90871c89';
+const BUILD_VERSION = '35f15b87';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,30 +26,30 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-1PnLM3qu.js",
-  "/assets/AdminModerationModal-D61HVhyT.js",
-  "/assets/CommunityView-DmyliXMu.js",
-  "/assets/LegalCenterModal-DsZA_pdS.js",
-  "/assets/ListenTogetherBar-aHOptmVz.js",
-  "/assets/NotesView-B9m0DQol.js",
-  "/assets/PublicProfileModal-D80Ctn2Q.js",
-  "/assets/ReportUserModal-ymHGJVf3.js",
-  "/assets/RequestsView-yadIYsZJ.js",
-  "/assets/RoomCreateModal-yyF7v2Ba.js",
-  "/assets/RoomInviteIncomingModal-EAryqXeb.js",
-  "/assets/RoomInvitePickerModal-DCXTvXFB.js",
-  "/assets/SafetyAgeGateModal-C_EcG7CQ.js",
-  "/assets/SagaModal-BVatorUc.js",
-  "/assets/WelcomeModal-DcVcub8l.js",
-  "/assets/ban-_dqvolTz.js",
-  "/assets/circle-check-CG9g2Z_4.js",
-  "/assets/flag-CRa51hJI.js",
+  "/assets/AccountModal-CdG0fNZY.js",
+  "/assets/AdminModerationModal-B0BE4JaN.js",
+  "/assets/CommunityView-D9B_qanm.js",
+  "/assets/LegalCenterModal-6RQuTmam.js",
+  "/assets/ListenTogetherBar-D5bM1stZ.js",
+  "/assets/NotesView-DYE60Nmz.js",
+  "/assets/PublicProfileModal-BxQ4Uabn.js",
+  "/assets/ReportUserModal-DkE3ocG4.js",
+  "/assets/RequestsView-C28qyh0E.js",
+  "/assets/RoomCreateModal-GV7ckvQ4.js",
+  "/assets/RoomInviteIncomingModal-iBHWquDw.js",
+  "/assets/RoomInvitePickerModal-CqhYZ1MM.js",
+  "/assets/SafetyAgeGateModal-DoFuGsA5.js",
+  "/assets/SagaModal-CQLtFoKL.js",
+  "/assets/WelcomeModal-Bcva7Eif.js",
+  "/assets/ban-PY5rC7Sl.js",
+  "/assets/circle-check-wLwx0kWe.js",
+  "/assets/flag-ra0oyUpO.js",
+  "/assets/index-CZ2jJMGZ.js",
   "/assets/index-njRCVO9d.css",
-  "/assets/index-u4avNavb.js",
-  "/assets/lock-DVPHE2gj.js",
-  "/assets/notebook-pen-D0rZT6Il.js",
-  "/assets/shield-alert-DOkH7PQy.js",
-  "/assets/user-check-u7rrTEPe.js"
+  "/assets/lock-BC1UOmd0.js",
+  "/assets/notebook-pen-C_EoBf-x.js",
+  "/assets/shield-alert-CsesnUvQ.js",
+  "/assets/user-check-BMj8xtDw.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -137,7 +137,7 @@ async function networkFirstShell(request) {
 async function networkFirstFeed(request) {
   const cache = await caches.open(FEED_CACHE);
   try {
-    const response = await fetchWithTimeout(request, 4500);
+    const response = await fetchWithTimeout(new Request(request, { cache: 'no-cache' }), 4500);
     if (response && response.ok) {
       await cache.put('/api/feed', response.clone());
     }

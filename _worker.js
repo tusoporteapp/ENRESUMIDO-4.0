@@ -3850,7 +3850,7 @@ async function af(e, t, n) {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
+					"Cache-Control": "public, max-age=0, must-revalidate, s-maxage=60, stale-while-revalidate=120",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
