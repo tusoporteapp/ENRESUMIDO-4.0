@@ -1,4 +1,4 @@
-const BUILD_VERSION = '35f15b87';
+const BUILD_VERSION = '6fb226e4';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v2';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,30 +26,30 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-CdG0fNZY.js",
-  "/assets/AdminModerationModal-B0BE4JaN.js",
-  "/assets/CommunityView-D9B_qanm.js",
-  "/assets/LegalCenterModal-6RQuTmam.js",
-  "/assets/ListenTogetherBar-D5bM1stZ.js",
-  "/assets/NotesView-DYE60Nmz.js",
-  "/assets/PublicProfileModal-BxQ4Uabn.js",
-  "/assets/ReportUserModal-DkE3ocG4.js",
-  "/assets/RequestsView-C28qyh0E.js",
-  "/assets/RoomCreateModal-GV7ckvQ4.js",
-  "/assets/RoomInviteIncomingModal-iBHWquDw.js",
-  "/assets/RoomInvitePickerModal-CqhYZ1MM.js",
-  "/assets/SafetyAgeGateModal-DoFuGsA5.js",
-  "/assets/SagaModal-CQLtFoKL.js",
-  "/assets/WelcomeModal-Bcva7Eif.js",
-  "/assets/ban-PY5rC7Sl.js",
-  "/assets/circle-check-wLwx0kWe.js",
-  "/assets/flag-ra0oyUpO.js",
-  "/assets/index-CZ2jJMGZ.js",
-  "/assets/index-njRCVO9d.css",
-  "/assets/lock-BC1UOmd0.js",
-  "/assets/notebook-pen-C_EoBf-x.js",
-  "/assets/shield-alert-CsesnUvQ.js",
-  "/assets/user-check-BMj8xtDw.js"
+  "/assets/AccountModal-mKg1s-Ws.js",
+  "/assets/AdminModerationModal-CbdH6X7_.js",
+  "/assets/CommunityView-D7slmJAV.js",
+  "/assets/LegalCenterModal-CWRuiRPu.js",
+  "/assets/ListenTogetherBar-BgUgMFvU.js",
+  "/assets/NotesView-CYV5X84w.js",
+  "/assets/PublicProfileModal-CLRNxOd8.js",
+  "/assets/ReportUserModal-Bp-YoCJv.js",
+  "/assets/RequestsView-Cm1wV28J.js",
+  "/assets/RoomCreateModal-C36O5EYR.js",
+  "/assets/RoomInviteIncomingModal-BQagBzmD.js",
+  "/assets/RoomInvitePickerModal-RtuL51SI.js",
+  "/assets/SafetyAgeGateModal-y42ieT9E.js",
+  "/assets/SagaModal-D4um59Vd.js",
+  "/assets/WelcomeModal-C3XWt5jn.js",
+  "/assets/ban-BtefB1Ph.js",
+  "/assets/circle-check-Dc6KqF5S.js",
+  "/assets/flag-CFbEBVQL.js",
+  "/assets/index-BIngENmE.js",
+  "/assets/index-vn1A-IsQ.css",
+  "/assets/lock-CTrzkAxh.js",
+  "/assets/notebook-pen-xwn7EFo-.js",
+  "/assets/shield-alert-Druy2Uj1.js",
+  "/assets/user-check-D7qdcYua.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -362,6 +362,23 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+function getLocalTimeGreeting(hour) {
+  const safeHour = ((Math.floor(Number.isFinite(hour) ? hour : 0) % 24) + 24) % 24;
+  if (safeHour >= 5 && safeHour <= 11) return '☀️ ¡Buenos días!';
+  if (safeHour >= 12 && safeHour <= 18) return '🌤️ ¡Buenas tardes!';
+  return '🌙 ¡Buenas noches!';
+}
+
+function prependLocalGreeting(title, date = new Date()) {
+  const clean = typeof title === 'string' ? title.trim() : '';
+  const greeting = getLocalTimeGreeting(date.getHours());
+  if (!clean) return greeting;
+  if (/(buenos\s+d[ií]as|buenas\s+tardes|buenas\s+noches)/i.test(clean)) {
+    return clean;
+  }
+  return `${greeting} · ${clean}`;
+}
+
 // Background Web Push notifications (works even when the installed PWA is closed)
 self.addEventListener('push', (event) => {
   let payload = {
@@ -450,9 +467,11 @@ self.addEventListener('push', (event) => {
     }
   };
 
+  const localizedTitle = prependLocalGreeting(payload.title);
+
   event.waitUntil(
     Promise.all([
-      self.registration.showNotification(payload.title, {
+      self.registration.showNotification(localizedTitle, {
         body: payload.body,
         icon: '/pwa-192.png',
         badge: '/pwa-192.png',
