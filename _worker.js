@@ -1671,7 +1671,7 @@ function cs(e) {
 			return { deleted: Number(n.meta?.changes ?? 0) > 0 };
 		},
 		async getPushSubscriptionByEndpoint(t) {
-			let n = await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at FROM push_subscriptions WHERE endpoint = ? LIMIT 1").bind(t).first();
+			let n = await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions WHERE endpoint = ? LIMIT 1").bind(t).first();
 			return n ? {
 				endpoint: n.endpoint,
 				p256dh: n.p256dh,
@@ -1681,12 +1681,13 @@ function cs(e) {
 				categories: as(n.categories_json),
 				socialEnabled: n.social_enabled !== 0,
 				createdAt: Number(n.created_at),
-				updatedAt: Number(n.updated_at)
+				updatedAt: Number(n.updated_at),
+				lastReengageAt: n.last_reengage_at !== null && n.last_reengage_at !== void 0 ? Number(n.last_reengage_at) : null
 			} : null;
 		},
 		async listPushSubscriptions(t = 500) {
 			let n = Math.max(1, Math.min(2e3, Math.floor(t)));
-			return ((await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at FROM push_subscriptions ORDER BY updated_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
+			return ((await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions ORDER BY updated_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
 				endpoint: e.endpoint,
 				p256dh: e.p256dh,
 				auth: e.auth,
@@ -1695,8 +1696,12 @@ function cs(e) {
 				categories: as(e.categories_json),
 				socialEnabled: e.social_enabled !== 0,
 				createdAt: Number(e.created_at),
-				updatedAt: Number(e.updated_at)
+				updatedAt: Number(e.updated_at),
+				lastReengageAt: e.last_reengage_at !== null && e.last_reengage_at !== void 0 ? Number(e.last_reengage_at) : null
 			}));
+		},
+		async markPushReengageSent(t, n) {
+			await e.prepare("UPDATE push_subscriptions SET last_reengage_at = ? WHERE endpoint = ?").bind(n, t).run();
 		},
 		async listPushSubscriptionsByUserIds(t) {
 			let n = Array.from(new Set(t.filter((e) => typeof e == "string" && e.trim())));
@@ -3551,7 +3556,15 @@ var ip = 8, ap = 6e5, op = 20, sp = 6e4, cp = 500, lp = 16384, up = null, dp = 0
 				categories: o?.categories ?? [],
 				socialEnabled: o?.socialEnabled ?? !0,
 				createdAt: o?.createdAt ?? a,
-				updatedAt: a
+				updatedAt: a,
+				lastReengageAt: o?.lastReengageAt ?? null
+			});
+		},
+		async markPushReengageSent(e, t) {
+			let n = d.get(e);
+			n && d.set(e, {
+				...n,
+				lastReengageAt: t
 			});
 		},
 		async deletePushSubscription(e) {
