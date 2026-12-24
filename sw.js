@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'de7ca5cf';
+const BUILD_VERSION = '13d1f615';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -26,39 +26,39 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-BoEtcthR.js",
-  "/assets/AdminModerationModal-CktbAogM.js",
-  "/assets/ClubFeedSection-BBkcoQW5.js",
-  "/assets/ClubSticker-DeJ1qgEi.js",
-  "/assets/CommunityView-CYJsrdGW.js",
-  "/assets/EpisodeMinigameModal-BZ8l6Thj.js",
-  "/assets/GuestPushGateModal-BnfDDBik.js",
-  "/assets/LegalCenterModal-Bbv8_nLI.js",
-  "/assets/ListenTogetherBar-DKCxWVZc.js",
-  "/assets/MySpaceView-CO8ilh-8.js",
-  "/assets/NotesView-D6-p7_jA.js",
-  "/assets/PublicProfileModal-D0LdM7i-.js",
-  "/assets/ReportUserModal-B19WhjNe.js",
-  "/assets/RequestsView-B5z3lPye.js",
-  "/assets/RoomCreateModal-DWQePfCz.js",
-  "/assets/RoomInviteIncomingModal-xI_zDdHT.js",
-  "/assets/RoomInvitePickerModal-CIbqwTD3.js",
-  "/assets/SafetyAgeGateModal-YbCf-Y3U.js",
-  "/assets/SagaModal-DdR2ZKbE.js",
-  "/assets/SearchModal-B3WcXYxz.js",
-  "/assets/ShareSheetModal-BJVHGVVj.js",
-  "/assets/WelcomeModal-Fvov_4KJ.js",
-  "/assets/ban-CNF2jiFQ.js",
-  "/assets/circle-check-CmZfP4C1.js",
-  "/assets/earth-DTfwnSPx.js",
-  "/assets/flag-DJzxWZ-S.js",
-  "/assets/index-6eughHkZ.js",
-  "/assets/index-C_U36rA-.css",
-  "/assets/lock-CJnMPGNP.js",
+  "/assets/AccountModal-BuqXIc25.js",
+  "/assets/AdminModerationModal-y1B0ePF6.js",
+  "/assets/ClubFeedSection-BWCKeaL6.js",
+  "/assets/ClubSticker-BSaXGxzU.js",
+  "/assets/CommunityView-CFzNtBLQ.js",
+  "/assets/EpisodeMinigameModal-titQJZx1.js",
+  "/assets/GuestPushGateModal-DRtbZ52E.js",
+  "/assets/LegalCenterModal-C0k23hgm.js",
+  "/assets/ListenTogetherBar-BnKt4HEN.js",
+  "/assets/MySpaceView-BvN0LrTA.js",
+  "/assets/NotesView-DRrFZRQM.js",
+  "/assets/PublicProfileModal-UWvEIYm5.js",
+  "/assets/ReportUserModal-yICZsJbS.js",
+  "/assets/RequestsView-D7MJfmiq.js",
+  "/assets/RoomCreateModal-DiLK7ytR.js",
+  "/assets/RoomInviteIncomingModal-fVMByGAq.js",
+  "/assets/RoomInvitePickerModal-DCCrcDFt.js",
+  "/assets/SafetyAgeGateModal-BgNpPuRo.js",
+  "/assets/SagaModal-PbNFBTdT.js",
+  "/assets/SearchModal-1NIUExHs.js",
+  "/assets/ShareSheetModal-DuVSKJor.js",
+  "/assets/WelcomeModal-V26hDrxb.js",
+  "/assets/ban-D8ptrH15.js",
+  "/assets/circle-check-CFR7u0Xm.js",
+  "/assets/earth-B69i_Qp8.js",
+  "/assets/flag-BjxfeMB2.js",
+  "/assets/index-B2dMQJCK.css",
+  "/assets/index-BR4xt0DZ.js",
+  "/assets/lock-Bv8PT9Bg.js",
   "/assets/minigames-DX1uiSeK.js",
-  "/assets/notebook-pen-Dzuo39jU.js",
-  "/assets/shield-alert-BFq3vmIE.js",
-  "/assets/user-check-BJFMzpQh.js"
+  "/assets/notebook-pen-BpwX_2cc.js",
+  "/assets/shield-alert-DZ_V6I_s.js",
+  "/assets/user-check-oogqluYI.js"
 ];
 
 self.addEventListener('install', (event) => {
