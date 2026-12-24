@@ -2485,7 +2485,7 @@ async function sc(e, t, n) {
 	}
 }
 // server/apiRouter.ts
-var cc = 3e4, lc = 15, uc = 5, dc = 6e5, el = 1e4, tl = 2e4, nl = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", rl = "entry.385648377", il = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", al = {
+var cc = 1e4, lc = 15, uc = 5, dc = 6e5, el = 1e4, tl = 2e4, nl = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", rl = "entry.385648377", il = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", al = {
 	type: "entry.260124546",
 	title: "entry.400551896",
 	creator: "entry.1010226234"
@@ -3701,14 +3701,19 @@ async function of(e = !1) {
 			"User-Agent": "EnResumidoWebApp/1.0"
 		};
 		e && (n["Cache-Control"] = "no-cache", n.Pragma = "no-cache");
-		let r = await fetch(o, {
+		let r = {
 			headers: n,
+			cache: "no-store",
+			cf: {
+				cacheTtl: 0,
+				cacheEverything: !1
+			},
 			signal: AbortSignal.timeout(el)
-		});
-		if (!r.ok) throw Error(`RSS upstream returned HTTP ${r.status}`);
-		let i = b(await r.text(), o);
-		if (i.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
-		return cu = i, lu = t, i;
+		}, i = await fetch(o, r);
+		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
+		let a = b(await i.text(), o);
+		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
+		return cu = a, lu = t, a;
 	} catch (e) {
 		if (cu) return cu;
 		throw e;
@@ -3855,39 +3860,34 @@ async function sf(e, t, n) {
 		});
 	}
 	if (i === "/api/feed" && a === "GET") {
-		let e = r.searchParams.get("refresh") === "1", i = globalThis.caches?.default, a = new Request(new URL("/api/feed?v=4", r.origin).toString(), { method: "GET" });
-		if (!e && i) try {
-			let e = await i.match(a);
-			if (e) return e;
-		} catch {}
+		let e = r.searchParams.get("refresh") === "1", i = r.searchParams.get("pushCheck") === "1";
 		try {
 			let r = await of(e);
-			e && t.DB && W(t) && n?.waitUntil && n.waitUntil(id(t, r).catch(() => void 0));
-			let { episodes: o, d1ReadOk: s } = await rd(r.episodes, t), c = {
+			e && i && t.DB && W(t) && n?.waitUntil && n.waitUntil(id(t, r).catch(() => void 0));
+			let { episodes: a } = await rd(r.episodes, t), o = {
 				...r,
 				channel: {
 					...r.channel,
 					link: "",
 					feedUrl: ""
 				},
-				episodes: o.map((e) => ({
+				episodes: a.map((e) => ({
 					...e,
 					episodeUrl: ""
 				}))
-			}, l = new Response(JSON.stringify(c), {
+			};
+			return new Response(JSON.stringify(o), {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=0, must-revalidate, s-maxage=60, stale-while-revalidate=120",
+					"Cache-Control": "no-store, no-cache, must-revalidate",
+					Pragma: "no-cache",
+					Expires: "0",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
 				})
 			});
-			if (i && (!t.DB || s)) try {
-				await i.put(a, l.clone());
-			} catch {}
-			return l;
 		} catch {
 			return q({ error: "No se pudo cargar el catálogo de EnResumido. Inténtalo de nuevo." }, 502);
 		}

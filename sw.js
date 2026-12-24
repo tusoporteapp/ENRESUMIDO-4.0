@@ -1,6 +1,6 @@
-const BUILD_VERSION = '6fb226e4';
+const BUILD_VERSION = '7629704c';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
-const FEED_CACHE = 'enresumido-feed-v2';
+const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
 const MAX_CACHED_COVERS = 160;
@@ -26,30 +26,30 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-mKg1s-Ws.js",
-  "/assets/AdminModerationModal-CbdH6X7_.js",
-  "/assets/CommunityView-D7slmJAV.js",
-  "/assets/LegalCenterModal-CWRuiRPu.js",
-  "/assets/ListenTogetherBar-BgUgMFvU.js",
-  "/assets/NotesView-CYV5X84w.js",
-  "/assets/PublicProfileModal-CLRNxOd8.js",
-  "/assets/ReportUserModal-Bp-YoCJv.js",
-  "/assets/RequestsView-Cm1wV28J.js",
-  "/assets/RoomCreateModal-C36O5EYR.js",
-  "/assets/RoomInviteIncomingModal-BQagBzmD.js",
-  "/assets/RoomInvitePickerModal-RtuL51SI.js",
-  "/assets/SafetyAgeGateModal-y42ieT9E.js",
-  "/assets/SagaModal-D4um59Vd.js",
-  "/assets/WelcomeModal-C3XWt5jn.js",
-  "/assets/ban-BtefB1Ph.js",
-  "/assets/circle-check-Dc6KqF5S.js",
-  "/assets/flag-CFbEBVQL.js",
-  "/assets/index-BIngENmE.js",
+  "/assets/AccountModal-CYNMH3lJ.js",
+  "/assets/AdminModerationModal-CjpK0MGe.js",
+  "/assets/CommunityView-1CyGd57d.js",
+  "/assets/LegalCenterModal-DbcSv8Pz.js",
+  "/assets/ListenTogetherBar-BlegTC-p.js",
+  "/assets/NotesView-DW-PDi96.js",
+  "/assets/PublicProfileModal-Wd_tgbrL.js",
+  "/assets/ReportUserModal-C65nbFu0.js",
+  "/assets/RequestsView-MrrUzGyP.js",
+  "/assets/RoomCreateModal-C-0wdo2g.js",
+  "/assets/RoomInviteIncomingModal-C7SGPPKq.js",
+  "/assets/RoomInvitePickerModal-DfriwKQz.js",
+  "/assets/SafetyAgeGateModal-d8mM08UC.js",
+  "/assets/SagaModal-CvRG0b_r.js",
+  "/assets/WelcomeModal-B-46jNXL.js",
+  "/assets/ban-QTdVlhUK.js",
+  "/assets/circle-check-D1C6tcew.js",
+  "/assets/flag-BeCsJPTh.js",
+  "/assets/index-F4Op-KOM.js",
   "/assets/index-vn1A-IsQ.css",
-  "/assets/lock-CTrzkAxh.js",
-  "/assets/notebook-pen-xwn7EFo-.js",
-  "/assets/shield-alert-Druy2Uj1.js",
-  "/assets/user-check-D7qdcYua.js"
+  "/assets/lock-SCRjIuwk.js",
+  "/assets/notebook-pen-BbJns1oC.js",
+  "/assets/shield-alert-wNbRK2hI.js",
+  "/assets/user-check-Bf2RMmxk.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -116,7 +116,7 @@ function isValidAssetResponse(pathname, response) {
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetchWithTimeout(new Request(request, { cache: 'no-cache' }), 4000);
+    const response = await fetchWithTimeout(new Request(request, { cache: 'no-store' }), 5000);
     const ct = (response.headers.get('content-type') || '').toLowerCase();
     if (response && response.ok && response.type === 'basic' && ct.includes('text/html')) {
       await cache.put('/index.html', response.clone());
@@ -134,13 +134,55 @@ async function networkFirstShell(request) {
   }
 }
 
+function getFeedFreshness(payload) {
+  const episodes = payload && Array.isArray(payload.episodes) ? payload.episodes : [];
+  let maxPub = 0;
+  for (const ep of episodes) {
+    const ts = ep && Number.isFinite(ep.pubTimestamp) ? ep.pubTimestamp : 0;
+    if (ts > maxPub) maxPub = ts;
+  }
+  return { maxPub, count: episodes.length };
+}
+
+async function shouldReplaceCachedFeed(cache, incomingResponse, forceRefresh) {
+  if (forceRefresh) return true;
+  try {
+    const existing = await cache.match('/api/feed');
+    if (!existing) return true;
+    const [existingJson, incomingJson] = await Promise.all([
+      existing.clone().json(),
+      incomingResponse.clone().json(),
+    ]);
+    const prev = getFeedFreshness(existingJson);
+    const next = getFeedFreshness(incomingJson);
+    if (next.count === 0) return false;
+    if (next.maxPub < prev.maxPub) return false;
+    if (next.maxPub === prev.maxPub && next.count < prev.count) return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 async function networkFirstFeed(request) {
   const cache = await caches.open(FEED_CACHE);
+  let forceRefresh = false;
   try {
-    const response = await fetchWithTimeout(new Request(request, { cache: 'no-cache' }), 4500);
+    forceRefresh = new URL(request.url).searchParams.get('refresh') === '1';
+  } catch {
+    forceRefresh = false;
+  }
+  try {
+    const response = await fetchWithTimeout(new Request(request, { cache: 'no-store' }), 8000);
     if (response && response.ok) {
-      await cache.put('/api/feed', response.clone());
+      const okToStore = await shouldReplaceCachedFeed(cache, response, forceRefresh);
+      if (okToStore) {
+        await cache.put('/api/feed', response.clone());
+      }
+      return response;
     }
+    const cached = await cache.match('/api/feed');
+    if (cached) return cached;
     return response;
   } catch {
     const cached = await cache.match('/api/feed');
@@ -320,7 +362,7 @@ self.addEventListener('fetch', (event) => {
   // letting the browser handle them directly avoids SW IPC & Cache Storage overhead.
   if (url.origin !== self.location.origin) return;
 
-  const { pathname, searchParams } = url;
+  const { pathname } = url;
   if (
     pathname === '/sw.js' ||
     pathname.startsWith('/api/auth/') ||
@@ -328,8 +370,7 @@ self.addEventListener('fetch', (event) => {
     pathname.startsWith('/api/social/') ||
     pathname.startsWith('/api/push/') ||
     pathname === '/api/stream' ||
-    pathname === '/api/health' ||
-    (pathname === '/api/feed' && searchParams.get('refresh') === '1')
+    pathname === '/api/health'
   ) {
     return;
   }
@@ -340,7 +381,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Live catalog feed (non-refresh)
+  // Live catalog feed (always network-first with no-store; falls back offline)
   if (pathname === '/api/feed') {
     event.respondWith(networkFirstFeed(request));
     return;
@@ -426,7 +467,7 @@ self.addEventListener('push', (event) => {
   const refreshAndNotifyClients = async () => {
     if (!isRoomInvite) {
       try {
-        const res = await fetch('/api/feed?refresh=1', { cache: 'no-store' });
+        const res = await fetch(`/api/feed?refresh=1&t=${Date.now()}`, { cache: 'no-store' });
         if (res && res.ok) {
           const cache = await caches.open(FEED_CACHE);
           await cache.put('/api/feed', res.clone());
