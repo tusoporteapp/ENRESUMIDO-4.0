@@ -3703,7 +3703,6 @@ async function of(e = !1) {
 		e && (n["Cache-Control"] = "no-cache", n.Pragma = "no-cache");
 		let r = {
 			headers: n,
-			cache: "no-store",
 			cf: {
 				cacheTtl: 0,
 				cacheEverything: !1
