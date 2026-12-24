@@ -1,8 +1,8 @@
 (function () {
   var THEMES = {
-    paper: { bg: '#fbf9f5', ink: '#1c1917' },
-    sepia: { bg: '#f4ebd8', ink: '#32261a' },
-    night: { bg: '#121210', ink: '#ede9e0' },
+    paper: { bg: '#ffffff', ink: '#1c1c1e' },
+    sepia: { bg: '#faf3e4', ink: '#32261a' },
+    night: { bg: '#121214', ink: '#f5f5f7' },
   };
   var theme = 'paper';
   try {
