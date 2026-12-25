@@ -49,4 +49,12 @@
   if (meta) {
     meta.setAttribute('content', palette.bg);
   }
+
+  // Capture Chrome/Android install prompt before React mounts so fast devices never miss it
+  window.__erDeferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.__erDeferredInstallPrompt = e;
+    window.dispatchEvent(new Event('er-install-prompt-ready'));
+  });
 })();
