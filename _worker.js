@@ -5654,6 +5654,53 @@ async function o1(t, n, r) {
 		}
 		return Y({ ok: !0 });
 	}
+	if (s === "/api/donations/return" && c === "GET") {
+		let e = o.searchParams.get("donation_ref")?.trim() || "", t = /^[A-Za-z0-9_-]{4,64}$/.test(e) ? e : "", n = `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Confirmando apoyo — EnResumido</title>
+    <style>
+      body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:#1c1c1e;text-align:center;padding:24px}
+      .card{max-width:340px}
+      .spinner{width:34px;height:34px;border:3px solid #e5e5ea;border-top-color:#a33900;border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      h1{font-size:18px;margin:0 0 8px}
+      p{font-size:13px;color:#636366;margin:0}
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1>Verificando tu apoyo en EnResumido...</h1>
+      <p>En un instante verás la confirmación.</p>
+    </div>
+    <script>
+      (function(){
+        var ref = ${JSON.stringify(t)};
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'enresumido:bold-return', reference: ref }, window.location.origin);
+        } else if (ref) {
+          window.location.replace('/?donation_ref=' + encodeURIComponent(ref));
+        } else {
+          window.location.replace('/');
+        }
+      })();
+    <\/script>
+  </body>
+</html>`;
+		return new Response(n, {
+			status: 200,
+			headers: {
+				"Content-Type": "text/html; charset=utf-8",
+				"Cache-Control": "no-store",
+				"X-Frame-Options": "SAMEORIGIN",
+				"X-Content-Type-Options": "nosniff",
+				"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'self'"
+			}
+		});
+	}
 	if (d_(t, o, s, c)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
 	if (s === "/api/health" && c === "GET") return Y({
 		ok: !0,
@@ -5842,7 +5889,7 @@ async function o1(t, n, r) {
 		if (!a) return Y({ error: "Solicitud inválida." }, 400);
 		let s = typeof a.tierId == "string" ? a.tierId.trim() : "", c = e.find((e) => e.id === s);
 		if (!c) return Y({ error: "Nivel de café inválido." }, 400);
-		let l = a.showName === !0, u = await Q(t, n), d = l && u?.username ? u.username.slice(0, 40) : "Un oyente", f = `ER-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`, p = `${o.origin}/?donation_ref=${encodeURIComponent(f)}`, m = n.BOLD_CURRENCY?.trim().toUpperCase() === "USD" ? "USD" : "COP", h = Number(n.BOLD_USD_TO_COP || ""), g = Number.isFinite(h) && h >= 1e3 ? h : 4e3;
+		let l = a.showName === !0, u = await Q(t, n), d = l && u?.username ? u.username.slice(0, 40) : "Un oyente", f = `ER-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`, p = `${o.origin}/api/donations/return?donation_ref=${encodeURIComponent(f)}`, m = n.BOLD_CURRENCY?.trim().toUpperCase() === "USD" ? "USD" : "COP", h = Number(n.BOLD_USD_TO_COP || ""), g = Number.isFinite(h) && h >= 1e3 ? h : 4e3;
 		try {
 			let e = await i(r, {
 				amountUsd: c.amountUsd,
