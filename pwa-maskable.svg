@@ -1,8 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#000000"/>
-  <g transform="translate(256 256) scale(1.02) translate(-256.5 -256)">
-    <path fill="#ffffff" fill-rule="evenodd" d="M225 156C167 156 125 198 125 256C125 314 167 356 226 356C265 356 297 338 313 308L280 291C269 310 250 321 226 321C191 321 167 300 163 269H320C321 264 322 258 322 251C322 195 282 156 225 156ZM164 238C170 208 193 190 225 190C256 190 278 208 283 238Z"/>
-    <circle cx="364" cy="332" r="24" fill="#ffffff"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#000"/><g transform="translate(256 256) scale(1.02) translate(-256.5 -256)"><path fill="#fff" fill-rule="evenodd" d="M225 156C167 156 125 198 125 256C125 314 167 356 226 356C265 356 297 338 313 308L280 291C269 310 250 321 226 321C191 321 167 300 163 269H320C321 264 322 258 322 251C322 195 282 156 225 156ZM164 238C170 208 193 190 225 190C256 190 278 208 283 238Z"/><circle cx="364" cy="332" r="24" fill="#fff"/></g></svg>
