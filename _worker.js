@@ -5518,9 +5518,9 @@ function u_(e, t) {
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
 function d_(e, t, n, r) {
-	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n === "/api/stream")) return !1;
+	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n === "/api/stream" || n === "/api/audio-proxy")) return !1;
 	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
-	if (n === "/api/stream") return !!(a === "navigate" || i && i !== "same-origin");
+	if (n === "/api/stream" || n === "/api/audio-proxy") return !!(a === "navigate" || i && i !== "same-origin");
 	if (i && i !== "same-origin" && i !== "none") return !0;
 	if (r === "POST" || r === "DELETE") {
 		let n = e.headers.get("origin")?.trim();
@@ -6079,6 +6079,38 @@ async function o1(t, n, r) {
 			});
 		} catch {
 			return Y({ error: "No se pudo cargar el catálogo de EnResumido. Inténtalo de nuevo." }, 502);
+		}
+	}
+	if (s === "/api/audio-proxy" && (c === "GET" || c === "HEAD")) {
+		let e = o.searchParams.get("id")?.trim();
+		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
+		try {
+			let n = (await a1(!1)).episodes.find((t) => t.id === e);
+			if (!n) return Y({ error: "Episodio no encontrado en el catálogo." }, 404);
+			let r = t.headers.get("range"), i = { "User-Agent": "EnResumidoWebApp/1.0" };
+			r && (i.Range = r);
+			let a = await fetch(n.audioUrl, {
+				method: c === "HEAD" ? "HEAD" : "GET",
+				headers: i
+			});
+			if (!a.ok && a.status !== 206) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
+			let o = (a.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
+			if (o && !o.startsWith("audio/") && o !== "application/octet-stream") return Y({ error: "Tipo de archivo de audio no permitido." }, 502);
+			let s = l_({
+				"Content-Type": o || n.audioType || "audio/mp4",
+				"Content-Disposition": "inline",
+				"Accept-Ranges": "bytes",
+				"Cache-Control": "private, max-age=3600",
+				"Cross-Origin-Resource-Policy": "same-origin"
+			}), l = a.headers.get("content-length");
+			l && s.set("Content-Length", l);
+			let u = a.headers.get("content-range");
+			return u && s.set("Content-Range", u), new Response(c === "HEAD" ? null : a.body, {
+				status: a.status === 206 ? 206 : 200,
+				headers: s
+			});
+		} catch {
+			return Y({ error: "Error al transmitir el audio." }, 502);
 		}
 	}
 	if (s === "/api/stream" && c === "GET") {
