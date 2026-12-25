@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'de6a1bc8';
+const BUILD_VERSION = 'ff22d582';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -17,50 +17,52 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/theme-init.js',
-  '/manifest.webmanifest',
-  '/favicon.svg',
-  '/favicon.svg?v=3',
-  '/apple-touch-icon.png',
-  '/pwa-192.png',
-  '/pwa-512.png',
+  '/manifest.webmanifest?v=5',
+  '/favicon.ico?v=5',
+  '/favicon.svg?v=5',
+  '/favicon-96-v5.png',
+  '/apple-touch-icon-v5.png',
+  '/icon-192-v5.png',
+  '/icon-512-v5.png',
+  '/icon-maskable-512-v5.png',
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DN7PCgch.js",
-  "/assets/AdminModerationModal-DFChFNZr.js",
-  "/assets/ClubFeedSection-u3fHn6ZL.js",
-  "/assets/ClubSticker-C95rhP1y.js",
-  "/assets/CommunityView-Bk41bljp.js",
-  "/assets/DonationCelebrationOverlay-Ca-9GIqP.js",
-  "/assets/EpisodeMinigameModal-CnWmRj37.js",
-  "/assets/GuestPushGateModal-DCzNgGA2.js",
-  "/assets/LegalCenterModal-BYWvxQv3.js",
-  "/assets/ListenTogetherBar-C6kyEtx3.js",
-  "/assets/MySpaceView-p2PWE4Wh.js",
-  "/assets/NotesView-BtwGo8FJ.js",
-  "/assets/PublicProfileModal-bu20brsp.js",
-  "/assets/ReportUserModal-B7y7JOSB.js",
-  "/assets/RequestsView--08dWQxk.js",
-  "/assets/RoomCreateModal-DrnAdyHt.js",
-  "/assets/RoomInviteIncomingModal-CAUTk4E2.js",
-  "/assets/RoomInvitePickerModal-CHdbafu9.js",
-  "/assets/SafetyAgeGateModal-nVzt9-IG.js",
-  "/assets/SagaModal-BCayCOr-.js",
-  "/assets/SearchModal-CAFUDkO_.js",
-  "/assets/ShareSheetModal-CLOD1qMj.js",
-  "/assets/SupportDonateModal-7cTmLip2.js",
-  "/assets/WelcomeModal-CW5yhyBW.js",
-  "/assets/ban-BuY2KwvD.js",
-  "/assets/circle-check-THtMEu4y.js",
-  "/assets/earth-ju-KKS7p.js",
-  "/assets/flag-D2dk139y.js",
-  "/assets/index-BdCEQ7ia.css",
-  "/assets/index-CXAEORci.js",
-  "/assets/lock-DEYoG4-I.js",
+  "/assets/AccountModal-HiGYtFWf.js",
+  "/assets/AdminModerationModal-CqigeTSY.js",
+  "/assets/ClubFeedSection-DgIRMgff.js",
+  "/assets/ClubSticker-Bg-fxAyh.js",
+  "/assets/CommunityView-DhbMAoSG.js",
+  "/assets/DonationCelebrationOverlay-NEybJNwT.js",
+  "/assets/EpisodeMinigameModal-DlviMT7j.js",
+  "/assets/GuestPushGateModal-CX9VxEk3.js",
+  "/assets/LegalCenterModal-BQ_mFXR4.js",
+  "/assets/ListenTogetherBar-DwXquc07.js",
+  "/assets/MySpaceView-DBzyfKjS.js",
+  "/assets/NotesView-CAahSRYv.js",
+  "/assets/PublicProfileModal-CSRFdax1.js",
+  "/assets/ReportUserModal-CtIreceC.js",
+  "/assets/RequestsView-D0cSEIFy.js",
+  "/assets/RoomCreateModal-Dg1yQCah.js",
+  "/assets/RoomInviteIncomingModal-BDgpMUWi.js",
+  "/assets/RoomInvitePickerModal-DsZ9Ez2s.js",
+  "/assets/SafetyAgeGateModal-BuGOkfsu.js",
+  "/assets/SagaModal-1kvY4Rf6.js",
+  "/assets/SearchModal-Dm614o2C.js",
+  "/assets/ShareSheetModal-DOu_SrQ_.js",
+  "/assets/SupportDonateModal-DkKLP57v.js",
+  "/assets/WelcomeModal-Bj7wsSor.js",
+  "/assets/ban-YJKQ0lVR.js",
+  "/assets/circle-check-BmmsTuyR.js",
+  "/assets/earth-SCIVjNwc.js",
+  "/assets/flag-CWtWz9lW.js",
+  "/assets/index-BmPJuHQT.css",
+  "/assets/index-tYlf8qGB.js",
+  "/assets/lock-Pq2XGLsC.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/notebook-pen-CLQVcsnR.js",
-  "/assets/shield-alert-BYjkQF-3.js",
-  "/assets/user-check-B2g6XQK3.js"
+  "/assets/notebook-pen-B6ZGHJ6G.js",
+  "/assets/shield-alert-BVMyiniC.js",
+  "/assets/user-check-MggxlEAZ.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -404,10 +406,33 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin boot script, icons, manifest, SVGs
+  // Manifest MUST be Network-First so Android Chrome immediately picks up new icons & metadata
+  if (pathname === '/manifest.webmanifest') {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        try {
+          const response = await fetchWithTimeout(new Request(request, { cache: 'no-store' }), 5000);
+          if (response && response.ok && response.type === 'basic') {
+            await cache.put('/manifest.webmanifest', response.clone());
+          }
+          return response;
+        } catch {
+          return (
+            (await cache.match(request)) ||
+            (await cache.match('/manifest.webmanifest')) ||
+            (await cache.match('/manifest.webmanifest?v=5')) ||
+            new Response('', { status: 504 })
+          );
+        }
+      })()
+    );
+    return;
+  }
+
+  // Same-origin boot script, icons, SVGs
   if (
     pathname === '/theme-init.js' ||
-    pathname === '/manifest.webmanifest' ||
     /\.(?:svg|png|ico|webp|woff2?)$/i.test(pathname)
   ) {
     event.respondWith(cacheFirstAsset(request));
@@ -525,8 +550,8 @@ self.addEventListener('push', (event) => {
     Promise.all([
       self.registration.showNotification(localizedTitle, {
         body: payload.body,
-        icon: '/pwa-192.png',
-        badge: '/pwa-192.png',
+        icon: '/icon-192-v5.png',
+        badge: '/icon-192-v5.png',
         tag: payload.tag,
         renotify: true,
         data: { url: payload.url, episodeId: payload.episodeId },

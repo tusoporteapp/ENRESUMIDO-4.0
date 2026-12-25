@@ -3,6 +3,7 @@
   "include": [
     "/",
     "/index.html",
+    "/sitemap.xml",
     "/api/*"
   ],
   "exclude": []
