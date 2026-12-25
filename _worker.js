@@ -3053,9 +3053,13 @@ function oc(e) {
 			};
 		},
 		async getCommunityGrowthStats(t = null, n) {
-			let r = n ?? Date.now(), i = 18e6, a = /* @__PURE__ */ new Date(r - i), o = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()) + i, s = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first().catch(() => ({ cnt: 0 })), c = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at >= ?").bind(o).first().catch(() => ({ cnt: 0 })), l = Number(s?.cnt || 0), u = Number(c?.cnt || 0), d = 0, f = null, p = [];
+			let r = n ?? Date.now(), i = 18e6, a = /* @__PURE__ */ new Date(r - i), o = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()) + i, s = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first().catch(() => ({ cnt: 0 })), c = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at >= ?").bind(o).first().catch(() => ({ cnt: 0 })), l = Number(s?.cnt || 0), u = Number(c?.cnt || 0), d = 0, f = null, p = [], m = [];
 			try {
-				if (await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), p = ((await e.prepare("SELECT r.referrer_user_id AS user_id,\n                    r.referrer_username AS username,\n                    p.avatar_seed AS avatar_seed,\n                    COUNT(*) AS cnt\n             FROM user_referrals r\n             LEFT JOIN community_profiles p ON p.user_id = r.referrer_user_id\n             GROUP BY r.referrer_user_id\n             HAVING cnt > 0\n             ORDER BY cnt DESC, MAX(r.created_at) ASC\n             LIMIT 10").all()).results ?? []).map((e) => ({
+				if (await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), m = ((await e.prepare("SELECT p.username AS username,\n                    p.created_at AS created_at,\n                    r.referrer_username AS invited_by\n             FROM community_profiles p\n             LEFT JOIN user_referrals r ON r.invited_user_id = p.user_id\n             ORDER BY p.created_at DESC\n             LIMIT 12").all()).results ?? []).map((e) => ({
+					username: e.username,
+					invitedBy: e.invited_by || null,
+					createdAt: Number(e.created_at || r)
+				})), p = ((await e.prepare("SELECT r.referrer_user_id AS user_id,\n                    r.referrer_username AS username,\n                    p.avatar_seed AS avatar_seed,\n                    COUNT(*) AS cnt\n             FROM user_referrals r\n             LEFT JOIN community_profiles p ON p.user_id = r.referrer_user_id\n             GROUP BY r.referrer_user_id\n             HAVING cnt > 0\n             ORDER BY cnt DESC, MAX(r.created_at) ASC\n             LIMIT 10").all()).results ?? []).map((e) => ({
 					userId: e.user_id,
 					username: e.username,
 					avatarSeed: e.avatar_seed || B(e.user_id),
@@ -3072,16 +3076,17 @@ function oc(e) {
 					f = t ? Number(t.cnt || 1) : l;
 				}
 			}
-			let m = 1e4;
+			let h = 1e4;
 			return {
 				totalRegisteredUsers: l,
-				goalUsers: m,
-				remainingUsers: Math.max(0, m - l),
+				goalUsers: h,
+				remainingUsers: Math.max(0, h - l),
 				todayNewUsers: u,
 				dailyGoal: 5,
 				myReferralCount: d,
 				myMemberNumber: f,
-				topAmbassadors: p
+				topAmbassadors: p,
+				recentRegistrations: m
 			};
 		}
 	};
@@ -4829,16 +4834,24 @@ var dm = 8, eh = 6e5, th = 20, nh = 6e4, rh = 500, ih = 16384, ah = null, oh = 0
 				let t = w.get(e);
 				t && (f = o.filter((e) => e.createdAt <= t.createdAt).length);
 			}
-			let p = 1e4;
+			let p = o.toSorted((e, t) => t.createdAt - e.createdAt).slice(0, 12).map((e) => {
+				let t = C.get(e.userId);
+				return {
+					username: e.username,
+					invitedBy: t?.referrerUsername ?? null,
+					createdAt: e.createdAt
+				};
+			}), m = 1e4;
 			return {
 				totalRegisteredUsers: s,
-				goalUsers: p,
-				remainingUsers: Math.max(0, p - s),
+				goalUsers: m,
+				remainingUsers: Math.max(0, m - s),
 				todayNewUsers: c,
 				dailyGoal: 5,
 				myReferralCount: u,
 				myMemberNumber: f,
-				topAmbassadors: d
+				topAmbassadors: d,
+				recentRegistrations: p
 			};
 		}
 	};
