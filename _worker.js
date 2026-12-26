@@ -429,12 +429,11 @@ function T(e, t) {
 		cleanedParagraphs: s
 	};
 }
-var E = 36e5;
-function D(e, t, n = Date.now()) {
-	return Array.isArray(e.chapters) && e.chapters.length >= 2 || Array.isArray(t) && t.length >= 2 || !Number.isFinite(e.pubTimestamp) || e.pubTimestamp <= 0 ? !0 : n - e.pubTimestamp >= E;
+function E(e, t, n = Date.now(), r = !0) {
+	return !Number.isFinite(e.pubTimestamp) || e.pubTimestamp <= 0 || n - e.pubTimestamp >= 36e5 || (Array.isArray(e.chapters) && e.chapters.length >= 2 || Array.isArray(t) && t.length >= 2) && r !== !1;
 }
 // src/utils/rssParser.ts
-var O = "https://anchor.fm/s/10511e0a8/podcast/rss", k = {
+var D = "https://anchor.fm/s/10511e0a8/podcast/rss", O = {
 	amp: "&",
 	lt: "<",
 	gt: ">",
@@ -451,7 +450,7 @@ var O = "https://anchor.fm/s/10511e0a8/podcast/rss", k = {
 	lsquo: "‘",
 	rsquo: "’"
 };
-function A(e) {
+function k(e) {
 	return e.replace(/&#x([0-9a-fA-F]+);/g, (e, t) => {
 		let n = Number.parseInt(t, 16);
 		return Number.isFinite(n) ? String.fromCodePoint(n) : "";
@@ -460,12 +459,12 @@ function A(e) {
 		return Number.isFinite(n) ? String.fromCodePoint(n) : "";
 	}).replace(/&([a-zA-Z]+);/g, (e, t) => {
 		let n = t.toLowerCase();
-		return n in k ? k[n] : e;
+		return n in O ? O[n] : e;
 	});
 }
-function j(e) {
+function A(e) {
 	if (!e) return "";
-	let t = A(e.trim());
+	let t = k(e.trim());
 	try {
 		let e = new URL(t);
 		return e.protocol === "https:" || e.protocol === "http:" ? e.toString() : "";
@@ -473,21 +472,21 @@ function j(e) {
 		return "";
 	}
 }
-function ee(e) {
-	return e ? A(A(e).replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "").replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/\s*(p|div|li|h[1-6]|blockquote)\s*>/gi, "\n\n").replace(/<[^>]*>/g, "")).replace(/\r\n/g, "\n").split(/\n{2,}/).map((e) => e.replace(/\s+/g, " ").trim()).filter((e) => e.length > 0) : [];
+function j(e) {
+	return e ? k(k(e).replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "").replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/\s*(p|div|li|h[1-6]|blockquote)\s*>/gi, "\n\n").replace(/<[^>]*>/g, "")).replace(/\r\n/g, "\n").split(/\n{2,}/).map((e) => e.replace(/\s+/g, " ").trim()).filter((e) => e.length > 0) : [];
 }
-function M(e) {
+function ee(e) {
 	if (!e) return 0;
 	let t = e.trim();
 	if (/^\d+$/.test(t)) return Number.parseInt(t, 10);
 	let n = t.split(":").map((e) => Number.parseInt(e, 10));
 	return n.some((e) => Number.isNaN(e) || e < 0) ? 0 : n.length === 3 ? n[0] * 3600 + n[1] * 60 + n[2] : n.length === 2 ? n[0] * 60 + n[1] : 0;
 }
-function te(e) {
+function M(e) {
 	return e.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
 function N(e) {
-	switch (te(e)) {
+	switch (M(e)) {
 		case "pelicula":
 		case "peliculas":
 		case "cine":
@@ -518,7 +517,7 @@ function N(e) {
 		default: return null;
 	}
 }
-function ne(e) {
+function te(e) {
 	let t = e.trim();
 	if (!t) return {
 		category: null,
@@ -545,7 +544,7 @@ function ne(e) {
 		cleanTitle: t
 	};
 }
-function re(e) {
+function P(e) {
 	let t = null, n = [];
 	for (let r of e) {
 		let e = r;
@@ -564,7 +563,7 @@ function re(e) {
 		cleanParagraphs: n
 	};
 }
-function ie(e) {
+function ne(e) {
 	let t, n = [];
 	for (let r of e) {
 		let e = r;
@@ -583,12 +582,12 @@ function ie(e) {
 		cleanedParagraphs: n
 	};
 }
-function P(e, t) {
-	let n = ne(e).category;
+function re(e, t) {
+	let n = te(e).category;
 	if (n) return n;
-	let r = re([t]).category;
+	let r = P([t]).category;
 	if (r) return r;
-	let i = (e) => ` ${te(e)} `, a = i(e), o = i(`${e} ${t}`), s = [
+	let i = (e) => ` ${M(e)} `, a = i(e), o = i(`${e} ${t}`), s = [
 		"avengers",
 		"doomsday",
 		"battleworld",
@@ -761,35 +760,35 @@ function F(e, t) {
 		return n ? n[1] : t;
 	}(i[1]).trim() : "";
 }
-function ae(e, t, n) {
+function I(e, t, n) {
 	let r = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), i = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), a = RegExp(`<${r}[^>]*\\b${i}=["']([^"']+)["'][^>]*\\/?>`, "i"), o = e.match(a);
 	return o ? o[1].trim() : "";
 }
-function oe(e, t = O) {
-	let n = e.match(/<channel>([\s\S]*?)<\/channel>/i), r = n ? n[1] : e, i = r.search(/<item[\s>]/i), a = i >= 0 ? r.slice(0, i) : r, o = A(F(a, "title") || "EnResumido"), s = ee(F(a, "description") || F(a, "itunes:summary")).join(" ").replace(/🎙️\s*/g, "").replace(/📌\s*/g, " · ").trim() || "Resúmenes en audio de libros, historia, ciencia, tecnología y cultura en minutos.", c = j(ae(a, "itunes:image", "href")) || j(F(a, "url")), l = {
+function ie(e, t = D) {
+	let n = e.match(/<channel>([\s\S]*?)<\/channel>/i), r = n ? n[1] : e, i = r.search(/<item[\s>]/i), a = i >= 0 ? r.slice(0, i) : r, o = k(F(a, "title") || "EnResumido"), s = j(F(a, "description") || F(a, "itunes:summary")).join(" ").replace(/🎙️\s*/g, "").replace(/📌\s*/g, " · ").trim() || "Resúmenes en audio de libros, historia, ciencia, tecnología y cultura en minutos.", c = A(I(a, "itunes:image", "href")) || A(F(a, "url")), l = {
 		title: o,
 		description: s,
-		author: A(F(a, "itunes:author") || F(a, "author") || "EnResumido"),
+		author: k(F(a, "itunes:author") || F(a, "author") || "EnResumido"),
 		language: F(a, "language") || "es",
-		link: j(F(a, "link")),
+		link: A(F(a, "link")),
 		imageUrl: c,
 		feedUrl: t,
 		lastUpdated: F(a, "lastBuildDate") || (/* @__PURE__ */ new Date()).toUTCString()
 	}, u = [...r.matchAll(/<item[\s>]([\s\S]*?)<\/item>/gi)], d = u.length, f = [];
 	return u.forEach((e, t) => {
-		let n = e[1], r = A(F(n, "title")), i = j(ae(n, "enclosure", "url"));
+		let n = e[1], r = k(F(n, "title")), i = A(I(n, "enclosure", "url"));
 		if (!r || !i) return;
-		let a = ae(n, "enclosure", "type") || "audio/mp4", o = Number.parseInt(ae(n, "enclosure", "length") || "0", 10), s = ee(F(n, "description") || F(n, "itunes:summary")), { category: u, cleanTitle: p } = ne(r), { category: m, cleanParagraphs: h } = re(s), { sagaTitle: g, cleanedParagraphs: _ } = ie(h), v = M(F(n, "itunes:duration")), y = [];
+		let a = I(n, "enclosure", "type") || "audio/mp4", o = Number.parseInt(I(n, "enclosure", "length") || "0", 10), s = j(F(n, "description") || F(n, "itunes:summary")), { category: u, cleanTitle: p } = te(r), { category: m, cleanParagraphs: h } = P(s), { sagaTitle: g, cleanedParagraphs: _ } = ne(h), v = ee(F(n, "itunes:duration")), y = [];
 		for (let e of n.matchAll(/<psc:chapter\b([^>]*)\/?>(?:<\/psc:chapter>)?/gi)) {
-			let t = e[1], n = t.match(/\bstart=["']([^"']+)["']/i)?.[1] ?? "", r = t.match(/\btitle=["']([^"']+)["']/i)?.[1] ?? "", i = S(n), a = A(r).trim();
+			let t = e[1], n = t.match(/\bstart=["']([^"']+)["']/i)?.[1] ?? "", r = t.match(/\btitle=["']([^"']+)["']/i)?.[1] ?? "", i = S(n), a = k(r).trim();
 			i !== null && a.length >= 3 && y.push({
 				startSeconds: i,
 				title: a
 			});
 		}
-		let b = w(y, v), { chapters: x, cleanedParagraphs: C } = T(_, v), E = b.length >= 2 ? b : x, D = C.join(" "), O = u ?? m ?? P(p, D), k = A(F(n, "guid")) || `ep-${t + 1}`, te = F(n, "pubDate"), N = te ? Date.parse(te) : NaN, oe = Number.isNaN(N) ? 0 : N, se = j(ae(n, "itunes:image", "href")) || c, ce = j(F(n, "link")), le = A(F(n, "dc:creator") || l.author || "EnResumido");
+		let b = w(y, v), { chapters: x, cleanedParagraphs: C } = T(_, v), E = b.length >= 2 ? b : x, D = C.join(" "), O = u ?? m ?? re(p, D), M = k(F(n, "guid")) || `ep-${t + 1}`, N = F(n, "pubDate"), ie = N ? Date.parse(N) : NaN, ae = Number.isNaN(ie) ? 0 : ie, oe = A(I(n, "itunes:image", "href")) || c, se = A(F(n, "link")), L = k(F(n, "dc:creator") || l.author || "EnResumido");
 		f.push({
-			id: k,
+			id: M,
 			editionNumber: d - t,
 			title: p,
 			summary: D,
@@ -797,16 +796,16 @@ function oe(e, t = O) {
 			audioUrl: i,
 			audioType: a,
 			audioBytes: Number.isFinite(o) ? o : 0,
-			imageUrl: se,
-			episodeUrl: ce,
-			pubDate: te,
-			pubTimestamp: oe,
+			imageUrl: oe,
+			episodeUrl: se,
+			pubDate: N,
+			pubTimestamp: ae,
 			durationSeconds: v,
 			durationFormatted: function(e) {
 				let t = Math.max(0, Math.floor(e)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60;
 				return n > 0 ? `${n} h ${r} min` : r === 0 ? `${i} s` : `${r} min`;
 			}(v),
-			author: le,
+			author: L,
 			category: O,
 			...g ? { sagaTitle: g } : {},
 			...E.length >= 2 ? { chapters: E } : {}
@@ -818,7 +817,7 @@ function oe(e, t = O) {
 	};
 }
 // src/utils/moderationFilter.ts
-var se = /(?:https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/|onlyfans\.com|discord\.gg\/)\S+/gi, ce = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, le = /(?<!\d)(?:\+?\d[\s\-().]*){8,15}(?!\d)/g, ue = {
+var ae = /(?:https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/|onlyfans\.com|discord\.gg\/)\S+/gi, oe = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, se = /(?<!\d)(?:\+?\d[\s\-().]*){8,15}(?!\d)/g, L = {
 	4: "a",
 	"@": "a",
 	3: "e",
@@ -828,21 +827,21 @@ var se = /(?:https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/|onlyfan
 	$: "s",
 	5: "s",
 	7: "t"
-}, de = /* @__PURE__ */ new Set(/* @__PURE__ */ "hijueputa.hijueputas.hijodeputa.hijosdeputa.hp.hpta.hptas.malparido.malparida.malparidos.malparidas.gonorrea.gonorreas.pirobo.pirobos.carechimba.chimba.marica.maricas.maricon.maricones.maricona.puta.puto.putas.putos.putita.putito.pendejo.pendeja.pendejos.pendejas.cabron.cabrona.cabrones.cabronas.verga.vergas.vergazo.chinga.chingar.chingada.chingado.chingon.pinche.cono.joder.jodido.jodida.mierda.mierdas.estupido.estupida.estupidos.estupidas.idiota.idiotas.imbecil.imbeciles.zorra.zorras.perra.perras.bastardo.bastarda.bastardos.culero.culera.cagada.cagar.carajo.mamaguevo.mamahuevo.weon.huevon.guevon.boludo.pelotudo.conchudo.conchetumare.ctm.chupapija.pija.pajero.gilipollas.capullo.subnormal.retrasado.retrasada.tarado.tarada.soplapollas.polla.chocho.follar.tetas.pene.picha.careverga.mamon.mamona.culiao.culia.chupalo.comemierda.fuck.fucking.fucker.fuckers.fck.fuk.fking.motherfucker.motherfucking.mf.stfu.wtf.bitch.bitches.asshole.assholes.shit.shitty.bullshit.dick.dickhead.pussy.cunt.slut.whore.bastard.nigger.nigga.faggot.fag.retard.retarded.cock.cocksucker.dumbass.jackass.prick.wanker.twat.kys.porra.caralho.buceta.putaria.fdp.merda.viado.arrombado.arrombada.corno.otario.otaria.babaca.cuzao.desgracado.desgracada.piranha.vagabunda.vagabundo.cacete.foder.foda.pau.boquete.putain.merde.connard.connasse.salope.encule.enculer.bordel.batard.nique.niquer.fdp.bite.couille.couilles.chier.conne.petasse.pd.cazzo.merda.stronzo.stronza.vaffanculo.puttana.troia.bastardo.coglione.coglioni.figa.minchia.fanculo.cretino.testadicazzo.cornuto.frocio.scheisse.scheiss.arschloch.hurensohn.ficken.fick.fotze.schlampe.wichser.idiot.missgeburt.bastard.schwuchtel.hure".split(".")), et = /* @__PURE__ */ "hijueputa.hijodeputa.tomarnocu.malparido.malparida.gonorrea.carechimba.motherfucker.asshole.vaffanculo.hurensohn.arschloch.conchetumare.comemierda.hpta.fuck.puta.puto.mierda.bitch.cunt.nigger.faggot.caralho.putain.stronzo.scheisse".split(".");
-function tt(e) {
+}, ce = /* @__PURE__ */ new Set(/* @__PURE__ */ "hijueputa.hijueputas.hijodeputa.hijosdeputa.hp.hpta.hptas.malparido.malparida.malparidos.malparidas.gonorrea.gonorreas.pirobo.pirobos.carechimba.chimba.marica.maricas.maricon.maricones.maricona.puta.puto.putas.putos.putita.putito.pendejo.pendeja.pendejos.pendejas.cabron.cabrona.cabrones.cabronas.verga.vergas.vergazo.chinga.chingar.chingada.chingado.chingon.pinche.cono.joder.jodido.jodida.mierda.mierdas.estupido.estupida.estupidos.estupidas.idiota.idiotas.imbecil.imbeciles.zorra.zorras.perra.perras.bastardo.bastarda.bastardos.culero.culera.cagada.cagar.carajo.mamaguevo.mamahuevo.weon.huevon.guevon.boludo.pelotudo.conchudo.conchetumare.ctm.chupapija.pija.pajero.gilipollas.capullo.subnormal.retrasado.retrasada.tarado.tarada.soplapollas.polla.chocho.follar.tetas.pene.picha.careverga.mamon.mamona.culiao.culia.chupalo.comemierda.fuck.fucking.fucker.fuckers.fck.fuk.fking.motherfucker.motherfucking.mf.stfu.wtf.bitch.bitches.asshole.assholes.shit.shitty.bullshit.dick.dickhead.pussy.cunt.slut.whore.bastard.nigger.nigga.faggot.fag.retard.retarded.cock.cocksucker.dumbass.jackass.prick.wanker.twat.kys.porra.caralho.buceta.putaria.fdp.merda.viado.arrombado.arrombada.corno.otario.otaria.babaca.cuzao.desgracado.desgracada.piranha.vagabunda.vagabundo.cacete.foder.foda.pau.boquete.putain.merde.connard.connasse.salope.encule.enculer.bordel.batard.nique.niquer.fdp.bite.couille.couilles.chier.conne.petasse.pd.cazzo.merda.stronzo.stronza.vaffanculo.puttana.troia.bastardo.coglione.coglioni.figa.minchia.fanculo.cretino.testadicazzo.cornuto.frocio.scheisse.scheiss.arschloch.hurensohn.ficken.fick.fotze.schlampe.wichser.idiot.missgeburt.bastard.schwuchtel.hure".split(".")), le = /* @__PURE__ */ "hijueputa.hijodeputa.tomarnocu.malparido.malparida.gonorrea.carechimba.motherfucker.asshole.vaffanculo.hurensohn.arschloch.conchetumare.comemierda.hpta.fuck.puta.puto.mierda.bitch.cunt.nigger.faggot.caralho.putain.stronzo.scheisse".split(".");
+function ue(e) {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
-function nt(e) {
-	let t = tt(e).toLowerCase(), n = "";
-	for (let e of t) ue[e] ? n += ue[e] : /[a-z]/.test(e) && (n += e);
+function de(e) {
+	let t = ue(e).toLowerCase(), n = "";
+	for (let e of t) L[e] ? n += L[e] : /[a-z]/.test(e) && (n += e);
 	return n.replace(/([a-z])\1{2,}/g, "$1$1").replace(/([a-z])\1+/g, "$1");
 }
-function rt(e) {
-	let t = tt(e).toLowerCase(), n = "";
-	for (let e of t) ue[e] ? n += ue[e] : /[a-z]/.test(e) && (n += e);
+function et(e) {
+	let t = ue(e).toLowerCase(), n = "";
+	for (let e of t) L[e] ? n += L[e] : /[a-z]/.test(e) && (n += e);
 	return n.replace(/([a-z])\1{2,}/g, "$1$1");
 }
-function it(e, t = 280) {
+function tt(e, t = 280) {
 	if (typeof e != "string") return {
 		ok: !1,
 		cleaned: "",
@@ -856,25 +855,25 @@ function it(e, t = 280) {
 		censored: !1,
 		blockedReason: "empty"
 	};
-	if (se.test(n)) return se.lastIndex = 0, {
+	if (ae.test(n)) return ae.lastIndex = 0, {
 		ok: !1,
 		cleaned: "",
 		censored: !1,
 		blockedReason: "spam"
 	};
-	if (se.lastIndex = 0, ce.test(n) || le.test(n)) return ce.lastIndex = 0, le.lastIndex = 0, {
+	if (ae.lastIndex = 0, oe.test(n) || se.test(n)) return oe.lastIndex = 0, se.lastIndex = 0, {
 		ok: !1,
 		cleaned: "",
 		censored: !1,
 		blockedReason: "pii"
 	};
-	ce.lastIndex = 0, le.lastIndex = 0;
+	oe.lastIndex = 0, se.lastIndex = 0;
 	let r = !1, i = n.split(/(\s+)/).map((e) => {
 		if (/^\s+$/.test(e)) return e;
 		let t = e.replace(/^[^A-Za-zÀ-ÿ0-9@$!]+|[^A-Za-zÀ-ÿ0-9@$!]+$/g, "");
 		if (!t) return e;
-		let n = rt(t), i = nt(t);
-		return n && de.has(n) || i && de.has(i) ? (r = !0, "***") : e;
+		let n = et(t), i = de(t);
+		return n && ce.has(n) || i && ce.has(i) ? (r = !0, "***") : e;
 	});
 	if (r) return {
 		ok: !1,
@@ -883,9 +882,9 @@ function it(e, t = 280) {
 		blockedReason: "profanity"
 	};
 	let a = i.join("").slice(0, t).trim(), o = function(e) {
-		return tt(e).toLowerCase().split("").map((e) => ue[e] ?? e).join("").replace(/[^a-z]/g, "");
+		return ue(e).toLowerCase().split("").map((e) => L[e] ?? e).join("").replace(/[^a-z]/g, "");
 	}(a);
-	if (o.length >= 4 && et.some((e) => o.includes(e))) {
+	if (o.length >= 4 && le.some((e) => o.includes(e))) {
 		let e = a.split(/\s+/).filter((e) => e.replace(/[^A-Za-zÀ-ÿ0-9@$!]/g, "").length <= 2).length >= 3, t = o.includes("tomarnocu") || o.includes("hijodeputa");
 		if (e || a.includes(".") || t) return {
 			ok: !1,
@@ -900,7 +899,7 @@ function it(e, t = 280) {
 		censored: r
 	};
 }
-function I(e) {
+function nt(e) {
 	if (typeof e != "string") return !1;
 	let t = e.trim();
 	if (!t || t.length > 360) return !1;
@@ -913,36 +912,36 @@ function I(e) {
 		return !1;
 	}
 }
-function at(e) {
+function rt(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\s+/g, " ").trim();
 	return t.length < 2 ? null : t.slice(0, 180);
 }
-var ot = /(?:https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/)\S+/gi, st = /\b(hijueputa|hpta|malparid[oa]s?|gonorrea|pirobo|carechimba|marica|maric[oó]n|put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|verga|chinga(?:r|da|do)?|coño|joder|mierda|est[uú]pid[oa]s?|idiota|imb[eé]cil|zorra|fuck(?:ing|er)?|bitch|asshole|motherfucker|shit)\b/gi;
-function ct(e) {
-	let t = at(e);
+var it = /(?:https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/)\S+/gi, at = /\b(hijueputa|hpta|malparid[oa]s?|gonorrea|pirobo|carechimba|marica|maric[oó]n|put[oa]s?|pendej[oa]s?|cabr[oó]n(?:es)?|verga|chinga(?:r|da|do)?|coño|joder|mierda|est[uú]pid[oa]s?|idiota|imb[eé]cil|zorra|fuck(?:ing|er)?|bitch|asshole|motherfucker|shit)\b/gi;
+function ot(e) {
+	let t = rt(e);
 	if (!t) return null;
-	let n = t.replace(ot, "[enlace bloqueado]").trim();
+	let n = t.replace(it, "[enlace bloqueado]").trim();
 	if (n === "[enlace bloqueado]" || n.length < 2) return null;
-	let r = it(n, 180);
-	return r.ok ? r.cleaned.replace(st, "***").slice(0, 180) : n.replace(st, "***").slice(0, 180);
+	let r = tt(n, 180);
+	return r.ok ? r.cleaned.replace(at, "***").slice(0, 180) : n.replace(at, "***").slice(0, 180);
 }
-var lt = [
+var st = [
 	"🔥",
 	"🤯",
 	"🧠",
 	"❤️",
 	"😂",
 	"👏"
-], ut = /^[A-Z2-9]{6,12}$/;
-new Set(lt);
-function dt(e) {
+], ct = /^[A-Z2-9]{6,12}$/;
+new Set(st);
+function lt(e) {
 	if (!e) return null;
 	let t = e.trim().toUpperCase();
-	return ut.test(t) ? t : null;
+	return ct.test(t) ? t : null;
 }
 // src/utils/safety.ts
-var en = "v1.0-2026", tn = 2592e6, nn = 5184e6, rn = 24e4, an = [
+var ut = "v1.0-2026", dt = 2592e6, en = 5184e6, tn = 24e4, nn = [
 	{
 		id: "profanity",
 		label: "Groserías o insultos",
@@ -979,8 +978,8 @@ var en = "v1.0-2026", tn = 2592e6, nn = 5184e6, rn = 24e4, an = [
 		description: "Cualquier otra conducta que afecte la convivencia.",
 		highPriority: !1
 	}
-], on = new Set(an.map((e) => e.id));
-function sn(e, t, n, r = /* @__PURE__ */ new Date()) {
+], rn = new Set(nn.map((e) => e.id));
+function an(e, t, n, r = /* @__PURE__ */ new Date()) {
 	if (!Number.isInteger(e) || !Number.isInteger(t) || !Number.isInteger(n)) return null;
 	let i = r.getUTCFullYear();
 	if (e < 1900 || e > i || t < 1 || t > 12 || n < 1 || n > 31) return null;
@@ -989,7 +988,7 @@ function sn(e, t, n, r = /* @__PURE__ */ new Date()) {
 	let o = i - e, s = r.getUTCMonth() + 1, c = r.getUTCDate();
 	return (s < t || s === t && c < n) && --o, o >= 0 && o <= 130 ? o : null;
 }
-function cn(e) {
+function on(e) {
 	let t = Math.max(0, Math.floor(e.prevStrikeCount || 0));
 	if (e.uniqueReportersInWindow < 10) return {
 		triggered: !1,
@@ -1003,13 +1002,13 @@ function cn(e) {
 		triggered: !0,
 		strikeCount: 1,
 		permanent: !1,
-		voiceBannedUntil: e.nowMs + tn,
+		voiceBannedUntil: e.nowMs + dt,
 		durationLabel: "30 días"
 	} : n === 2 ? {
 		triggered: !0,
 		strikeCount: 2,
 		permanent: !1,
-		voiceBannedUntil: e.nowMs + nn,
+		voiceBannedUntil: e.nowMs + en,
 		durationLabel: "60 días"
 	} : {
 		triggered: !0,
@@ -1019,10 +1018,10 @@ function cn(e) {
 		durationLabel: "permanente"
 	};
 }
-function ln(e, t = Date.now()) {
+function sn(e, t = Date.now()) {
 	return e ? !!(e.permanent || typeof e.voiceBannedUntil == "number" && e.voiceBannedUntil > t) : !1;
 }
-function un(e, t = Date.now()) {
+function cn(e, t = Date.now()) {
 	if (!e) return "";
 	if (e.permanent) return "permanente";
 	if (typeof e.voiceBannedUntil != "number" || e.voiceBannedUntil <= t) return "";
@@ -1030,7 +1029,7 @@ function un(e, t = Date.now()) {
 	return r <= 1 ? "menos de 1 día" : `${r} días`;
 }
 // src/utils/loyalty.ts
-var dn = 255, er = /^[\p{L}\p{N}._\- ]{3,24}$/u, tr = /^\d{4}$/, nr = [
+var ln = 255, un = /^[\p{L}\p{N}._\- ]{3,24}$/u, dn = /^\d{4}$/, er = [
 	{
 		stars: 0,
 		min: 0,
@@ -1068,9 +1067,9 @@ var dn = 255, er = /^[\p{L}\p{N}._\- ]{3,24}$/u, tr = /^\d{4}$/, nr = [
 		levelName: "Maestro EnResumido"
 	}
 ];
-function rr(e) {
-	let t = Number.isFinite(e) ? Math.max(0, Math.floor(e)) : 0, n = nr[0];
-	for (let e of nr) t >= e.min && (n = e);
+function tr(e) {
+	let t = Number.isFinite(e) ? Math.max(0, Math.floor(e)) : 0, n = er[0];
+	for (let e of er) t >= e.min && (n = e);
 	if (n.nextAt === null) return {
 		points: t,
 		stars: n.stars,
@@ -1089,33 +1088,33 @@ function rr(e) {
 		progressPercent: i
 	};
 }
-function ir(e) {
+function nr(e) {
 	return typeof e == "string" ? e.trim().replace(/\s+/g, " ") : "";
 }
-function ar(e) {
-	let t = ir(e);
-	return er.test(t);
+function rr(e) {
+	let t = nr(e);
+	return un.test(t);
 }
-function or(e) {
-	let t = ir(e).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, ".").replace(/[^a-z0-9._-]/g, "").replace(/\.{2,}/g, ".").replace(/^[._-]+|[._-]+$/g, "");
+function ir(e) {
+	let t = nr(e).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, ".").replace(/[^a-z0-9._-]/g, "").replace(/\.{2,}/g, ".").replace(/^[._-]+|[._-]+$/g, "");
 	if (t.length >= 2) return t.slice(0, 48);
-	let n = 0x811c9dc5, r = ir(e).toLowerCase();
+	let n = 0x811c9dc5, r = nr(e).toLowerCase();
 	for (let e = 0; e < r.length; e += 1) n ^= r.charCodeAt(e), n = Math.imul(n, 16777619);
 	return `u${(n >>> 0).toString(36)}`;
 }
+function ar(e) {
+	return `u.${ir(e)}@enresumido.app`;
+}
+function or(e) {
+	return typeof e == "string" && dn.test(e);
+}
 function sr(e) {
-	return `u.${or(e)}@enresumido.app`;
-}
-function cr(e) {
-	return typeof e == "string" && tr.test(e);
-}
-function lr(e) {
 	if (!Array.isArray(e)) return [];
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e) typeof n == "number" && Number.isInteger(n) && n > 0 && n < 1e6 && t.add(n);
 	return [...t].sort((e, t) => e - t);
 }
-function ur(e) {
+function cr(e) {
 	if (e.length === 0) return "";
 	let t = [], n = e[0], r = e[0];
 	for (let i = 1; i < e.length; i += 1) {
@@ -1124,7 +1123,7 @@ function ur(e) {
 	}
 	return t.push(n === r ? `${n}` : `${n}-${r}`), t.join(",");
 }
-function dr(e) {
+function lr(e) {
 	if (!e) return [];
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.split(",")) {
@@ -1144,21 +1143,21 @@ function dr(e) {
 	}
 	return [...t].sort((e, t) => e - t);
 }
-function ei(e, t, n) {
-	return `v1|L:${ur(e)}|S:${ur(t)}|D:${ur(n)}`;
+function ur(e, t, n) {
+	return `v1|L:${cr(e)}|S:${cr(t)}|D:${cr(n)}`;
 }
-function ti(e) {
-	let t = lr(e.listened), n = lr(e.saved), r = lr(e.downloaded), i = ei(t, n, r);
-	for (; i.length > dn;) {
+function dr(e) {
+	let t = sr(e.listened), n = sr(e.saved), r = sr(e.downloaded), i = ur(t, n, r);
+	for (; i.length > ln;) {
 		if (t.length >= n.length && t.length >= r.length && t.length > 0) t.shift();
 		else if (r.length >= n.length && r.length > 0) r.shift();
 		else if (n.length > 0) n.shift();
 		else break;
-		i = ei(t, n, r);
+		i = ur(t, n, r);
 	}
-	return i.slice(0, dn);
+	return i.slice(0, ln);
 }
-function ni(e) {
+function ei(e) {
 	let t = {
 		listened: [],
 		saved: [],
@@ -1166,93 +1165,93 @@ function ni(e) {
 	};
 	if (typeof e != "string" || !e.startsWith("v1|")) return t;
 	let n = [], r = [], i = [];
-	for (let t of e.split("|").slice(1)) t.startsWith("L:") ? n = dr(t.slice(2)) : t.startsWith("S:") ? r = dr(t.slice(2)) : t.startsWith("D:") && (i = dr(t.slice(2)));
+	for (let t of e.split("|").slice(1)) t.startsWith("L:") ? n = lr(t.slice(2)) : t.startsWith("S:") ? r = lr(t.slice(2)) : t.startsWith("D:") && (i = lr(t.slice(2)));
 	return {
 		listened: n,
 		saved: r,
 		downloaded: i
 	};
 }
-function ri(e, t) {
-	return lr([...e, ...t]);
+function ti(e, t) {
+	return sr([...e, ...t]);
 }
 // server/authCrypto.ts
-var ii = new TextEncoder(), ai = new TextDecoder(), oi = 1e5, si = 4, ci = 18, li = "enresumido_session", ui = `__Host-${li}`, di = 2592e3;
-function ea() {
+var ni = new TextEncoder(), ri = new TextDecoder(), ii = 1e5, ai = 4, oi = 18, si = "enresumido_session", ci = `__Host-${si}`, li = 2592e3;
+function ui() {
 	if (typeof crypto < "u" && typeof crypto.randomUUID == "function") return crypto.randomUUID().replace(/-/g, "").slice(0, 24);
 	let e = /* @__PURE__ */ new Uint8Array(12);
-	return crypto.getRandomValues(e), ta(e).slice(0, 24);
+	return crypto.getRandomValues(e), di(e).slice(0, 24);
 }
-function ta(e) {
+function di(e) {
 	let t = "";
 	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
 	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
-function na(e) {
+function ea(e) {
 	let t = e.replace(/-/g, "+").replace(/_/g, "/"), n = (4 - t.length % 4) % 4, r = atob(t + "=".repeat(n)), i = new Uint8Array(r.length);
 	for (let e = 0; e < r.length; e += 1) i[e] = r.charCodeAt(e);
 	return i;
 }
-function ra(e, t) {
+function ta(e, t) {
 	if (e.length !== t.length) return !1;
 	let n = 0;
 	for (let r = 0; r < e.length; r += 1) n |= e[r] ^ t[r];
 	return n === 0;
 }
-async function ia(e, t) {
-	let n = await crypto.subtle.importKey("raw", ii.encode(e), "PBKDF2", !1, ["deriveBits"]), r = await crypto.subtle.deriveBits({
+async function na(e, t) {
+	let n = await crypto.subtle.importKey("raw", ni.encode(e), "PBKDF2", !1, ["deriveBits"]), r = await crypto.subtle.deriveBits({
 		name: "PBKDF2",
 		salt: t.buffer.slice(t.byteOffset, t.byteOffset + t.byteLength),
-		iterations: oi,
+		iterations: ii,
 		hash: "SHA-256"
 	}, n, 144);
 	return new Uint8Array(r);
 }
-async function aa(e) {
-	let t = new Uint8Array(si);
+async function ra(e) {
+	let t = new Uint8Array(ai);
 	crypto.getRandomValues(t);
-	let n = await ia(e, t);
-	return `v1:${ta(t)}:${ta(n)}`;
+	let n = await na(e, t);
+	return `v1:${di(t)}:${di(n)}`;
 }
-async function oa(e, t) {
+async function ia(e, t) {
 	if (typeof t != "string" || !/^\d{4}$/.test(e)) return !1;
 	let n = t.trim().split(":");
 	if (n.length !== 3 || n[0] !== "v1") return !1;
 	try {
-		let t = na(n[1]), r = na(n[2]);
-		return t.length !== si || r.length !== ci ? !1 : ra(await ia(e, t), r);
+		let t = ea(n[1]), r = ea(n[2]);
+		return t.length !== ai || r.length !== oi ? !1 : ta(await na(e, t), r);
 	} catch {
 		return !1;
 	}
 }
-function sa(e, t) {
+function aa(e, t) {
 	let n = t?.trim();
 	return n && n.length >= 16 ? n : `enresumido:session:v1:${e.trim()}`;
 }
-async function ca(e) {
-	return crypto.subtle.importKey("raw", ii.encode(e), {
+async function oa(e) {
+	return crypto.subtle.importKey("raw", ni.encode(e), {
 		name: "HMAC",
 		hash: "SHA-256"
 	}, !1, ["sign", "verify"]);
 }
-async function la(e, t) {
-	let n = ta(ii.encode(JSON.stringify(e))), r = await ca(t), i = await crypto.subtle.sign("HMAC", r, ii.encode(n));
-	return `${n}.${ta(new Uint8Array(i))}`;
+async function sa(e, t) {
+	let n = di(ni.encode(JSON.stringify(e))), r = await oa(t), i = await crypto.subtle.sign("HMAC", r, ni.encode(n));
+	return `${n}.${di(new Uint8Array(i))}`;
 }
-async function ua(e, t) {
+async function ca(e, t) {
 	if (typeof e != "string" || !e.includes(".")) return null;
 	let n = e.split(".");
 	if (n.length !== 2) return null;
 	try {
-		let [e, r] = n, i = await ca(t);
-		if (!ra(na(r), new Uint8Array(await crypto.subtle.sign("HMAC", i, ii.encode(e))))) return null;
-		let a = JSON.parse(ai.decode(na(e)));
+		let [e, r] = n, i = await oa(t);
+		if (!ta(ea(r), new Uint8Array(await crypto.subtle.sign("HMAC", i, ni.encode(e))))) return null;
+		let a = JSON.parse(ri.decode(ea(e)));
 		return typeof a.cid != "string" || !a.cid || typeof a.u != "string" || !a.u || typeof a.name != "string" || !a.name || typeof a.exp != "number" || a.exp <= Date.now() ? null : a;
 	} catch {
 		return null;
 	}
 }
-function da(e, t) {
+function la(e, t) {
 	let n = e.split(";");
 	for (let e of n) {
 		let n = e.indexOf("=");
@@ -1267,92 +1266,92 @@ function da(e, t) {
 	}
 	return null;
 }
-function eo(e, t) {
-	return e ? t ? da(e, t) : da(e, "__Host-enresumido_session") ?? da(e, "enresumido_session") : null;
+function ua(e, t) {
+	return e ? t ? la(e, t) : la(e, "__Host-enresumido_session") ?? la(e, "enresumido_session") : null;
 }
-function to(e, t) {
+function da(e, t) {
 	let n = [
-		`${t ? ui : li}=${encodeURIComponent(e)}`,
+		`${t ? ci : si}=${encodeURIComponent(e)}`,
 		"HttpOnly",
 		"SameSite=Lax",
 		"Path=/",
-		`Max-Age=${di}`
+		`Max-Age=${li}`
 	];
 	return t && n.push("Secure"), n.join("; ");
 }
-function no(e) {
-	let t = [`${li}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`];
-	return e && t.push(`${ui}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure`), t;
+function eo(e) {
+	let t = [`${si}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`];
+	return e && t.push(`${ci}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure`), t;
 }
 // server/loyverse.ts
-var ro = "https://api.loyverse.com/v1.0", io = 1e4, ao = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, L = class extends Error {
+var to = "https://api.loyverse.com/v1.0", no = 1e4, ro = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, R = class extends Error {
 	constructor(e, t) {
 		super(t), this.name = "LoyverseApiError", this.status = e;
 	}
 };
-function oo(e) {
+function io(e) {
 	let t = e?.trim();
-	if (!t) throw new L(503, "El servicio de cuentas no está disponible en este momento.");
+	if (!t) throw new R(503, "El servicio de cuentas no está disponible en este momento.");
 	return t;
 }
-function so(e, t) {
+function ao(e, t) {
 	if (typeof e != "string") return;
 	let n = e.trim();
 	if (n) return n.slice(0, t);
 }
-function co(e) {
+function oo(e) {
 	let t = typeof e?.name == "string" ? e.name.trim().slice(0, 120) : "", n = typeof e?.email == "string" ? e.email.trim().toLowerCase() : "";
-	if (t.length < 2) throw new L(400, "El nombre debe tener al menos 2 caracteres.");
-	if (!n || n.length > 254 || !ao.test(n)) throw new L(400, "El correo electrónico no tiene un formato válido.");
+	if (t.length < 2) throw new R(400, "El nombre debe tener al menos 2 caracteres.");
+	if (!n || n.length > 254 || !ro.test(n)) throw new R(400, "El correo electrónico no tiene un formato válido.");
 	let r = {
 		name: t,
 		email: n
-	}, i = so(e.id, 128), a = so(e.phone_number, 32), o = so(e.note, 255), s = so(e.customer_code, 40);
+	}, i = ao(e.id, 128), a = ao(e.phone_number, 32), o = ao(e.note, 255), s = ao(e.customer_code, 40);
 	return i && (r.id = i), a && (r.phone_number = a), o && (r.note = o), s && (r.customer_code = s), typeof e.total_points == "number" && Number.isFinite(e.total_points) && (r.total_points = Math.max(0, Math.round(e.total_points))), r;
 }
-function lo(e) {
-	return e === 401 || e === 403 ? new L(502, "Error de autorización con el servicio de cuentas.") : e === 429 ? new L(429, "Demasiadas solicitudes. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new L(400, "Los datos enviados no son válidos.") : new L(502, "No se pudo completar la operación. Intenta de nuevo.");
+function so(e) {
+	return e === 401 || e === 403 ? new R(502, "Error de autorización con el servicio de cuentas.") : e === 429 ? new R(429, "Demasiadas solicitudes. Intenta nuevamente en un momento.") : e >= 400 && e < 500 ? new R(400, "Los datos enviados no son válidos.") : new R(502, "No se pudo completar la operación. Intenta de nuevo.");
 }
-async function uo(e, t, n) {
+async function co(e, t, n) {
 	try {
 		return await e(t, {
 			...n,
-			signal: AbortSignal.timeout(io)
+			signal: AbortSignal.timeout(no)
 		});
 	} catch (e) {
-		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new L(504, "Tiempo de espera agotado al conectar con el servidor.") : new L(502, "No se pudo conectar con el servicio de cuentas.");
+		throw e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError") ? new R(504, "Tiempo de espera agotado al conectar con el servidor.") : new R(502, "No se pudo conectar con el servicio de cuentas.");
 	}
 }
-async function es(e, t, n = fetch) {
-	let r = oo(e), i = typeof t == "string" ? t.trim().toLowerCase() : "";
-	if (!i || i.length > 254 || !ao.test(i)) throw new L(400, "El correo electrónico no tiene un formato válido.");
-	let a = await uo(n, `${ro}/customers?email=${encodeURIComponent(i)}`, {
+async function lo(e, t, n = fetch) {
+	let r = io(e), i = typeof t == "string" ? t.trim().toLowerCase() : "";
+	if (!i || i.length > 254 || !ro.test(i)) throw new R(400, "El correo electrónico no tiene un formato válido.");
+	let a = await co(n, `${to}/customers?email=${encodeURIComponent(i)}`, {
 		method: "GET",
 		headers: {
 			Accept: "application/json",
 			Authorization: `Bearer ${r}`
 		}
 	});
-	if (!a.ok) throw lo(a.status);
+	if (!a.ok) throw so(a.status);
 	let o = await a.json();
 	return !Array.isArray(o?.customers) || o.customers.length === 0 ? null : o.customers.find((e) => typeof e.email == "string" && e.email.trim().toLowerCase() === i) ?? o.customers[0];
 }
-async function ts(e, t, n = fetch) {
-	let r = oo(e), i = typeof t == "string" ? t.trim() : "";
-	if (!i) throw new L(400, "Identificador de cliente inválido.");
-	let a = await uo(n, `${ro}/customers?customer_ids=${encodeURIComponent(i)}`, {
+async function uo(e, t, n = fetch) {
+	let r = io(e), i = typeof t == "string" ? t.trim() : "";
+	if (!i) throw new R(400, "Identificador de cliente inválido.");
+	let a = await co(n, `${to}/customers?customer_ids=${encodeURIComponent(i)}`, {
 		method: "GET",
 		headers: {
 			Accept: "application/json",
 			Authorization: `Bearer ${r}`
 		}
 	});
-	if (!a.ok) throw lo(a.status);
+	if (!a.ok) throw so(a.status);
 	let o = await a.json();
 	return !Array.isArray(o?.customers) || o.customers.length === 0 ? null : o.customers.find((e) => e.id === i) ?? o.customers[0];
 }
-async function ns(e, t, n = fetch) {
-	let r = oo(e), i = co(t), a = await uo(n, `${ro}/customers`, {
+async function es(e, t, n = fetch) {
+	let r = io(e), i = oo(t), a = await co(n, `${to}/customers`, {
 		method: "POST",
 		headers: {
 			Accept: "application/json",
@@ -1361,12 +1360,12 @@ async function ns(e, t, n = fetch) {
 		},
 		body: JSON.stringify(i)
 	});
-	if (!a.ok) throw lo(a.status);
+	if (!a.ok) throw so(a.status);
 	let o = await a.json();
-	if (!o || typeof o.id != "string" || !o.id) throw new L(502, "El servidor devolvió una respuesta incompleta.");
+	if (!o || typeof o.id != "string" || !o.id) throw new R(502, "El servidor devolvió una respuesta incompleta.");
 	return o;
 }
-var rs = new Map([
+var ts = new Map([
 	{
 		id: "fuego",
 		label: "Brutal",
@@ -1584,10 +1583,10 @@ var rs = new Map([
 		anim: "er-stk-bounce"
 	}
 ].map((e) => [e.id, e]));
-function R(e) {
-	return typeof e == "string" && rs.has(e.trim());
+function z(e) {
+	return typeof e == "string" && ts.has(e.trim());
 }
-var is = new Set([
+var ns = new Set([
 	{
 		id: "heart",
 		emoji: "❤️",
@@ -1614,100 +1613,11 @@ var is = new Set([
 		label: "Gran aporte"
 	}
 ].map((e) => e.id));
-function as(e) {
-	return typeof e == "string" && is.has(e.trim());
+function rs(e) {
+	return typeof e == "string" && ns.has(e.trim());
 }
-function os(e) {
-	switch (e) {
-		case "Estudio": return {
-			targetCount: 5,
-			priority: 1,
-			worthwhile: !0,
-			themes: [
-				"Cuaderno de implementación paso a paso",
-				"Plantillas, listas de verificación y criterios de decisión",
-				"Errores costosos y cómo evitarlos en la práctica",
-				"Casos reales y escenarios de aplicación",
-				"Plan de acción guiado de 30 días con métricas"
-			]
-		};
-		case "Libros": return {
-			targetCount: 5,
-			priority: 2,
-			worthwhile: !0,
-			themes: [
-				"Manual práctico de aplicación real",
-				"Mapa de ideas centrales y cómo conectarlas",
-				"Ejercicios de reflexión y hábitos aplicables",
-				"Objecciones, matices y errores frecuentes al aplicarlo",
-				"Plan de ejecución de 21 días"
-			]
-		};
-		case "Espiritualidad": return {
-			targetCount: 3,
-			priority: 3,
-			worthwhile: !0,
-			themes: [
-				"Contexto histórico y significado profundo",
-				"Guía de estudio y preguntas de reflexión personal",
-				"Devocional práctico de 7 días"
-			]
-		};
-		case "Historia":
-		case "Biografías":
-		case "Documentales": return {
-			targetCount: 2,
-			priority: 4,
-			worthwhile: !0,
-			themes: ["Dossier cronológico y personajes clave", "Lecciones estratégicas aplicables hoy"]
-		};
-		default: return {
-			targetCount: 1,
-			priority: 5,
-			worthwhile: !1,
-			themes: ["Dossier de análisis profundo, simbolismos y lectura psicológica"]
-		};
-	}
-}
-function ss(e, t) {
-	return typeof e == "string" ? e.replace(/\r\n/g, "\n").trim().slice(0, t) : "";
-}
-function cs(e, t, n) {
-	if (!e || typeof e != "object") return null;
-	let r = e, i = ss(r.title, 110), a = ss(r.subtitle, 180);
-	if (!i || !Array.isArray(r.pages)) return null;
-	let o = [];
-	for (let e = 0; e < r.pages.length && o.length < 8; e += 1) {
-		let t = r.pages[e];
-		if (!t || typeof t != "object") continue;
-		let n = t, i = ss(n.title, 110), a = ss(n.body, 4500);
-		if (!i || a.length < 80) continue;
-		let s = ss(n.keyTakeaway, 280), c = ss(n.exercise, 420);
-		o.push({
-			pageNumber: o.length + 1,
-			title: i,
-			body: a,
-			...s ? { keyTakeaway: s } : {},
-			...c ? { exercise: c } : {}
-		});
-	}
-	if (o.length < 6) return null;
-	let s = Array.isArray(r.outline) ? r.outline.map((e) => ss(e, 120)).filter(Boolean).slice(0, 8) : [], c = s.length >= 4 ? s : o.map((e) => e.title), l = o.reduce((e, t) => e + t.body.split(/\s+/).filter(Boolean).length, 0), u = Math.max(8, Math.round(l / 200));
-	return {
-		id: `guide-${t.id}-${n}`,
-		episodeId: t.id,
-		guideIndex: n,
-		title: i,
-		subtitle: a || "Lectura exclusiva de alto valor diseñada para aplicar lo escuchado.",
-		category: t.category,
-		readingMinutes: u,
-		pageCount: o.length,
-		priceUsd: 2,
-		outline: c,
-		pages: o
-	};
-}
-function ls(e) {
+// src/utils/exclusiveGuides.ts
+function is(e) {
 	return {
 		id: e.id,
 		episodeId: e.episodeId,
@@ -1721,7 +1631,33 @@ function ls(e) {
 		outline: e.outline
 	};
 }
-var us = new Set([
+// src/utils/valueContentNotifications.ts
+var as = 864e5, os = [
+	/\bno\s+me\s+gust[oó]\b/,
+	/\bmuy\s+mal[oa]\b/,
+	/\bpesim[oa]\b/,
+	/\bhorrible\b/,
+	/\baburrid[oa]\b/,
+	/\bbasura\b/,
+	/\bperdida\s+de\s+tiempo\b/,
+	/\bdecepcion\b/,
+	/\bdecepcionante\b/,
+	/\bodio\b/,
+	/\bdetesto\b/,
+	/\bterrible\b/,
+	/\bmalisim[oa]\b/,
+	/\bno\s+sirve\b/,
+	/\buna\s+porqueria\b/,
+	/\bno\s+lo\s+recomiendo\b/,
+	/\bmalo\s+el\s+audio\b/
+];
+function ss(e) {
+	let t = (e || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+	if (t.length < 4) return !1;
+	for (let e of os) if (e.test(t)) return !1;
+	return !0;
+}
+var cs = new Set([
 	{
 		id: "fire",
 		emoji: "🔥",
@@ -1743,24 +1679,24 @@ var us = new Set([
 		label: "Me encantó"
 	}
 ].map((e) => e.id));
-function ds(e) {
-	return typeof e == "string" && us.has(e);
+function ls(e) {
+	return typeof e == "string" && cs.has(e);
 }
-var ec = /* @__PURE__ */ new Set(["miguel", "enresumido"]), tc = /* @__PURE__ */ new Set([
+var us = /* @__PURE__ */ new Set(["miguel", "enresumido"]), ds = /* @__PURE__ */ new Set([
 	"miguel",
 	"enresumido",
 	"antonio"
 ]);
-function nc(e) {
+function ec(e) {
 	return e ? e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() : "";
 }
-function z(e) {
-	return ec.has(nc(e));
+function B(e) {
+	return us.has(ec(e));
 }
-function rc(e) {
-	return tc.has(nc(e));
+function tc(e) {
+	return ds.has(ec(e));
 }
-var ic = [
+var nc = [
 	{
 		question: "¿Qué película, serie o libro te voló la cabeza y merece un audio resumen ya?",
 		subtitle: "Comparte el título y por qué te dejó pensando. La comunidad toma nota."
@@ -1794,7 +1730,7 @@ var ic = [
 		subtitle: "Buscamos joyas ocultas para descubrir juntos esta semana."
 	}
 ];
-function ac(e) {
+function rc(e) {
 	let t = new Date(e), n = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())), r = n.getUTCDay() || 7;
 	n.setUTCDate(n.getUTCDate() + 4 - r);
 	let i = new Date(Date.UTC(n.getUTCFullYear(), 0, 1)), a = Math.ceil(((n.getTime() - i.getTime()) / 864e5 + 1) / 7);
@@ -1803,8 +1739,8 @@ function ac(e) {
 		week: a
 	};
 }
-function oc(e = Date.now()) {
-	let { year: t, week: n } = ac(e), r = String(n).padStart(2, "0"), i = ic[(t * 53 + n) % ic.length] ?? ic[0];
+function ic(e = Date.now()) {
+	let { year: t, week: n } = rc(e), r = String(n).padStart(2, "0"), i = nc[(t * 53 + n) % nc.length] ?? nc[0];
 	return {
 		topicId: `week-${t}-${r}`,
 		question: i.question,
@@ -1812,20 +1748,20 @@ function oc(e = Date.now()) {
 	};
 }
 // src/utils/pixelAvatar.ts
-function sc(e) {
+function ac(e) {
 	let t = 0x811c9dc5;
 	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
-function B(e) {
+function oc(e) {
 	return typeof e == "string" && /^[A-Za-z0-9_-]{3,48}$/.test(e.trim());
 }
 function V(e) {
-	return `px_${sc((e || "oyente").trim()).toString(36).padStart(7, "0")}`;
+	return `px_${ac((e || "oyente").trim()).toString(36).padStart(7, "0")}`;
 }
 // server/socialStore.ts
-function cc(e, t, n) {
-	let r = t ? Math.max(0, Math.floor(t.strikeCount || 0)) : 0, i = !!t?.permanent, a = t?.voiceBannedUntil ?? null, o = t?.reason ?? "", s = ln({
+function sc(e, t, n) {
+	let r = t ? Math.max(0, Math.floor(t.strikeCount || 0)) : 0, i = !!t?.permanent, a = t?.voiceBannedUntil ?? null, o = t?.reason ?? "", s = sn({
 		permanent: i,
 		voiceBannedUntil: a
 	}, n);
@@ -1886,7 +1822,7 @@ function cc(e, t, n) {
 		sanctionReason: o
 	};
 }
-var lc = /* @__PURE__ */ new Set([
+var cc = /* @__PURE__ */ new Set([
 	"Películas",
 	"Series",
 	"Documentales",
@@ -1896,36 +1832,36 @@ var lc = /* @__PURE__ */ new Set([
 	"Estudio",
 	"Libros"
 ]);
-function uc(e) {
+function lc(e) {
 	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
-var dc = 3, el = 4.2, tl = 80, nl = 8192, rl = 36e4, il = 18e5, al = 216e5, ol = 2592e5;
-function sl(e) {
+var uc = 3, dc = 4.2, el = 80, tl = 8192, nl = 36e4, rl = 18e5, il = 216e5, al = 2592e5;
+function ol(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim();
 	return t.length < 8 || t.length > 80 ? null : /^[A-Za-z0-9_-]+$/.test(t) ? t : null;
 }
-function cl(e) {
+function sl(e) {
 	if (typeof e != "string") return null;
 	let t = e.trim();
-	return B(t) ? t : null;
+	return oc(t) ? t : null;
 }
-function ll(e) {
+function cl(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
 	return t.length > 90 ? null : t;
 }
-function ul(e) {
+function ll(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 	return t.length < 2 || t.length > 240 ? null : t;
 }
-function dl(e) {
+function ul(e) {
 	let t = new Date(e);
 	return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 }
-function eu(e, t, n) {
-	let r = dl(n), i = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0;
+function dl(e, t, n) {
+	let r = ul(n), i = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0;
 	if (!t || t === r) return {
 		streakDays: Math.max(1, i),
 		listenDay: r
@@ -1942,7 +1878,7 @@ function eu(e, t, n) {
 		listenDay: r
 	};
 }
-function tu(e, t) {
+function eu(e, t) {
 	let n = Math.max(0, Math.floor(t));
 	return n === 0 ? {
 		avg: 0,
@@ -1951,7 +1887,7 @@ function tu(e, t) {
 	} : {
 		avg: Math.round(e / n * 10) / 10,
 		count: n,
-		weighted: Math.round((e + dc * el) / (n + dc) * 100) / 100
+		weighted: Math.round((e + uc * dc) / (n + uc) * 100) / 100
 	};
 }
 function H(e) {
@@ -1959,12 +1895,12 @@ function H(e) {
 	let t = e.trim();
 	return t.length < 1 || t.length > 120 ? null : t;
 }
-function nu(e) {
+function tu(e) {
 	return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 140) : "";
 }
-function ru(e) {
+function nu(e) {
 	let t = typeof e == "string" ? e : e && typeof e == "object" ? JSON.stringify(e) : null;
-	if (!t || t.length > nl) return null;
+	if (!t || t.length > tl) return null;
 	try {
 		let e = JSON.parse(t);
 		return !e || typeof e != "object" || !Array.isArray(e.events) ? null : JSON.stringify(e);
@@ -1972,37 +1908,37 @@ function ru(e) {
 		return null;
 	}
 }
-function iu(e) {
+function ru(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 	return t.length < 2 || t.length > 280 ? null : t;
 }
-function au(e) {
+function iu(e) {
 	if (typeof e != "string") return null;
 	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
 	return t.length < 2 || t.length > 180 ? null : t;
 }
-function ou(e) {
+function au(e) {
 	if (typeof e != "number" || !Number.isFinite(e)) return null;
 	let t = Math.floor(e);
 	return t < 0 || t > 86400 ? null : t;
 }
-function su(e) {
+function ou(e) {
 	if (!Array.isArray(e)) return [];
 	let t = [];
-	for (let n of e) typeof n == "string" && lc.has(n) && !t.includes(n) && t.push(n);
+	for (let n of e) typeof n == "string" && cc.has(n) && !t.includes(n) && t.push(n);
 	return t;
 }
-function cu(e) {
+function su(e) {
 	if (!e) return [];
 	try {
-		return su(JSON.parse(e));
+		return ou(JSON.parse(e));
 	} catch {
 		return [];
 	}
 }
-function lu(e, t) {
-	let n = uc(e).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(), r = uc(t).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+function cu(e, t) {
+	let n = lc(e).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(), r = lc(t).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 	if (r.length < 4 || n.length < 4) return !1;
 	if (n.includes(r) || r.length >= 6 && r.includes(n)) return !0;
 	let i = r.split(" ").filter((e) => e.length >= 4);
@@ -2011,11 +1947,11 @@ function lu(e, t) {
 	for (let e of i) a.has(e) && (o += 1);
 	return i.length >= 2 && o === i.length;
 }
-function uu(e) {
+function lu(e) {
 	let t = typeof e.title == "string" ? e.title.trim().replace(/\s+/g, " ") : "";
 	if (t.length < 3 || t.length > 90) return { error: "El título debe tener entre 3 y 90 caracteres." };
 	let n = typeof e.category == "string" ? e.category.trim() : "";
-	if (!lc.has(n)) return { error: "Selecciona una categoría válida." };
+	if (!cc.has(n)) return { error: "Selecciona una categoría válida." };
 	let r = typeof e.note == "string" ? e.note.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim() : "";
 	return r.length > 160 ? { error: "La nota opcional no puede superar los 160 caracteres." } : {
 		title: t,
@@ -2026,15 +1962,15 @@ function uu(e) {
 function U() {
 	return typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
-function du(e) {
+function uu(e) {
 	async function t(t) {
 		if (t.username) try {
-			await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(U(), t.eventType, t.episodeId, t.episodeTitle || "un episodio", t.userId, t.username, t.rating ?? null, Date.now()).run(), await e.prepare(`DELETE FROM social_activity WHERE id NOT IN (SELECT id FROM social_activity ORDER BY created_at DESC LIMIT ${tl})`).run();
+			await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(U(), t.eventType, t.episodeId, t.episodeTitle || "un episodio", t.userId, t.username, t.rating ?? null, Date.now()).run(), await e.prepare(`DELETE FROM social_activity WHERE id NOT IN (SELECT id FROM social_activity ORDER BY created_at DESC LIMIT ${el})`).run();
 		} catch {}
 	}
 	async function n(t, n) {
 		let [r, i] = await Promise.all([e.prepare("SELECT is_adult, terms_version, accepted_at FROM user_safety_consents WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null), e.prepare("SELECT strike_count, voice_banned_until, permanent, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null)]);
-		return cc(r ? {
+		return sc(r ? {
 			isAdult: Number(r.is_adult) === 1,
 			termsVersion: r.terms_version,
 			acceptedAt: Number(r.accepted_at)
@@ -2059,7 +1995,7 @@ function du(e) {
 	}
 	return {
 		async getSocialSummary(t) {
-			let r = Date.now() - rl, [i, a, o, s, c, l, u, d, f, p] = await Promise.all([
+			let r = Date.now() - nl, [i, a, o, s, c, l, u, d, f, p] = await Promise.all([
 				e.prepare("SELECT episode_id, like_count, comment_count, recommendation_count,\n                      rating_sum, rating_count, last_comment_user_id, last_comment_username,\n                      last_comment_avatar_seed, last_comment_at\n               FROM episode_counters").all().catch(() => ({ results: null })),
 				t ? e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
 				t ? e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
@@ -2074,7 +2010,7 @@ function du(e) {
 			if (i.results && i.results.length > 0) for (let e of i.results) {
 				if (!e.episode_id) continue;
 				let t = Number(e.like_count ?? 0), n = Number(e.comment_count ?? 0), r = Number(e.recommendation_count ?? 0), i = Number(e.rating_count ?? 0);
-				t > 0 && (m[e.episode_id] = t), n > 0 && (h[e.episode_id] = n), r > 0 && (_[e.episode_id] = r), i > 0 && (v[e.episode_id] = tu(Number(e.rating_sum ?? 0), i)), n > 0 && e.last_comment_username && (g[e.episode_id] = {
+				t > 0 && (m[e.episode_id] = t), n > 0 && (h[e.episode_id] = n), r > 0 && (_[e.episode_id] = r), i > 0 && (v[e.episode_id] = eu(Number(e.rating_sum ?? 0), i)), n > 0 && e.last_comment_username && (g[e.episode_id] = {
 					userId: e.last_comment_user_id ?? "",
 					username: e.last_comment_username,
 					avatarSeed: e.last_comment_avatar_seed ?? "",
@@ -2094,7 +2030,7 @@ function du(e) {
 				for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (_[e.episode_id] = Number(e.cnt));
 				for (let e of i.results ?? []) {
 					let t = Number(e.cnt ?? 0);
-					e.episode_id && t > 0 && (v[e.episode_id] = tu(Number(e.total ?? 0), t));
+					e.episode_id && t > 0 && (v[e.episode_id] = eu(Number(e.total ?? 0), t));
 				}
 			}
 			let y = [];
@@ -2108,12 +2044,12 @@ function du(e) {
 			let C = {};
 			for (let e of l.results ?? []) e.user_id && e.avatar_seed && (C[e.user_id] = e.avatar_seed);
 			let w = {};
-			for (let e of u.results ?? []) if (e.episode_id && ds(e.reaction) && Number(e.cnt) > 0) {
+			for (let e of u.results ?? []) if (e.episode_id && ls(e.reaction) && Number(e.cnt) > 0) {
 				let t = w[e.episode_id] ?? {};
 				t[e.reaction] = Number(e.cnt), w[e.episode_id] = t;
 			}
 			let T = {};
-			for (let e of d.results ?? []) if (e.episode_id && ds(e.reaction)) {
+			for (let e of d.results ?? []) if (e.episode_id && ls(e.reaction)) {
 				let t = T[e.episode_id] ?? [];
 				t.includes(e.reaction) || t.push(e.reaction), T[e.episode_id] = t;
 			}
@@ -2199,7 +2135,7 @@ function du(e) {
 			}), await r(n), {
 				episodeId: n,
 				rating: o,
-				stats: tu(Number(l?.total ?? o), Number(l?.cnt ?? 1))
+				stats: eu(Number(l?.total ?? o), Number(l?.cnt ?? 1))
 			};
 		},
 		async listRecentActivity(t = 20) {
@@ -2298,7 +2234,7 @@ function du(e) {
 			return (i.results ?? []).map((e) => ({
 				id: e.id,
 				title: e.title,
-				category: lc.has(e.category) ? e.category : "Libros",
+				category: cc.has(e.category) ? e.category : "Libros",
 				note: e.note || "",
 				userId: e.user_id,
 				username: e.username,
@@ -2309,8 +2245,8 @@ function du(e) {
 			}));
 		},
 		async createTopicRequest({ title: t, category: n, note: r, userId: i, username: a }) {
-			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = uc(t);
-			for (let e of o.results ?? []) if (uc(e.title) === s) return { duplicate: !0 };
+			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = lc(t);
+			for (let e of o.results ?? []) if (lc(e.title) === s) return { duplicate: !0 };
 			let c = U(), l = Date.now();
 			return await e.prepare("INSERT INTO topic_requests (id, title, category, note, user_id, username, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(c, t, n, r, i, a, l).run(), await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(c, i, l).run(), {
 				duplicate: !1,
@@ -2358,7 +2294,7 @@ function du(e) {
 				auth: n.auth,
 				userId: n.user_id,
 				username: n.username,
-				categories: cu(n.categories_json),
+				categories: su(n.categories_json),
 				socialEnabled: n.social_enabled !== 0,
 				createdAt: Number(n.created_at),
 				updatedAt: Number(n.updated_at),
@@ -2373,7 +2309,7 @@ function du(e) {
 				auth: e.auth,
 				userId: e.user_id,
 				username: e.username,
-				categories: cu(e.categories_json),
+				categories: su(e.categories_json),
 				socialEnabled: e.social_enabled !== 0,
 				createdAt: Number(e.created_at),
 				updatedAt: Number(e.updated_at),
@@ -2395,7 +2331,7 @@ function du(e) {
 				auth: e.auth,
 				userId: e.user_id,
 				username: e.username,
-				categories: cu(e.categories_json),
+				categories: su(e.categories_json),
 				socialEnabled: e.social_enabled !== 0,
 				createdAt: Number(e.created_at),
 				updatedAt: Number(e.updated_at)
@@ -2511,7 +2447,7 @@ function du(e) {
 			return ((await e.prepare("SELECT id, title, category FROM topic_requests WHERE fulfilled_episode_id IS NULL ORDER BY created_at DESC LIMIT 100").all()).results ?? []).map((e) => ({
 				id: e.id,
 				title: e.title,
-				category: lc.has(e.category) ? e.category : "Libros"
+				category: cc.has(e.category) ? e.category : "Libros"
 			}));
 		},
 		async markTopicRequestFulfilled(t, n) {
@@ -2521,7 +2457,7 @@ function du(e) {
 			return ((await e.prepare("SELECT user_id FROM topic_votes WHERE request_id = ? LIMIT 100").bind(t).all()).results ?? []).map((e) => e.user_id).filter(Boolean);
 		},
 		async setLiveListener({ sessionKey: t, episodeId: n, active: r, nowMs: i }) {
-			let a = i ?? Date.now(), o = a - rl;
+			let a = i ?? Date.now(), o = a - nl;
 			try {
 				if (r && n ? await e.prepare("INSERT INTO episode_live_listeners (session_key, episode_id, updated_at)\n               VALUES (?, ?, ?)\n               ON CONFLICT(session_key) DO UPDATE SET\n                 episode_id = excluded.episode_id,\n                 updated_at = excluded.updated_at").bind(t, n, a).run() : await e.prepare("DELETE FROM episode_live_listeners WHERE session_key = ?").bind(t).run(), Math.random() < .2 && await e.prepare("DELETE FROM episode_live_listeners WHERE updated_at < ?").bind(o).run(), !n) return {
 					episodeId: null,
@@ -2540,7 +2476,7 @@ function du(e) {
 			}
 		},
 		async getLiveListenersByEpisode(t) {
-			let n = (t ?? Date.now()) - rl;
+			let n = (t ?? Date.now()) - nl;
 			try {
 				let t = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_live_listeners WHERE updated_at >= ? GROUP BY episode_id").bind(n).all(), r = {};
 				for (let e of t.results ?? []) e.episode_id && Number(e.cnt) > 0 && (r[e.episode_id] = Number(e.cnt));
@@ -2550,12 +2486,12 @@ function du(e) {
 			}
 		},
 		async upsertCommunityProfile({ userId: t, username: n, avatarSeed: r, currentEpisodeId: i, currentEpisodeTitle: a, markActive: o = !0, nowMs: s }) {
-			let c = s ?? Date.now(), l = r && B(r) ? r.trim() : V(t || n), u = n.trim().slice(0, 40) || "Oyente", d = i !== void 0, f = d ? i : null, p = d && a ? a.slice(0, 140) : null;
+			let c = s ?? Date.now(), l = r && oc(r) ? r.trim() : V(t || n), u = n.trim().slice(0, 40) || "Oyente", d = i !== void 0, f = d ? i : null, p = d && a ? a.slice(0, 140) : null;
 			try {
 				if (d) {
-					let n = 1, r = dl(c);
+					let n = 1, r = ul(c);
 					if (o && f) try {
-						let i = await e.prepare("SELECT streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first(), a = eu(Number(i?.streak_days ?? 0), i?.last_listen_day ?? null, c);
+						let i = await e.prepare("SELECT streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first(), a = dl(Number(i?.streak_days ?? 0), i?.last_listen_day ?? null, c);
 						n = a.streakDays, r = a.listenDay;
 					} catch {}
 					try {
@@ -2603,7 +2539,7 @@ function du(e) {
 			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n           VALUES (?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             avatar_seed = excluded.avatar_seed,\n             last_active_at = excluded.last_active_at").bind(t, a, r, i, i).run(), r;
 		},
 		async listCommunityListeners(t = 50, n) {
-			let r = n ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(t))), a = r - rl;
+			let r = n ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(t))), a = r - nl;
 			try {
 				let [t, n] = await Promise.all([e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first(), e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, bio, streak_days\n               FROM community_profiles\n               ORDER BY last_active_at DESC\n               LIMIT ?").bind(i).all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at\n                   FROM community_profiles\n                   ORDER BY last_active_at DESC\n                   LIMIT ?").bind(i).all())]), r = (n.results ?? []).map((e) => {
 					let t = Number(e.last_active_at);
@@ -2617,7 +2553,7 @@ function du(e) {
 						lastActiveAt: t,
 						streakDays: Number(e.streak_days ?? 0),
 						bio: e.bio ?? "",
-						isHost: z(e.username)
+						isHost: B(e.username)
 					};
 				});
 				return r.sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt), {
@@ -2661,7 +2597,7 @@ function du(e) {
 				username: i
 			}));
 			let l = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM episode_reactions WHERE episode_id = ? GROUP BY reaction").bind(n).all(), u = {};
-			for (let e of l.results ?? []) ds(e.reaction) && Number(e.cnt) > 0 && (u[e.reaction] = Number(e.cnt));
+			for (let e of l.results ?? []) ls(e.reaction) && Number(e.cnt) > 0 && (u[e.reaction] = Number(e.cnt));
 			return {
 				episodeId: n,
 				reaction: a,
@@ -2725,7 +2661,7 @@ function du(e) {
 					userId: e.user_id,
 					username: e.username,
 					avatarSeed: a.get(e.user_id) || V(e.user_id || e.username),
-					isHost: z(e.username),
+					isHost: B(e.username),
 					body: e.body,
 					createdAt: Number(e.created_at)
 				}));
@@ -2741,7 +2677,7 @@ function du(e) {
 				userId: n,
 				username: r,
 				avatarSeed: (await e.prepare("SELECT avatar_seed FROM community_profiles WHERE user_id = ? LIMIT 1").bind(n).first().catch(() => null))?.avatar_seed || V(n || r),
-				isHost: z(r),
+				isHost: B(r),
 				body: i,
 				createdAt: o
 			};
@@ -2751,7 +2687,7 @@ function du(e) {
 			return { deleted: Number(r.meta?.changes ?? 0) > 0 };
 		},
 		async getCommunityHubData(t, n, r) {
-			let i = r ?? Date.now(), a = oc(i), o = i - rl, [s, c, l, u, d, f, p, m, h, g, _] = await Promise.all([
+			let i = r ?? Date.now(), a = ic(i), o = i - nl, [s, c, l, u, d, f, p, m, h, g, _] = await Promise.all([
 				e.prepare("SELECT id, topic_id, user_id, username, body, created_at FROM club_debate_replies WHERE topic_id = ? ORDER BY created_at DESC LIMIT 30").bind(a.topicId).all().catch(() => ({ results: [] })),
 				e.prepare("SELECT id, episode_id, user_id, username, body, created_at FROM episode_comments ORDER BY created_at DESC LIMIT 40").all().catch(() => ({ results: [] })),
 				e.prepare("SELECT id, episode_id, user_id, username, timestamp_seconds, body, created_at FROM public_episode_notes ORDER BY created_at DESC LIMIT 30").all().catch(() => ({ results: [] })),
@@ -2785,7 +2721,7 @@ function du(e) {
 					userId: e,
 					username: t.username,
 					avatarSeed: t.avatarSeed,
-					isHost: z(t.username),
+					isHost: B(t.username),
 					score: c,
 					streakDays: t.streakDays,
 					commentsCount: n,
@@ -2807,7 +2743,7 @@ function du(e) {
 				userId: e.user_id,
 				username: e.username,
 				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: z(e.username),
+				isHost: B(e.username),
 				body: e.body,
 				createdAt: Number(e.created_at)
 			})), ee = (l.results ?? []).filter((e) => A(e.user_id)).slice(0, 12).map((e) => ({
@@ -2816,7 +2752,7 @@ function du(e) {
 				userId: e.user_id,
 				username: e.username,
 				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: z(e.username),
+				isHost: B(e.username),
 				timestampSeconds: Number(e.timestamp_seconds),
 				body: e.body,
 				createdAt: Number(e.created_at)
@@ -2826,7 +2762,7 @@ function du(e) {
 				userId: e.user_id,
 				username: e.username,
 				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: z(e.username),
+				isHost: B(e.username),
 				body: e.body,
 				createdAt: Number(e.created_at)
 			}));
@@ -2889,7 +2825,7 @@ function du(e) {
 			};
 		},
 		async listPendingRoomInvites(t, n) {
-			let r = (n ?? Date.now()) - il;
+			let r = (n ?? Date.now()) - rl;
 			try {
 				return ((await e.prepare("SELECT id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at\n             FROM room_invites\n             WHERE to_user_id = ? AND status = 'pending' AND created_at >= ?\n             ORDER BY created_at DESC\n             LIMIT 10").bind(t, r).all()).results ?? []).map((e) => ({
 					id: e.id,
@@ -2973,7 +2909,7 @@ function du(e) {
 		async createUserReport(t) {
 			let r = t.nowMs ?? Date.now(), i = U();
 			await e.prepare("INSERT INTO user_reports\n           (id, reporter_id, reporter_username, reported_user_id, reported_username, reason, details, room_id, episode_id, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(i, t.reporterId, t.reporterUsername, t.reportedUserId, t.reportedUsername, t.reason, t.details, t.roomId, t.episodeId, r).run(), await e.prepare("INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id, reason, created_at)\n           VALUES (?, ?, ?, ?)").bind(t.reporterId, t.reportedUserId, `report:${t.reason}`, r).run();
-			let a = await e.prepare("SELECT strike_count, last_sanction_at, permanent, voice_banned_until, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t.reportedUserId).first().catch(() => null), o = Number(a?.last_sanction_at ?? 0), [s, c] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ? AND created_at > ?").bind(t.reportedUserId, o).first(), e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ?").bind(t.reportedUserId).first()]), l = Number(s?.cnt ?? 1), u = Number(c?.cnt ?? l), d = cn({
+			let a = await e.prepare("SELECT strike_count, last_sanction_at, permanent, voice_banned_until, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t.reportedUserId).first().catch(() => null), o = Number(a?.last_sanction_at ?? 0), [s, c] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ? AND created_at > ?").bind(t.reportedUserId, o).first(), e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ?").bind(t.reportedUserId).first()]), l = Number(s?.cnt ?? 1), u = Number(c?.cnt ?? l), d = on({
 				prevStrikeCount: Number(a?.strike_count ?? 0),
 				uniqueReportersInWindow: l,
 				nowMs: r
@@ -3030,7 +2966,7 @@ function du(e) {
 		async applyAdminSanction(t, r, i, a) {
 			let o = a ?? Date.now();
 			if (r === "clear") return await e.prepare("DELETE FROM user_sanctions WHERE user_id = ?").bind(t).run(), n(t, o);
-			let s = r === "solo-30d" ? 1 : r === "solo-60d" ? 2 : 3, c = +(r === "permanent"), l = r === "solo-30d" ? o + tn : r === "solo-60d" ? o + nn : null;
+			let s = r === "solo-30d" ? 1 : r === "solo-60d" ? 2 : 3, c = +(r === "permanent"), l = r === "solo-30d" ? o + dt : r === "solo-60d" ? o + en : null;
 			return await e.prepare("INSERT INTO user_sanctions\n           (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             strike_count = excluded.strike_count,\n             voice_banned_until = excluded.voice_banned_until,\n             permanent = excluded.permanent,\n             last_sanction_at = excluded.last_sanction_at,\n             reason = excluded.reason,\n             updated_at = excluded.updated_at").bind(t, s, l, c, o, i.slice(0, 180), o).run(), n(t, o);
 		},
 		async upsertPublicRoom(t) {
@@ -3054,7 +2990,7 @@ function du(e) {
 			await e.prepare("DELETE FROM active_public_rooms WHERE room_id = ? AND host_user_id = ?").bind(t, n).run();
 		},
 		async listActivePublicRooms(t, n) {
-			let r = (n ?? Date.now()) - rn;
+			let r = (n ?? Date.now()) - tn;
 			try {
 				let [n, i] = await Promise.all([e.prepare("SELECT room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at\n               FROM active_public_rooms\n               WHERE updated_at >= ? AND is_locked = 0 AND peer_count < max_peers\n               ORDER BY updated_at DESC\n               LIMIT 30").bind(r).all(), t ? e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ?\n                   UNION\n                   SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })]), a = new Set((i.results ?? []).map((e) => e.other_id));
 				return (n.results ?? []).filter((e) => !a.has(e.host_user_id)).map((e) => ({
@@ -3076,7 +3012,7 @@ function du(e) {
 			}
 		},
 		async evaluateAndRecordViralEpisode({ episodeId: t, episodeTitle: n, nowMs: r }) {
-			let i = r ?? Date.now(), a = i - al;
+			let i = r ?? Date.now(), a = i - il;
 			try {
 				let [r, o] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT user_id) AS cnt FROM (\n                 SELECT user_id FROM episode_likes WHERE episode_id = ? AND created_at >= ?\n                 UNION\n                 SELECT user_id FROM episode_recommendations WHERE episode_id = ? AND created_at >= ?\n               )").bind(t, a, t, a).first(), e.prepare("SELECT value, updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(`viral:${t}`).first()]), s = Number(r?.cnt ?? 0);
 				if (s < 5) return {
@@ -3103,7 +3039,7 @@ function du(e) {
 			}
 		},
 		async listRecentViralEpisodeIds(t) {
-			let n = (t ?? Date.now()) - ol;
+			let n = (t ?? Date.now()) - al;
 			try {
 				return ((await e.prepare("SELECT key, updated_at FROM push_feed_state\n             WHERE key LIKE 'viral:%' AND updated_at >= ?\n             ORDER BY updated_at DESC\n             LIMIT 20").bind(n).all()).results ?? []).map((e) => e.key.slice(6)).filter(Boolean);
 			} catch {
@@ -3218,7 +3154,7 @@ function du(e) {
 			let h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map();
 			for (let e of p.results ?? []) {
 				let t = String(e.post_id), n = String(e.reaction);
-				if (!as(n)) continue;
+				if (!rs(n)) continue;
 				let r = h.get(t) ?? {};
 				if (r[n] = (r[n] ?? 0) + 1, h.set(t, r), i && String(e.user_id) === i) {
 					let e = g.get(t) ?? [];
@@ -3238,7 +3174,7 @@ function du(e) {
 					userId: n,
 					username: r,
 					avatarSeed: String(e.avatar_seed || V(n)),
-					isHost: z(r),
+					isHost: B(r),
 					body: String(e.body || ""),
 					stickerId: e.sticker_id ? String(e.sticker_id) : null,
 					gifUrl: e.gif_url ? String(e.gif_url) : null,
@@ -3254,13 +3190,13 @@ function du(e) {
 			});
 		},
 		async createClubPost(t) {
-			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 420), a = R(t.stickerId) ? t.stickerId.trim() : null, o = I(t.gifUrl) ? t.gifUrl.trim() : null, s = t.postType ?? "note", c = t.episodeId ? t.episodeId.trim().slice(0, 180) : null, l = t.episodeTitle ? t.episodeTitle.trim().slice(0, 200) : null, u = t.meta ? JSON.stringify(t.meta) : null, d = B(t.avatarSeed) ? t.avatarSeed : V(t.userId);
+			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 420), a = z(t.stickerId) ? t.stickerId.trim() : null, o = nt(t.gifUrl) ? t.gifUrl.trim() : null, s = t.postType ?? "note", c = t.episodeId ? t.episodeId.trim().slice(0, 180) : null, l = t.episodeTitle ? t.episodeTitle.trim().slice(0, 200) : null, u = t.meta ? JSON.stringify(t.meta) : null, d = oc(t.avatarSeed) ? t.avatarSeed : V(t.userId);
 			return await e.prepare("INSERT INTO club_posts (id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, d, i, a, o, s, c, l, u, r).run(), {
 				id: n,
 				userId: t.userId,
 				username: t.username,
 				avatarSeed: d,
-				isHost: z(t.username),
+				isHost: B(t.username),
 				body: i,
 				stickerId: a,
 				gifUrl: o,
@@ -3285,7 +3221,7 @@ function du(e) {
 		async createClubPostComment(t) {
 			let n = await e.prepare("SELECT id, user_id FROM club_posts WHERE id = ?").bind(t.postId).first();
 			if (!n) return null;
-			let r = U(), i = Date.now(), a = t.body.replace(/\s+/g, " ").trim().slice(0, 280), o = R(t.stickerId) ? t.stickerId.trim() : null, s = I(t.gifUrl) ? t.gifUrl.trim() : null, c = B(t.avatarSeed) ? t.avatarSeed : V(t.userId);
+			let r = U(), i = Date.now(), a = t.body.replace(/\s+/g, " ").trim().slice(0, 280), o = z(t.stickerId) ? t.stickerId.trim() : null, s = nt(t.gifUrl) ? t.gifUrl.trim() : null, c = oc(t.avatarSeed) ? t.avatarSeed : V(t.userId);
 			return await e.prepare("INSERT INTO club_post_comments (id, post_id, user_id, username, avatar_seed, body, sticker_id, gif_url, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(r, t.postId, t.userId, t.username, c, a, o, s, i).run(), {
 				comment: {
 					id: r,
@@ -3309,7 +3245,7 @@ function du(e) {
 			let i = await e.prepare("SELECT 1 AS ok FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
 			i ? (await e.prepare("DELETE FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run(), a = !1) : (await e.prepare("INSERT OR IGNORE INTO club_post_reactions (post_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
 			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_post_reactions WHERE post_id = ? GROUP BY reaction").bind(t).all(), s = {};
-			for (let e of o.results ?? []) as(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
+			for (let e of o.results ?? []) rs(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
 			return {
 				postId: t,
 				reaction: r,
@@ -3318,7 +3254,7 @@ function du(e) {
 			};
 		},
 		async createDirectAudioShare(t) {
-			let n = U(), r = Date.now(), i = (t.message || "").replace(/\s+/g, " ").trim().slice(0, 220), a = R(t.stickerId) ? t.stickerId.trim() : null, o = t.sagaId ? t.sagaId.trim().slice(0, 160) : null, s = B(t.fromAvatarSeed) ? t.fromAvatarSeed : V(t.fromUserId);
+			let n = U(), r = Date.now(), i = (t.message || "").replace(/\s+/g, " ").trim().slice(0, 220), a = z(t.stickerId) ? t.stickerId.trim() : null, o = t.sagaId ? t.sagaId.trim().slice(0, 160) : null, s = oc(t.fromAvatarSeed) ? t.fromAvatarSeed : V(t.fromUserId);
 			return await e.prepare("INSERT INTO direct_audio_shares (id, from_user_id, from_username, from_avatar_seed, to_user_id, episode_id, episode_title, saga_id, message, sticker_id, read_at, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)").bind(n, t.fromUserId, t.fromUsername, s, t.toUserId, t.episodeId.slice(0, 180), t.episodeTitle.slice(0, 200), o, i, a, r).run(), {
 				id: n,
 				fromUserId: t.fromUserId,
@@ -3460,7 +3396,7 @@ function du(e) {
            WHERE message_id IN (${s})`).bind(...o).all(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map();
 			for (let e of c.results ?? []) {
 				let t = String(e.message_id), n = String(e.reaction);
-				if (!as(n)) continue;
+				if (!rs(n)) continue;
 				let r = l.get(t) ?? {};
 				if (r[n] = (r[n] ?? 0) + 1, l.set(t, r), i && String(e.user_id) === i) {
 					let e = u.get(t) ?? [];
@@ -3474,7 +3410,7 @@ function du(e) {
 					userId: n,
 					username: r,
 					avatarSeed: String(e.avatar_seed || V(n)),
-					isHost: z(r),
+					isHost: B(r),
 					body: String(e.body || ""),
 					stickerId: e.sticker_id ? String(e.sticker_id) : null,
 					gifUrl: e.gif_url ? String(e.gif_url) : null,
@@ -3490,13 +3426,13 @@ function du(e) {
 			});
 		},
 		async createGlobalChatMessage(t) {
-			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 320), a = R(t.stickerId) ? t.stickerId.trim() : null, o = I(t.gifUrl) ? t.gifUrl.trim() : null, s = B(t.avatarSeed) ? t.avatarSeed : V(t.userId), c = t.replyToId ? t.replyToId.slice(0, 80) : null, l = t.replyToUsername ? t.replyToUsername.slice(0, 40) : null, u = t.replyToBody ? t.replyToBody.slice(0, 120) : null, d = t.episodeId ? t.episodeId.slice(0, 180) : null, f = t.episodeTitle ? t.episodeTitle.slice(0, 200) : null;
+			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 320), a = z(t.stickerId) ? t.stickerId.trim() : null, o = nt(t.gifUrl) ? t.gifUrl.trim() : null, s = oc(t.avatarSeed) ? t.avatarSeed : V(t.userId), c = t.replyToId ? t.replyToId.slice(0, 80) : null, l = t.replyToUsername ? t.replyToUsername.slice(0, 40) : null, u = t.replyToBody ? t.replyToBody.slice(0, 120) : null, d = t.episodeId ? t.episodeId.slice(0, 180) : null, f = t.episodeTitle ? t.episodeTitle.slice(0, 200) : null;
 			return await e.prepare("INSERT INTO club_global_chat (id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, s, i, a, o, c, l, u, d, f, r).run(), await e.prepare("DELETE FROM club_global_chat WHERE id NOT IN (\n             SELECT id FROM club_global_chat ORDER BY created_at DESC LIMIT 200\n           )").run(), {
 				id: n,
 				userId: t.userId,
 				username: t.username,
 				avatarSeed: s,
-				isHost: z(t.username),
+				isHost: B(t.username),
 				body: i,
 				stickerId: a,
 				gifUrl: o,
@@ -3518,7 +3454,7 @@ function du(e) {
 			let i = await e.prepare("SELECT 1 AS ok FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
 			i ? await e.prepare("DELETE FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run() : (await e.prepare("INSERT OR IGNORE INTO club_global_chat_reactions (message_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
 			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_global_chat_reactions WHERE message_id = ? GROUP BY reaction").bind(t).all(), s = {};
-			for (let e of o.results ?? []) as(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
+			for (let e of o.results ?? []) rs(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
 			return {
 				messageId: t,
 				reaction: r,
@@ -3904,147 +3840,54 @@ function du(e) {
 		},
 		async hasUserUnlockedGuide(t, n) {
 			return !!(await e.prepare("SELECT 1 AS found FROM user_guide_unlocks WHERE user_id = ? AND guide_id = ? LIMIT 1").bind(t, n).first().catch(() => null))?.found;
+		},
+		async listEngagedPositiveUserIdsForEpisode(t, n = 200) {
+			let r = Math.max(1, Math.min(500, Math.floor(n))), [i, a, o, s, c] = await Promise.all([
+				e.prepare("SELECT DISTINCT user_id FROM episode_likes WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_recommendations WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_ratings WHERE episode_id = ? AND rating >= 4 LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_reactions WHERE episode_id = ? AND reaction IN ('mindblown', 'inspired', 'heart', 'fire') LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, body FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r * 2).all().catch(() => ({ results: [] }))
+			]), l = /* @__PURE__ */ new Set();
+			for (let e of i.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of a.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of o.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of s.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of c.results ?? []) e.user_id && ss(e.body || "") && l.add(e.user_id);
+			return Array.from(l).slice(0, r);
+		},
+		async claimValueContentPushSlot(t, n = as, r = Date.now()) {
+			let i = `guide_push:${t}`, a = await e.prepare("SELECT updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(i).first().catch(() => null);
+			return a && r - Number(a.updated_at || 0) < n ? !1 : (await e.prepare("INSERT INTO push_feed_state (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(i, String(r), r).run().catch(() => void 0), !0);
 		}
 	};
 }
-// src/utils/minigames.ts
-var ed = [
-	{
-		level: 1,
-		title: "Oyente Nuevo",
-		minXp: 0
-	},
-	{
-		level: 2,
-		title: "Explorador",
-		minXp: 60
-	},
-	{
-		level: 3,
-		title: "Crítico del Club",
-		minXp: 180
-	},
-	{
-		level: 4,
-		title: "Sabio del Club",
-		minXp: 400
-	},
-	{
-		level: 5,
-		title: "Leyenda EnResumido",
-		minXp: 750
-	}
-];
-function td(e) {
-	let t = Math.max(0, e.referralsCount ?? 0), n = Math.max(0, e.listenedCount) * 15 + Math.max(0, e.streakDays) * 10 + Math.max(0, e.minigamesPlayed) * 20 + Math.max(0, e.perfectScores) * 30 + Math.max(0, e.clubPostsCount) * 12 + Math.max(0, e.commentsCount) * 8 + Math.max(0, e.sharesSentCount) * 10 + t * 30, r = ed[0], i = ed[1].minXp;
-	for (let e = 0; e < ed.length; e += 1) n >= ed[e].minXp && (r = ed[e], i = e + 1 < ed.length ? ed[e + 1].minXp : null);
-	let a = i === null ? 100 : Math.max(0, Math.min(100, Math.round((n - r.minXp) / (i - r.minXp) * 100))), o = [];
-	return e.isHost && o.push("host"), e.streakDays >= 3 && o.push("racha-3"), e.streakDays >= 7 && o.push("racha-7"), e.perfectScores >= 1 && o.push("perfect-score"), e.minigamesPlayed >= 5 && o.push("player-5"), e.sharesSentCount >= 1 && o.push("sharer"), e.clubPostsCount + e.commentsCount >= 5 && o.push("commenter"), t >= 1 && o.push("ref-1"), t >= 5 && o.push("ref-5"), t >= 15 && o.push("ref-15"), t >= 50 && o.push("ref-50"), t >= 100 && o.push("ref-100"), {
-		level: {
-			level: r.level,
-			title: r.title,
-			xp: n,
-			nextLevelXp: i,
-			progressPercent: a
-		},
-		badges: o
-	};
-}
-// server/chapterGenerator.ts
-var nd = "https://generativelanguage.googleapis.com";
-async function rd(e, t, n, r) {
-	let i = os(e.category), a = i.themes[(t - 1) % i.themes.length] ?? "Manual práctico de aplicación profunda", o = (e.chapters ?? []).map((e) => `- ${e.title}`).join("\n"), s = n.length > 0 ? `YA EXISTEN estas guías para este episodio (NO repitas enfoques ni títulos):
-${n.map((e) => `- ${e}`).join("\n")}` : "", c = [
-		`Redacta una LECTURA EXCLUSIVA de alto valor en español para acompañar el episodio "${e.title}" (Categoría: ${e.category}).`,
-		`Esta lectura se vende aparte por $2 USD como material de estudio profundo. Enfoque de la guía #${t}: "${a}".`,
-		`Contexto del episodio:
-${(e.summary || "").slice(0, 1800)}`,
-		o ? `Capítulos:
-${o}` : "",
-		s,
-		"REGLAS ESTRICTAS DE CALIDAD:",
-		"- Genera EXACTAMENTE entre 6 y 8 páginas completas y sustanciales.",
-		"- Cada página debe tener entre 260 y 420 palabras reales en \"body\" (sin relleno, sin frases vacías, sin repetir lo anterior).",
-		"- Incluye marcos prácticos, ejemplos concretos del mundo real (Latinoamérica/español cuando aplique), errores comunes, pasos accionables y preguntas/ejercicios útiles.",
-		"- Incluye un \"keyTakeaway\" memorable en cada página y un \"exercise\" práctico cuando aporte valor.",
-		"- PROHIBIDO mencionar inteligencia artificial, IA, Gemini, modelos ni cómo se generó el texto.",
-		"- Responde únicamente con JSON válido siguiendo el esquema."
-	].filter(Boolean).join("\n\n"), l = await fetch(`${nd}/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(r)}`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({
-			contents: [{
-				role: "user",
-				parts: [{ text: c }]
-			}],
-			generationConfig: {
-				temperature: .45,
-				maxOutputTokens: 8192,
-				responseMimeType: "application/json",
-				responseSchema: {
-					type: "OBJECT",
-					properties: {
-						title: { type: "STRING" },
-						subtitle: { type: "STRING" },
-						outline: {
-							type: "ARRAY",
-							items: { type: "STRING" }
-						},
-						pages: {
-							type: "ARRAY",
-							items: {
-								type: "OBJECT",
-								properties: {
-									title: { type: "STRING" },
-									body: { type: "STRING" },
-									keyTakeaway: { type: "STRING" },
-									exercise: { type: "STRING" }
-								},
-								required: ["title", "body"]
-							}
-						}
-					},
-					required: [
-						"title",
-						"subtitle",
-						"outline",
-						"pages"
-					]
-				}
-			}
-		})
-	}), u = await l.json().catch(() => null);
-	if (!l.ok) throw Error(`Gemini guide failed (HTTP ${l.status}): ${u?.error?.message || "unknown"}`);
-	let d = u?.candidates?.[0]?.content?.parts?.[0]?.text || "", f = cs(JSON.parse(d), e, t);
-	if (!f) throw Error("Gemini returned invalid guide (fewer than 6 substantive pages)");
-	return f;
-}
 // server/webPush.ts
-var id = 1e4, ad = 43200, od = 2048, sd = new TextEncoder();
-function cd(e) {
+var du = 1e4, ed = 43200, td = 2048, nd = new TextEncoder();
+function rd(e) {
 	let t = "";
 	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
 	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
-function ld(e) {
+function id(e) {
 	let t = e.trim();
 	if (!t || /[^A-Za-z0-9\-_=]/.test(t)) throw Error("Invalid base64url string");
 	let n = t.replace(/-/g, "+").replace(/_/g, "/"), r = n + "=".repeat((4 - n.length % 4) % 4), i = atob(r), a = new Uint8Array(i.length);
 	for (let e = 0; e < i.length; e += 1) a[e] = i.charCodeAt(e);
 	return a;
 }
-function ud(...e) {
+function ad(...e) {
 	let t = 0;
 	for (let n of e) t += n.length;
 	let n = new Uint8Array(t), r = 0;
 	for (let t of e) n.set(t, r), r += t.length;
 	return n;
 }
-function dd(e) {
+function od(e) {
 	let t = new Uint8Array(e.byteLength);
 	return t.set(e), t.buffer;
 }
-function ef(e) {
+function sd(e) {
 	let t = e.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
 	if (!t) return !1;
 	let n = t.slice(1).map((e) => Number.parseInt(e, 10));
@@ -4052,10 +3895,10 @@ function ef(e) {
 	let [r, i] = n;
 	return r === 0 || r === 10 || r === 127 || r === 169 && i === 254 || r === 172 && i >= 16 && i <= 31 || r === 192 && i === 168 || r === 100 && i >= 64 && i <= 127;
 }
-function tf(e) {
+function cd(e) {
 	if (typeof e != "string") return !1;
 	let t = e.trim(), n;
-	if (!t || t.length > od) return !1;
+	if (!t || t.length > td) return !1;
 	try {
 		n = new URL(t);
 	} catch {
@@ -4063,21 +3906,21 @@ function tf(e) {
 	}
 	if (n.protocol !== "https:" || n.username || n.password || n.port && n.port !== "443") return !1;
 	let r = n.hostname.toLowerCase();
-	return !(!r || !r.includes(".") || r.startsWith("[") || r.includes(":") || r === "localhost" || r.endsWith(".localhost") || r.endsWith(".local") || r.endsWith(".internal") || ef(r));
+	return !(!r || !r.includes(".") || r.startsWith("[") || r.includes(":") || r === "localhost" || r.endsWith(".localhost") || r.endsWith(".local") || r.endsWith(".internal") || sd(r));
 }
-function nf(e, t) {
+function ld(e, t) {
 	if (typeof e != "string" || typeof t != "string") return !1;
 	try {
-		let n = ld(e), r = ld(t);
+		let n = id(e), r = id(t);
 		return n.length === 65 && n[0] === 4 && r.length === 16;
 	} catch {
 		return !1;
 	}
 }
-async function rf(e) {
-	let t = ld(e.publicKey);
+async function ud(e) {
+	let t = id(e.publicKey);
 	if (t.length !== 65 || t[0] !== 4) throw Error("Invalid VAPID public key length");
-	let n = cd(t.slice(1, 33)), r = cd(t.slice(33, 65));
+	let n = rd(t.slice(1, 33)), r = rd(t.slice(33, 65));
 	return crypto.subtle.importKey("jwk", {
 		kty: "EC",
 		crv: "P-256",
@@ -4090,56 +3933,56 @@ async function rf(e) {
 		namedCurve: "P-256"
 	}, !1, ["sign"]);
 }
-async function af(e, t, n = Math.floor(Date.now() / 1e3)) {
-	let r = new URL(e).origin, i = `${cd(sd.encode(JSON.stringify({
+async function dd(e, t, n = Math.floor(Date.now() / 1e3)) {
+	let r = new URL(e).origin, i = `${rd(nd.encode(JSON.stringify({
 		typ: "JWT",
 		alg: "ES256"
-	})))}.${cd(sd.encode(JSON.stringify({
+	})))}.${rd(nd.encode(JSON.stringify({
 		aud: r,
-		exp: n + ad,
+		exp: n + ed,
 		sub: t.subject
-	})))}`, a = await rf(t);
-	return `vapid t=${i}.${cd(new Uint8Array(await crypto.subtle.sign({
+	})))}`, a = await ud(t);
+	return `vapid t=${i}.${rd(new Uint8Array(await crypto.subtle.sign({
 		name: "ECDSA",
 		hash: "SHA-256"
-	}, a, dd(sd.encode(i)))))}, k=${t.publicKey.trim()}`;
+	}, a, od(nd.encode(i)))))}, k=${t.publicKey.trim()}`;
 }
-async function of(e, t, n, r) {
-	let i = await crypto.subtle.importKey("raw", dd(t), "HKDF", !1, ["deriveBits"]), a = await crypto.subtle.deriveBits({
+async function ef(e, t, n, r) {
+	let i = await crypto.subtle.importKey("raw", od(t), "HKDF", !1, ["deriveBits"]), a = await crypto.subtle.deriveBits({
 		name: "HKDF",
 		hash: "SHA-256",
-		salt: dd(e),
-		info: dd(n)
+		salt: od(e),
+		info: od(n)
 	}, i, r * 8);
 	return new Uint8Array(a);
 }
-async function sf(e, t, n) {
-	let r = ld(t), i = ld(n);
+async function tf(e, t, n) {
+	let r = id(t), i = id(n);
 	if (r.length !== 65 || r[0] !== 4) throw Error("Invalid subscriber p256dh key");
 	if (i.length !== 16) throw Error("Invalid subscriber auth secret");
-	let a = await crypto.subtle.importKey("raw", dd(r), {
+	let a = await crypto.subtle.importKey("raw", od(r), {
 		name: "ECDH",
 		namedCurve: "P-256"
 	}, !1, []), o = await crypto.subtle.generateKey({
 		name: "ECDH",
 		namedCurve: "P-256"
-	}, !0, ["deriveBits"]), s = new Uint8Array(await crypto.subtle.exportKey("raw", o.publicKey)), c = await of(i, new Uint8Array(await crypto.subtle.deriveBits({
+	}, !0, ["deriveBits"]), s = new Uint8Array(await crypto.subtle.exportKey("raw", o.publicKey)), c = await ef(i, new Uint8Array(await crypto.subtle.deriveBits({
 		name: "ECDH",
 		public: a
-	}, o.privateKey, 256)), ud(sd.encode("WebPush: info\0"), r, s), 32), l = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), u = sd.encode("Content-Encoding: aes128gcm\0"), d = sd.encode("Content-Encoding: nonce\0"), f = await of(l, c, u, 16), p = await of(l, c, d, 12), m = await crypto.subtle.importKey("raw", dd(f), "AES-GCM", !1, ["encrypt"]), h = ud(sd.encode(e), new Uint8Array([2])), g = new Uint8Array(await crypto.subtle.encrypt({
+	}, o.privateKey, 256)), ad(nd.encode("WebPush: info\0"), r, s), 32), l = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), u = nd.encode("Content-Encoding: aes128gcm\0"), d = nd.encode("Content-Encoding: nonce\0"), f = await ef(l, c, u, 16), p = await ef(l, c, d, 12), m = await crypto.subtle.importKey("raw", od(f), "AES-GCM", !1, ["encrypt"]), h = ad(nd.encode(e), new Uint8Array([2])), g = new Uint8Array(await crypto.subtle.encrypt({
 		name: "AES-GCM",
-		iv: dd(p),
+		iv: od(p),
 		tagLength: 128
-	}, m, dd(h))), _ = /* @__PURE__ */ new Uint8Array(4);
-	return new DataView(_.buffer).setUint32(0, 4096, !1), ud(l, _, new Uint8Array([s.length]), s, g);
+	}, m, od(h))), _ = /* @__PURE__ */ new Uint8Array(4);
+	return new DataView(_.buffer).setUint32(0, 4096, !1), ad(l, _, new Uint8Array([s.length]), s, g);
 }
-async function cf(e, t, n) {
-	if (!tf(e.endpoint) || !nf(e.p256dh, e.auth)) return {
+async function nf(e, t, n) {
+	if (!cd(e.endpoint) || !ld(e.p256dh, e.auth)) return {
 		ok: !1,
 		status: 400,
 		gone: !0
 	};
-	let r = await sf(JSON.stringify(t), e.p256dh, e.auth), i = await af(e.endpoint, n), a = new AbortController(), o = setTimeout(() => a.abort(), id);
+	let r = await tf(JSON.stringify(t), e.p256dh, e.auth), i = await dd(e.endpoint, n), a = new AbortController(), o = setTimeout(() => a.abort(), du);
 	try {
 		let t = await fetch(e.endpoint, {
 			method: "POST",
@@ -4150,7 +3993,7 @@ async function cf(e, t, n) {
 				TTL: "86400",
 				Urgency: "high"
 			},
-			body: dd(r),
+			body: od(r),
 			signal: a.signal
 		}), n = t.status;
 		return {
@@ -4169,7 +4012,7 @@ async function cf(e, t, n) {
 	}
 }
 // src/utils/sagaGrouping.ts
-var lf = /* @__PURE__ */ new Set([
+var rf = /* @__PURE__ */ new Set([
 	"el",
 	"la",
 	"los",
@@ -4195,7 +4038,7 @@ var lf = /* @__PURE__ */ new Set([
 	"temporada",
 	"vol",
 	"volumen"
-]), uf = /\s*\((\d{4})\)\s*$/, df = /^(.+?)(?::|\s+[—–-]\s+)(.+)$/, ep = /\s+(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(?:\d+|[ivx]+)\s*$/iu, tp = /\s+(?:principiante|b[aá]sico|inicial|intermedio|avanzado|experto|introducci[oó]n)\s*$/iu, np = /\b(?:principiante|b[aá]sico|intermedio|avanzado|nivel)\b/iu, rp = {
+]), af = /\s*\((\d{4})\)\s*$/, of = /^(.+?)(?::|\s+[—–-]\s+)(.+)$/, sf = /\s+(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(?:\d+|[ivx]+)\s*$/iu, cf = /\s+(?:principiante|b[aá]sico|inicial|intermedio|avanzado|experto|introducci[oó]n)\s*$/iu, lf = /\b(?:principiante|b[aá]sico|intermedio|avanzado|nivel)\b/iu, uf = {
 	i: 1,
 	ii: 2,
 	iii: 3,
@@ -4212,26 +4055,26 @@ var lf = /* @__PURE__ */ new Set([
 function W(e) {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
-function ip(e) {
-	return e.replace(uf, "").trim();
+function df(e) {
+	return e.replace(af, "").trim();
 }
-function ap(e) {
-	let t = e.match(uf);
+function ep(e) {
+	let t = e.match(af);
 	if (!t) return null;
 	let n = Number.parseInt(t[1], 10);
 	return Number.isFinite(n) ? n : null;
 }
-function op(e) {
+function tp(e) {
 	let t = e.trim();
 	if (t.length < 4) return !1;
 	let n = W(t);
-	return !(n.length < 4 || lf.has(n));
+	return !(n.length < 4 || rf.has(n));
 }
-function sp(e) {
-	let t = ip(e), n = W(t), r = t.match(df);
+function np(e) {
+	let t = df(e), n = W(t), r = t.match(of);
 	if (r) {
 		let e = r[1].trim();
-		if (op(e)) return {
+		if (tp(e)) return {
 			noYear: t,
 			baseKey: n,
 			candidateRoot: e,
@@ -4239,7 +4082,7 @@ function sp(e) {
 		};
 	}
 	let i = t;
-	return ep.test(i) ? i = i.replace(ep, "").trim() : tp.test(i) && (i = i.replace(tp, "").trim()), i.length < t.length && op(i) ? {
+	return sf.test(i) ? i = i.replace(sf, "").trim() : cf.test(i) && (i = i.replace(cf, "").trim()), i.length < t.length && tp(i) ? {
 		noYear: t,
 		baseKey: n,
 		candidateRoot: i,
@@ -4251,45 +4094,45 @@ function sp(e) {
 		candidateKey: null
 	};
 }
-function cp(e) {
+function rp(e) {
 	let t = W(e);
 	return /\b(?:principiante|basico|inicial|introduccion|fundamentos)\b/.test(t) ? 1 : /\b(?:intermedio|medio)\b/.test(t) ? 2 : /\b(?:avanzado|experto|pro)\b/.test(t) ? 3 : /\b(?:master|maestria)\b/.test(t) ? 4 : null;
 }
-function lp(e) {
+function ip(e) {
 	let t = e.toLowerCase().trim();
 	if (/^\d+$/.test(t)) {
 		let e = Number.parseInt(t, 10);
 		return Number.isFinite(e) ? e : null;
 	}
-	return rp[t] ?? null;
+	return uf[t] ?? null;
 }
-function up(e) {
+function ap(e) {
 	let t = e.match(/\b(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(\d+|[ivx]+)\b/iu);
-	if (t) return lp(t[1]);
+	if (t) return ip(t[1]);
 	let n = e.match(/#\s*(\d+)\b/);
-	if (n) return lp(n[1]);
+	if (n) return ip(n[1]);
 	let r = e.match(/\b(ii|iii|iv|v|vi|vii|viii|ix|x)\s*$/iu);
-	return r ? lp(r[1]) : null;
+	return r ? ip(r[1]) : null;
 }
-function dp(e, t) {
+function op(e, t) {
 	let n = e.trim(), r = t.trim();
 	if (!r) return n;
-	let i = ip(n), a = ap(n), o = a ? ` (${a})` : "", s = W(i), c = W(r);
+	let i = df(n), a = ep(n), o = a ? ` (${a})` : "", s = W(i), c = W(r);
 	if (s === c) return o.trim();
 	let l = r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), u = RegExp(`^${l}(?:\\s*(?::|[—–-])\\s*|\\s+)(.*)$`, "iu"), d = i.match(u);
 	if (d) {
 		let e = d[1].trim();
 		return e ? `${e}${o}` : o.trim();
 	}
-	let f = i.match(df);
+	let f = i.match(of);
 	if (f && W(f[1]) === c) {
 		let e = f[2].trim();
 		return e ? `${e}${o}` : o.trim();
 	}
 	return n;
 }
-function em(e, t) {
-	let n = ip(dp(e.title, t)), r = ip(e.title), i = W(r) === W(t) && up(r) === null && cp(r) === null, a = cp(n) ?? cp(r), o = up(n) ?? up(r), s = ap(e.title) ?? 9999;
+function sp(e, t) {
+	let n = df(op(e.title, t)), r = df(e.title), i = W(r) === W(t) && ap(r) === null && rp(r) === null, a = rp(n) ?? rp(r), o = ap(n) ?? ap(r), s = ep(e.title) ?? 9999;
 	return a === null ? i ? {
 		group: 0,
 		rank: 0,
@@ -4316,13 +4159,13 @@ function em(e, t) {
 		editionNumber: e.editionNumber || 0
 	};
 }
-function tm(e, t) {
+function cp(e, t) {
 	return [...e].sort((e, n) => {
-		let r = em(e, t), i = em(n, t);
+		let r = sp(e, t), i = sp(n, t);
 		return r.group === i.group ? r.rank === i.rank ? r.year === i.year ? r.pubTimestamp === i.pubTimestamp ? r.editionNumber - i.editionNumber : r.pubTimestamp - i.pubTimestamp : r.year - i.year : r.rank - i.rank : r.group - i.group;
 	});
 }
-function nm(e) {
+function lp(e) {
 	let t = Math.max(1, Math.round(Math.max(0, e) / 60));
 	if (t >= 60) {
 		let e = Math.floor(t / 60), n = t % 60;
@@ -4330,11 +4173,11 @@ function nm(e) {
 	}
 	return `${t} min`;
 }
-function rm(e, t) {
+function up(e, t) {
 	let n = t.length;
-	return e === "Estudio" && t.some((e) => np.test(e.title)) ? `${n} niveles` : e === "Películas" ? `${n} películas` : e === "Series" ? `${n} episodios` : `${n} partes`;
+	return e === "Estudio" && t.some((e) => lf.test(e.title)) ? `${n} niveles` : e === "Películas" ? `${n} películas` : e === "Series" ? `${n} episodios` : `${n} partes`;
 }
-function im(e) {
+function dp(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = t.get(n.category);
@@ -4343,7 +4186,7 @@ function im(e) {
 	let n = [];
 	for (let [e, r] of t.entries()) {
 		let t = /* @__PURE__ */ new Map(), i = r.map((e) => {
-			let n = e.sagaTitle?.trim() || null, r = n ? W(n) : null, i = sp(e.title);
+			let n = e.sagaTitle?.trim() || null, r = n ? W(n) : null, i = np(e.title);
 			return n && r ? t.set(r, n) : i.candidateRoot && i.candidateKey && !t.has(i.candidateKey) && t.set(i.candidateKey, i.candidateRoot), {
 				ep: e,
 				explicitRoot: n,
@@ -4362,7 +4205,7 @@ function im(e) {
 		}
 		for (let [t, r] of a.entries()) {
 			if (r.members.length < 2) continue;
-			let i = tm(r.members, r.title), a = i.reduce((e, t) => e + (Number.isFinite(t.durationSeconds) ? t.durationSeconds : 0), 0), o = i.reduce((e, t) => Math.max(e, t.pubTimestamp || 0), 0), s = i[0].imageUrl;
+			let i = cp(r.members, r.title), a = i.reduce((e, t) => e + (Number.isFinite(t.durationSeconds) ? t.durationSeconds : 0), 0), o = i.reduce((e, t) => Math.max(e, t.pubTimestamp || 0), 0), s = i[0].imageUrl;
 			n.push({
 				id: `${W(e)}::${t}`,
 				title: r.title,
@@ -4370,8 +4213,8 @@ function im(e) {
 				episodes: i,
 				coverUrl: s,
 				totalDurationSeconds: a,
-				totalDurationLabel: nm(a),
-				badgeLabel: rm(e, i),
+				totalDurationLabel: lp(a),
+				badgeLabel: up(e, i),
 				latestPubTimestamp: o
 			});
 		}
@@ -4379,16 +4222,16 @@ function im(e) {
 	return n;
 }
 // src/utils/audioUtils.ts
-function am(e) {
+function em(e) {
 	if (!Number.isFinite(e) || e < 0) return "00:00";
 	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
 	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
 }
 // server/seo.ts
-function om(e) {
+function tm(e) {
 	return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
-function sm(e, t) {
+function nm(e, t) {
 	if (typeof e == "number" && Number.isFinite(e) && e > 0) try {
 		return new Date(e).toISOString().slice(0, 10);
 	} catch {
@@ -4400,16 +4243,16 @@ function sm(e, t) {
 	}
 	return null;
 }
-function cm(e) {
+function rm(e) {
 	if (!Number.isFinite(e) || e <= 0) return;
 	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = "PT";
 	return n > 0 && (a += `${n}H`), r > 0 && (a += `${r}M`), (i > 0 || n === 0 && r === 0) && (a += `${i}S`), a;
 }
-function lm(e, t, n) {
-	let r = n.replace(/\/$/, ""), i = sm(e.reduce((e, t) => t.pubTimestamp > e ? t.pubTimestamp : e, 0)), a = [];
+function im(e, t, n) {
+	let r = n.replace(/\/$/, ""), i = nm(e.reduce((e, t) => t.pubTimestamp > e ? t.pubTimestamp : e, 0)), a = [];
 	a.push([
 		"  <url>",
-		`    <loc>${om(`${r}/`)}</loc>`,
+		`    <loc>${tm(`${r}/`)}</loc>`,
 		i ? `    <lastmod>${i}</lastmod>` : null,
 		"    <changefreq>daily</changefreq>",
 		"    <priority>1.0</priority>",
@@ -4417,10 +4260,10 @@ function lm(e, t, n) {
 	].filter(Boolean).join("\n"));
 	for (let t of e) {
 		if (!t.id) continue;
-		let e = sm(t.pubTimestamp, t.pubDate);
+		let e = nm(t.pubTimestamp, t.pubDate);
 		a.push([
 			"  <url>",
-			`    <loc>${om(`${r}/?ep=${encodeURIComponent(t.id)}`)}</loc>`,
+			`    <loc>${tm(`${r}/?ep=${encodeURIComponent(t.id)}`)}</loc>`,
 			e ? `    <lastmod>${e}</lastmod>` : null,
 			"    <changefreq>monthly</changefreq>",
 			"    <priority>0.8</priority>",
@@ -4429,10 +4272,10 @@ function lm(e, t, n) {
 	}
 	for (let e of t) {
 		if (!e.id) continue;
-		let t = sm(e.latestPubTimestamp);
+		let t = nm(e.latestPubTimestamp);
 		a.push([
 			"  <url>",
-			`    <loc>${om(`${r}/?saga=${encodeURIComponent(e.id)}`)}</loc>`,
+			`    <loc>${tm(`${r}/?saga=${encodeURIComponent(e.id)}`)}</loc>`,
 			t ? `    <lastmod>${t}</lastmod>` : null,
 			"    <changefreq>weekly</changefreq>",
 			"    <priority>0.7</priority>",
@@ -4447,8 +4290,8 @@ function lm(e, t, n) {
 		""
 	].join("\n");
 }
-function um(e, t, n, r) {
-	let i = t.replace(/\/$/, ""), a = (e.summary || "").replace(/\s+/g, " ").trim(), o = cm(e.durationSeconds), s = e.pubTimestamp > 0 && Number.isFinite(e.pubTimestamp) ? new Date(e.pubTimestamp).toISOString() : void 0, c = {
+function am(e, t, n, r) {
+	let i = t.replace(/\/$/, ""), a = (e.summary || "").replace(/\s+/g, " ").trim(), o = rm(e.durationSeconds), s = e.pubTimestamp > 0 && Number.isFinite(e.pubTimestamp) ? new Date(e.pubTimestamp).toISOString() : void 0, c = {
 		"@context": "https://schema.org",
 		"@type": "PodcastEpisode",
 		name: e.title,
@@ -4468,14 +4311,14 @@ function um(e, t, n, r) {
 	return o && (c.timeRequired = o), s && (c.datePublished = s), e.category && (c.genre = e.category), JSON.stringify(c).replace(/<\//g, "<\\/");
 }
 // server/ogRenderer.ts
-function dm(e) {
+function om(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
 }
-function eh(e, t = "landscape") {
+function sm(e, t = "landscape") {
 	let n = e?.trim() || "";
 	return /^https?:\/\//i.test(n) ? t === "square" ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1080&h=1080&fit=cover&output=jpg&q=88` : `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1200&h=630&fit=contain&cbg=10100e&output=jpg&q=85` : null;
 }
-function th(e) {
+function cm(e) {
 	let t = e.origin.replace(/\/$/, ""), n = e.imageUrl?.trim() || "", r = /^https?:\/\//i.test(n);
 	return r && e.episodeId ? {
 		url: `${t}/api/og-image?ep=${encodeURIComponent(e.episodeId)}&v=2`,
@@ -4494,18 +4337,18 @@ function th(e) {
 		mimeType: "image/png"
 	};
 }
-function nh(e) {
+function lm(e) {
 	if (!e) return null;
 	let t = e.trim();
 	if (!/^\d+$/.test(t)) return null;
 	let n = Number.parseInt(t, 10);
 	return !Number.isFinite(n) || n < 1 || n > 86400 ? null : n;
 }
-function rh(e, t) {
+function um(e, t) {
 	return e.replace(t, "");
 }
-function ih(e) {
-	let t = dm(e.ogImg.url);
+function dm(e) {
+	let t = om(e.ogImg.url);
 	return [
 		`<link rel="canonical" href="${e.escUrl}" />`,
 		`<meta name="description" content="${e.escDesc}" />`,
@@ -4530,31 +4373,31 @@ function ih(e) {
 		`<meta name="twitter:image:alt" content="${e.escTitle}" />`
 	].join("\n    ");
 }
-function ah(e, t) {
+function eh(e, t) {
 	let n = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
-	return n = rh(n, /<link\s+rel="canonical"[^>]*\/?>\s*/gi), n = rh(n, /<meta\s+name="description"[^>]*\/?>\s*/gi), n = rh(n, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), n = rh(n, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi), n = rh(n, /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi);
+	return n = um(n, /<link\s+rel="canonical"[^>]*\/?>\s*/gi), n = um(n, /<meta\s+name="description"[^>]*\/?>\s*/gi), n = um(n, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), n = um(n, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi), n = um(n, /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi);
 }
-function oh(e, t, n, r, i) {
-	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = dt(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${am(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con chat y reacciones en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = th({
+function th(e, t, n, r, i) {
+	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = lt(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${em(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con chat y reacciones en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = cm({
 		origin: a,
 		imageUrl: t.imageUrl,
 		episodeId: t.id
-	}), m = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, h = dm(c), g = dm(f), _ = dm(m), v = ah(e, h), y = ih({
+	}), m = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, h = om(c), g = om(f), _ = om(m), v = eh(e, h), y = dm({
 		escTitle: h,
 		escDesc: g,
 		escUrl: _,
 		ogImg: p
-	}), b = `<script type="application/ld+json">${um(t, a, m, p.url)}<\/script>`;
+	}), b = `<script type="application/ld+json">${am(t, a, m, p.url)}<\/script>`;
 	return /<\/head>/i.test(v) && (v = v.replace(/<\/head>/i, `    ${y}
     ${b}
   </head>`)), v;
 }
-function sh(e, t, n) {
-	let r = n.replace(/\/$/, ""), i = `${t.title} (${t.badgeLabel}) — EnResumido`, a = (t.episodes[0]?.summary || "").replace(/\s+/g, " ").trim(), o = a.length > 140 ? `${a.slice(0, 137).trimEnd()}...` : a, s = o ? `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} — ${o}` : `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} · Escúchala en EnResumido`, c = th({
+function nh(e, t, n) {
+	let r = n.replace(/\/$/, ""), i = `${t.title} (${t.badgeLabel}) — EnResumido`, a = (t.episodes[0]?.summary || "").replace(/\s+/g, " ").trim(), o = a.length > 140 ? `${a.slice(0, 137).trimEnd()}...` : a, s = o ? `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} — ${o}` : `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} · Escúchala en EnResumido`, c = cm({
 		origin: r,
 		imageUrl: t.coverUrl,
 		sagaId: t.id
-	}), l = `${r}/?saga=${encodeURIComponent(t.id)}`, u = dm(i), d = dm(s), f = dm(l), p = ah(e, u), m = ih({
+	}), l = `${r}/?saga=${encodeURIComponent(t.id)}`, u = om(i), d = om(s), f = om(l), p = eh(e, u), m = dm({
 		escTitle: u,
 		escDesc: d,
 		escUrl: f,
@@ -4563,21 +4406,64 @@ function sh(e, t, n) {
 	return /<\/head>/i.test(p) && (p = p.replace(/<\/head>/i, `    ${m}
   </head>`)), p;
 }
+// src/utils/minigames.ts
+var rh = [
+	{
+		level: 1,
+		title: "Oyente Nuevo",
+		minXp: 0
+	},
+	{
+		level: 2,
+		title: "Explorador",
+		minXp: 60
+	},
+	{
+		level: 3,
+		title: "Crítico del Club",
+		minXp: 180
+	},
+	{
+		level: 4,
+		title: "Sabio del Club",
+		minXp: 400
+	},
+	{
+		level: 5,
+		title: "Leyenda EnResumido",
+		minXp: 750
+	}
+];
+function ih(e) {
+	let t = Math.max(0, e.referralsCount ?? 0), n = Math.max(0, e.listenedCount) * 15 + Math.max(0, e.streakDays) * 10 + Math.max(0, e.minigamesPlayed) * 20 + Math.max(0, e.perfectScores) * 30 + Math.max(0, e.clubPostsCount) * 12 + Math.max(0, e.commentsCount) * 8 + Math.max(0, e.sharesSentCount) * 10 + t * 30, r = rh[0], i = rh[1].minXp;
+	for (let e = 0; e < rh.length; e += 1) n >= rh[e].minXp && (r = rh[e], i = e + 1 < rh.length ? rh[e + 1].minXp : null);
+	let a = i === null ? 100 : Math.max(0, Math.min(100, Math.round((n - r.minXp) / (i - r.minXp) * 100))), o = [];
+	return e.isHost && o.push("host"), e.streakDays >= 3 && o.push("racha-3"), e.streakDays >= 7 && o.push("racha-7"), e.perfectScores >= 1 && o.push("perfect-score"), e.minigamesPlayed >= 5 && o.push("player-5"), e.sharesSentCount >= 1 && o.push("sharer"), e.clubPostsCount + e.commentsCount >= 5 && o.push("commenter"), t >= 1 && o.push("ref-1"), t >= 5 && o.push("ref-5"), t >= 15 && o.push("ref-15"), t >= 50 && o.push("ref-50"), t >= 100 && o.push("ref-100"), {
+		level: {
+			level: r.level,
+			title: r.title,
+			xp: n,
+			nextLevelXp: i,
+			progressPercent: a
+		},
+		badges: o
+	};
+}
 // server/wsToken.ts
-var ch = new TextEncoder();
+var ah = new TextEncoder();
 new TextDecoder();
-function lh(e) {
+function oh(e) {
 	let t = "";
 	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
 	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
-async function uh(e) {
-	return crypto.subtle.importKey("raw", ch.encode(e), {
+async function sh(e) {
+	return crypto.subtle.importKey("raw", ah.encode(e), {
 		name: "HMAC",
 		hash: "SHA-256"
 	}, !1, ["sign"]);
 }
-async function dh(e, t, n = 3e5, r = Date.now()) {
+async function ch(e, t, n = 3e5, r = Date.now()) {
 	let i = e.trim();
 	if (!i) throw Error("Missing CLUB_LIVE_SECRET");
 	let a = {
@@ -4585,15 +4471,15 @@ async function dh(e, t, n = 3e5, r = Date.now()) {
 		name: t.name.trim().slice(0, 40) || "Oyente",
 		adultOk: !!t.adultOk,
 		exp: r + Math.max(1e3, n)
-	}, o = lh(ch.encode(JSON.stringify(a))), s = await uh(i), c = await crypto.subtle.sign("HMAC", s, ch.encode(o));
-	return `${o}.${lh(new Uint8Array(c))}`;
+	}, o = oh(ah.encode(JSON.stringify(a))), s = await sh(i), c = await crypto.subtle.sign("HMAC", s, ah.encode(o));
+	return `${o}.${oh(new Uint8Array(c))}`;
 }
 // server/apiRouter.ts
-var eg = /* @__PURE__ */ new Map(), tg = /* @__PURE__ */ new Map(), ng = "https://enresumido-rooms.migueleheredia.workers.dev/club/broadcast";
+var lh = /* @__PURE__ */ new Map(), uh = /* @__PURE__ */ new Map(), dh = "https://enresumido-rooms.migueleheredia.workers.dev/club/broadcast";
 async function G(e, t) {
 	let n = e.CLUB_LIVE_SECRET?.trim() || "";
 	if (n) try {
-		await fetch(ng, {
+		await fetch(dh, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -4603,11 +4489,11 @@ async function G(e, t) {
 		});
 	} catch {}
 }
-var rg = 1e4, ig = 15, ag = 5, og = 6e5, sg = 1e4, cg = 2e4, lg = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", ug = "entry.385648377", dg = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", e_ = {
+var eg = 1e4, tg = 15, ng = 5, rg = 6e5, ig = 1e4, ag = 2e4, og = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", sg = "entry.385648377", cg = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", lg = {
 	type: "entry.260124546",
 	title: "entry.400551896",
 	creator: "entry.1010226234"
-}, t_ = {
+}, ug = {
 	Libros: "Libro",
 	Películas: "Pelicula",
 	Series: "Serie",
@@ -4617,14 +4503,14 @@ var rg = 1e4, ig = 15, ag = 5, og = 6e5, sg = 1e4, cg = 2e4, lg = "https://docs.
 	Espiritualidad: "Otro",
 	Estudio: "Otro"
 };
-function n_(e) {
-	let t = new URLSearchParams(), n = t_[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" || e.category === "Estudio" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
-	return t.set(e_.type, n), t.set(e_.title, i), t.set(e_.creator, s), t;
+function dg(e) {
+	let t = new URLSearchParams(), n = ug[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" || e.category === "Estudio" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
+	return t.set(lg.type, n), t.set(lg.title, i), t.set(lg.creator, s), t;
 }
-async function r_(e) {
+async function e_(e) {
 	try {
-		let t = n_(e);
-		return (await fetch(dg, {
+		let t = dg(e);
+		return (await fetch(cg, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -4637,71 +4523,71 @@ async function r_(e) {
 		return !1;
 	}
 }
-var i_ = 15, a_ = 3e5, o_ = 12e3, s_ = /bot\b|crawler|spider|slurp|ahrefs|semrush|mj12bot|dotbot|bingpreview|bytespider|petalbot|gptbot|claudebot|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|headlesschrome|lighthouse|pagespeed|phantomjs|puppeteer|playwright/i;
-function c_(e) {
-	return !!e && s_.test(e);
+var t_ = 15, n_ = 3e5, r_ = 12e3, i_ = /bot\b|crawler|spider|slurp|ahrefs|semrush|mj12bot|dotbot|bingpreview|bytespider|petalbot|gptbot|claudebot|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|headlesschrome|lighthouse|pagespeed|phantomjs|puppeteer|playwright/i;
+function a_(e) {
+	return !!e && i_.test(e);
 }
-var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0, a1 = /* @__PURE__ */ new Map(), o1 = /* @__PURE__ */ new Map(), s1 = /* @__PURE__ */ new Map(), c1 = /* @__PURE__ */ new Map(), l1 = function() {
-	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = [], g = /* @__PURE__ */ new Map(), _ = [], v = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), x = [], S = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), w = [], T = [], E = /* @__PURE__ */ new Map(), D = [], O = /* @__PURE__ */ new Map(), k = [], A = /* @__PURE__ */ new Map(), j = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), te = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = [], ie = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = [], ae = /* @__PURE__ */ new Map(), oe = /* @__PURE__ */ new Map(), se = [];
-	function ce(e, t) {
-		return cc(ie.get(e) ?? null, ae.get(e) ?? null, t);
+var o_ = 8, s_ = 6e5, c_ = 20, l_ = 6e4, u_ = 500, d_ = 16384, e1 = null, t1 = 0, n1 = /* @__PURE__ */ new Map(), r1 = /* @__PURE__ */ new Map(), i1 = /* @__PURE__ */ new Map(), a1 = /* @__PURE__ */ new Map(), o1 = function() {
+	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), g = [], _ = /* @__PURE__ */ new Map(), v = [], y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), S = [], C = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), T = [], E = [], D = /* @__PURE__ */ new Map(), O = [], k = /* @__PURE__ */ new Map(), A = [], j = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), te = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = [], F = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), ie = [], ae = /* @__PURE__ */ new Map(), oe = /* @__PURE__ */ new Map(), se = [];
+	function L(e, t) {
+		return sc(F.get(e) ?? null, ae.get(e) ?? null, t);
 	}
-	function le(e) {
-		let t = /* @__PURE__ */ new Set(), n = P.get(e);
+	function ce(e) {
+		let t = /* @__PURE__ */ new Set(), n = I.get(e);
 		if (n) for (let e of n) t.add(e);
-		for (let [n, r] of P) r.has(e) && t.add(n);
+		for (let [n, r] of I) r.has(e) && t.add(n);
 		return t;
 	}
-	let ue = null;
-	function de(e) {
-		let t = e - rl, n = {};
-		for (let [e, r] of S) r.updatedAt < t ? S.delete(e) : n[r.episodeId] = (n[r.episodeId] ?? 0) + 1;
+	let le = null;
+	function ue(e) {
+		let t = e - nl, n = {};
+		for (let [e, r] of C) r.updatedAt < t ? C.delete(e) : n[r.episodeId] = (n[r.episodeId] ?? 0) + 1;
 		return n;
 	}
-	function et(e) {
-		h.unshift({
+	function de(e) {
+		g.unshift({
 			...e,
 			id: U(),
 			createdAt: Date.now()
-		}), h.length > tl && (h.length = tl);
+		}), g.length > el && (g.length = el);
 	}
 	return {
 		async getSocialSummary(e) {
 			let t = {}, n = [];
-			for (let [r, i] of l) i.size > 0 && (t[r] = i.size), e && i.has(e) && n.push(r);
+			for (let [r, i] of u) i.size > 0 && (t[r] = i.size), e && i.has(e) && n.push(r);
 			let r = {}, i = [];
-			for (let [t, n] of d) n.size > 0 && (r[t] = n.size), e && n.has(e) && i.push(t);
+			for (let [t, n] of f) n.size > 0 && (r[t] = n.size), e && n.has(e) && i.push(t);
 			let a = {}, o = {};
-			for (let [t, n] of m) {
+			for (let [t, n] of h) {
 				if (n.size === 0) continue;
 				let r = 0;
 				for (let [i, a] of n) r += a, e && i === e && (o[t] = a);
-				a[t] = tu(r, n.size);
+				a[t] = eu(r, n.size);
 			}
 			let s = {}, c = {};
-			for (let e of _) {
+			for (let e of v) {
 				s[e.episodeId] = (s[e.episodeId] ?? 0) + 1;
 				let t = c[e.episodeId];
 				!t || e.createdAt >= t.createdAt ? c[e.episodeId] = {
 					userId: e.userId,
 					username: e.username,
-					avatarSeed: M.get(e.userId)?.avatarSeed ?? "",
+					avatarSeed: N.get(e.userId)?.avatarSeed ?? "",
 					createdAt: e.createdAt,
 					count: s[e.episodeId]
 				} : t.count = s[e.episodeId];
 			}
-			let u = {};
-			for (let [e, t] of M) u[e] = t.avatarSeed;
-			let f = {}, h = {};
+			let l = {};
+			for (let [e, t] of N) l[e] = t.avatarSeed;
+			let d = {}, p = {};
 			for (let [t, n] of te) {
 				let r = {};
 				for (let [i, a] of n) if (a.size > 0 && (r[i] = a.size), e && a.has(e)) {
-					let e = h[t] ?? [];
-					e.includes(i) || e.push(i), h[t] = e;
+					let e = p[t] ?? [];
+					e.includes(i) || e.push(i), p[t] = e;
 				}
-				Object.keys(r).length > 0 && (f[t] = r);
+				Object.keys(r).length > 0 && (d[t] = r);
 			}
-			let g = e ? Array.from(N.get(e) ?? []) : [], v = e ? Array.from(ne.get(e) ?? []) : [], y = e ? Array.from(P.get(e) ?? []) : [], b = e ? Array.from(le(e)) : [], x = e ? ce(e, Date.now()) : null, S = Date.now() - ol, C = Array.from(p.entries()).filter(([, e]) => e >= S).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
+			let g = e ? Array.from(P.get(e) ?? []) : [], _ = e ? Array.from(ne.get(e) ?? []) : [], y = e ? Array.from(I.get(e) ?? []) : [], b = e ? Array.from(ce(e)) : [], x = e ? L(e, Date.now()) : null, S = Date.now() - al, C = Array.from(m.entries()).filter(([, e]) => e >= S).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
 			return {
 				likesByEpisode: t,
 				commentsByEpisode: s,
@@ -4711,13 +4597,13 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				likedEpisodeIds: n,
 				recommendedEpisodeIds: i,
 				myRatingsByEpisode: o,
-				liveListenersByEpisode: de(Date.now()),
-				avatarByUserId: u,
-				registeredCount: M.size,
-				reactionsByEpisode: f,
-				myReactionsByEpisode: h,
+				liveListenersByEpisode: ue(Date.now()),
+				avatarByUserId: l,
+				registeredCount: N.size,
+				reactionsByEpisode: d,
+				myReactionsByEpisode: p,
 				followingIds: g,
-				favoriteUserIds: v,
+				favoriteUserIds: _,
 				blockedUserIds: y,
 				hiddenUserIds: b,
 				safety: x,
@@ -4725,10 +4611,10 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async toggleEpisodeLike(e, t, n, r) {
-			let i = l.get(e);
-			i || (i = /* @__PURE__ */ new Set(), l.set(e, i));
-			let a = u.get(e), o;
-			return a || (a = /* @__PURE__ */ new Map(), u.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, n && et({
+			let i = u.get(e);
+			i || (i = /* @__PURE__ */ new Set(), u.set(e, i));
+			let a = d.get(e), o;
+			return a || (a = /* @__PURE__ */ new Map(), d.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, n && de({
 				eventType: "like",
 				episodeId: e,
 				episodeTitle: r ?? "",
@@ -4741,10 +4627,10 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async toggleEpisodeRecommendation(e, t, n, r) {
-			let i = d.get(e);
-			i || (i = /* @__PURE__ */ new Set(), d.set(e, i));
-			let a = f.get(e), o;
-			return a || (a = /* @__PURE__ */ new Map(), f.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, et({
+			let i = f.get(e);
+			i || (i = /* @__PURE__ */ new Set(), f.set(e, i));
+			let a = p.get(e), o;
+			return a || (a = /* @__PURE__ */ new Map(), p.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, de({
 				eventType: "recommend",
 				episodeId: e,
 				episodeTitle: r,
@@ -4757,11 +4643,11 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async rateEpisode(e, t, n, r, i) {
-			let a = m.get(e);
-			a || (a = /* @__PURE__ */ new Map(), m.set(e, a)), a.set(t, r);
+			let a = h.get(e);
+			a || (a = /* @__PURE__ */ new Map(), h.set(e, a)), a.set(t, r);
 			let o = 0;
 			for (let e of a.values()) o += e;
-			return r >= 4 && et({
+			return r >= 4 && de({
 				eventType: "rating",
 				episodeId: e,
 				episodeTitle: i,
@@ -4770,23 +4656,23 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			}), {
 				episodeId: e,
 				rating: r,
-				stats: tu(o, a.size)
+				stats: eu(o, a.size)
 			};
 		},
 		async listRecentActivity(e = 20) {
-			return h.slice(0, Math.max(1, Math.min(40, Math.floor(e))));
+			return g.slice(0, Math.max(1, Math.min(40, Math.floor(e))));
 		},
 		async getUserTasteProfile(e) {
-			return g.get(e) ?? null;
+			return _.get(e) ?? null;
 		},
 		async saveUserTasteProfile(e, t) {
-			g.set(e, t);
+			_.set(e, t);
 		},
 		async listEpisodeComments(e, t = 50) {
-			return _.filter((t) => t.episodeId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+			return v.filter((t) => t.episodeId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async listEpisodeCommentsPage(e, t = 20, n = null) {
-			let r = Math.max(1, Math.min(50, Math.floor(t))), i = _.filter((t) => t.episodeId === e && (typeof n == "number" && n > 0 ? t.createdAt < n : !0)).sort((e, t) => t.createdAt - e.createdAt), a = i.length > r, o = a ? i.slice(0, r) : i;
+			let r = Math.max(1, Math.min(50, Math.floor(t))), i = v.filter((t) => t.episodeId === e && (typeof n == "number" && n > 0 ? t.createdAt < n : !0)).sort((e, t) => t.createdAt - e.createdAt), a = i.length > r, o = a ? i.slice(0, r) : i;
 			return {
 				comments: o,
 				hasMore: a,
@@ -4796,7 +4682,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		async addEpisodeComment({ episodeId: e, userId: t, username: n, body: r, episodeTitle: i, parentId: a = null }) {
 			let o = null, s = null;
 			if (a) {
-				let t = _.find((t) => t.id === a && t.episodeId === e);
+				let t = v.find((t) => t.id === a && t.episodeId === e);
 				t && (o = t.parentId || t.id, s = t.userId);
 			}
 			let c = {
@@ -4808,7 +4694,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				parentId: o,
 				createdAt: Date.now()
 			};
-			return _.push(c), et({
+			return v.push(c), de({
 				eventType: "comment",
 				episodeId: e,
 				episodeTitle: i ?? "",
@@ -4816,17 +4702,17 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				rating: null
 			}), {
 				comment: c,
-				totalCount: _.filter((t) => t.episodeId === e).length,
+				totalCount: v.filter((t) => t.episodeId === e).length,
 				parentAuthorId: s
 			};
 		},
 		async deleteEpisodeComment(e, t) {
-			let n = _.findIndex((n) => n.id === e && n.userId === t);
+			let n = v.findIndex((n) => n.id === e && n.userId === t);
 			if (n === -1) return {
 				deleted: !1,
 				episodeId: null
 			};
-			let [r] = _.splice(n, 1);
+			let [r] = v.splice(n, 1);
 			return {
 				deleted: !0,
 				episodeId: r.episodeId
@@ -4834,8 +4720,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listTopicRequests(e, t = 60) {
 			let n = [];
-			for (let t of v.values()) {
-				let r = y.get(t.id);
+			for (let t of y.values()) {
+				let r = b.get(t.id);
 				n.push({
 					...t,
 					voteCount: r ? r.size : 0,
@@ -4845,8 +4731,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return n.sort((e, t) => t.voteCount - e.voteCount || t.createdAt - e.createdAt), n.slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async createTopicRequest({ title: e, category: t, note: n, userId: r, username: i }) {
-			let a = uc(e);
-			for (let e of v.values()) if (uc(e.title) === a) return { duplicate: !0 };
+			let a = lc(e);
+			for (let e of y.values()) if (lc(e.title) === a) return { duplicate: !0 };
 			let o = U(), s = {
 				id: o,
 				title: e,
@@ -4857,7 +4743,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				createdAt: Date.now(),
 				fulfilledEpisodeId: null
 			};
-			return v.set(o, s), y.set(o, /* @__PURE__ */ new Set([r])), {
+			return y.set(o, s), b.set(o, /* @__PURE__ */ new Set([r])), {
 				duplicate: !1,
 				request: {
 					...s,
@@ -4868,21 +4754,21 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async toggleTopicVote(e, t) {
-			if (!v.has(e)) return null;
-			let n = y.get(e), r;
-			return n || (n = /* @__PURE__ */ new Set(), y.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0), {
+			if (!y.has(e)) return null;
+			let n = b.get(e), r;
+			return n || (n = /* @__PURE__ */ new Set(), b.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0), {
 				requestId: e,
 				voted: r,
 				voteCount: n.size
 			};
 		},
 		async deleteTopicRequest(e, t) {
-			let n = v.get(e);
-			return !n || n.userId !== t ? { deleted: !1 } : (v.delete(e), y.delete(e), { deleted: !0 });
+			let n = y.get(e);
+			return !n || n.userId !== t ? { deleted: !1 } : (y.delete(e), b.delete(e), { deleted: !0 });
 		},
 		async upsertPushSubscription({ endpoint: e, p256dh: t, auth: n, userId: r, username: i }) {
-			let a = Date.now(), o = b.get(e);
-			b.set(e, {
+			let a = Date.now(), o = x.get(e);
+			x.set(e, {
 				endpoint: e,
 				p256dh: t,
 				auth: n,
@@ -4896,29 +4782,29 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			});
 		},
 		async markPushReengageSent(e, t) {
-			let n = b.get(e);
-			n && b.set(e, {
+			let n = x.get(e);
+			n && x.set(e, {
 				...n,
 				lastReengageAt: t
 			});
 		},
 		async deletePushSubscription(e) {
-			return { deleted: b.delete(e) };
+			return { deleted: x.delete(e) };
 		},
 		async getPushSubscriptionByEndpoint(e) {
-			return b.get(e) ?? null;
+			return x.get(e) ?? null;
 		},
 		async listPushSubscriptions(e = 500) {
-			return Array.from(b.values()).sort((e, t) => t.updatedAt - e.updatedAt).slice(0, Math.max(1, Math.min(2e3, Math.floor(e))));
+			return Array.from(x.values()).sort((e, t) => t.updatedAt - e.updatedAt).slice(0, Math.max(1, Math.min(2e3, Math.floor(e))));
 		},
 		async listPushSubscriptionsByUserIds(e) {
 			let t = new Set(e.filter(Boolean));
-			return t.size === 0 ? [] : Array.from(b.values()).filter((e) => e.userId && t.has(e.userId));
+			return t.size === 0 ? [] : Array.from(x.values()).filter((e) => e.userId && t.has(e.userId));
 		},
 		async getTopicRequestById(e) {
-			let t = v.get(e);
+			let t = y.get(e);
 			if (!t) return null;
-			let n = y.get(t.id);
+			let n = b.get(t.id);
 			return {
 				...t,
 				voteCount: n ? n.size : 0,
@@ -4927,24 +4813,24 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listRecentEpisodeCommenterIds(e, t, n = 5) {
 			let r = /* @__PURE__ */ new Set(), i = [];
-			for (let a = _.length - 1; a >= 0 && i.length < n; --a) {
-				let n = _[a];
+			for (let a = v.length - 1; a >= 0 && i.length < n; --a) {
+				let n = v[a];
 				n.episodeId !== e || n.userId === t || r.has(n.userId) || (r.add(n.userId), i.push(n.userId));
 			}
 			return i;
 		},
 		async getKnownPushEpisodeIds() {
-			return ue ? [...ue] : null;
+			return le ? [...le] : null;
 		},
 		async setKnownPushEpisodeIds(e) {
-			ue = Array.from(new Set(e)).slice(0, 500);
+			le = Array.from(new Set(e)).slice(0, 500);
 		},
 		async updatePushPreferences(e, { categories: t, socialEnabled: n }) {
-			let r = b.get(e);
+			let r = x.get(e);
 			return r ? (r.categories = [...t], r.socialEnabled = n, r.updatedAt = Date.now(), !0) : !1;
 		},
 		async listPublicEpisodeNotes(e, t = 50) {
-			return x.filter((t) => t.episodeId === e).sort((e, t) => e.timestampSeconds - t.timestampSeconds || t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+			return S.filter((t) => t.episodeId === e).sort((e, t) => e.timestampSeconds - t.timestampSeconds || t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async addPublicEpisodeNote({ episodeId: e, userId: t, username: n, timestampSeconds: r, body: i }) {
 			let a = {
@@ -4956,15 +4842,15 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				body: i,
 				createdAt: Date.now()
 			};
-			return x.push(a), a;
+			return S.push(a), a;
 		},
 		async deletePublicEpisodeNote(e, t) {
-			let n = x.findIndex((n) => n.id === e && n.userId === t);
+			let n = S.findIndex((n) => n.id === e && n.userId === t);
 			if (n === -1) return {
 				deleted: !1,
 				episodeId: null
 			};
-			let [r] = x.splice(n, 1);
+			let [r] = S.splice(n, 1);
 			return {
 				deleted: !0,
 				episodeId: r.episodeId
@@ -4973,7 +4859,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		async getPublicUserStats({ userId: e, username: t }) {
 			let n = e?.trim() || null, r = t?.trim() || "";
 			if (!n && r) {
-				let e = r.toLowerCase(), t = _.find((t) => t.username.toLowerCase() === e), i = Array.from(v.values()).find((t) => t.username.toLowerCase() === e), a = x.find((t) => t.username.toLowerCase() === e), o = t ?? i ?? a;
+				let e = r.toLowerCase(), t = v.find((t) => t.username.toLowerCase() === e), i = Array.from(y.values()).find((t) => t.username.toLowerCase() === e), a = S.find((t) => t.username.toLowerCase() === e), o = t ?? i ?? a;
 				o && (n = o.userId, r = o.username);
 			}
 			if (!n && !r) return null;
@@ -4986,42 +4872,42 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				requestsCount: 0,
 				notesCount: 0
 			};
-			r ||= _.find((e) => e.userId === n)?.username || "Oyente";
+			r ||= v.find((e) => e.userId === n)?.username || "Oyente";
 			let i = [];
-			for (let [e, t] of d) t.has(n) && i.push(e);
+			for (let [e, t] of f) t.has(n) && i.push(e);
 			let a = 0;
-			for (let e of l.values()) e.has(n) && (a += 1);
+			for (let e of u.values()) e.has(n) && (a += 1);
 			return {
 				userId: n,
 				username: r,
 				recommendedEpisodeIds: i,
-				commentsCount: _.filter((e) => e.userId === n).length,
+				commentsCount: v.filter((e) => e.userId === n).length,
 				likesCount: a,
-				requestsCount: Array.from(v.values()).filter((e) => e.userId === n).length,
-				notesCount: x.filter((e) => e.userId === n).length
+				requestsCount: Array.from(y.values()).filter((e) => e.userId === n).length,
+				notesCount: S.filter((e) => e.userId === n).length
 			};
 		},
 		async listOpenTopicRequests() {
-			return Array.from(v.values()).filter((e) => !e.fulfilledEpisodeId).map((e) => ({
+			return Array.from(y.values()).filter((e) => !e.fulfilledEpisodeId).map((e) => ({
 				id: e.id,
 				title: e.title,
 				category: e.category
 			}));
 		},
 		async markTopicRequestFulfilled(e, t) {
-			let n = v.get(e);
+			let n = y.get(e);
 			n && (n.fulfilledEpisodeId = t);
 		},
 		async listTopicRequestVoterIds(e) {
-			return Array.from(y.get(e) ?? []);
+			return Array.from(b.get(e) ?? []);
 		},
 		async setLiveListener({ sessionKey: e, episodeId: t, active: n, nowMs: r }) {
 			let i = r ?? Date.now();
-			n && t ? S.set(e, {
+			n && t ? C.set(e, {
 				episodeId: t,
 				updatedAt: i
-			}) : S.delete(e);
-			let a = de(i);
+			}) : C.delete(e);
+			let a = ue(i);
 			return t ? {
 				episodeId: t,
 				liveCount: a[t] ?? 0
@@ -5031,12 +4917,12 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async getLiveListenersByEpisode(e) {
-			return de(e ?? Date.now());
+			return ue(e ?? Date.now());
 		},
 		async upsertCommunityProfile({ userId: e, username: t, avatarSeed: n, currentEpisodeId: r, currentEpisodeTitle: i, markActive: a = !0, nowMs: o }) {
-			let s = o ?? Date.now(), c = M.get(e), l = c?.avatarSeed ?? (n && B(n) ? n.trim() : V(e || t)), u = r === void 0 ? c?.currentEpisodeId ?? null : r, d = c?.streakDays ?? 0, f = c?.lastListenDay ?? null;
+			let s = o ?? Date.now(), c = N.get(e), l = c?.avatarSeed ?? (n && oc(n) ? n.trim() : V(e || t)), u = r === void 0 ? c?.currentEpisodeId ?? null : r, d = c?.streakDays ?? 0, f = c?.lastListenDay ?? null;
 			if (r !== void 0 && r && a) {
-				let e = eu(d, f, s);
+				let e = dl(d, f, s);
 				d = e.streakDays, f = e.listenDay;
 			}
 			let p = {
@@ -5052,11 +4938,11 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				streakDays: d,
 				lastListenDay: f
 			};
-			return M.set(e, p), p;
+			return N.set(e, p), p;
 		},
 		async updateUserAvatar(e, t, n) {
-			let r = Date.now(), i = M.get(e);
-			return M.set(e, {
+			let r = Date.now(), i = N.get(e);
+			return N.set(e, {
 				userId: e,
 				username: t.trim().slice(0, 40) || i?.username || "Oyente",
 				avatarSeed: n,
@@ -5071,7 +4957,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			}), n;
 		},
 		async listCommunityListeners(e = 50, t) {
-			let n = (t ?? Date.now()) - rl, r = Array.from(M.values()).map((e) => ({
+			let n = (t ?? Date.now()) - nl, r = Array.from(N.values()).map((e) => ({
 				userId: e.userId,
 				username: e.username,
 				avatarSeed: e.avatarSeed,
@@ -5081,18 +4967,18 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				lastActiveAt: e.lastActiveAt,
 				streakDays: e.streakDays,
 				bio: e.bio,
-				isHost: z(e.username)
+				isHost: B(e.username)
 			})).sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt).slice(0, Math.max(1, Math.min(200, Math.floor(e))));
 			return {
-				totalRegistered: M.size,
+				totalRegistered: N.size,
 				listeners: r
 			};
 		},
 		async getCommunityProfile({ userId: e, username: t }) {
-			if (e?.trim()) return M.get(e.trim()) ?? null;
+			if (e?.trim()) return N.get(e.trim()) ?? null;
 			if (t?.trim()) {
 				let e = t.trim().toLowerCase();
-				for (let t of M.values()) if (t.username.toLowerCase() === e) return t;
+				for (let t of N.values()) if (t.username.toLowerCase() === e) return t;
 			}
 			return null;
 		},
@@ -5100,7 +4986,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			let a = te.get(e);
 			a || (a = /* @__PURE__ */ new Map(), te.set(e, a));
 			let o = a.get(r), s;
-			o || (o = /* @__PURE__ */ new Set(), a.set(r, o)), o.has(t) ? (o.delete(t), s = !1) : (o.add(t), s = !0, n && i && et({
+			o || (o = /* @__PURE__ */ new Set(), a.set(r, o)), o.has(t) ? (o.delete(t), s = !1) : (o.add(t), s = !0, n && i && de({
 				eventType: "like",
 				episodeId: e,
 				episodeTitle: i,
@@ -5117,10 +5003,10 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async toggleUserFollow(e, t) {
-			let n = N.get(e), r;
-			n || (n = /* @__PURE__ */ new Set(), N.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0);
+			let n = P.get(e), r;
+			n || (n = /* @__PURE__ */ new Set(), P.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0);
 			let i = 0;
-			for (let e of N.values()) e.has(t) && (i += 1);
+			for (let e of P.values()) e.has(t) && (i += 1);
 			return {
 				targetUserId: t,
 				following: r,
@@ -5129,8 +5015,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async getFollowCounts(e, t) {
 			let n = 0;
-			for (let t of N.values()) t.has(e) && (n += 1);
-			let r = N.get(e)?.size ?? 0, i = !!(t && t !== e && N.get(t)?.has(e));
+			for (let t of P.values()) t.has(e) && (n += 1);
+			let r = P.get(e)?.size ?? 0, i = !!(t && t !== e && P.get(t)?.has(e));
 			return {
 				followersCount: n,
 				followingCount: r,
@@ -5139,12 +5025,12 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listFollowerIds(e, t = 15) {
 			let n = [];
-			for (let [r, i] of N) if (i.has(e) && (n.push(r), n.length >= t)) break;
+			for (let [r, i] of P) if (i.has(e) && (n.push(r), n.length >= t)) break;
 			return n;
 		},
 		async updateProfileMeta(e, t, { bio: n, favoriteEpisodeId: r }) {
-			let i = Date.now(), a = M.get(e);
-			return M.set(e, {
+			let i = Date.now(), a = N.get(e);
+			return N.set(e, {
 				userId: e,
 				username: t.trim().slice(0, 40) || a?.username || "Oyente",
 				avatarSeed: a?.avatarSeed ?? V(e || t),
@@ -5165,13 +5051,13 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return se.filter((t) => t.topicId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async addClubDebateReply({ topicId: e, userId: t, username: n, body: r }) {
-			let i = M.get(t), a = {
+			let i = N.get(t), a = {
 				id: U(),
 				topicId: e,
 				userId: t,
 				username: n,
 				avatarSeed: i?.avatarSeed || V(t || n),
-				isHost: z(n),
+				isHost: B(n),
 				body: r,
 				createdAt: Date.now()
 			};
@@ -5182,22 +5068,22 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return n === -1 ? { deleted: !1 } : (se.splice(n, 1), { deleted: !0 });
 		},
 		async getCommunityHubData(e, t, n) {
-			let r = n ?? Date.now(), i = oc(r), a = r - rl, o = e ? Array.from(N.get(e) ?? []) : [], s = new Set(o);
+			let r = n ?? Date.now(), i = ic(r), a = r - nl, o = e ? Array.from(P.get(e) ?? []) : [], s = new Set(o);
 			e && s.add(e);
-			let c = (n) => t !== "following" || !!e && s.has(n), u = (e, t) => M.get(e)?.avatarSeed || V(e || t), f = [];
-			for (let e of M.values()) {
-				let t = _.filter((t) => t.userId === e.userId).length, n = 0;
-				for (let t of d.values()) t.has(e.userId) && (n += 1);
-				let r = x.filter((t) => t.userId === e.userId).length, i = 0;
+			let c = (n) => t !== "following" || !!e && s.has(n), l = (e, t) => N.get(e)?.avatarSeed || V(e || t), d = [];
+			for (let e of N.values()) {
+				let t = v.filter((t) => t.userId === e.userId).length, n = 0;
+				for (let t of f.values()) t.has(e.userId) && (n += 1);
+				let r = S.filter((t) => t.userId === e.userId).length, i = 0;
 				for (let t of te.values()) for (let n of t.values()) n.has(e.userId) && (i += 1);
 				let o = 0;
-				for (let t of l.values()) t.has(e.userId) && (o += 1);
+				for (let t of u.values()) t.has(e.userId) && (o += 1);
 				let s = se.filter((t) => t.userId === e.userId).length, c = t * 3 + n * 3 + r * 2 + i + o + s * 2 + e.streakDays * 2;
-				f.push({
+				d.push({
 					userId: e.userId,
 					username: e.username,
 					avatarSeed: e.avatarSeed,
-					isHost: z(e.username),
+					isHost: B(e.username),
 					score: c,
 					streakDays: e.streakDays,
 					commentsCount: t,
@@ -5206,41 +5092,41 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 					isListeningNow: !!(e.currentEpisodeId && e.lastActiveAt >= a)
 				});
 			}
-			f.sort((e, t) => {
+			d.sort((e, t) => {
 				if (t.score !== e.score) return t.score - e.score;
-				let n = M.get(e.userId)?.lastActiveAt ?? 0;
-				return (M.get(t.userId)?.lastActiveAt ?? 0) - n;
+				let n = N.get(e.userId)?.lastActiveAt ?? 0;
+				return (N.get(t.userId)?.lastActiveAt ?? 0) - n;
 			});
-			let p = _.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 20).map((e) => ({
+			let p = v.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 20).map((e) => ({
 				id: e.id,
 				episodeId: e.episodeId,
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: u(e.userId, e.username),
-				isHost: z(e.username),
+				avatarSeed: l(e.userId, e.username),
+				isHost: B(e.username),
 				body: e.body,
 				createdAt: e.createdAt
-			})), m = x.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 12).map((e) => ({
+			})), m = S.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 12).map((e) => ({
 				id: e.id,
 				episodeId: e.episodeId,
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: u(e.userId, e.username),
-				isHost: z(e.username),
+				avatarSeed: l(e.userId, e.username),
+				isHost: B(e.username),
 				timestampSeconds: e.timestampSeconds,
 				body: e.body,
 				createdAt: e.createdAt
 			})), h = se.filter((e) => e.topicId === i.topicId).sort((e, t) => t.createdAt - e.createdAt).slice(0, 30).map((e) => ({
 				...e,
-				avatarSeed: u(e.userId, e.username),
-				isHost: z(e.username)
+				avatarSeed: l(e.userId, e.username),
+				isHost: B(e.username)
 			}));
 			return {
 				debate: {
 					...i,
 					replies: h
 				},
-				podium: f.slice(0, 5),
+				podium: d.slice(0, 5),
 				recentComments: p,
 				recentNotes: m,
 				followingIds: o,
@@ -5279,7 +5165,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return re.unshift(r), { ...r };
 		},
 		async listPendingRoomInvites(e, t) {
-			let n = (t ?? Date.now()) - il;
+			let n = (t ?? Date.now()) - rl;
 			return re.filter((t) => t.toUserId === e && t.status === "pending" && t.createdAt >= n).sort((e, t) => t.createdAt - e.createdAt).slice(0, 10).map((e) => ({ ...e }));
 		},
 		async respondRoomInvite(e, t, n, r) {
@@ -5287,14 +5173,14 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return a ? (a.status = n, a.respondedAt = i, { ...a }) : null;
 		},
 		async getUserSafetyStatus(e, t) {
-			return ce(e, t ?? Date.now());
+			return L(e, t ?? Date.now());
 		},
 		async saveSafetyConsent(e) {
-			let t = e.nowMs ?? Date.now(), n = ie.get(e.userId);
+			let t = e.nowMs ?? Date.now(), n = F.get(e.userId);
 			return n && !n.isAdult ? {
 				ok: !1,
 				error: "Esta cuenta quedó registrada como menor de 18 años y no puede acceder a salas ni al chat en vivo."
-			} : (ie.set(e.userId, {
+			} : (F.set(e.userId, {
 				isAdult: n ? n.isAdult : e.isAdult,
 				birthYear: n ? n.birthYear : e.birthYear,
 				birthMonth: n ? n.birthMonth : e.birthMonth,
@@ -5305,20 +5191,20 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				userAgent: e.userAgent
 			}), {
 				ok: !0,
-				safety: ce(e.userId, t)
+				safety: L(e.userId, t)
 			});
 		},
 		async blockUser(e, t) {
 			if (!e || !t || e === t) return;
-			let n = P.get(e);
-			n || (n = /* @__PURE__ */ new Set(), P.set(e, n)), n.add(t);
+			let n = I.get(e);
+			n || (n = /* @__PURE__ */ new Set(), I.set(e, n)), n.add(t);
 		},
 		async unblockUser(e, t) {
-			P.get(e)?.delete(t);
+			I.get(e)?.delete(t);
 		},
 		async listBlockedUsers(e) {
-			return Array.from(P.get(e) ?? []).map((e) => {
-				let t = M.get(e);
+			return Array.from(I.get(e) ?? []).map((e) => {
+				let t = N.get(e);
 				return {
 					userId: e,
 					username: t?.username || "Usuario bloqueado",
@@ -5328,14 +5214,14 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			});
 		},
 		async listHiddenUserIds(e) {
-			return Array.from(le(e));
+			return Array.from(ce(e));
 		},
 		async isBlockedBetween(e, t) {
-			return !!(P.get(e)?.has(t) || P.get(t)?.has(e));
+			return !!(I.get(e)?.has(t) || I.get(t)?.has(e));
 		},
 		async createUserReport(e) {
 			let t = e.nowMs ?? Date.now(), n = U();
-			F.unshift({
+			ie.unshift({
 				id: n,
 				reporterId: e.reporterId,
 				reporterUsername: e.reporterUsername,
@@ -5347,11 +5233,11 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				episodeId: e.episodeId,
 				createdAt: t
 			});
-			let r = P.get(e.reporterId);
-			r || (r = /* @__PURE__ */ new Set(), P.set(e.reporterId, r)), r.add(e.reportedUserId);
+			let r = I.get(e.reporterId);
+			r || (r = /* @__PURE__ */ new Set(), I.set(e.reporterId, r)), r.add(e.reportedUserId);
 			let i = ae.get(e.reportedUserId), a = i?.lastSanctionAt ?? 0, o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set();
-			for (let t of F) t.reportedUserId === e.reportedUserId && (s.add(t.reporterId), t.createdAt > a && o.add(t.reporterId));
-			let c = cn({
+			for (let t of ie) t.reportedUserId === e.reportedUserId && (s.add(t.reporterId), t.createdAt > a && o.add(t.reporterId));
+			let c = on({
 				prevStrikeCount: i?.strikeCount ?? 0,
 				uniqueReportersInWindow: o.size,
 				nowMs: t
@@ -5370,12 +5256,12 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				totalUniqueReporters: s.size,
 				sanctionTriggered: c.triggered,
 				sanctionDurationLabel: c.durationLabel,
-				safety: ce(e.reportedUserId, t)
+				safety: L(e.reportedUserId, t)
 			};
 		},
 		async listRecentReportsForAdmin(e = 50) {
-			return F.slice(0, Math.max(1, Math.min(100, e))).map((e) => {
-				let t = new Set(F.filter((t) => t.reportedUserId === e.reportedUserId).map((e) => e.reporterId)).size, n = ae.get(e.reportedUserId) ?? null;
+			return ie.slice(0, Math.max(1, Math.min(100, e))).map((e) => {
+				let t = new Set(ie.filter((t) => t.reportedUserId === e.reportedUserId).map((e) => e.reporterId)).size, n = ae.get(e.reportedUserId) ?? null;
 				return {
 					...e,
 					uniqueReportsCount: t,
@@ -5390,14 +5276,14 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async applyAdminSanction(e, t, n, r) {
 			let i = r ?? Date.now();
-			return t === "clear" ? (ae.delete(e), ce(e, i)) : (ae.set(e, {
+			return t === "clear" ? (ae.delete(e), L(e, i)) : (ae.set(e, {
 				strikeCount: t === "solo-30d" ? 1 : t === "solo-60d" ? 2 : 3,
-				voiceBannedUntil: t === "solo-30d" ? i + tn : t === "solo-60d" ? i + nn : null,
+				voiceBannedUntil: t === "solo-30d" ? i + dt : t === "solo-60d" ? i + en : null,
 				permanent: t === "permanent",
 				lastSanctionAt: i,
 				reason: n.slice(0, 180),
 				updatedAt: i
-			}), ce(e, i));
+			}), L(e, i));
 		},
 		async upsertPublicRoom(e) {
 			let t = e.nowMs ?? Date.now(), n = oe.get(e.roomId), r = {
@@ -5421,14 +5307,14 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			n && n.hostUserId === t && oe.delete(e);
 		},
 		async listActivePublicRooms(e, t) {
-			let n = (t ?? Date.now()) - rn, r = e ? le(e) : /* @__PURE__ */ new Set(), i = [];
+			let n = (t ?? Date.now()) - tn, r = e ? ce(e) : /* @__PURE__ */ new Set(), i = [];
 			for (let [e, t] of oe) t.updatedAt < n ? oe.delete(e) : t.isLocked || t.peerCount >= t.maxPeers || r.has(t.hostUserId) || i.push({ ...t });
 			return i.sort((e, t) => t.updatedAt - e.updatedAt), i.slice(0, 30);
 		},
 		async evaluateAndRecordViralEpisode({ episodeId: e, episodeTitle: t, nowMs: n }) {
-			let r = n ?? Date.now(), i = r - al, a = /* @__PURE__ */ new Set(), o = u.get(e);
+			let r = n ?? Date.now(), i = r - il, a = /* @__PURE__ */ new Set(), o = d.get(e);
 			if (o) for (let [e, t] of o) t >= i && a.add(e);
-			let s = f.get(e);
+			let s = p.get(e);
 			if (s) for (let [e, t] of s) t >= i && a.add(e);
 			let c = a.size;
 			if (c < 5) return {
@@ -5436,13 +5322,13 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				recentUniqueCount: c,
 				excludeUserIds: []
 			};
-			let m = p.get(e) ?? 0;
-			if (m > 0 && r - m < 6048e5) return {
+			let l = m.get(e) ?? 0;
+			if (l > 0 && r - l < 6048e5) return {
 				triggered: !1,
 				recentUniqueCount: c,
 				excludeUserIds: []
 			};
-			p.set(e, r), et({
+			m.set(e, r), de({
 				eventType: "viral",
 				episodeId: e,
 				episodeTitle: t || "",
@@ -5450,8 +5336,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				rating: c
 			});
 			let h = /* @__PURE__ */ new Set();
-			for (let t of l.get(e) ?? []) h.add(t);
-			for (let t of d.get(e) ?? []) h.add(t);
+			for (let t of u.get(e) ?? []) h.add(t);
+			for (let t of f.get(e) ?? []) h.add(t);
 			return {
 				triggered: !0,
 				recentUniqueCount: c,
@@ -5459,8 +5345,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async listRecentViralEpisodeIds(e) {
-			let t = (e ?? Date.now()) - ol;
-			return Array.from(p.entries()).filter(([, e]) => e >= t).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
+			let t = (e ?? Date.now()) - al;
+			return Array.from(m.entries()).filter(([, e]) => e >= t).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
 		},
 		async getListenerRankings(e, t = 10, n) {
 			let r = Math.max(1, Math.min(50, Math.floor(t))), i = (await this.getCommunityHubData(e, "all", n)).podium, a = i.slice(0, r), o = null;
@@ -5492,20 +5378,20 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async getAllEpisodeChapters() {
 			let e = {};
-			for (let [t, n] of C.entries()) n.status === "ready" && n.chapters.length >= 2 && (e[t] = n.chapters);
+			for (let [t, n] of w.entries()) n.status === "ready" && n.chapters.length >= 2 && (e[t] = n.chapters);
 			return e;
 		},
 		async listEpisodeChapterRecords() {
 			let e = {};
-			for (let [t, n] of C.entries()) e[t] = {
+			for (let [t, n] of w.entries()) e[t] = {
 				...n,
 				chapters: [...n.chapters]
 			};
 			return e;
 		},
 		async saveEpisodeChapters(e, t, n = "ai") {
-			let r = C.get(e);
-			C.set(e, {
+			let r = w.get(e);
+			w.set(e, {
 				episodeId: e,
 				chapters: [...t],
 				source: n,
@@ -5515,8 +5401,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			});
 		},
 		async markEpisodeChaptersFailed(e) {
-			let t = C.get(e);
-			C.set(e, {
+			let t = w.get(e);
+			w.set(e, {
 				episodeId: e,
 				chapters: t?.chapters ?? [],
 				source: t?.source ?? "ai",
@@ -5527,13 +5413,13 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listClubPosts(e) {
 			let t = Math.min(50, Math.max(1, Math.floor(e.limit ?? 25))), n = new Set(e.hiddenUserIds ?? []), r = e.viewerUserId ?? null, i = e.targetUserId ?? null, a = new Set(e.followingIds ?? []);
-			return w.filter((t) => n.has(t.userId) ? !1 : i ? t.userId === i : e.filter !== "following" || t.userId === r || a.has(t.userId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, t).map((e) => {
-				let t = E.get(e.id), i = {}, a = [];
+			return T.filter((t) => n.has(t.userId) ? !1 : i ? t.userId === i : e.filter !== "following" || t.userId === r || a.has(t.userId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, t).map((e) => {
+				let t = D.get(e.id), i = {}, a = [];
 				if (t) for (let [e, n] of t.entries()) n.size > 0 && (i[e] = n.size, r && n.has(r) && a.push(e));
-				let o = T.filter((t) => t.postId === e.id && !n.has(t.userId)).sort((e, t) => e.createdAt - t.createdAt);
+				let o = E.filter((t) => t.postId === e.id && !n.has(t.userId)).sort((e, t) => e.createdAt - t.createdAt);
 				return {
 					...e,
-					isHost: z(e.username),
+					isHost: B(e.username),
 					reactions: i,
 					myReactions: a,
 					comments: o
@@ -5545,57 +5431,57 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				id: U(),
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: B(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				avatarSeed: oc(e.avatarSeed) ? e.avatarSeed : V(e.userId),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 420),
-				stickerId: R(e.stickerId) ? e.stickerId.trim() : null,
-				gifUrl: I(e.gifUrl) ? e.gifUrl.trim() : null,
+				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
+				gifUrl: nt(e.gifUrl) ? e.gifUrl.trim() : null,
 				postType: e.postType ?? "note",
 				episodeId: e.episodeId ? e.episodeId.trim().slice(0, 180) : null,
 				episodeTitle: e.episodeTitle ? e.episodeTitle.trim().slice(0, 200) : null,
 				meta: e.meta ?? null,
 				createdAt: Date.now()
 			};
-			return w.unshift(t), {
+			return T.unshift(t), {
 				...t,
-				isHost: z(t.username),
+				isHost: B(t.username),
 				reactions: {},
 				myReactions: [],
 				comments: []
 			};
 		},
 		async deleteClubPost(e, t) {
-			let n = w.findIndex((n) => n.id === e && n.userId === t);
+			let n = T.findIndex((n) => n.id === e && n.userId === t);
 			if (n === -1) return !1;
-			w.splice(n, 1), E.delete(e);
-			for (let t = T.length - 1; t >= 0; --t) T[t].postId === e && T.splice(t, 1);
+			T.splice(n, 1), D.delete(e);
+			for (let t = E.length - 1; t >= 0; --t) E[t].postId === e && E.splice(t, 1);
 			return !0;
 		},
 		async createClubPostComment(e) {
-			let t = w.find((t) => t.id === e.postId);
+			let t = T.find((t) => t.id === e.postId);
 			if (!t) return null;
 			let n = {
 				id: U(),
 				postId: e.postId,
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: B(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				avatarSeed: oc(e.avatarSeed) ? e.avatarSeed : V(e.userId),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 280),
-				stickerId: R(e.stickerId) ? e.stickerId.trim() : null,
-				gifUrl: I(e.gifUrl) ? e.gifUrl.trim() : null,
+				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
+				gifUrl: nt(e.gifUrl) ? e.gifUrl.trim() : null,
 				createdAt: Date.now()
 			};
-			return T.push(n), {
+			return E.push(n), {
 				comment: n,
 				postOwnerId: t.userId
 			};
 		},
 		async deleteClubPostComment(e, t) {
-			let n = T.findIndex((n) => n.id === e && n.userId === t);
-			return n !== -1 && (T.splice(n, 1), !0);
+			let n = E.findIndex((n) => n.id === e && n.userId === t);
+			return n !== -1 && (E.splice(n, 1), !0);
 		},
 		async toggleClubPostReaction(e, t, n) {
-			let r = E.get(e);
-			r || (r = /* @__PURE__ */ new Map(), E.set(e, r));
+			let r = D.get(e);
+			r || (r = /* @__PURE__ */ new Map(), D.set(e, r));
 			let i = r.get(n);
 			i || (i = /* @__PURE__ */ new Set(), r.set(n, i));
 			let a = !1;
@@ -5614,20 +5500,20 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				id: U(),
 				fromUserId: e.fromUserId,
 				fromUsername: e.fromUsername,
-				fromAvatarSeed: B(e.fromAvatarSeed) ? e.fromAvatarSeed : V(e.fromUserId),
+				fromAvatarSeed: oc(e.fromAvatarSeed) ? e.fromAvatarSeed : V(e.fromUserId),
 				toUserId: e.toUserId,
 				episodeId: e.episodeId.slice(0, 180),
 				episodeTitle: e.episodeTitle.slice(0, 200),
 				sagaId: e.sagaId ? e.sagaId.trim().slice(0, 160) : null,
 				message: (e.message || "").replace(/\s+/g, " ").trim().slice(0, 220),
-				stickerId: R(e.stickerId) ? e.stickerId.trim() : null,
+				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
 				readAt: null,
 				createdAt: Date.now()
 			};
-			return k.unshift(t), t;
+			return A.unshift(t), t;
 		},
 		async listDirectAudioShares(e, t = [], n = 40) {
-			let r = new Set(t), i = k.filter((t) => t.toUserId === e && !r.has(t.fromUserId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.min(80, Math.max(1, n)));
+			let r = new Set(t), i = A.filter((t) => t.toUserId === e && !r.has(t.fromUserId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.min(80, Math.max(1, n)));
 			return {
 				shares: i,
 				unreadCount: i.filter((e) => !e.readAt).length
@@ -5635,15 +5521,15 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async markDirectAudioSharesRead(e, t) {
 			let n = Date.now(), r = t && t.length > 0 ? new Set(t) : null;
-			for (let t of k) t.toUserId !== e || t.readAt || r && !r.has(t.id) || (t.readAt = n);
+			for (let t of A) t.toUserId !== e || t.readAt || r && !r.has(t.id) || (t.readAt = n);
 		},
 		async getEpisodeMinigame(e) {
-			let t = A.get(e);
+			let t = j.get(e);
 			return t && t.status === "ready" ? t.payload : null;
 		},
 		async listEpisodeMinigameRecords() {
 			let e = {};
-			for (let [t, n] of A.entries()) e[t] = {
+			for (let [t, n] of j.entries()) e[t] = {
 				episodeId: t,
 				kind: n.kind,
 				status: n.status,
@@ -5653,8 +5539,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			return e;
 		},
 		async saveEpisodeMinigame(e, t) {
-			let n = A.get(e);
-			A.set(e, {
+			let n = j.get(e);
+			j.set(e, {
 				episodeId: e,
 				kind: t.kind,
 				payload: t,
@@ -5664,8 +5550,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			});
 		},
 		async markEpisodeMinigameFailed(e, t = "quiz") {
-			let n = A.get(e);
-			A.set(e, {
+			let n = j.get(e);
+			j.set(e, {
 				episodeId: e,
 				kind: n?.kind ?? t,
 				payload: n?.payload ?? null,
@@ -5675,12 +5561,12 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			});
 		},
 		async saveEpisodeMinigameScore(e) {
-			let t = Math.max(1, Math.floor(e.maxScore)), n = Math.max(0, Math.min(t, Math.floor(e.score))), r = Math.max(0, Math.floor(e.bestStreak)), i = j.get(e.episodeId);
-			i || (i = /* @__PURE__ */ new Map(), j.set(e.episodeId, i));
+			let t = Math.max(1, Math.floor(e.maxScore)), n = Math.max(0, Math.min(t, Math.floor(e.score))), r = Math.max(0, Math.floor(e.bestStreak)), i = ee.get(e.episodeId);
+			i || (i = /* @__PURE__ */ new Map(), ee.set(e.episodeId, i));
 			let a = i.get(e.userId), o = !a || n > a.score, s = {
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: M.get(e.userId)?.avatarSeed ?? V(e.userId),
+				avatarSeed: N.get(e.userId)?.avatarSeed ?? V(e.userId),
 				score: a ? Math.max(a.score, n) : n,
 				maxScore: t,
 				bestStreak: a ? Math.max(a.bestStreak, r) : r,
@@ -5692,16 +5578,16 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async getEpisodeMinigameLeaderboard(e, t = 10) {
-			let n = j.get(e);
+			let n = ee.get(e);
 			return n ? Array.from(n.values()).sort((e, t) => t.score - e.score || t.bestStreak - e.bestStreak || e.playedAt - t.playedAt).slice(0, Math.min(25, Math.max(1, t))) : [];
 		},
 		async getUserMinigameStats(e) {
 			let t = 0, n = 0;
-			for (let r of j.values()) {
+			for (let r of ee.values()) {
 				let i = r.get(e);
 				i && (t += 1, i.score >= i.maxScore && i.maxScore > 0 && (n += 1));
 			}
-			let r = w.filter((t) => t.userId === e).length, i = k.filter((t) => t.fromUserId === e).length;
+			let r = T.filter((t) => t.userId === e).length, i = A.filter((t) => t.fromUserId === e).length;
 			return {
 				minigamesPlayed: t,
 				perfectScores: n,
@@ -5711,7 +5597,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listUserMinigameScores(e) {
 			let t = {};
-			for (let [n, r] of j.entries()) {
+			for (let [n, r] of ee.entries()) {
 				let i = r.get(e);
 				i && (t[n] = { ...i });
 			}
@@ -5719,8 +5605,8 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async listGlobalChatMessages(e) {
 			let t = Math.min(100, Math.max(1, Math.floor(e.limit ?? 80))), n = new Set(e.hiddenUserIds ?? []), r = e.viewerUserId ?? null;
-			return D.filter((e) => !n.has(e.userId)).slice(-t).map((e) => {
-				let t = O.get(e.id), n = {}, i = [];
+			return O.filter((e) => !n.has(e.userId)).slice(-t).map((e) => {
+				let t = k.get(e.id), n = {}, i = [];
 				if (t) for (let [e, a] of t.entries()) a.size > 0 && (n[e] = a.size, r && a.has(r) && i.push(e));
 				return {
 					...e,
@@ -5734,11 +5620,11 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				id: U(),
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: B(e.avatarSeed) ? e.avatarSeed : V(e.userId),
-				isHost: z(e.username),
+				avatarSeed: oc(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				isHost: B(e.username),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 320),
-				stickerId: R(e.stickerId) ? e.stickerId.trim() : null,
-				gifUrl: I(e.gifUrl) ? e.gifUrl.trim() : null,
+				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
+				gifUrl: nt(e.gifUrl) ? e.gifUrl.trim() : null,
 				replyToId: e.replyToId ? e.replyToId.slice(0, 80) : null,
 				replyToUsername: e.replyToUsername ? e.replyToUsername.slice(0, 40) : null,
 				replyToBody: e.replyToBody ? e.replyToBody.slice(0, 120) : null,
@@ -5748,15 +5634,15 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				reactions: {},
 				myReactions: []
 			};
-			return D.push(t), D.length > 200 && D.splice(0, D.length - 200), t;
+			return O.push(t), O.length > 200 && O.splice(0, O.length - 200), t;
 		},
 		async deleteGlobalChatMessage(e, t, n = !1) {
-			let r = D.findIndex((t) => t.id === e);
-			return r === -1 || !n && D[r].userId !== t ? !1 : (D.splice(r, 1), O.delete(e), !0);
+			let r = O.findIndex((t) => t.id === e);
+			return r === -1 || !n && O[r].userId !== t ? !1 : (O.splice(r, 1), k.delete(e), !0);
 		},
 		async toggleGlobalChatReaction(e, t, n) {
-			let r = O.get(e);
-			r || (r = /* @__PURE__ */ new Map(), O.set(e, r));
+			let r = k.get(e);
+			r || (r = /* @__PURE__ */ new Map(), k.set(e, r));
 			let i = r.get(n);
 			i || (i = /* @__PURE__ */ new Set(), r.set(n, i));
 			let a = !1;
@@ -5772,14 +5658,14 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async recordReferral(e) {
 			let t = e.referrerCode.replace(/\s+/g, " ").trim();
-			if (!t || t.length < 2 || ee.has(e.invitedUserId)) return { recorded: !1 };
+			if (!t || t.length < 2 || M.has(e.invitedUserId)) return { recorded: !1 };
 			let n = e.nowMs ?? Date.now(), r = t.toLowerCase().replace(/[^a-z0-9]/g, ""), i = null;
-			for (let e of M.values()) if (e.username.trim().toLowerCase() === t.toLowerCase()) {
+			for (let e of N.values()) if (e.username.trim().toLowerCase() === t.toLowerCase()) {
 				i = e;
 				break;
 			}
 			if (!i && r.length >= 2) {
-				for (let e of M.values()) if (e.username.toLowerCase().replace(/[^a-z0-9]/g, "") === r) {
+				for (let e of N.values()) if (e.username.toLowerCase().replace(/[^a-z0-9]/g, "") === r) {
 					i = e;
 					break;
 				}
@@ -5787,10 +5673,10 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			if (!i || i.userId === e.invitedUserId) return { recorded: !1 };
 			if (e.ipHash) {
 				let t = n - 864e5, r = 0;
-				for (let n of ee.values()) n.ipHash === e.ipHash && n.createdAt >= t && (r += 1);
+				for (let n of M.values()) n.ipHash === e.ipHash && n.createdAt >= t && (r += 1);
 				if (r >= 3) return { recorded: !1 };
 			}
-			return ee.set(e.invitedUserId, {
+			return M.set(e.invitedUserId, {
 				invitedUserId: e.invitedUserId,
 				referrerUserId: i.userId,
 				referrerUsername: i.username,
@@ -5804,9 +5690,9 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			};
 		},
 		async getCommunityGrowthStats(e = null, t) {
-			let n = t ?? Date.now(), r = 18e6, i = /* @__PURE__ */ new Date(n - r), a = Date.UTC(i.getUTCFullYear(), i.getUTCMonth(), i.getUTCDate()) + r, o = Array.from(M.values()), s = o.length, c = o.filter((e) => e.createdAt >= a).length, l = /* @__PURE__ */ new Map(), u = 0;
-			for (let t of ee.values()) {
-				let n = M.get(t.referrerUserId), r = l.get(t.referrerUserId) ?? {
+			let n = t ?? Date.now(), r = 18e6, i = /* @__PURE__ */ new Date(n - r), a = Date.UTC(i.getUTCFullYear(), i.getUTCMonth(), i.getUTCDate()) + r, o = Array.from(N.values()), s = o.length, c = o.filter((e) => e.createdAt >= a).length, l = /* @__PURE__ */ new Map(), u = 0;
+			for (let t of M.values()) {
+				let n = N.get(t.referrerUserId), r = l.get(t.referrerUserId) ?? {
 					username: n?.username ?? t.referrerUsername,
 					avatarSeed: n?.avatarSeed ?? V(t.referrerUserId),
 					cnt: 0
@@ -5820,11 +5706,11 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 				referralCount: t.cnt
 			})).sort((e, t) => t.referralCount - e.referralCount).slice(0, 10), f = null;
 			if (e) {
-				let t = M.get(e);
+				let t = N.get(e);
 				t && (f = o.filter((e) => e.createdAt <= t.createdAt).length);
 			}
 			let p = o.toSorted((e, t) => t.createdAt - e.createdAt).slice(0, 12).map((e) => {
-				let t = ee.get(e.userId);
+				let t = M.get(e.userId);
 				return {
 					username: e.username,
 					invitedBy: t?.referrerUsername ?? null,
@@ -5969,7 +5855,7 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 			let e = {};
 			for (let t of o.values()) {
 				let n = e[t.episodeId] ?? [];
-				n.push(ls(t)), n.sort((e, t) => e.guideIndex - t.guideIndex), e[t.episodeId] = n;
+				n.push(is(t)), n.sort((e, t) => e.guideIndex - t.guideIndex), e[t.episodeId] = n;
 			}
 			return e;
 		},
@@ -6035,16 +5921,40 @@ var l_ = 8, u_ = 6e5, d_ = 20, e1 = 6e4, t1 = 500, n1 = 16384, r1 = null, i1 = 0
 		},
 		async hasUserUnlockedGuide(e, t) {
 			return !!c.get(e)?.has(t);
+		},
+		async listEngagedPositiveUserIdsForEpisode(e, t = 200) {
+			let n = Math.max(1, Math.min(500, Math.floor(t))), r = /* @__PURE__ */ new Set(), i = u.get(e);
+			if (i) for (let e of i) r.add(e);
+			let a = f.get(e);
+			if (a) for (let e of a) r.add(e);
+			let o = h.get(e);
+			if (o) for (let [e, t] of o.entries()) t >= 4 && r.add(e);
+			let s = te.get(e);
+			if (s) {
+				let e = /* @__PURE__ */ new Set([
+					"mindblown",
+					"inspired",
+					"heart",
+					"fire"
+				]);
+				for (let [t, n] of s.entries()) if (e.has(t)) for (let e of n) r.add(e);
+			}
+			for (let t of v) t.episodeId === e && t.userId && ss(t.body) && r.add(t.userId);
+			return Array.from(r).slice(0, n);
+		},
+		async claimValueContentPushSlot(e, t = as, n = Date.now()) {
+			let r = l.get(e) ?? 0;
+			return r > 0 && n - r < t ? !1 : (l.set(e, n), !0);
 		}
 	};
 }();
-function u1(e, t) {
+function s1(e, t) {
 	let n = Date.now();
-	if (c1.size > t1) for (let [e, t] of c1) t.resetAt <= n && c1.delete(e);
-	let r = c1.get(e);
-	return !r || r.resetAt <= n ? (c1.set(e, {
+	if (a1.size > u_) for (let [e, t] of a1) t.resetAt <= n && a1.delete(e);
+	let r = a1.get(e);
+	return !r || r.resetAt <= n ? (a1.set(e, {
 		count: 1,
-		resetAt: n + og
+		resetAt: n + rg
 	}), !0) : r.count >= t ? !1 : (r.count += 1, !0);
 }
 function K(e) {
@@ -6055,18 +5965,19 @@ function K(e) {
 		subject: e.VAPID_SUBJECT?.trim() || "mailto:hola@enresumido.com"
 	};
 }
-async function d1(e, t, n = Date.now()) {
+async function c1(e, t, n = Date.now()) {
 	if (!t.DB || e.length === 0) return {
 		episodes: e,
 		d1ReadOk: !1
 	};
-	let r = {};
+	let r = {}, i = /* @__PURE__ */ new Set();
 	try {
-		let e = await t.DB.prepare("SELECT episode_id, chapters_json FROM episode_chapters WHERE status = 'ready'").all();
+		let [e, n] = await Promise.all([t.DB.prepare("SELECT episode_id, chapters_json FROM episode_chapters WHERE status = 'ready'").all(), t.DB.prepare("SELECT episode_id FROM episode_insights WHERE status = 'ready'").all().catch(() => ({ results: [] }))]);
 		for (let t of e.results ?? []) try {
 			let e = JSON.parse(t.chapters_json);
 			Array.isArray(e) && e.length >= 2 && (r[t.episode_id] = e);
 		} catch {}
+		for (let e of n.results ?? []) e.episode_id && i.add(e.episode_id);
 	} catch {
 		return {
 			episodes: e,
@@ -6074,7 +5985,7 @@ async function d1(e, t, n = Date.now()) {
 		};
 	}
 	return {
-		episodes: e.filter((e) => D(e, r[e.id], n)).map((e) => {
+		episodes: e.filter((e) => E(e, r[e.id], n, i.has(e.id))).map((e) => {
 			let t = Array.isArray(e.chapters) && e.chapters.length >= 2, n = r[e.id];
 			return !t && Array.isArray(n) && n.length >= 2 ? {
 				...e,
@@ -6084,7 +5995,7 @@ async function d1(e, t, n = Date.now()) {
 		d1ReadOk: !0
 	};
 }
-async function e0(e, t) {
+async function l1(e, t) {
 	let n = K(e);
 	if (!n) return {
 		checked: !1,
@@ -6092,7 +6003,7 @@ async function e0(e, t) {
 		sent: 0,
 		removed: 0
 	};
-	let r = J(e), { episodes: i } = await d1((t ?? await lv(!0)).episodes, e), a = i.map((e) => e.id);
+	let r = J(e), { episodes: i } = await c1((t ?? await ov(!0)).episodes, e), a = i.map((e) => e.id);
 	if (a.length === 0) return {
 		checked: !0,
 		added: 0,
@@ -6123,7 +6034,7 @@ async function e0(e, t) {
 				status: 0,
 				gone: !1
 			};
-			let i = t[0], a = await cf(e, {
+			let i = t[0], a = await nf(e, {
 				title: t.length === 1 ? "¡Nuevo audio disponible!" : `${t.length} nuevos audios en EnResumido`,
 				body: t.length === 1 ? i.title : `${i.title} y ${t.length - 1} más ya están disponibles.`,
 				url: `/?ep=${encodeURIComponent(i.id)}`,
@@ -6136,10 +6047,10 @@ async function e0(e, t) {
 	}
 	try {
 		let t = await r.listOpenTopicRequests();
-		for (let n of c) for (let i of t) if (lu(n.title, i.title)) {
+		for (let n of c) for (let i of t) if (cu(n.title, i.title)) {
 			await r.markTopicRequestFulfilled(i.id, n.id);
 			let t = await r.listTopicRequestVoterIds(i.id);
-			t.length > 0 && await t0(e, t, {
+			t.length > 0 && await u1(e, t, {
 				title: "¡Tu pedido ya está disponible!",
 				body: `«${n.title}» ya fue publicado en EnResumido.`,
 				url: `/?ep=${encodeURIComponent(n.id)}`,
@@ -6155,15 +6066,15 @@ async function e0(e, t) {
 		removed: d
 	};
 }
-async function t0(e, t, n) {
+async function u1(e, t, n) {
 	let r = K(e);
 	if (!r || t.length === 0) return;
 	let i = J(e), a = (await i.listPushSubscriptionsByUserIds(t)).filter((e) => e.socialEnabled !== !1);
 	a.length !== 0 && await Promise.all(a.map(async (e) => {
-		(await cf(e, n, r)).gone && await i.deletePushSubscription(e.endpoint);
+		(await nf(e, n, r)).gone && await i.deletePushSubscription(e.endpoint);
 	}));
 }
-async function n0(e, t, n, r) {
+async function d1(e, t, n, r) {
 	let i = await t.evaluateAndRecordViralEpisode({
 		episodeId: n,
 		episodeTitle: r
@@ -6180,7 +6091,7 @@ async function n0(e, t, n, r) {
 	let o = new Set(i.excludeUserIds), s = (await t.listPushSubscriptions(1e3)).filter((e) => e.socialEnabled !== !1 && (!e.userId || !o.has(e.userId))), c = 0;
 	for (let e = 0; e < s.length; e += 20) {
 		let o = s.slice(e, e + 20), l = await Promise.all(o.map(async (e) => {
-			let o = await cf(e, {
+			let o = await nf(e, {
 				title: "🔥 ¡Se volvió viral en EnResumido!",
 				body: `${i.recentUniqueCount} oyentes están recomendando «${r || "este resumen"}». ¡Escúchalo ahora!`,
 				url: `/?ep=${encodeURIComponent(n)}`,
@@ -6196,13 +6107,13 @@ async function n0(e, t, n, r) {
 		sent: c
 	};
 }
-async function r0(e, t, n, r) {
+async function e0(e, t, n, r) {
 	let i = K(e);
 	if (!i) return 0;
 	let a = (await t.listPushSubscriptions(1e3)).filter((e) => e.socialEnabled !== !1), o = r ? `👑 ¡${n.donorDisplayName} donó $${n.amountUsd} en EnResumido!` : `👑 ¡Un oyente acaba de donar $${n.amountUsd}!`, s = `/?celebrate=${encodeURIComponent(n.id)}`, c = 0;
 	for (let e = 0; e < a.length; e += 20) {
 		let r = a.slice(e, e + 20), l = await Promise.all(r.map(async (e) => {
-			let r = await cf(e, {
+			let r = await nf(e, {
 				title: o,
 				body: "Gracias a este apoyo increíble, EnResumido sigue 100% gratis para todos. ¡Entra a celebrar con el Club! 🎉",
 				url: s,
@@ -6214,7 +6125,7 @@ async function r0(e, t, n, r) {
 	}
 	return c;
 }
-async function i0(e, t, n, r) {
+async function t0(e, t, n, r) {
 	let { transitioned: i, donation: a } = await t.markDonationApproved(n.id), o = a ?? n;
 	if (!i) return {
 		donation: o,
@@ -6233,7 +6144,7 @@ async function i0(e, t, n, r) {
 		let n = {
 			type: "donation_celebration",
 			celebration: s
-		}, i = r0(e, t, s, o.showName).catch(() => 0), a = G(e, n).catch(() => void 0);
+		}, i = e0(e, t, s, o.showName).catch(() => 0), a = G(e, n).catch(() => void 0);
 		r?.waitUntil && (r.waitUntil(a), r.waitUntil(i));
 	}
 	return {
@@ -6244,16 +6155,16 @@ async function i0(e, t, n, r) {
 function q(e) {
 	return e.replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [REDACTED]").replace(/cfk_[A-Za-z0-9_-]{12,}/g, "[REDACTED_CF_KEY]").replace(/(__Host-)?enresumido_session=[^;\s"']+/gi, "$1enresumido_session=[REDACTED]").replace(/("pin"\s*:\s*)"[^"]*"/gi, "$1\"[REDACTED]\"").replace(/\b(pin=)[^&\s]+/gi, "$1[REDACTED]");
 }
-function a0(e) {
+function n0(e) {
 	let t = Date.now();
-	if (s1.size > t1) for (let [e, n] of s1) n.resetAt <= t && s1.delete(e);
-	let n = s1.get(e);
-	return !n || n.resetAt <= t ? (s1.set(e, {
+	if (i1.size > u_) for (let [e, n] of i1) n.resetAt <= t && i1.delete(e);
+	let n = i1.get(e);
+	return !n || n.resetAt <= t ? (i1.set(e, {
 		count: 1,
-		resetAt: t + a_
-	}), !0) : n.count >= i_ ? !1 : (n.count += 1, !0);
+		resetAt: t + n_
+	}), !0) : n.count >= t_ ? !1 : (n.count += 1, !0);
 }
-function o0(e, t) {
+function r0(e, t) {
 	let n = (e, t = 2e3) => typeof e == "string" ? q(e).trim().slice(0, t) : "", r = t.cf ?? {}, i = String(r.country ?? t.headers.get("cf-ipcountry") ?? "desconocido"), a = String(r.city ?? "desconocida"), o = String(r.region ?? ""), s = String(r.colo ?? "desconocido"), c = String(r.asOrganization ?? "desconocida"), l = r.asn ? `AS${String(r.asn)}` : "", u = t.headers.get("cf-ray") ?? "n/a", d = n(e.type, 60) || "unknown", f = n(e.message, 2e3), p = n(e.stack, 3500), m = n(e.username, 60) || "Invitado", h = n(e.url, 500) || "n/a", g = n(e.clientTime, 80) || "n/a", _ = n(e.timezone, 80) || "n/a", v = n(e.userAgent ?? t.headers.get("user-agent"), 400) || "n/a", y = n(e.viewport, 60) || "n/a", b = typeof e.dpr == "number" ? String(e.dpr) : "n/a", x = e.pwaStandalone === !0 ? "Sí (App instalada)" : "No (Navegador)", S = e.online === !1 ? "Offline" : "Online", C = n(e.swState, 160) || "n/a", w = e.connection && typeof e.connection == "object" ? q(JSON.stringify(e.connection)).slice(0, 300) : "n/a", T = e.extra && typeof e.extra == "object" ? q(JSON.stringify(e.extra, null, 2)).slice(0, 1800) : "", E = Array.isArray(e.breadcrumbs) ? e.breadcrumbs.slice(-20).map((e) => q(String(e)).slice(0, 220)).join("\n") : "", D = [
 		"=== REPORTE DE BUG ENRESUMIDO ===",
 		`[TIPO DE BUG]: ${d}`,
@@ -6279,17 +6190,17 @@ function o0(e, t) {
 		`- Estado: ${S} | Red: ${w}`,
 		`- Service Worker: ${C}`
 	];
-	return p && D.push("", "[STACK TRACE]", p), T && D.push("", "[DETALLE TÉCNICO EXTRA]", T), E && D.push("", "[ÚLTIMOS EVENTOS (BREADCRUMBS)]", E), D.join("\n").slice(0, o_);
+	return p && D.push("", "[STACK TRACE]", p), T && D.push("", "[DETALLE TÉCNICO EXTRA]", T), E && D.push("", "[ÚLTIMOS EVENTOS (BREADCRUMBS)]", E), D.join("\n").slice(0, r_);
 }
 function J(e) {
-	return e.DB ? du(e.DB) : l1;
+	return e.DB ? uu(e.DB) : o1;
 }
-function s0(e) {
+function i0(e) {
 	let t = new Headers(e);
 	return t.set("X-Content-Type-Options", "nosniff"), t.set("Referrer-Policy", "strict-origin-when-cross-origin"), t.set("Cross-Origin-Resource-Policy", "same-origin"), t.set("Vary", "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site"), t;
 }
 function Y(e, t = 200, n) {
-	let r = s0({
+	let r = i0({
 		"Content-Type": "application/json; charset=utf-8",
 		"Cache-Control": n?.cacheControl ?? "no-store"
 	});
@@ -6299,12 +6210,12 @@ function Y(e, t = 200, n) {
 		headers: r
 	});
 }
-function c0(e, t) {
+function a0(e, t) {
 	if (t.protocol === "https:") return !0;
 	let n = e.headers.get("x-forwarded-proto");
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
-function l0(e, t, n, r) {
+function o0(e, t, n, r) {
 	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n.startsWith("/api/guides/") || n.startsWith("/api/admin/") || n.startsWith("/api/safety/") || n === "/api/club/ws-token" || n === "/api/stream" || n === "/api/audio-proxy")) return !1;
 	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
 	if (n === "/api/stream" || n === "/api/audio-proxy") return !!(a === "navigate" || i && i !== "same-origin");
@@ -6321,61 +6232,61 @@ function X(e) {
 	let n = e.headers.get("x-forwarded-for");
 	return n ? n.split(",")[0].trim() : "local";
 }
-function u0(e) {
-	if (!(a1.size <= t1)) {
-		for (let [t, n] of a1) n.resetAt <= e && a1.delete(t);
-		if (a1.size > t1) {
-			let e = a1.size - t1, t = 0;
-			for (let n of a1.keys()) if (a1.delete(n), (t += 1) >= e) break;
+function s0(e) {
+	if (!(n1.size <= u_)) {
+		for (let [t, n] of n1) n.resetAt <= e && n1.delete(t);
+		if (n1.size > u_) {
+			let e = n1.size - u_, t = 0;
+			for (let n of n1.keys()) if (n1.delete(n), (t += 1) >= e) break;
 		}
 	}
 }
-function d0(e) {
+function c0(e) {
 	let t = Date.now();
-	u0(t);
-	let n = a1.get(e);
-	return !n || n.resetAt <= t ? (a1.set(e, {
+	s0(t);
+	let n = n1.get(e);
+	return !n || n.resetAt <= t ? (n1.set(e, {
 		count: 1,
-		resetAt: t + u_
-	}), !0) : n.count >= l_ ? !1 : (n.count += 1, !0);
+		resetAt: t + s_
+	}), !0) : n.count >= o_ ? !1 : (n.count += 1, !0);
 }
-var ev = 15, tv = 6e5, nv = /* @__PURE__ */ new Map();
-function rv(e) {
+var l0 = 15, u0 = 6e5, d0 = /* @__PURE__ */ new Map();
+function ev(e) {
 	let t = Date.now();
-	if (nv.size > t1) for (let [e, n] of nv) n.resetAt <= t && nv.delete(e);
-	let n = nv.get(e);
-	return !n || n.resetAt <= t ? (nv.set(e, {
+	if (d0.size > u_) for (let [e, n] of d0) n.resetAt <= t && d0.delete(e);
+	let n = d0.get(e);
+	return !n || n.resetAt <= t ? (d0.set(e, {
 		count: 1,
-		resetAt: t + tv
-	}), !0) : n.count >= ev ? !1 : (n.count += 1, !0);
+		resetAt: t + u0
+	}), !0) : n.count >= l0 ? !1 : (n.count += 1, !0);
 }
-function iv(e) {
-	nv.delete(e);
+function tv(e) {
+	d0.delete(e);
 }
-function av(e) {
-	a1.delete(e);
+function nv(e) {
+	n1.delete(e);
 }
 function Z(e) {
 	let t = Date.now();
-	if (o1.size > t1) for (let [e, n] of o1) n.resetAt <= t && o1.delete(e);
-	let n = o1.get(e);
-	return !n || n.resetAt <= t ? (o1.set(e, {
+	if (r1.size > u_) for (let [e, n] of r1) n.resetAt <= t && r1.delete(e);
+	let n = r1.get(e);
+	return !n || n.resetAt <= t ? (r1.set(e, {
 		count: 1,
-		resetAt: t + e1
-	}), !0) : n.count >= d_ ? !1 : (n.count += 1, !0);
+		resetAt: t + l_
+	}), !0) : n.count >= c_ ? !1 : (n.count += 1, !0);
 }
-async function ov(e, t, n) {
+async function rv(e, t, n) {
 	let r = t.LOYVERSE_API_TOKEN?.trim() || t.SESSION_SECRET?.trim() || "";
 	if (!r) return {
 		session: null,
 		replaced: !1
 	};
-	let i = eo(e.headers.get("cookie"));
+	let i = ua(e.headers.get("cookie"));
 	if (!i) return {
 		session: null,
 		replaced: !1
 	};
-	let a = await ua(i, sa(r, t.SESSION_SECRET));
+	let a = await ca(i, aa(r, t.SESSION_SECRET));
 	if (!a) return {
 		session: null,
 		replaced: !1
@@ -6402,36 +6313,36 @@ async function ov(e, t, n) {
 	};
 }
 async function Q(e, t) {
-	let n = await ov(e, t);
+	let n = await rv(e, t);
 	return n.session ? {
 		userId: n.session.userId,
 		username: n.session.username
 	} : null;
 }
-function sv(e) {
-	let t = ni(e.note), n = typeof e.total_points == "number" && Number.isFinite(e.total_points) ? Math.max(0, Math.round(e.total_points)) : t.listened.length, r = Math.max(n, t.listened.length);
+function iv(e) {
+	let t = ei(e.note), n = typeof e.total_points == "number" && Number.isFinite(e.total_points) ? Math.max(0, Math.round(e.total_points)) : t.listened.length, r = Math.max(n, t.listened.length);
 	return {
 		id: e.id,
 		username: e.name,
 		totalPoints: r,
-		loyalty: rr(r),
+		loyalty: tr(r),
 		history: t
 	};
 }
-function cv(e) {
+function av(e) {
 	let t = e && typeof e == "object" ? e : {};
 	return {
-		listened: lr(t.listened),
-		saved: lr(t.saved),
-		downloaded: lr(t.downloaded)
+		listened: sr(t.listened),
+		saved: sr(t.saved),
+		downloaded: sr(t.downloaded)
 	};
 }
 async function $(e) {
 	try {
 		let t = e.headers.get("content-length");
-		if (t && Number.parseInt(t, 10) > n1) return null;
+		if (t && Number.parseInt(t, 10) > d_) return null;
 		let n = await e.text();
-		if (n.length > n1) return null;
+		if (n.length > d_) return null;
 		if (!n.trim()) return {};
 		let r = JSON.parse(n);
 		return r && typeof r == "object" ? r : null;
@@ -6439,9 +6350,9 @@ async function $(e) {
 		return null;
 	}
 }
-async function lv(e = !1) {
+async function ov(e = !1) {
 	let t = Date.now();
-	if (!e && r1 && t - i1 < rg) return r1;
+	if (!e && e1 && t - t1 < eg) return e1;
 	try {
 		let n = {
 			Accept: "application/rss+xml, application/xml, text/xml",
@@ -6454,19 +6365,19 @@ async function lv(e = !1) {
 				cacheTtl: 0,
 				cacheEverything: !1
 			},
-			signal: AbortSignal.timeout(sg)
-		}, i = await fetch(O, r);
+			signal: AbortSignal.timeout(ig)
+		}, i = await fetch(D, r);
 		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
-		let a = oe(await i.text(), O);
+		let a = ie(await i.text(), D);
 		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
-		return r1 = a, i1 = t, a;
+		return e1 = a, t1 = t, a;
 	} catch (e) {
-		if (r1) return r1;
+		if (e1) return e1;
 		throw e;
 	}
 }
-async function uv(n, u, d) {
-	let f = new URL(n.url), { pathname: h } = f, g = n.method.toUpperCase(), _ = u.LOYVERSE_API_TOKEN?.trim() || "", v = c0(n, f);
+async function sv(n, u, d) {
+	let f = new URL(n.url), { pathname: h } = f, g = n.method.toUpperCase(), _ = u.LOYVERSE_API_TOKEN?.trim() || "", v = a0(n, f);
 	if (h === "/api/donations/bold-webhook" && g === "POST") {
 		let e = await n.text();
 		if (!await y(e, n.headers.get("x-bold-signature"), [
@@ -6483,7 +6394,7 @@ async function uv(n, u, d) {
 		let r = b(t);
 		if (r.isApproved) {
 			let e = J(u), t = r.paymentLinkId ? await e.getDonationByPaymentLinkId(r.paymentLinkId) : r.reference ? await e.getDonationByReference(r.reference) : null;
-			if (t) await i0(u, e, t, d);
+			if (t) await t0(u, e, t, d);
 			else {
 				let t = r.paymentLinkId ? await e.getGuideOrderByPaymentLinkId(r.paymentLinkId) : r.reference ? await e.getGuideOrderByReference(r.reference) : null;
 				t && await e.markGuideOrderApproved(t.id);
@@ -6545,7 +6456,7 @@ async function uv(n, u, d) {
 			}
 		});
 	}
-	if (l0(n, f, h, g)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
+	if (o0(n, f, h, g)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
 	if (h === "/api/health" && g === "GET") return Y({
 		ok: !0,
 		services: {
@@ -6560,12 +6471,12 @@ async function uv(n, u, d) {
 		if (!e && !t || e.length > 200 || t.length > 200) return Y({ error: "Parámetro ep o saga requerido." }, 400);
 		let n = f.searchParams.get("format") === "square" ? "square" : "landscape", r = "";
 		try {
-			let n = await lv(!1);
-			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : im(n.episodes).find((e) => e.id === t)?.coverUrl || "";
+			let n = await ov(!1);
+			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : dp(n.episodes).find((e) => e.id === t)?.coverUrl || "";
 		} catch {
 			return Response.redirect(`${f.origin}/og-enresumido-v5.png`, 302);
 		}
-		let i = r ? eh(r, n) : null;
+		let i = r ? sm(r, n) : null;
 		if (!i) return Response.redirect(`${f.origin}/og-enresumido-v5.png`, 302);
 		let a = null;
 		try {
@@ -6610,10 +6521,10 @@ async function uv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/subscribe" && g === "POST") {
-		if (!u1(`sub:${X(n)}`, ig)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
+		if (!s1(`sub:${X(n)}`, tg)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		if (!K(u)) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "", r = e?.keys && typeof e.keys == "object" ? e.keys : null, i = typeof r?.p256dh == "string" ? r.p256dh.trim() : "", a = typeof r?.auth == "string" ? r.auth.trim() : "";
-		if (!tf(t) || !nf(i, a)) return Y({ error: "Suscripción de notificaciones inválida." }, 400);
+		if (!cd(t) || !ld(i, a)) return Y({ error: "Suscripción de notificaciones inválida." }, 400);
 		let o = await Q(n, u);
 		return await J(u).upsertPushSubscription({
 			endpoint: t,
@@ -6627,16 +6538,16 @@ async function uv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/unsubscribe" && g === "POST") {
-		if (!u1(`unsub:${X(n)}`, ig)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
+		if (!s1(`unsub:${X(n)}`, tg)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
-		return tf(t) ? (await J(u).deletePushSubscription(t), Y({
+		return cd(t) ? (await J(u).deletePushSubscription(t), Y({
 			ok: !0,
 			subscribed: !1
 		})) : Y({ error: "Dirección de suscripción inválida." }, 400);
 	}
 	if (h === "/api/push/preferences" && g === "GET") {
 		let e = f.searchParams.get("endpoint")?.trim() || "";
-		if (!tf(e)) return Y({ error: "Dirección inválida." }, 400);
+		if (!cd(e)) return Y({ error: "Dirección inválida." }, 400);
 		let t = await J(u).getPushSubscriptionByEndpoint(e);
 		return Y(t ? {
 			categories: t.categories ?? [],
@@ -6647,10 +6558,10 @@ async function uv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/preferences" && g === "POST") {
-		if (!u1(`prefs:${X(n)}`, ig)) return Y({ error: "Demasiados cambios seguidos. Espera un momento." }, 429);
+		if (!s1(`prefs:${X(n)}`, tg)) return Y({ error: "Demasiados cambios seguidos. Espera un momento." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
-		if (!tf(t)) return Y({ error: "Dirección de suscripción inválida." }, 400);
-		let r = su(e?.categories), i = e?.socialEnabled !== !1;
+		if (!cd(t)) return Y({ error: "Dirección de suscripción inválida." }, 400);
+		let r = ou(e?.categories), i = e?.socialEnabled !== !1;
 		return await J(u).updatePushPreferences(t, {
 			categories: r,
 			socialEnabled: i
@@ -6661,14 +6572,14 @@ async function uv(n, u, d) {
 		}) : Y({ error: "Dispositivo no suscrito." }, 404);
 	}
 	if (h === "/api/push/test" && g === "POST") {
-		if (!u1(`test:${X(n)}`, ag)) return Y({ error: "Espera unos minutos antes de enviar otra prueba." }, 429);
+		if (!s1(`test:${X(n)}`, ng)) return Y({ error: "Espera unos minutos antes de enviar otra prueba." }, 429);
 		let e = K(u);
 		if (!e) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let t = await $(n), r = typeof t?.endpoint == "string" ? t.endpoint.trim() : "";
-		if (!tf(r)) return Y({ error: "Dirección de suscripción inválida." }, 400);
+		if (!cd(r)) return Y({ error: "Dirección de suscripción inválida." }, 400);
 		let i = J(u), a = await i.getPushSubscriptionByEndpoint(r);
 		if (!a) return Y({ error: "Este dispositivo aún no está suscrito." }, 404);
-		let o = await cf(a, {
+		let o = await nf(a, {
 			title: "Notificaciones activas en EnResumido",
 			body: "Te avisaremos apenas se publique un nuevo audio, aunque la app esté cerrada.",
 			url: "/",
@@ -6684,26 +6595,26 @@ async function uv(n, u, d) {
 		}, o.ok ? 200 : 502);
 	}
 	if (h === "/api/telemetry/bug" && g === "POST") {
-		if (c_(n.headers.get("User-Agent") ?? "")) return Y({
+		if (a_(n.headers.get("User-Agent") ?? "")) return Y({
 			ok: !0,
 			ignored: !0,
 			forwarded: !1
 		}, 200);
-		if (!a0(`bug:${X(n)}`)) return Y({ error: "Límite de reportes alcanzado." }, 429);
+		if (!n0(`bug:${X(n)}`)) return Y({ error: "Límite de reportes alcanzado." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Reporte inválido." }, 400);
-		if (typeof e.userAgent == "string" && c_(e.userAgent)) return Y({
+		if (typeof e.userAgent == "string" && a_(e.userAgent)) return Y({
 			ok: !0,
 			ignored: !0,
 			forwarded: !1
 		}, 200);
 		let t = typeof e.type == "string" ? e.type.trim() : "", r = typeof e.message == "string" ? e.message.trim() : "";
 		if (!t || t.length > 60 || !r || r.length > 2e3) return Y({ error: "Faltan campos obligatorios del reporte." }, 400);
-		let i = o0(e, n), a = !1;
+		let i = r0(e, n), a = !1;
 		if (u.DISABLE_BUG_FORWARDING) a = !0;
 		else try {
 			let e = new URLSearchParams();
-			e.set(ug, i), a = (await fetch(lg, {
+			e.set(sg, i), a = (await fetch(og, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -6726,7 +6637,7 @@ async function uv(n, u, d) {
 		return Y(await J(u).getCommunityGrowthStats(e?.userId ?? null), 200, e ? { cacheControl: "no-store" } : { cacheControl: "public, max-age=30, s-maxage=30" });
 	}
 	if (h === "/api/donations/create-checkout" && g === "POST") {
-		if (!a0(`donation:${X(n)}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
+		if (!n0(`donation:${X(n)}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
 		let t = u.BOLD_IDENTITY_KEY?.trim() || "";
 		if (!t) return Y({ error: "La pasarela de pagos aún no está configurada en el servidor." }, 503);
 		let r = await $(n);
@@ -6776,7 +6687,7 @@ async function uv(n, u, d) {
 		let i = null;
 		if (r.status === "pending" && r.paymentLinkId && u.BOLD_IDENTITY_KEY?.trim()) {
 			if (await m(u.BOLD_IDENTITY_KEY.trim(), r.paymentLinkId) === "PAID") {
-				let e = await i0(u, t, r, d);
+				let e = await t0(u, t, r, d);
 				r = e.donation, i = e.celebration;
 			}
 		} else r.status === "approved" && r.amountUsd >= 50 && (i = await t.getLatestActiveCelebration());
@@ -6791,7 +6702,7 @@ async function uv(n, u, d) {
 		celebration: await J(u).getLatestActiveCelebration()
 	}, 200, { cacheControl: "no-store" });
 	if (h === "/api/donations/celebration/applaud" && g === "POST") {
-		if (!a0(`applaud:${X(n)}`)) return Y({ error: "Demasiados aplausos seguidos." }, 429);
+		if (!n0(`applaud:${X(n)}`)) return Y({ error: "Demasiados aplausos seguidos." }, 429);
 		let e = await $(n), t = typeof e?.celebrationId == "string" ? e.celebrationId.trim() : "";
 		if (!t) return Y({ error: "Falta el identificador de la celebración." }, 400);
 		let r = await J(u).incrementCelebrationApplause(t);
@@ -6807,7 +6718,7 @@ async function uv(n, u, d) {
 		});
 	}
 	if (h === "/api/sponsors/inquiry" && g === "POST") {
-		if (!a0(`sponsor:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
+		if (!n0(`sponsor:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Solicitud inválida." }, 400);
 		let f = typeof e.companyName == "string" ? e.companyName.replace(/\s+/g, " ").trim() : "", p = typeof e.contactName == "string" ? e.contactName.replace(/\s+/g, " ").trim() : "", m = (typeof e.contactEmail == "string" ? e.contactEmail : typeof e.contactChannel == "string" ? e.contactChannel : "").replace(/\s+/g, " ").trim(), h = typeof e.websiteOrSocial == "string" ? e.websiteOrSocial.replace(/\s+/g, " ").trim().slice(0, 200) : "", g = typeof e.sector == "string" ? e.sector.trim() : "", _ = typeof e.budgetRange == "string" ? e.budgetRange.trim() : "", v = typeof e.startDate == "string" ? e.startDate.trim() : "", y = typeof e.objective == "string" ? e.objective.trim() : "", b = (typeof e.comments == "string" ? e.comments : typeof e.message == "string" ? e.message : "").trim().slice(0, 2e3), x = new Set(r.map((e) => e.value)), S = new Set(i.map((e) => e.value)), C = new Set(a.map((e) => e.value)), w = new Set(o.map((e) => e.value)), T = new Set(s.map((e) => e.value)), E = [];
@@ -6825,7 +6736,7 @@ async function uv(n, u, d) {
 		if (_ && !C.has(_)) return Y({ error: "Selecciona un presupuesto estimado válido." }, 400);
 		if (y && !w.has(y)) return Y({ error: "Selecciona un objetivo de campaña válido." }, 400);
 		if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return Y({ error: "Selecciona una fecha estimada válida." }, 400);
-		let O = g || "Otro", k = _ || "", A = y || "", j = v || "", ee = `PUB-${Date.now().toString(36).toUpperCase()}`, M = n.cf ?? {}, te = typeof M.country == "string" ? M.country : "N/A", N = typeof M.city == "string" ? M.city : "N/A", ne = [
+		let O = g || "Otro", k = _ || "", A = y || "", j = v || "", ee = `PUB-${Date.now().toString(36).toUpperCase()}`, M = n.cf ?? {}, N = typeof M.country == "string" ? M.country : "N/A", te = typeof M.city == "string" ? M.city : "N/A", P = [
 			"=== [EMPRESAS · SOLICITUD DE PUBLICIDAD] ===",
 			`Referencia: ${ee}`,
 			`Fecha (UTC): ${(/* @__PURE__ */ new Date()).toISOString()}`,
@@ -6840,8 +6751,8 @@ async function uv(n, u, d) {
 			`Objetivo: ${A || "No indicado"}`,
 			`Público objetivo: ${D.length > 0 ? D.join(", ") : "No indicado"}`,
 			`Comentarios: ${b ? q(b) : "Sin comentarios"}`,
-			`País/Ciudad CF: ${te} / ${N}`
-		].join("\n"), re = [b ? q(b) : "", `[Ref: ${ee} | ${te}/${N}]`].filter(Boolean).join("\n\n"), ie = l({
+			`País/Ciudad CF: ${N} / ${te}`
+		].join("\n"), ne = [b ? q(b) : "", `[Ref: ${ee} | ${N}/${te}]`].filter(Boolean).join("\n\n"), re = l({
 			companyName: q(f),
 			contactName: q(p),
 			contactEmail: q(m),
@@ -6850,11 +6761,11 @@ async function uv(n, u, d) {
 			adFormats: E,
 			budgetRange: k || void 0,
 			startDate: j || void 0,
-			comments: re,
+			comments: ne,
 			objective: A || void 0,
 			targetAudiences: D
-		}), P = !1;
-		if (u.DISABLE_BUG_FORWARDING) P = !0;
+		}), F = !1;
+		if (u.DISABLE_BUG_FORWARDING) F = !0;
 		else {
 			let e = async () => {
 				try {
@@ -6864,27 +6775,27 @@ async function uv(n, u, d) {
 							"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
 							"User-Agent": "EnResumidoSponsors/1.0"
 						},
-						body: ie.toString(),
+						body: re.toString(),
 						signal: AbortSignal.timeout(8e3)
 					})).ok;
 				} catch {
 					return !1;
 				}
 			};
-			d?.waitUntil ? (d.waitUntil(e().then(() => void 0)), P = !0) : P = await e();
+			d?.waitUntil ? (d.waitUntil(e().then(() => void 0)), F = !0) : F = await e();
 		}
 		return Y({
 			ok: !0,
 			referenceId: ee,
-			forwarded: P,
+			forwarded: F,
 			...u.DISABLE_BUG_FORWARDING ? {
-				preview: ne,
-				formBody: ie.toString()
+				preview: P,
+				formBody: re.toString()
 			} : {}
 		}, 201);
 	}
 	if (h === "/api/legal/takedown" && g === "POST") {
-		if (!a0(`takedown:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
+		if (!n0(`takedown:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Solicitud inválida." }, 400);
 		let t = typeof e.claimantName == "string" ? e.claimantName.replace(/\s+/g, " ").trim() : "", r = typeof e.contactEmail == "string" ? e.contactEmail.trim().toLowerCase() : "", i = typeof e.episodeTitle == "string" ? e.episodeTitle.replace(/\s+/g, " ").trim() : "", a = typeof e.episodeId == "string" ? e.episodeId.trim().slice(0, 120) : "", o = typeof e.episodeUrl == "string" ? e.episodeUrl.trim().slice(0, 500) : "", s = typeof e.workReference == "string" ? e.workReference.replace(/\s+/g, " ").trim() : "", c = typeof e.reason == "string" ? e.reason.trim() : "", l = e.goodFaithAccepted === !0;
@@ -6918,9 +6829,9 @@ async function uv(n, u, d) {
 	if (h === "/api/feed" && g === "GET") {
 		let e = f.searchParams.get("refresh") === "1", t = f.searchParams.get("pushCheck") === "1";
 		try {
-			let n = await lv(e);
-			e && t && u.DB && K(u) && d?.waitUntil && d.waitUntil(e0(u, n).catch(() => void 0));
-			let { episodes: r } = await d1(n.episodes, u), i = {
+			let n = await ov(e);
+			e && t && u.DB && K(u) && d?.waitUntil && d.waitUntil(l1(u, n).catch(() => void 0));
+			let { episodes: r } = await c1(n.episodes, u), i = {
 				...n,
 				channel: {
 					...n.channel,
@@ -6952,7 +6863,7 @@ async function uv(n, u, d) {
 		let e = f.searchParams.get("id")?.trim();
 		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
 		try {
-			let t = (await lv(!1)).episodes.find((t) => t.id === e);
+			let t = (await ov(!1)).episodes.find((t) => t.id === e);
 			if (!t) return Y({ error: "Episodio no encontrado en el catálogo." }, 404);
 			let r = n.headers.get("range"), i = { "User-Agent": "EnResumidoWebApp/1.0" };
 			r && (i.Range = r);
@@ -6964,7 +6875,7 @@ async function uv(n, u, d) {
 			if (!a.ok && a.status !== 206) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let o = (a.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (o && !o.startsWith("audio/") && o !== "application/octet-stream") return Y({ error: "Tipo de archivo de audio no permitido." }, 502);
-			let s = s0({
+			let s = i0({
 				"Content-Type": o || t.audioType || "audio/mp4",
 				"Content-Disposition": "inline",
 				"Accept-Ranges": "bytes",
@@ -6988,27 +6899,27 @@ async function uv(n, u, d) {
 	}
 	if (h === "/api/stream" && g === "GET") {
 		if (_) {
-			let e = await ov(n, u, { failClosed: !0 });
+			let e = await rv(n, u, { failClosed: !0 });
 			if (e.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí.",
 				sessionReplaced: !0,
 				code: "SESSION_REPLACED"
-			}, 401, { setCookies: no(v) });
+			}, 401, { setCookies: eo(v) });
 			if (!e.session) return Y({ error: "Inicia sesión para escuchar sin conexión." }, 401);
 		}
 		let e = f.searchParams.get("id")?.trim();
 		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
 		try {
-			let t = (await lv(!1)).episodes.find((t) => t.id === e);
+			let t = (await ov(!1)).episodes.find((t) => t.id === e);
 			if (!t) return Y({ error: "Episodio no encontrado en el catálogo." }, 404);
 			let n = await fetch(t.audioUrl, {
 				headers: { "User-Agent": "EnResumidoWebApp/1.0" },
-				signal: AbortSignal.timeout(cg)
+				signal: AbortSignal.timeout(ag)
 			});
 			if (!n.ok || !n.body) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let r = (n.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (r && !r.startsWith("audio/") && r !== "application/octet-stream") return Y({ error: "El origen devolvió un tipo de archivo no permitido." }, 502);
-			let i = s0({
+			let i = i0({
 				"Content-Type": r || t.audioType || "audio/mp4",
 				"Content-Disposition": "inline",
 				"Cache-Control": "private, no-store"
@@ -7022,20 +6933,20 @@ async function uv(n, u, d) {
 		}
 	}
 	if (h === "/api/auth/logout" && g === "POST") {
-		let e = u.LOYVERSE_API_TOKEN?.trim() || u.SESSION_SECRET?.trim() || "", t = eo(n.headers.get("cookie"));
+		let e = u.LOYVERSE_API_TOKEN?.trim() || u.SESSION_SECRET?.trim() || "", t = ua(n.headers.get("cookie"));
 		if (e && t) {
-			let n = await ua(t, sa(e, u.SESSION_SECRET));
+			let n = await ca(t, aa(e, u.SESSION_SECRET));
 			n?.sid && await J(u).clearActiveSession(n.cid, n.sid).catch(() => void 0);
 		}
 		return Y({ ok: !0 }, 200, {
-			setCookies: no(v),
+			setCookies: eo(v),
 			clearSiteData: !0
 		});
 	}
 	if (h.startsWith("/api/guides/")) {
 		let e = J(u), t = X(n);
 		if (h === "/api/guides/catalog" && g === "GET") {
-			let t = f.searchParams.get("episodeId")?.trim() || "", r = await ov(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && rc(i.username));
+			let t = f.searchParams.get("episodeId")?.trim() || "", r = await rv(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && tc(i.username));
 			return Y({
 				ok: !0,
 				guides: o,
@@ -7048,15 +6959,15 @@ async function uv(n, u, d) {
 		if (h === "/api/guides/read" && g === "GET") {
 			let t = f.searchParams.get("guideId")?.trim() || "";
 			if (!t) return Y({ error: "Falta el identificador de la guía." }, 400);
-			let r = await ov(n, u, { failClosed: !0 });
+			let r = await rv(n, u, { failClosed: !0 });
 			if (r.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí para continuar.",
 				sessionReplaced: !0,
 				code: "SESSION_REPLACED"
-			}, 401, { setCookies: no(v) });
+			}, 401, { setCookies: eo(v) });
 			let i = r.session;
 			if (!i) return Y({ error: "Inicia sesión en el Club para leer tus guías exclusivas." }, 401);
-			let a = rc(i.username);
+			let a = tc(i.username);
 			if (!(a || await e.hasUserUnlockedGuide(i.userId, t))) return Y({
 				error: "Desbloquea esta guía exclusiva ($2 USD) para leerla completa dentro de la app.",
 				locked: !0
@@ -7072,20 +6983,20 @@ async function uv(n, u, d) {
 			}, 200, { cacheControl: "private, no-store" }) : Y({ error: "Guía no encontrada." }, 404);
 		}
 		if (h === "/api/guides/create-checkout" && g === "POST") {
-			if (!a0(`guide-buy:${t}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
-			let r = await ov(n, u, { failClosed: !0 });
+			if (!n0(`guide-buy:${t}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
+			let r = await rv(n, u, { failClosed: !0 });
 			if (r.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí.",
 				sessionReplaced: !0,
 				code: "SESSION_REPLACED"
-			}, 401, { setCookies: no(v) });
+			}, 401, { setCookies: eo(v) });
 			let i = r.session;
 			if (!i) return Y({ error: "Únete al Club o inicia sesión para guardar esta lectura en tu cuenta." }, 401);
 			let a = await $(n), o = typeof a?.guideId == "string" ? a.guideId.trim() : "";
 			if (!o) return Y({ error: "Falta el identificador de la guía." }, 400);
 			let s = await e.getEpisodeGuideFull(o);
 			if (!s) return Y({ error: "Guía exclusiva no encontrada." }, 404);
-			if (rc(i.username) || await e.hasUserUnlockedGuide(i.userId, o)) return Y({
+			if (tc(i.username) || await e.hasUserUnlockedGuide(i.userId, o)) return Y({
 				ok: !0,
 				alreadyUnlocked: !0,
 				guideId: o
@@ -7127,11 +7038,11 @@ async function uv(n, u, d) {
 			if (!Z(`order-status:${t}`)) return Y({ error: "Demasiadas consultas seguidas. Espera unos segundos." }, 429);
 			let r = f.searchParams.get("ref")?.trim() || "";
 			if (!/^[A-Za-z0-9_-]{6,64}$/.test(r)) return Y({ error: "Referencia de pago inválida." }, 400);
-			let i = (await ov(n, u, { failClosed: !0 })).session;
+			let i = (await rv(n, u, { failClosed: !0 })).session;
 			if (!i) return Y({ error: "Inicia sesión para verificar tu compra." }, 401);
 			let a = await e.getGuideOrderByReference(r);
 			if (!a) return Y({ error: "Orden no encontrada." }, 404);
-			if (a.userId !== i.userId && !z(i.username)) return Y({ error: "No autorizado para consultar esta orden." }, 403);
+			if (a.userId !== i.userId && !B(i.username)) return Y({ error: "No autorizado para consultar esta orden." }, 403);
 			if (a.status === "pending" && a.paymentLinkId && u.BOLD_IDENTITY_KEY?.trim() && await m(u.BOLD_IDENTITY_KEY.trim(), a.paymentLinkId) === "PAID") {
 				let t = await e.markGuideOrderApproved(a.id);
 				t.order && (a = t.order);
@@ -7141,34 +7052,6 @@ async function uv(n, u, d) {
 				order: a,
 				unlocked: a.status === "approved"
 			});
-		}
-		if (h === "/api/guides/generate" && g === "POST") {
-			let t = (await ov(n, u, { failClosed: !0 })).session;
-			if (!t) return Y({ error: "Autenticación requerida." }, 401);
-			if (!z(t.username)) return Y({ error: "Acceso exclusivo para administración." }, 403);
-			let r = u.GEMINI_API_KEY?.trim() || "";
-			if (!r) return Y({ error: "Clave de generación no configurada." }, 503);
-			let i = H((await $(n))?.episodeId);
-			if (!i) return Y({ error: "Episodio inválido." }, 400);
-			let a = (await lv(!1)).episodes.find((e) => e.id === i);
-			if (!a) return Y({ error: "Episodio no encontrado." }, 404);
-			if (!function(e) {
-				return os(e).targetCount > 0;
-			}(a.category)) return Y({ error: "Esta categoría no admite guías exclusivas." }, 400);
-			let o = (await e.listEpisodeGuideSummaries())[a.id] ?? [], s = function(e) {
-				return os(e).targetCount;
-			}(a.category);
-			if (o.length >= s) return Y({ error: `Este episodio ya alcanzó el máximo de ${s} guías.` }, 409);
-			let c = o.length + 1;
-			try {
-				let t = await rd(a, c, o.map((e) => e.title), r);
-				return t ? (await e.saveEpisodeGuide(t), Y({
-					ok: !0,
-					guide: ls(t)
-				}, 201)) : Y({ error: "No se pudo redactar la guía en este intento." }, 502);
-			} catch (e) {
-				return Y({ error: e instanceof Error ? e.message : "Error generando guía exclusiva." }, 502);
-			}
 		}
 		return Y({ error: "Ruta de guías no encontrada." }, 404);
 	}
@@ -7244,7 +7127,7 @@ async function uv(n, u, d) {
 			leaderboard: g,
 			insightsByEpisode: _,
 			unlockedGuideIds: v,
-			isVipAllUnlocked: rc(o.username),
+			isVipAllUnlocked: tc(o.username),
 			activity: {
 				events: d,
 				liveListenersByEpisode: s.liveListenersByEpisode ?? {},
@@ -7252,7 +7135,7 @@ async function uv(n, u, d) {
 			},
 			pendingRoomInvites: p,
 			blockedUsers: m,
-			isAdmin: z(o.username),
+			isAdmin: B(o.username),
 			tasteProfile: b
 		});
 	}
@@ -7284,7 +7167,7 @@ async function uv(n, u, d) {
 			return i;
 		}
 		if (h === "/api/social/listening" && g === "POST") {
-			let r = await $(n), i = sl(r?.sessionKey);
+			let r = await $(n), i = ol(r?.sessionKey);
 			if (!i) return Y({ error: "Sesión de escucha inválida." }, 400);
 			if (!Z(`listen:${i.slice(0, 24)}:${t}`)) return Y({ error: "Demasiadas actualizaciones de escucha." }, 429);
 			let a = r?.active === !0, o = r?.episodeId, s = o == null || o === "" ? null : H(o);
@@ -7297,7 +7180,7 @@ async function uv(n, u, d) {
 			if (a && s && l) {
 				let t = await Q(n, u);
 				if (t) {
-					let n = nu(r?.episodeTitle) || null;
+					let n = tu(r?.episodeTitle) || null;
 					await e.upsertCommunityProfile({
 						userId: t.userId,
 						username: t.username,
@@ -7337,7 +7220,7 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para cambiar tu foto de perfil." }, 401);
 			if (!Z(`avatar:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de volver a cambiar tu avatar." }, 429);
-			let i = cl((await $(n))?.avatarSeed);
+			let i = sl((await $(n))?.avatarSeed);
 			return i ? Y({
 				ok: !0,
 				avatarSeed: await e.updateUserAvatar(r.userId, r.username, i)
@@ -7349,9 +7232,9 @@ async function uv(n, u, d) {
 			if (!Z(`like:${r.userId}:${t}`)) return Y({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
-			let o = nu(i?.episodeTitle), s = await e.toggleEpisodeLike(a, r.userId, r.username, o);
+			let o = tu(i?.episodeTitle), s = await e.toggleEpisodeLike(a, r.userId, r.username, o);
 			if (s.liked) {
-				let t = n0(u, e, a, o).catch(() => ({
+				let t = d1(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
 					sent: 0
 				}));
@@ -7365,9 +7248,9 @@ async function uv(n, u, d) {
 			if (!Z(`rec:${r.userId}:${t}`)) return Y({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
-			let o = nu(i?.episodeTitle), s = await e.toggleEpisodeRecommendation(a, r.userId, r.username, o);
+			let o = tu(i?.episodeTitle), s = await e.toggleEpisodeRecommendation(a, r.userId, r.username, o);
 			if (s.recommended) {
-				let t = n0(u, e, a, o).catch(() => ({
+				let t = d1(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
 					sent: 0
 				}));
@@ -7375,7 +7258,7 @@ async function uv(n, u, d) {
 			}
 			return s.recommended && d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId);
-				t.length > 0 && await t0(u, t, {
+				t.length > 0 && await u1(u, t, {
 					title: `${r.username} recomendó un audio`,
 					body: o || "Descubre su nueva recomendación en EnResumido.",
 					url: `/?ep=${encodeURIComponent(a)}`,
@@ -7389,11 +7272,11 @@ async function uv(n, u, d) {
 			if (!r) return Y({ error: "Inicia sesión para reaccionar a este audio." }, 401);
 			if (!Z(`react:${r.userId}:${t}`)) return Y({ error: "Demasiadas reacciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId), o = function(e) {
-				return ds(e) ? e : null;
+				return ls(e) ? e : null;
 			}(i?.reaction);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (!o) return Y({ error: "Reacción inválida." }, 400);
-			let s = nu(i?.episodeTitle);
+			let s = tu(i?.episodeTitle);
 			return Y(await e.toggleEpisodeReaction(a, r.userId, r.username, o, s));
 		}
 		if (h === "/api/social/follow" && g === "POST") {
@@ -7404,7 +7287,7 @@ async function uv(n, u, d) {
 			if (!a || a.length > 120) return Y({ error: "Usuario inválido." }, 400);
 			if (a === r.userId) return Y({ error: "No puedes seguirte a ti mismo." }, 400);
 			let o = await e.toggleUserFollow(r.userId, a);
-			return o.following && d?.waitUntil && K(u) && d.waitUntil(t0(u, [a], {
+			return o.following && d?.waitUntil && K(u) && d.waitUntil(u1(u, [a], {
 				title: "¡Nuevo seguidor en EnResumido!",
 				body: `${r.username} comenzó a seguirte.`,
 				url: "/?tab=community",
@@ -7422,7 +7305,7 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para editar tu perfil." }, 401);
 			if (!Z(`meta:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de guardar de nuevo." }, 429);
-			let i = await $(n), a = ll(i?.bio === void 0 || i?.bio === null ? "" : i.bio);
+			let i = await $(n), a = cl(i?.bio === void 0 || i?.bio === null ? "" : i.bio);
 			if (a === null) return Y({ error: "La biografía no puede superar los 90 caracteres." }, 400);
 			let o = i?.favoriteEpisodeId, s = o == null || o === "" ? null : H(o);
 			return o != null && o !== "" && !s ? Y({ error: "Audio favorito inválido." }, 400) : Y({
@@ -7441,9 +7324,9 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para participar en el debate." }, 401);
 			if (!Z(`debate:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de publicar otra respuesta." }, 429);
-			let i = ul((await $(n))?.body);
+			let i = ll((await $(n))?.body);
 			if (!i) return Y({ error: "Escribe entre 2 y 240 caracteres." }, 400);
-			let { topicId: a } = oc();
+			let { topicId: a } = ic();
 			return Y({ reply: await e.addClubDebateReply({
 				topicId: a,
 				userId: r.userId,
@@ -7468,7 +7351,7 @@ async function uv(n, u, d) {
 			}(i?.rating);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (o === null) return Y({ error: "La valoración debe ser entre 1 y 5 estrellas." }, 400);
-			let s = nu(i?.episodeTitle);
+			let s = tu(i?.episodeTitle);
 			return Y(await e.rateEpisode(a, r.userId, r.username, o, s));
 		}
 		if (h === "/api/social/activity" && g === "GET") {
@@ -7506,10 +7389,10 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para comentar." }, 401);
 			if (!Z(`comment:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de publicar otro comentario." }, 429);
-			let i = await $(n), a = H(i?.episodeId), o = iu(i?.body), s = typeof i?.parentId == "string" ? i.parentId.trim().slice(0, 120) : null;
+			let i = await $(n), a = H(i?.episodeId), o = ru(i?.body), s = typeof i?.parentId == "string" ? i.parentId.trim().slice(0, 120) : null;
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (!o) return Y({ error: "Escribe entre 2 y 280 caracteres." }, 400);
-			let c = nu(i?.episodeTitle), l = await e.addEpisodeComment({
+			let c = tu(i?.episodeTitle), l = await e.addEpisodeComment({
 				episodeId: a,
 				userId: r.userId,
 				username: r.username,
@@ -7519,7 +7402,7 @@ async function uv(n, u, d) {
 			});
 			return d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = o.length > 90 ? `${o.slice(0, 87)}...` : o, n = /* @__PURE__ */ new Set();
-				l.parentAuthorId && l.parentAuthorId !== r.userId && (n.add(l.parentAuthorId), await t0(u, [l.parentAuthorId], {
+				l.parentAuthorId && l.parentAuthorId !== r.userId && (n.add(l.parentAuthorId), await u1(u, [l.parentAuthorId], {
 					title: `${r.username} respondió a tu comentario`,
 					body: t,
 					url: `/?ep=${encodeURIComponent(a)}`,
@@ -7528,7 +7411,7 @@ async function uv(n, u, d) {
 				}));
 				let i = (await e.listRecentEpisodeCommenterIds(a, r.userId, 5)).filter((e) => !n.has(e));
 				if (i.length > 0) {
-					await t0(u, i, {
+					await u1(u, i, {
 						title: c ? `Nuevo comentario en ${c}` : "Nuevo comentario en EnResumido",
 						body: `${r.username}: ${t}`,
 						url: `/?ep=${encodeURIComponent(a)}`,
@@ -7538,7 +7421,7 @@ async function uv(n, u, d) {
 					for (let e of i) n.add(e);
 				}
 				let s = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId && !n.has(e));
-				s.length > 0 && await t0(u, s, {
+				s.length > 0 && await u1(u, s, {
 					title: `${r.username} comentó en EnResumido`,
 					body: t,
 					url: `/?ep=${encodeURIComponent(a)}`,
@@ -7555,7 +7438,7 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para compartir una nota." }, 401);
 			if (!Z(`note:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de compartir otra nota." }, 429);
-			let i = await $(n), a = H(i?.episodeId), o = ou(i?.timestampSeconds), s = au(i?.body);
+			let i = await $(n), a = H(i?.episodeId), o = au(i?.timestampSeconds), s = iu(i?.body);
 			return a ? o === null ? Y({ error: "Minuto inválido." }, 400) : s ? Y({ note: await e.addPublicEpisodeNote({
 				episodeId: a,
 				userId: r.userId,
@@ -7606,15 +7489,15 @@ async function uv(n, u, d) {
 				}
 			], b = l + h.length, x = [];
 			if (s && _) try {
-				let e = await ts(_, s);
+				let e = await uo(_, s);
 				if (e) {
-					let t = ni(e.note);
+					let t = ei(e.note);
 					x = t.listened.slice(-12).reverse();
 					let n = typeof e.total_points == "number" && Number.isFinite(e.total_points) ? Math.max(0, Math.round(e.total_points)) : t.listened.length;
 					b = Math.max(n, t.listened.length);
 				}
 			} catch {}
-			let S = rr(b), C = a?.streakDays ?? 0, w = z(c), T = s ? await e.getCommunityGrowthStats(s) : null, E = td({
+			let S = tr(b), C = a?.streakDays ?? 0, w = B(c), T = s ? await e.getCommunityGrowthStats(s) : null, E = ih({
 				listenedCount: Math.max(x.length, b),
 				streakDays: C,
 				minigamesPlayed: y.minigamesPlayed,
@@ -7675,7 +7558,7 @@ async function uv(n, u, d) {
 			if (!Z(`request:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de enviar otra propuesta." }, 429);
 			let i = await $(n);
 			if (!i) return Y({ error: "Solicitud inválida." }, 400);
-			let a = uu(i);
+			let a = lu(i);
 			if ("error" in a) return Y({ error: a.error }, 400);
 			let o = await e.createTopicRequest({
 				...a,
@@ -7684,7 +7567,7 @@ async function uv(n, u, d) {
 			});
 			if (o.duplicate) return Y({ error: "Ese título ya fue pedido. Puedes votarlo en la lista." }, 409);
 			if (!u.DISABLE_BUG_FORWARDING) {
-				let e = r_({
+				let e = e_({
 					title: a.title,
 					category: a.category,
 					note: a.note,
@@ -7703,7 +7586,7 @@ async function uv(n, u, d) {
 			let o = await e.toggleTopicVote(a, r.userId);
 			return o ? (o.voted && d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = await e.getTopicRequestById(a);
-				t && t.userId !== r.userId && await t0(u, [t.userId], {
+				t && t.userId !== r.userId && await u1(u, [t.userId], {
 					title: "¡Apoyaron tu pedido!",
 					body: `${r.username} votó por «${t.title}» (${o.voteCount} ${o.voteCount === 1 ? "voto" : "votos"})`,
 					url: "/?tab=requests",
@@ -7730,12 +7613,12 @@ async function uv(n, u, d) {
 		}
 	}
 	function S(e) {
-		return e.blockedReason === "underage" ? "Las salas y el chat en vivo están reservados exclusivamente para mayores de 18 años. Puedes seguir escuchando audios solo." : e.blockedReason === "sanctioned-permanent" ? "Tu cuenta está en Modo Solo permanente y no puede crear ni entrar a salas ni al chat en vivo." : e.blockedReason === "sanctioned-temp" ? `Tu cuenta está en Modo Solo temporal (${un(e) || "activo"}). Puedes seguir escuchando audios por tu cuenta.` : "Debes confirmar que eres mayor de 18 años y aceptar las normas antes de usar las salas y el chat en vivo.";
+		return e.blockedReason === "underage" ? "Las salas y el chat en vivo están reservados exclusivamente para mayores de 18 años. Puedes seguir escuchando audios solo." : e.blockedReason === "sanctioned-permanent" ? "Tu cuenta está en Modo Solo permanente y no puede crear ni entrar a salas ni al chat en vivo." : e.blockedReason === "sanctioned-temp" ? `Tu cuenta está en Modo Solo temporal (${cn(e) || "activo"}). Puedes seguir escuchando audios por tu cuenta.` : "Debes confirmar que eres mayor de 18 años y aceptar las normas antes de usar las salas y el chat en vivo.";
 	}
 	async function C(e) {
 		try {
 			let t = new URLSearchParams();
-			return t.set(ug, e), (await fetch(lg, {
+			return t.set(sg, e), (await fetch(og, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -7757,7 +7640,7 @@ async function uv(n, u, d) {
 			if (!r) return Y({ error: "Tiempo real no configurado." }, 503);
 			let i = await e.getUserSafetyStatus(t.userId), a = 3e5, o = Date.now();
 			return Y({
-				token: await dh(r, {
+				token: await ch(r, {
 					uid: t.userId,
 					name: t.username,
 					adultOk: !!i.canUseVoice
@@ -7784,11 +7667,11 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Únete al Club para publicar en el muro." }, 401);
 			if (!Z(`clubpost:${r.userId}:${t}`)) return Y({ error: "Demasiadas publicaciones seguidas. Espera un momento." }, 429);
-			let i = await n.json().catch(() => null), a = typeof i?.body == "string" ? i.body.trim().slice(0, 420) : "", o = R(i?.stickerId) ? String(i?.stickerId).trim() : null, s = I(i?.gifUrl) ? String(i?.gifUrl).trim() : null;
+			let i = await n.json().catch(() => null), a = typeof i?.body == "string" ? i.body.trim().slice(0, 420) : "", o = z(i?.stickerId) ? String(i?.stickerId).trim() : null, s = nt(i?.gifUrl) ? String(i?.gifUrl).trim() : null;
 			if (!a && !o && !s) return Y({ error: "Escribe un mensaje, sticker o GIF." }, 400);
 			let c = "";
 			if (a) {
-				let e = it(a, 420);
+				let e = tt(a, 420);
 				if (!e.ok) return Y({ error: e.blockedReason === "spam" ? "No se permiten enlaces externos en el muro." : e.blockedReason === "pii" ? "Por seguridad no publiques correos ni números de teléfono." : "Por favor mantén un lenguaje respetuoso en el Club." }, 400);
 				c = e.cleaned;
 			}
@@ -7831,11 +7714,11 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Únete al Club para comentar." }, 401);
 			if (!Z(`clubcomm:${r.userId}:${t}`)) return Y({ error: "Demasiados comentarios seguidos. Espera un momento." }, 429);
-			let i = await n.json().catch(() => null), a = typeof i?.postId == "string" ? i.postId.trim() : "", o = typeof i?.body == "string" ? i.body.trim().slice(0, 280) : "", s = R(i?.stickerId) ? String(i?.stickerId).trim() : null, c = I(i?.gifUrl) ? String(i?.gifUrl).trim() : null;
+			let i = await n.json().catch(() => null), a = typeof i?.postId == "string" ? i.postId.trim() : "", o = typeof i?.body == "string" ? i.body.trim().slice(0, 280) : "", s = z(i?.stickerId) ? String(i?.stickerId).trim() : null, c = nt(i?.gifUrl) ? String(i?.gifUrl).trim() : null;
 			if (!a || !o && !s && !c) return Y({ error: "Escribe un comentario, sticker o GIF." }, 400);
 			let l = "";
 			if (o) {
-				let e = it(o, 280);
+				let e = tt(o, 280);
 				if (!e.ok) return Y({ error: e.blockedReason === "spam" ? "No se permiten enlaces externos." : e.blockedReason === "pii" ? "Por seguridad no publiques correos ni teléfonos." : "Por favor mantén un lenguaje respetuoso." }, 400);
 				l = e.cleaned;
 			}
@@ -7854,7 +7737,7 @@ async function uv(n, u, d) {
 				comment: p.comment
 			};
 			if (d?.waitUntil ? d.waitUntil(G(u, m)) : G(u, m), p.postOwnerId && p.postOwnerId !== r.userId) {
-				let e = t0(u, [p.postOwnerId], {
+				let e = u1(u, [p.postOwnerId], {
 					title: `${r.username} comentó tu publicación`,
 					body: l || "Te envió un sticker en el Club.",
 					url: "/?tab=community",
@@ -7881,7 +7764,7 @@ async function uv(n, u, d) {
 			if (!r) return Y({ error: "Únete al Club para reaccionar." }, 401);
 			if (!Z(`clubreact:${r.userId}:${t}`)) return Y({ error: "Demasiadas reacciones seguidas. Espera un momento." }, 429);
 			let i = await n.json().catch(() => null), a = typeof i?.postId == "string" ? i.postId.trim() : "", o = i?.reaction;
-			if (!a || !as(o)) return Y({ error: "Reacción inválida." }, 400);
+			if (!a || !rs(o)) return Y({ error: "Reacción inválida." }, 400);
 			let s = await e.toggleClubPostReaction(a, r.userId, o), c = {
 				type: "reaction_updated",
 				postId: s.postId,
@@ -7899,7 +7782,7 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Únete al Club para enviar audios a otros oyentes." }, 401);
 			if (!Z(`clubshare:${r.userId}:${t}`)) return Y({ error: "Demasiados envíos seguidos. Espera un momento." }, 429);
-			let i = await n.json().catch(() => null), a = Array.isArray(i?.toUserIds) ? i.toUserIds : typeof i?.toUserId == "string" ? [i.toUserId] : [], o = Array.from(new Set(a.filter((e) => typeof e == "string" && e.trim().length > 0).map((e) => e.trim()).filter((e) => e !== r.userId))).slice(0, 5), s = typeof i?.episodeId == "string" ? i.episodeId.trim().slice(0, 180) : "", c = typeof i?.episodeTitle == "string" ? i.episodeTitle.trim().slice(0, 200) : "", l = typeof i?.sagaId == "string" && i.sagaId.trim() ? i.sagaId.trim().slice(0, 160) : null, f = typeof i?.message == "string" ? ct(i.message.trim().slice(0, 220)) ?? "" : "", p = R(i?.stickerId) ? String(i?.stickerId).trim() : null;
+			let i = await n.json().catch(() => null), a = Array.isArray(i?.toUserIds) ? i.toUserIds : typeof i?.toUserId == "string" ? [i.toUserId] : [], o = Array.from(new Set(a.filter((e) => typeof e == "string" && e.trim().length > 0).map((e) => e.trim()).filter((e) => e !== r.userId))).slice(0, 5), s = typeof i?.episodeId == "string" ? i.episodeId.trim().slice(0, 180) : "", c = typeof i?.episodeTitle == "string" ? i.episodeTitle.trim().slice(0, 200) : "", l = typeof i?.sagaId == "string" && i.sagaId.trim() ? i.sagaId.trim().slice(0, 160) : null, f = typeof i?.message == "string" ? ot(i.message.trim().slice(0, 220)) ?? "" : "", p = z(i?.stickerId) ? String(i?.stickerId).trim() : null;
 			if (o.length === 0 || !s || !c) return Y({ error: "Elige al menos un amigo y un audio válido." }, 400);
 			let m = (await e.getCommunityProfile({ userId: r.userId }))?.avatarSeed || V(r.userId), h = [], g = [];
 			for (let t of o) {
@@ -7924,7 +7807,7 @@ async function uv(n, u, d) {
 				d?.waitUntil ? d.waitUntil(G(u, i)) : G(u, i);
 			}
 			if (g.length > 0) {
-				let e = t0(u, g, {
+				let e = u1(u, g, {
 					title: `${r.username} te compartió un audio`,
 					body: f ? `«${c}» — ${f}` : `Escucha «${c}» en EnResumido`,
 					url: `/?ep=${encodeURIComponent(s)}`,
@@ -7973,14 +7856,14 @@ async function uv(n, u, d) {
 				error: i.blockedReason === "underage" ? "El Chat Global está reservado para mayores de 18 años." : i.blockedReason === "sanctioned-temp" || i.blockedReason === "sanctioned-permanent" ? "Tu cuenta está en Modo Solo temporalmente por reportes de la comunidad." : "Confirma tu edad (+18) y normas de convivencia para entrar al Chat Global.",
 				blockedReason: i.blockedReason
 			}, 403);
-			let a = await n.json().catch(() => null), o = typeof a?.body == "string" ? a.body.trim().slice(0, 320) : "", s = R(a?.stickerId) ? String(a?.stickerId).trim() : null, c = I(a?.gifUrl) ? String(a?.gifUrl).trim() : null;
+			let a = await n.json().catch(() => null), o = typeof a?.body == "string" ? a.body.trim().slice(0, 320) : "", s = z(a?.stickerId) ? String(a?.stickerId).trim() : null, c = nt(a?.gifUrl) ? String(a?.gifUrl).trim() : null;
 			if (!o && !s && !c) return Y({ error: "Escribe un mensaje o elige un sticker/GIF." }, 400);
-			let l = Date.now(), f = tg.get(r.userId);
+			let l = Date.now(), f = uh.get(r.userId);
 			if (f && l - f.at < 1500) return Y({ error: "Espera un momento antes de enviar otro mensaje." }, 429);
 			if (f && o && f.body === o && l - f.at < 15e3) return Y({ error: "No repitas el mismo mensaje seguido." }, 429);
 			let p = "";
 			if (o) {
-				let e = it(o, 320);
+				let e = tt(o, 320);
 				if (!e.ok) return Y({ error: e.blockedReason === "spam" ? "No se permiten enlaces externos en el Chat Global." : e.blockedReason === "pii" ? "Por seguridad no compartas correos ni teléfonos en el chat." : "Tu mensaje fue bloqueado por lenguaje ofensivo. Mantengamos el respeto." }, 400);
 				p = e.cleaned;
 			}
@@ -7997,7 +7880,7 @@ async function uv(n, u, d) {
 				episodeId: typeof a?.episodeId == "string" ? a.episodeId.trim() : null,
 				episodeTitle: typeof a?.episodeTitle == "string" ? a.episodeTitle.trim() : null
 			});
-			tg.set(r.userId, {
+			uh.set(r.userId, {
 				at: l,
 				body: o
 			});
@@ -8015,7 +7898,7 @@ async function uv(n, u, d) {
 			if (!t) return Y({ error: "Inicia sesión." }, 401);
 			let r = f.searchParams.get("id")?.trim() || "";
 			if (!r) return Y({ error: "Falta id." }, 400);
-			let i = z(t.username);
+			let i = B(t.username);
 			if (!await e.deleteGlobalChatMessage(r, t.userId, i)) return Y({ error: "No puedes borrar este mensaje." }, 404);
 			let a = {
 				type: "chat_message_deleted",
@@ -8031,7 +7914,7 @@ async function uv(n, u, d) {
 			if (!r) return Y({ error: "Únete al Club para reaccionar." }, 401);
 			if (!Z(`clubchatreact:${r.userId}:${t}`)) return Y({ error: "Demasiadas reacciones seguidas. Espera un momento." }, 429);
 			let i = await n.json().catch(() => null), a = typeof i?.messageId == "string" ? i.messageId.trim() : "", o = i?.reaction;
-			if (!a || !as(o)) return Y({ error: "Reacción inválida." }, 400);
+			if (!a || !rs(o)) return Y({ error: "Reacción inválida." }, 400);
 			let s = await e.toggleGlobalChatReaction(a, r.userId, o), c = {
 				type: "chat_reaction_updated",
 				messageId: s.messageId,
@@ -8047,7 +7930,7 @@ async function uv(n, u, d) {
 			items: [],
 			configured: !1
 		});
-		let t = f.searchParams.get("type") === "gifs" ? "gifs" : "stickers", r = (f.searchParams.get("q") || "").trim().slice(0, 50), i = `${t}:${r.toLowerCase()}`, a = eg.get(i);
+		let t = f.searchParams.get("type") === "gifs" ? "gifs" : "stickers", r = (f.searchParams.get("q") || "").trim().slice(0, 50), i = `${t}:${r.toLowerCase()}`, a = lh.get(i);
 		if (a && a.expiresAt > Date.now()) return Y({
 			items: a.items,
 			cached: !0
@@ -8058,7 +7941,7 @@ async function uv(n, u, d) {
 			if (!e.ok) return Y({ items: [] });
 			let t = ((await e.json()).data ?? []).map((e) => {
 				let t = e.images?.fixed_width_small?.url || e.images?.fixed_width?.url || e.images?.preview_gif?.url || "", n = e.images?.fixed_width?.url || e.images?.downsized_medium?.url || t;
-				return !I(t) || !I(n) ? null : {
+				return !nt(t) || !nt(n) ? null : {
 					id: String(e.id || ""),
 					title: String(e.title || "Sticker").slice(0, 80),
 					previewUrl: t,
@@ -8067,12 +7950,12 @@ async function uv(n, u, d) {
 					height: Number(e.images?.fixed_width?.height || 200)
 				};
 			}).filter((e) => !!e);
-			if (eg.set(i, {
+			if (lh.set(i, {
 				items: t,
 				expiresAt: Date.now() + 6e4
-			}), eg.size > 120) {
-				let e = eg.keys().next().value;
-				e && eg.delete(e);
+			}), lh.size > 120) {
+				let e = lh.keys().next().value;
+				e && lh.delete(e);
 			}
 			return Y({ items: t });
 		} catch {
@@ -8121,7 +8004,7 @@ async function uv(n, u, d) {
 			s.getCommunityProfile({ userId: e.userId }),
 			s.getPublicUserStats({ userId: e.userId }),
 			s.getCommunityGrowthStats(e.userId)
-		]), { level: g, badges: _ } = td({
+		]), { level: g, badges: _ } = ih({
 			listenedCount: m?.recommendedEpisodeIds?.length ?? 0,
 			streakDays: p?.streakDays ?? 0,
 			minigamesPlayed: f.minigamesPlayed,
@@ -8130,7 +8013,7 @@ async function uv(n, u, d) {
 			commentsCount: m?.commentsCount ?? 0,
 			sharesSentCount: f.sharesSentCount,
 			referralsCount: h.myReferralCount,
-			isHost: z(e.username)
+			isHost: B(e.username)
 		}), v = {
 			type: "minigame_score",
 			episodeId: r,
@@ -8151,7 +8034,7 @@ async function uv(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para invitar oyentes." }, 401);
 			if (!Z(`roominv:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de enviar más invitaciones." }, 429);
-			let i = await $(n), a = dt(typeof i?.roomId == "string" ? i.roomId : null), o = H(i?.episodeId), s = nu(i?.episodeTitle), c = typeof i?.targetUserId == "string" ? i.targetUserId.trim() : "";
+			let i = await $(n), a = lt(typeof i?.roomId == "string" ? i.roomId : null), o = H(i?.episodeId), s = tu(i?.episodeTitle), c = typeof i?.targetUserId == "string" ? i.targetUserId.trim() : "";
 			if (!a) return Y({ error: "Código de sala inválido." }, 400);
 			if (!o) return Y({ error: "Episodio inválido." }, 400);
 			if (!c || c.length > 120) return Y({ error: "Usuario destino inválido." }, 400);
@@ -8174,7 +8057,7 @@ async function uv(n, u, d) {
 				toUserId: c
 			}), h = (await e.listPushSubscriptionsByUserIds([c])).filter((e) => e.socialEnabled !== !1).length > 0;
 			if (h && K(u)) {
-				let e = t0(u, [c], {
+				let e = u1(u, [c], {
 					title: "🎧 Te invitaron a escuchar juntos",
 					body: `${r.username} quiere escuchar «${s || "un resumen"}» contigo en vivo.`,
 					url: `/?ep=${encodeURIComponent(o)}&room=${encodeURIComponent(a)}&inv=${encodeURIComponent(m.id)}`,
@@ -8230,7 +8113,7 @@ async function uv(n, u, d) {
 				error: S(i),
 				blockedReason: i.blockedReason
 			}, 403);
-			let a = await $(n), o = dt(typeof a?.roomId == "string" ? a.roomId : null), s = H(a?.episodeId), c = nu(a?.episodeTitle), l = function(e) {
+			let a = await $(n), o = lt(typeof a?.roomId == "string" ? a.roomId : null), s = H(a?.episodeId), c = tu(a?.episodeTitle), l = function(e) {
 				return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 70) : "";
 			}(a?.topic), d = Number.isFinite(Number(a?.peerCount)) ? Number(a?.peerCount) : 1, f = !!a?.isLocked;
 			if (!o || !s) return Y({ error: "Datos de sala inválidos." }, 400);
@@ -8253,7 +8136,7 @@ async function uv(n, u, d) {
 		if (h === "/api/rooms/public" && g === "DELETE") {
 			let t = await Q(n, u);
 			if (!t) return Y({ error: "Inicia sesión para cerrar tu sala." }, 401);
-			let r = dt(f.searchParams.get("roomId"));
+			let r = lt(f.searchParams.get("roomId"));
 			return r ? (await e.closePublicRoom(r, t.userId), Y({ ok: !0 })) : Y({ error: "Código de sala inválido." }, 400);
 		}
 		if (h === "/api/rooms/chat-notify" && g === "POST") {
@@ -8265,9 +8148,9 @@ async function uv(n, u, d) {
 				error: S(i),
 				blockedReason: i.blockedReason
 			}, 403);
-			let a = await $(n), o = dt(typeof a?.roomId == "string" ? a.roomId : null);
+			let a = await $(n), o = lt(typeof a?.roomId == "string" ? a.roomId : null);
 			if (!o) return Y({ error: "Código de sala inválido." }, 400);
-			let s = H(a?.episodeId) ?? "", c = nu(a?.episodeTitle) || "tu sala en vivo", l = ct(a?.messagePreview);
+			let s = H(a?.episodeId) ?? "", c = tu(a?.episodeTitle) || "tu sala en vivo", l = ot(a?.messagePreview);
 			if (!l) return Y({ error: "Mensaje inválido." }, 400);
 			let f = l.length > 110 ? `${l.slice(0, 107).trimEnd()}...` : l, p = Array.isArray(a?.recipientUserIds) ? a.recipientUserIds : [], m = [], h = /* @__PURE__ */ new Set();
 			for (let e of p) {
@@ -8281,7 +8164,7 @@ async function uv(n, u, d) {
 			});
 			let g = (await Promise.all(m.map(async (t) => await e.isBlockedBetween(r.userId, t) ? null : t))).filter((e) => !!e);
 			if (g.length > 0 && K(u)) {
-				let e = s ? `/?ep=${encodeURIComponent(s)}&room=${encodeURIComponent(o)}` : `/?room=${encodeURIComponent(o)}`, t = t0(u, g, {
+				let e = s ? `/?ep=${encodeURIComponent(s)}&room=${encodeURIComponent(o)}` : `/?room=${encodeURIComponent(o)}`, t = u1(u, g, {
 					title: `💬 ${r.username} en Sala ${o}`,
 					body: `«${f}» · ${c}`,
 					url: e,
@@ -8306,24 +8189,24 @@ async function uv(n, u, d) {
 			return Y({
 				safety: r,
 				blockedUsers: i,
-				isAdmin: z(t.username)
+				isAdmin: B(t.username)
 			});
 		}
 		if (h === "/api/safety/consent" && g === "POST") {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para verificar tu edad." }, 401);
 			if (!Z(`consent:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de volver a intentar." }, 429);
-			let i = await $(n), a = Number(i?.birthYear), o = Number(i?.birthMonth), s = Number(i?.birthDay), c = !!i?.acceptTerms, l = sn(a, o, s);
+			let i = await $(n), a = Number(i?.birthYear), o = Number(i?.birthMonth), s = Number(i?.birthDay), c = !!i?.acceptTerms, l = an(a, o, s);
 			if (l === null) return Y({ error: "Ingresa una fecha de nacimiento válida." }, 400);
 			let d = l >= 18;
 			if (d && !c) return Y({ error: "Debes confirmar tu mayoría de edad y aceptar las normas de convivencia." }, 400);
-			let f = await x(t, sa(u.LOYVERSE_API_TOKEN || "enresumido")), p = n.headers.get("User-Agent") ?? "", m = await e.saveSafetyConsent({
+			let f = await x(t, aa(u.LOYVERSE_API_TOKEN || "enresumido")), p = n.headers.get("User-Agent") ?? "", m = await e.saveSafetyConsent({
 				userId: r.userId,
 				isAdult: d,
 				birthYear: a,
 				birthMonth: o,
 				birthDay: s,
-				termsVersion: en,
+				termsVersion: ut,
 				ipHash: f,
 				userAgent: p
 			});
@@ -8351,11 +8234,11 @@ async function uv(n, u, d) {
 			if (!Z(`report:${r.userId}:${t}`)) return Y({ error: "Demasiados reportes seguidos. Espera un momento." }, 429);
 			let i = await $(n), a = typeof i?.targetUserId == "string" ? i.targetUserId.trim() : "", o = typeof i?.targetUsername == "string" ? i.targetUsername.replace(/\s+/g, " ").trim().slice(0, 40) : "Oyente", s = i?.reason, c = function(e) {
 				return typeof e == "string" ? e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim().slice(0, 240) : "";
-			}(i?.details), l = dt(typeof i?.roomId == "string" ? i.roomId : null), f = H(i?.episodeId);
+			}(i?.details), l = lt(typeof i?.roomId == "string" ? i.roomId : null), f = H(i?.episodeId);
 			if (!a || a.length > 120) return Y({ error: "Usuario a reportar inválido." }, 400);
 			if (a === r.userId) return Y({ error: "No puedes reportarte a ti mismo." }, 400);
 			if (!function(e) {
-				return typeof e == "string" && on.has(e);
+				return typeof e == "string" && rn.has(e);
 			}(s)) return Y({ error: "Selecciona un motivo de reporte válido." }, 400);
 			let p = await e.createUserReport({
 				reporterId: r.userId,
@@ -8368,7 +8251,7 @@ async function uv(n, u, d) {
 				episodeId: f
 			}), m = function(e) {
 				let t = function(e) {
-					return !!an.find((t) => t.id === e)?.highPriority;
+					return !!nn.find((t) => t.id === e)?.highPriority;
 				}(e.reasonId) ? "[PRIORIDAD ALTA - MENOR DE 18 / GRAVE]" : "[REPORTE DE ABUSO +18]", n = e.request.cf ?? {}, r = typeof n.country == "string" ? n.country : "N/A", i = typeof n.city == "string" ? n.city : "N/A";
 				return [
 					`=== ${t} ===`,
@@ -8377,7 +8260,7 @@ async function uv(n, u, d) {
 					`Reportado: @${e.reportedUsername} (ID: ${e.reportedUserId})`,
 					`Reporta: @${e.reporterUsername} (ID: ${e.reporterId})`,
 					`Motivo: ${function(e) {
-						return an.find((t) => t.id === e)?.label ?? "Otro motivo";
+						return nn.find((t) => t.id === e)?.label ?? "Otro motivo";
 					}(e.reasonId)} (${e.reasonId})`,
 					`Detalles: ${e.details ? q(e.details) : "(sin nota adicional)"}`,
 					`Sala: ${e.roomId || "N/A"} | Episodio: ${e.episodeId || "N/A"}`,
@@ -8416,9 +8299,9 @@ async function uv(n, u, d) {
 		return Y({ error: "Ruta de seguridad no encontrada." }, 404);
 	}
 	if (h.startsWith("/api/admin/")) {
-		let e = (await ov(n, u, { failClosed: !0 })).session;
+		let e = (await rv(n, u, { failClosed: !0 })).session;
 		if (!e) return Y({ error: "Autenticación requerida." }, 401);
-		if (!z(e.username)) return Y({ error: "Acceso exclusivo para administración." }, 403);
+		if (!B(e.username)) return Y({ error: "Acceso exclusivo para administración." }, 403);
 		let t = J(u);
 		if (h === "/api/admin/reports" && g === "GET") return Y({ reports: await t.listRecentReportsForAdmin(60) });
 		if (h === "/api/admin/sanction" && g === "POST") {
@@ -8441,61 +8324,61 @@ async function uv(n, u, d) {
 		if (g === "POST") {
 			let r = X(n);
 			if (!Z(`taste:${e.userId}:${r}`)) return Y({ error: "Demasiadas sincronizaciones seguidas." }, 429);
-			let i = ru((await $(n))?.profile);
+			let i = nu((await $(n))?.profile);
 			return i ? (await t.saveUserTasteProfile(e.userId, i), Y({ ok: !0 })) : Y({ error: "Perfil de gustos inválido." }, 400);
 		}
 		return Y({ error: "Método no permitido." }, 405);
 	}
 	if (!_) return h.startsWith("/api/auth/") || h.startsWith("/api/account/") ? Y({ error: "El servicio de cuentas no está disponible en este momento." }, 503) : Y({ error: "Ruta API no encontrada." }, 404);
-	let w = sa(_, u.SESSION_SECRET);
+	let w = aa(_, u.SESSION_SECRET);
 	try {
 		if (h === "/api/auth/continue" && g === "POST") {
 			let e = await $(n);
 			if (!e) return Y({ error: "Solicitud inválida." }, 400);
-			let t = ir(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
-			if (!ar(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
-			if (!cr(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
-			let i = or(t), a = `cont:${X(n)}:${i}`;
-			if (!d0(a) || !rv(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
-			let o = sr(t), s = J(u), c = await es(_, o), l = await s.getUsernameOwner(i);
+			let t = nr(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
+			if (!rr(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
+			if (!or(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
+			let i = ir(t), a = `cont:${X(n)}:${i}`;
+			if (!c0(a) || !ev(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			let o = ar(t), s = J(u), c = await lo(_, o), l = await s.getUsernameOwner(i);
 			if (c) {
-				if (!await oa(r, c.customer_code)) return Y({ error: `Ese nombre ya está en uso. Si es tu cuenta revisa tus 4 dígitos, o prueba con otro nombre (ej. ${t.replace(/\s+/g, "").slice(0, 18)}24).` }, 401);
-				av(a), iv(i);
-				let e = ea();
+				if (!await ia(r, c.customer_code)) return Y({ error: `Ese nombre ya está en uso. Si es tu cuenta revisa tus 4 dígitos, o prueba con otro nombre (ej. ${t.replace(/\s+/g, "").slice(0, 18)}24).` }, 401);
+				nv(a), tv(i);
+				let e = ui();
 				await s.setActiveSession(c.id, e), await s.claimUsername(i, c.id, c.name);
-				let n = await la({
+				let n = await sa({
 					cid: c.id,
 					u: i,
 					name: c.name,
 					sid: e,
-					exp: Date.now() + di * 1e3
+					exp: Date.now() + li * 1e3
 				}, w);
 				return await s.upsertCommunityProfile({
 					userId: c.id,
 					username: c.name
 				}).catch(() => void 0), Y({
-					user: sv(c),
+					user: iv(c),
 					created: !1
-				}, 200, { setCookie: to(n, v) });
+				}, 200, { setCookie: da(n, v) });
 			}
 			if (l) return Y({ error: "Ese nombre de usuario ya está registrado. Elige otro nombre único." }, 409);
-			let d = cv(e.initialHistory), f = await ns(_, {
+			let d = av(e.initialHistory), f = await es(_, {
 				name: t,
 				email: o,
-				customer_code: await aa(r),
-				note: ti(d),
+				customer_code: await ra(r),
+				note: dr(d),
 				total_points: d.listened.length
 			});
 			if (!await s.claimUsername(i, f.id, f.name)) return Y({ error: "Ese nombre de usuario acaba de ser tomado. Elige otro nombre único." }, 409);
-			av(a), iv(i);
-			let p = ea();
+			nv(a), tv(i);
+			let p = ui();
 			await s.setActiveSession(f.id, p);
-			let m = await la({
+			let m = await sa({
 				cid: f.id,
 				u: i,
 				name: f.name,
 				sid: p,
-				exp: Date.now() + di * 1e3
+				exp: Date.now() + li * 1e3
 			}, w);
 			await s.upsertCommunityProfile({
 				userId: f.id,
@@ -8512,37 +8395,37 @@ async function uv(n, u, d) {
 				}).catch(() => void 0);
 			}
 			return Y({
-				user: sv(f),
+				user: iv(f),
 				created: !0
-			}, 201, { setCookie: to(m, v) });
+			}, 201, { setCookie: da(m, v) });
 		}
 		if (h === "/api/auth/register" && g === "POST") {
 			let e = await $(n);
 			if (!e) return Y({ error: "Solicitud inválida." }, 400);
-			let t = ir(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
-			if (!ar(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
-			if (!cr(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
-			let i = or(t), a = `reg:${X(n)}:${i}`;
-			if (!d0(a)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
-			let o = sr(t), s = J(u), c = await s.getUsernameOwner(i);
-			if (await es(_, o) || c) return Y({ error: "Ese nombre de usuario ya está registrado. Inicia sesión con tu clave o elige otro." }, 409);
-			let l = cv(e.initialHistory), d = await ns(_, {
+			let t = nr(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
+			if (!rr(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
+			if (!or(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
+			let i = ir(t), a = `reg:${X(n)}:${i}`;
+			if (!c0(a)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			let o = ar(t), s = J(u), c = await s.getUsernameOwner(i);
+			if (await lo(_, o) || c) return Y({ error: "Ese nombre de usuario ya está registrado. Inicia sesión con tu clave o elige otro." }, 409);
+			let l = av(e.initialHistory), d = await es(_, {
 				name: t,
 				email: o,
-				customer_code: await aa(r),
-				note: ti(l),
+				customer_code: await ra(r),
+				note: dr(l),
 				total_points: l.listened.length
 			});
 			if (!await s.claimUsername(i, d.id, d.name)) return Y({ error: "Ese nombre de usuario acaba de ser tomado. Elige otro nombre único." }, 409);
-			av(a), iv(i);
-			let f = ea();
+			nv(a), tv(i);
+			let f = ui();
 			await s.setActiveSession(d.id, f);
-			let p = await la({
+			let p = await sa({
 				cid: d.id,
 				u: i,
 				name: d.name,
 				sid: f,
-				exp: Date.now() + di * 1e3
+				exp: Date.now() + li * 1e3
 			}, w);
 			await s.upsertCommunityProfile({
 				userId: d.id,
@@ -8558,43 +8441,43 @@ async function uv(n, u, d) {
 					ipHash: e
 				}).catch(() => void 0);
 			}
-			return Y({ user: sv(d) }, 201, { setCookie: to(p, v) });
+			return Y({ user: iv(d) }, 201, { setCookie: da(p, v) });
 		}
 		if (h === "/api/auth/login" && g === "POST") {
 			let e = await $(n);
 			if (!e) return Y({ error: "Solicitud inválida." }, 400);
-			let t = ir(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
-			if (!ar(t) || !cr(r)) return Y({ error: "Usuario o clave incorrectos." }, 401);
-			let i = or(t), a = `login:${X(n)}:${i}`;
-			if (!d0(a) || !rv(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
-			let o = await es(_, sr(t)), s = o ? await oa(r, o.customer_code) : !1;
+			let t = nr(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
+			if (!rr(t) || !or(r)) return Y({ error: "Usuario o clave incorrectos." }, 401);
+			let i = ir(t), a = `login:${X(n)}:${i}`;
+			if (!c0(a) || !ev(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			let o = await lo(_, ar(t)), s = o ? await ia(r, o.customer_code) : !1;
 			if (!o || !s) return Y({ error: "Usuario o clave incorrectos." }, 401);
-			av(a), iv(i);
-			let c = J(u), l = ea();
+			nv(a), tv(i);
+			let c = J(u), l = ui();
 			await c.setActiveSession(o.id, l), await c.claimUsername(i, o.id, o.name);
-			let d = await la({
+			let d = await sa({
 				cid: o.id,
 				u: i,
 				name: o.name,
 				sid: l,
-				exp: Date.now() + di * 1e3
+				exp: Date.now() + li * 1e3
 			}, w);
 			return await c.upsertCommunityProfile({
 				userId: o.id,
 				username: o.name
-			}).catch(() => void 0), Y({ user: sv(o) }, 200, { setCookie: to(d, v) });
+			}).catch(() => void 0), Y({ user: iv(o) }, 200, { setCookie: da(d, v) });
 		}
 		if (h === "/api/account/me" && g === "GET") {
-			let e = eo(n.headers.get("cookie"));
+			let e = ua(n.headers.get("cookie"));
 			if (!e) return Y({
 				authenticated: !1,
 				user: null
 			});
-			let t = await ua(e, w);
+			let t = await ca(e, w);
 			if (!t) return Y({
 				authenticated: !1,
 				user: null
-			}, 200, { setCookies: no(v) });
+			}, 200, { setCookies: eo(v) });
 			if (t.sid) {
 				let e = await J(u).getActiveSessionId(t.cid);
 				if (e && e !== t.sid) return Y({
@@ -8603,23 +8486,23 @@ async function uv(n, u, d) {
 					sessionReplaced: !0,
 					code: "SESSION_REPLACED",
 					message: "Tu cuenta se abrió en otro dispositivo. Por seguridad solo se permite 1 sesión activa a la vez."
-				}, 200, { setCookies: no(v) });
+				}, 200, { setCookies: eo(v) });
 			}
-			let r = await ts(_, t.cid);
+			let r = await uo(_, t.cid);
 			return r ? (await J(u).upsertCommunityProfile({
 				userId: r.id,
 				username: r.name,
 				markActive: !1
 			}).catch(() => void 0), Y({
 				authenticated: !0,
-				user: sv(r)
+				user: iv(r)
 			})) : Y({
 				authenticated: !1,
 				user: null
-			}, 200, { setCookies: no(v) });
+			}, 200, { setCookies: eo(v) });
 		}
 		if (h === "/api/account/sync" && g === "POST") {
-			let e = eo(n.headers.get("cookie")), t = e ? await ua(e, w) : null;
+			let e = ua(n.headers.get("cookie")), t = e ? await ca(e, w) : null;
 			if (!t) return Y({ error: "Sesión no válida o expirada." }, 401);
 			if (t.sid) {
 				let e = await J(u).getActiveSessionId(t.cid);
@@ -8627,20 +8510,20 @@ async function uv(n, u, d) {
 					error: "Tu cuenta se abrió en otro dispositivo. Por seguridad solo se permite 1 sesión activa a la vez.",
 					sessionReplaced: !0,
 					code: "SESSION_REPLACED"
-				}, 401, { setCookies: no(v) });
+				}, 401, { setCookies: eo(v) });
 			}
 			let r = await $(n);
 			if (!r) return Y({ error: "Solicitud inválida." }, 400);
-			let i = await ts(_, t.cid);
-			if (!i) return Y({ error: "La cuenta ya no existe." }, 401, { setCookies: no(v) });
-			let a = ni(i.note), o = Array.isArray(r.listened) ? ri(a.listened, lr(r.listened)) : a.listened, s = Array.isArray(r.downloaded) ? ri(a.downloaded, lr(r.downloaded)) : a.downloaded, c = Array.isArray(r.saved) ? lr(r.saved) : a.saved, l = +(r.incrementPoints === 1), d = typeof i.total_points == "number" && Number.isFinite(i.total_points) ? Math.max(0, Math.round(i.total_points)) : a.listened.length, f = Math.max(d + l, o.length), p = ti({
+			let i = await uo(_, t.cid);
+			if (!i) return Y({ error: "La cuenta ya no existe." }, 401, { setCookies: eo(v) });
+			let a = ei(i.note), o = Array.isArray(r.listened) ? ti(a.listened, sr(r.listened)) : a.listened, s = Array.isArray(r.downloaded) ? ti(a.downloaded, sr(r.downloaded)) : a.downloaded, c = Array.isArray(r.saved) ? sr(r.saved) : a.saved, l = +(r.incrementPoints === 1), d = typeof i.total_points == "number" && Number.isFinite(i.total_points) ? Math.max(0, Math.round(i.total_points)) : a.listened.length, f = Math.max(d + l, o.length), p = dr({
 				listened: o,
 				saved: c,
 				downloaded: s
-			}), m = await ns(_, {
+			}), m = await es(_, {
 				id: i.id,
 				name: i.name,
-				email: i.email || sr(i.name),
+				email: i.email || ar(i.name),
 				customer_code: i.customer_code,
 				note: p,
 				total_points: f
@@ -8648,25 +8531,25 @@ async function uv(n, u, d) {
 			return await J(u).upsertCommunityProfile({
 				userId: m.id,
 				username: m.name
-			}).catch(() => void 0), Y({ user: sv(m) });
+			}).catch(() => void 0), Y({ user: iv(m) });
 		}
 		return Y({ error: "Ruta API no encontrada." }, 404);
 	} catch (e) {
-		return e instanceof L ? Y({ error: e.message }, e.status) : Y({ error: "Ocurrió un error interno en el servidor." }, 500);
+		return e instanceof R ? Y({ error: e.message }, e.status) : Y({ error: "Ocurrió un error interno en el servidor." }, 500);
 	}
 }
 // server/worker.ts
-var dv = { async fetch(e, t, n) {
+var cv = { async fetch(e, t, n) {
 	let r = new URL(e.url);
-	if (r.pathname.startsWith("/api/")) return uv(e, t, n);
+	if (r.pathname.startsWith("/api/")) return sv(e, t, n);
 	let i = e.method === "GET" || e.method === "HEAD";
 	if (i && r.pathname === "/sitemap.xml") {
 		let t;
 		try {
-			let e = await lv(!1), n = im(e.episodes);
-			t = lm(e.episodes, n, r.origin);
+			let e = await ov(!1), n = dp(e.episodes);
+			t = im(e.episodes, n, r.origin);
 		} catch {
-			t = lm([], [], r.origin);
+			t = im([], [], r.origin);
 		}
 		return new Response(e.method === "HEAD" ? null : t, {
 			status: 200,
@@ -8683,20 +8566,20 @@ var dv = { async fetch(e, t, n) {
 			headers: e.headers
 		}) : e, i = await t.ASSETS.fetch(n), s = (i.headers.get("content-type") || "").toLowerCase();
 		if (i.status === 200 && s.includes("text/html")) try {
-			let t = await lv(!1);
+			let t = await ov(!1);
 			if (a) {
 				let n = t.episodes.find((e) => e.id === a);
 				if (n) {
-					let t = await i.text(), a = nh(r.searchParams.get("t")), o = r.searchParams.get("room"), s = oh(t, n, r.origin, a, o), c = new Headers(i.headers);
+					let t = await i.text(), a = lm(r.searchParams.get("t")), o = r.searchParams.get("room"), s = th(t, n, r.origin, a, o), c = new Headers(i.headers);
 					return c.set("Content-Type", "text/html; charset=utf-8"), c.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(e.method === "HEAD" ? null : s, {
 						status: 200,
 						headers: c
 					});
 				}
 			} else if (o) {
-				let n = im(t.episodes).find((e) => e.id === o);
+				let n = dp(t.episodes).find((e) => e.id === o);
 				if (n) {
-					let t = sh(await i.text(), n, r.origin), a = new Headers(i.headers);
+					let t = nh(await i.text(), n, r.origin), a = new Headers(i.headers);
 					return a.set("Content-Type", "text/html; charset=utf-8"), a.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(e.method === "HEAD" ? null : t, {
 						status: 200,
 						headers: a
@@ -8711,4 +8594,4 @@ var dv = { async fetch(e, t, n) {
 	}
 	return t.ASSETS.fetch(e);
 } };
-export { dv as default };
+export { cv as default };
