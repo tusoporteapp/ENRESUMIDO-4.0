@@ -1,4 +1,4 @@
-const BUILD_VERSION = '4caabc3d';
+const BUILD_VERSION = '15912763';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -28,45 +28,45 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-DaXUfYZf.js",
-  "/assets/AdminModerationModal-gutbBDnz.js",
-  "/assets/ClubFeedSection-DpZr2zKk.js",
-  "/assets/ClubSticker-Cb3MN8vd.js",
-  "/assets/CommunityView-yUz_2ei9.js",
-  "/assets/DonationCelebrationOverlay-OmI_-BBx.js",
-  "/assets/EpisodeInsightModal-DWQ4XrfQ.js",
-  "/assets/EpisodeMinigameModal-CxSe5umR.js",
-  "/assets/ExclusiveGuideModal-7na6C7gE.js",
-  "/assets/GuestPushGateModal-DbWNOQAh.js",
-  "/assets/LegalCenterModal-DYU6okXb.js",
-  "/assets/ListenTogetherBar-BYai3Ch1.js",
-  "/assets/MySpaceView-_qXsPAWi.js",
-  "/assets/NotesView-DO4sPVFL.js",
-  "/assets/PublicProfileModal-D-QcfDuM.js",
-  "/assets/ReportUserModal-C_wNIpCs.js",
-  "/assets/RequestsView-BEhuiqRP.js",
-  "/assets/RoomCreateModal-C930Q6Bn.js",
-  "/assets/RoomInviteIncomingModal-BW6TjAIA.js",
-  "/assets/RoomInvitePickerModal-CKPCZJ7P.js",
-  "/assets/SafetyAgeGateModal-CK2p-qOS.js",
-  "/assets/SagaModal-BlWdChJm.js",
-  "/assets/SearchModal-DS-REuFH.js",
-  "/assets/ShareSheetModal-CoWEKp86.js",
-  "/assets/SupportDonateModal-3cJRSh3D.js",
-  "/assets/WelcomeModal-Dahy5wyg.js",
-  "/assets/ban-prIsLSJB.js",
-  "/assets/book-open-check-CWZrafLe.js",
-  "/assets/circle-check-DNz_HluF.js",
-  "/assets/crown-DGIqer0N.js",
-  "/assets/earth-CZdY50CU.js",
-  "/assets/flag-GhIeHE-E.js",
-  "/assets/index-6NH-JlCb.js",
-  "/assets/index-DaeVUSKV.css",
-  "/assets/lock-gJszNtxR.js",
+  "/assets/AccountModal-DXnpkQ9b.js",
+  "/assets/AdminModerationModal-DQWpsIc3.js",
+  "/assets/ClubFeedSection-CcRFYtJg.js",
+  "/assets/ClubSticker-2YKyuwVK.js",
+  "/assets/CommunityView-BFlnP_EL.js",
+  "/assets/DonationCelebrationOverlay-BxWLNvK3.js",
+  "/assets/EpisodeInsightModal-Lv0qZ2fO.js",
+  "/assets/EpisodeMinigameModal-CdQL6sSz.js",
+  "/assets/ExclusiveGuideModal-Ch7r-r5s.js",
+  "/assets/GuestPushGateModal-DzZvy_ow.js",
+  "/assets/LegalCenterModal-ByYH2rh6.js",
+  "/assets/ListenTogetherBar-CKCzjxAE.js",
+  "/assets/MySpaceView-Ct15563F.js",
+  "/assets/NotesView-BXnBzqAo.js",
+  "/assets/PublicProfileModal-BIY7IzTX.js",
+  "/assets/ReportUserModal-DAS9R_oB.js",
+  "/assets/RequestsView-CQKNvJmx.js",
+  "/assets/RoomCreateModal-B3Dq6WPM.js",
+  "/assets/RoomInviteIncomingModal-DL0ynki9.js",
+  "/assets/RoomInvitePickerModal-CaNA5sau.js",
+  "/assets/SafetyAgeGateModal-BGeJBLF5.js",
+  "/assets/SagaModal-BmPXAL-7.js",
+  "/assets/SearchModal-D2svPdKq.js",
+  "/assets/ShareSheetModal-9xtYTGAa.js",
+  "/assets/SupportDonateModal-BvtuJmeR.js",
+  "/assets/WelcomeModal-DJ9zJqz3.js",
+  "/assets/ban-FmMi0A0Q.js",
+  "/assets/book-open-check-MDSA_ncj.js",
+  "/assets/circle-check-DEUTWbic.js",
+  "/assets/crown-C27DHsqW.js",
+  "/assets/earth-C52JHJ9z.js",
+  "/assets/flag-FIVPptMc.js",
+  "/assets/index-BJLsT-MU.js",
+  "/assets/index-DwXTGh59.css",
+  "/assets/lock-C9OD0KHC.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/notebook-pen-ld0fClmI.js",
-  "/assets/shield-alert-CVpHeYgH.js",
-  "/assets/user-check-DIkDZGs8.js"
+  "/assets/notebook-pen-BtgIOzbl.js",
+  "/assets/shield-alert-CrEDMD8d.js",
+  "/assets/user-check-Dmis2fYE.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -558,7 +558,7 @@ self.addEventListener('push', (event) => {
         badge: '/icon-192-v5.png',
         tag: payload.tag,
         renotify: true,
-        data: { url: payload.url, episodeId: payload.episodeId },
+        data: { url: payload.url, episodeId: payload.episodeId, tag: payload.tag },
       }),
       refreshAndNotifyClients(),
       updateBadge(),
@@ -568,24 +568,34 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  if (self.navigator && typeof self.navigator.clearAppBadge === 'function') {
+    void self.navigator.clearAppBadge().catch(() => undefined);
+  }
   const data = event.notification.data || {};
   const targetUrl =
     typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/';
   const episodeId = typeof data.episodeId === 'string' ? data.episodeId : '';
+  const tag = typeof data.tag === 'string' ? data.tag : '';
 
   event.waitUntil(
     (async () => {
       const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      for (const client of allClients) {
-        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
-          await client.focus();
-          client.postMessage({
-            type: 'OPEN_EPISODE',
-            episodeId,
-            url: targetUrl,
-          });
-          return;
-        }
+      const sameOriginClients = allClients.filter((client) =>
+        client.url.startsWith(self.location.origin) && 'focus' in client
+      );
+      const targetClient =
+        sameOriginClients.find((client) => client.focused) ||
+        sameOriginClients.find((client) => client.visibilityState === 'visible') ||
+        sameOriginClients[0];
+      if (targetClient) {
+        await targetClient.focus();
+        targetClient.postMessage({
+          type: 'OPEN_EPISODE',
+          episodeId,
+          url: targetUrl,
+          tag,
+        });
+        return;
       }
       if (self.clients.openWindow) {
         await self.clients.openWindow(targetUrl);

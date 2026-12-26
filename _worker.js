@@ -7405,7 +7405,7 @@ async function sv(n, u, d) {
 				l.parentAuthorId && l.parentAuthorId !== r.userId && (n.add(l.parentAuthorId), await u1(u, [l.parentAuthorId], {
 					title: `${r.username} respondió a tu comentario`,
 					body: t,
-					url: `/?ep=${encodeURIComponent(a)}`,
+					url: `/?ep=${encodeURIComponent(a)}&section=comments`,
 					episodeId: a,
 					tag: `er-reply-${a}`
 				}));
@@ -7414,7 +7414,7 @@ async function sv(n, u, d) {
 					await u1(u, i, {
 						title: c ? `Nuevo comentario en ${c}` : "Nuevo comentario en EnResumido",
 						body: `${r.username}: ${t}`,
-						url: `/?ep=${encodeURIComponent(a)}`,
+						url: `/?ep=${encodeURIComponent(a)}&section=comments`,
 						episodeId: a,
 						tag: `er-comment-${a}`
 					});
@@ -7424,7 +7424,7 @@ async function sv(n, u, d) {
 				s.length > 0 && await u1(u, s, {
 					title: `${r.username} comentó en EnResumido`,
 					body: t,
-					url: `/?ep=${encodeURIComponent(a)}`,
+					url: `/?ep=${encodeURIComponent(a)}&section=comments`,
 					episodeId: a,
 					tag: `er-fcomment-${a}`
 				});
