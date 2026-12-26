@@ -1616,3128 +1616,8 @@ var pi = new Set([
 function mi(e) {
 	return typeof e == "string" && pi.has(e.trim());
 }
-// src/utils/exclusiveGuides.ts
-function hi(e) {
-	return {
-		id: e.id,
-		episodeId: e.episodeId,
-		guideIndex: e.guideIndex,
-		title: e.title,
-		subtitle: e.subtitle,
-		category: e.category,
-		readingMinutes: e.readingMinutes,
-		pageCount: e.pageCount,
-		priceUsd: e.priceUsd,
-		outline: e.outline
-	};
-}
-// src/utils/valueContentNotifications.ts
-var gi = 864e5, _i = [
-	/\bno\s+me\s+gust[oó]\b/,
-	/\bmuy\s+mal[oa]\b/,
-	/\bpesim[oa]\b/,
-	/\bhorrible\b/,
-	/\baburrid[oa]\b/,
-	/\bbasura\b/,
-	/\bperdida\s+de\s+tiempo\b/,
-	/\bdecepcion\b/,
-	/\bdecepcionante\b/,
-	/\bodio\b/,
-	/\bdetesto\b/,
-	/\bterrible\b/,
-	/\bmalisim[oa]\b/,
-	/\bno\s+sirve\b/,
-	/\buna\s+porqueria\b/,
-	/\bno\s+lo\s+recomiendo\b/,
-	/\bmalo\s+el\s+audio\b/
-];
-function ea(e) {
-	let t = (e || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-	if (t.length < 4) return !1;
-	for (let e of _i) if (e.test(t)) return !1;
-	return !0;
-}
-var ta = new Set([
-	{
-		id: "fire",
-		emoji: "🔥",
-		label: "Brutal"
-	},
-	{
-		id: "mindblown",
-		emoji: "🤯",
-		label: "Qué giro"
-	},
-	{
-		id: "insight",
-		emoji: "🧠",
-		label: "Gran dato"
-	},
-	{
-		id: "loved",
-		emoji: "❤️",
-		label: "Me encantó"
-	}
-].map((e) => e.id));
-function na(e) {
-	return typeof e == "string" && ta.has(e);
-}
-var ra = /* @__PURE__ */ new Set(["miguel", "enresumido"]), ia = /* @__PURE__ */ new Set([
-	"miguel",
-	"enresumido",
-	"antonio"
-]);
-function aa(e) {
-	return e ? e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() : "";
-}
-function B(e) {
-	return ra.has(aa(e));
-}
-function oa(e) {
-	return ia.has(aa(e));
-}
-var sa = [
-	{
-		question: "¿Qué película, serie o libro te voló la cabeza y merece un audio resumen ya?",
-		subtitle: "Comparte el título y por qué te dejó pensando. La comunidad toma nota."
-	},
-	{
-		question: "¿Cuál ha sido el giro final más inesperado que escuchaste en EnResumido?",
-		subtitle: "Cuéntanos sin spoilers grandes qué resumen te dejó con la boca abierta."
-	},
-	{
-		question: "Si solo pudieras recomendar UN audio de la biblioteca a un amigo hoy, ¿cuál sería?",
-		subtitle: "Arma tu recomendación en una o dos líneas para los nuevos oyentes."
-	},
-	{
-		question: "¿En qué momento del día sueles escuchar tus resúmenes: tráfico, gimnasio o antes de dormir?",
-		subtitle: "Queremos conocer el ritual de escucha de la comunidad."
-	},
-	{
-		question: "¿Qué villano de película o serie crees que en realidad tenía parte de razón?",
-		subtitle: "Debate abierto y respetuoso. Defiende tu postura."
-	},
-	{
-		question: "¿Prefieres resúmenes de historias reales (historia/documentales) o de ficción (películas/series)?",
-		subtitle: "Dinos qué vibra quieres escuchar más en los próximos estrenos."
-	},
-	{
-		question: "¿Qué enseñanza de un libro o biografía te ayudó de verdad en tu vida diaria?",
-		subtitle: "Un buen dato compartido puede cambiarle la semana a otro oyente."
-	},
-	{
-		question: "¿Cuál es esa historia infravalorada que casi nadie conoce pero tú recomiendas a ciegas?",
-		subtitle: "Buscamos joyas ocultas para descubrir juntos esta semana."
-	}
-];
-function ca(e) {
-	let t = new Date(e), n = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())), r = n.getUTCDay() || 7;
-	n.setUTCDate(n.getUTCDate() + 4 - r);
-	let i = new Date(Date.UTC(n.getUTCFullYear(), 0, 1)), a = Math.ceil(((n.getTime() - i.getTime()) / 864e5 + 1) / 7);
-	return {
-		year: n.getUTCFullYear(),
-		week: a
-	};
-}
-function la(e = Date.now()) {
-	let { year: t, week: n } = ca(e), r = String(n).padStart(2, "0"), i = sa[(t * 53 + n) % sa.length] ?? sa[0];
-	return {
-		topicId: `week-${t}-${r}`,
-		question: i.question,
-		subtitle: i.subtitle
-	};
-}
-// src/utils/pixelAvatar.ts
-function ua(e) {
-	let t = 0x811c9dc5;
-	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
-	return t >>> 0;
-}
-function da(e) {
-	return typeof e == "string" && /^[A-Za-z0-9_-]{3,48}$/.test(e.trim());
-}
-function V(e) {
-	return `px_${ua((e || "oyente").trim()).toString(36).padStart(7, "0")}`;
-}
-// server/socialStore.ts
-function fa(e, t, n) {
-	let r = t ? Math.max(0, Math.floor(t.strikeCount || 0)) : 0, i = !!t?.permanent, a = t?.voiceBannedUntil ?? null, o = t?.reason ?? "", s = ft({
-		permanent: i,
-		voiceBannedUntil: a
-	}, n);
-	return e && !e.isAdult ? {
-		ageVerified: !0,
-		isAdult: !1,
-		termsVersion: e.termsVersion,
-		acceptedAt: e.acceptedAt,
-		canUseVoice: !1,
-		blockedReason: "underage",
-		strikeCount: r,
-		permanent: i,
-		voiceBannedUntil: a,
-		sanctionReason: o
-	} : i ? {
-		ageVerified: !!e,
-		isAdult: !!e?.isAdult,
-		termsVersion: e?.termsVersion ?? null,
-		acceptedAt: e?.acceptedAt ?? null,
-		canUseVoice: !1,
-		blockedReason: "sanctioned-permanent",
-		strikeCount: r,
-		permanent: !0,
-		voiceBannedUntil: null,
-		sanctionReason: o
-	} : s ? {
-		ageVerified: !!e,
-		isAdult: !!e?.isAdult,
-		termsVersion: e?.termsVersion ?? null,
-		acceptedAt: e?.acceptedAt ?? null,
-		canUseVoice: !1,
-		blockedReason: "sanctioned-temp",
-		strikeCount: r,
-		permanent: !1,
-		voiceBannedUntil: a,
-		sanctionReason: o
-	} : e ? {
-		ageVerified: !0,
-		isAdult: !0,
-		termsVersion: e.termsVersion,
-		acceptedAt: e.acceptedAt,
-		canUseVoice: !0,
-		blockedReason: null,
-		strikeCount: r,
-		permanent: !1,
-		voiceBannedUntil: null,
-		sanctionReason: o
-	} : {
-		ageVerified: !1,
-		isAdult: !1,
-		termsVersion: null,
-		acceptedAt: null,
-		canUseVoice: !1,
-		blockedReason: "needs-verification",
-		strikeCount: r,
-		permanent: !1,
-		voiceBannedUntil: null,
-		sanctionReason: o
-	};
-}
-var pa = /* @__PURE__ */ new Set([
-	"Películas",
-	"Series",
-	"Documentales",
-	"Historia",
-	"Biografías",
-	"Espiritualidad",
-	"Estudio",
-	"Libros"
-]);
-function ma(e) {
-	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
-}
-var ha = 3, ga = 4.2, _a = 80, eo = 8192, to = 36e4, no = 18e5, ro = 216e5, io = 2592e5;
-function ao(e) {
-	if (typeof e != "string") return null;
-	let t = e.trim();
-	return t.length < 8 || t.length > 80 ? null : /^[A-Za-z0-9_-]+$/.test(t) ? t : null;
-}
-function oo(e) {
-	if (typeof e != "string") return null;
-	let t = e.trim();
-	return da(t) ? t : null;
-}
-function so(e) {
-	if (typeof e != "string") return null;
-	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
-	return t.length > 90 ? null : t;
-}
-function co(e) {
-	if (typeof e != "string") return null;
-	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-	return t.length < 2 || t.length > 240 ? null : t;
-}
-function lo(e) {
-	let t = new Date(e);
-	return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
-}
-function uo(e, t, n) {
-	let r = lo(n), i = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0;
-	if (!t || t === r) return {
-		streakDays: Math.max(1, i),
-		listenDay: r
-	};
-	let a = Date.parse(`${t}T00:00:00Z`), o = Date.parse(`${r}T00:00:00Z`), s = Math.round((o - a) / 864e5);
-	return s === 1 ? {
-		streakDays: i + 1,
-		listenDay: r
-	} : s < 0 ? {
-		streakDays: Math.max(1, i),
-		listenDay: t
-	} : {
-		streakDays: 1,
-		listenDay: r
-	};
-}
-function fo(e, t) {
-	let n = Math.max(0, Math.floor(t));
-	return n === 0 ? {
-		avg: 0,
-		count: 0,
-		weighted: 0
-	} : {
-		avg: Math.round(e / n * 10) / 10,
-		count: n,
-		weighted: Math.round((e + ha * ga) / (n + ha) * 100) / 100
-	};
-}
-function H(e) {
-	if (typeof e != "string") return null;
-	let t = e.trim();
-	return t.length < 1 || t.length > 120 ? null : t;
-}
-function po(e) {
-	return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 140) : "";
-}
-function mo(e) {
-	let t = typeof e == "string" ? e : e && typeof e == "object" ? JSON.stringify(e) : null;
-	if (!t || t.length > eo) return null;
-	try {
-		let e = JSON.parse(t);
-		return !e || typeof e != "object" || !Array.isArray(e.events) ? null : JSON.stringify(e);
-	} catch {
-		return null;
-	}
-}
-function ho(e) {
-	if (typeof e != "string") return null;
-	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-	return t.length < 2 || t.length > 280 ? null : t;
-}
-function go(e) {
-	if (typeof e != "string") return null;
-	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
-	return t.length < 2 || t.length > 180 ? null : t;
-}
-function _o(e) {
-	if (typeof e != "number" || !Number.isFinite(e)) return null;
-	let t = Math.floor(e);
-	return t < 0 || t > 86400 ? null : t;
-}
-function es(e) {
-	if (!Array.isArray(e)) return [];
-	let t = [];
-	for (let n of e) typeof n == "string" && pa.has(n) && !t.includes(n) && t.push(n);
-	return t;
-}
-function ts(e) {
-	if (!e) return [];
-	try {
-		return es(JSON.parse(e));
-	} catch {
-		return [];
-	}
-}
-function ns(e, t) {
-	let n = ma(e).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(), r = ma(t).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-	if (r.length < 4 || n.length < 4) return !1;
-	if (n.includes(r) || r.length >= 6 && r.includes(n)) return !0;
-	let i = r.split(" ").filter((e) => e.length >= 4);
-	if (i.length === 0) return !1;
-	let a = new Set(n.split(" ")), o = 0;
-	for (let e of i) a.has(e) && (o += 1);
-	return i.length >= 2 && o === i.length;
-}
-function rs(e) {
-	let t = typeof e.title == "string" ? e.title.trim().replace(/\s+/g, " ") : "";
-	if (t.length < 3 || t.length > 90) return { error: "El título debe tener entre 3 y 90 caracteres." };
-	let n = typeof e.category == "string" ? e.category.trim() : "";
-	if (!pa.has(n)) return { error: "Selecciona una categoría válida." };
-	let r = typeof e.note == "string" ? e.note.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim() : "";
-	return r.length > 160 ? { error: "La nota opcional no puede superar los 160 caracteres." } : {
-		title: t,
-		category: n,
-		note: r
-	};
-}
-function U() {
-	return typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-function is(e) {
-	async function t(t) {
-		if (t.username) try {
-			await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(U(), t.eventType, t.episodeId, t.episodeTitle || "un episodio", t.userId, t.username, t.rating ?? null, Date.now()).run(), await e.prepare(`DELETE FROM social_activity WHERE id NOT IN (SELECT id FROM social_activity ORDER BY created_at DESC LIMIT ${_a})`).run();
-		} catch {}
-	}
-	async function n(t, n) {
-		let [r, i] = await Promise.all([e.prepare("SELECT is_adult, terms_version, accepted_at FROM user_safety_consents WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null), e.prepare("SELECT strike_count, voice_banned_until, permanent, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null)]);
-		return fa(r ? {
-			isAdult: Number(r.is_adult) === 1,
-			termsVersion: r.terms_version,
-			acceptedAt: Number(r.accepted_at)
-		} : null, i ? {
-			strikeCount: Number(i.strike_count ?? 0),
-			voiceBannedUntil: i.voice_banned_until === null ? null : Number(i.voice_banned_until),
-			permanent: Number(i.permanent) === 1,
-			reason: i.reason || ""
-		} : null, n);
-	}
-	async function r(t) {
-		if (t) try {
-			let [n, r, i, a, o] = await Promise.all([
-				e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(t).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(t).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM episode_recommendations WHERE episode_id = ?").bind(t).first(),
-				e.prepare("SELECT SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings WHERE episode_id = ?").bind(t).first(),
-				e.prepare("SELECT c.user_id, c.username, c.created_at, COALESCE(p.avatar_seed, '') AS avatar_seed\n             FROM episode_comments c\n             LEFT JOIN community_profiles p ON p.user_id = c.user_id\n             WHERE c.episode_id = ?\n             ORDER BY c.created_at DESC\n             LIMIT 1").bind(t).first()
-			]);
-			await e.prepare("INSERT INTO episode_counters (\n            episode_id, like_count, comment_count, recommendation_count,\n            rating_sum, rating_count, last_comment_user_id, last_comment_username,\n            last_comment_avatar_seed, last_comment_at, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            like_count = excluded.like_count,\n            comment_count = excluded.comment_count,\n            recommendation_count = excluded.recommendation_count,\n            rating_sum = excluded.rating_sum,\n            rating_count = excluded.rating_count,\n            last_comment_user_id = excluded.last_comment_user_id,\n            last_comment_username = excluded.last_comment_username,\n            last_comment_avatar_seed = excluded.last_comment_avatar_seed,\n            last_comment_at = excluded.last_comment_at,\n            updated_at = excluded.updated_at").bind(t, Number(n?.cnt ?? 0), Number(r?.cnt ?? 0), Number(i?.cnt ?? 0), Number(a?.total ?? 0), Number(a?.cnt ?? 0), o?.user_id ?? null, o?.username ?? null, o?.avatar_seed ?? null, o?.created_at ?? null, Date.now()).run();
-		} catch {}
-	}
-	return {
-		async getSocialSummary(t) {
-			let r = Date.now() - to, [i, a, o, s, c, l, u, d, f, p] = await Promise.all([
-				e.prepare("SELECT episode_id, like_count, comment_count, recommendation_count,\n                      rating_sum, rating_count, last_comment_user_id, last_comment_username,\n                      last_comment_avatar_seed, last_comment_at\n               FROM episode_counters").all().catch(() => ({ results: null })),
-				t ? e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
-				t ? e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
-				t ? e.prepare("SELECT episode_id, rating FROM episode_ratings WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
-				e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_live_listeners WHERE updated_at >= ? GROUP BY episode_id").bind(r).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, avatar_seed FROM community_profiles LIMIT 500").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT episode_id, reaction, COUNT(*) AS cnt FROM episode_reactions GROUP BY episode_id, reaction").all().catch(() => ({ results: [] })),
-				t ? e.prepare("SELECT episode_id, reaction FROM episode_reactions WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] }),
-				t ? e.prepare("SELECT following_id FROM user_follows WHERE follower_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] }),
-				t ? e.prepare("SELECT favorite_user_id FROM user_favorites WHERE user_id = ? ORDER BY created_at DESC").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })
-			]), m = {}, h = {}, g = {}, _ = {}, v = {};
-			if (i.results && i.results.length > 0) for (let e of i.results) {
-				if (!e.episode_id) continue;
-				let t = Number(e.like_count ?? 0), n = Number(e.comment_count ?? 0), r = Number(e.recommendation_count ?? 0), i = Number(e.rating_count ?? 0);
-				t > 0 && (m[e.episode_id] = t), n > 0 && (h[e.episode_id] = n), r > 0 && (_[e.episode_id] = r), i > 0 && (v[e.episode_id] = fo(Number(e.rating_sum ?? 0), i)), n > 0 && e.last_comment_username && (g[e.episode_id] = {
-					userId: e.last_comment_user_id ?? "",
-					username: e.last_comment_username,
-					avatarSeed: e.last_comment_avatar_seed ?? "",
-					createdAt: Number(e.last_comment_at ?? 0),
-					count: n
-				});
-			}
-			else {
-				let [t, n, r, i] = await Promise.all([
-					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(),
-					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(),
-					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY episode_id").all(),
-					e.prepare("SELECT episode_id, SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings GROUP BY episode_id").all()
-				]);
-				for (let e of t.results ?? []) e.episode_id && Number(e.cnt) > 0 && (m[e.episode_id] = Number(e.cnt));
-				for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (h[e.episode_id] = Number(e.cnt));
-				for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (_[e.episode_id] = Number(e.cnt));
-				for (let e of i.results ?? []) {
-					let t = Number(e.cnt ?? 0);
-					e.episode_id && t > 0 && (v[e.episode_id] = fo(Number(e.total ?? 0), t));
-				}
-			}
-			let y = [];
-			for (let e of a.results ?? []) e.episode_id && y.push(e.episode_id);
-			let b = [];
-			for (let e of o.results ?? []) e.episode_id && b.push(e.episode_id);
-			let x = {};
-			for (let e of s.results ?? []) e.episode_id && Number(e.rating) >= 1 && Number(e.rating) <= 5 && (x[e.episode_id] = Number(e.rating));
-			let S = {};
-			for (let e of c.results ?? []) e.episode_id && Number(e.cnt) > 0 && (S[e.episode_id] = Number(e.cnt));
-			let C = {};
-			for (let e of l.results ?? []) e.user_id && e.avatar_seed && (C[e.user_id] = e.avatar_seed);
-			let w = {};
-			for (let e of u.results ?? []) if (e.episode_id && na(e.reaction) && Number(e.cnt) > 0) {
-				let t = w[e.episode_id] ?? {};
-				t[e.reaction] = Number(e.cnt), w[e.episode_id] = t;
-			}
-			let T = {};
-			for (let e of d.results ?? []) if (e.episode_id && na(e.reaction)) {
-				let t = T[e.episode_id] ?? [];
-				t.includes(e.reaction) || t.push(e.reaction), T[e.episode_id] = t;
-			}
-			let E = [];
-			for (let e of f.results ?? []) e.following_id && E.push(e.following_id);
-			let D = [];
-			for (let e of p.results ?? []) e.favorite_user_id && D.push(e.favorite_user_id);
-			let O = [], k = [], A = null;
-			if (t) {
-				let [r, i, a] = await Promise.all([
-					e.prepare("SELECT blocked_id FROM user_blocks WHERE blocker_id = ?").bind(t).all().catch(() => ({ results: [] })),
-					e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ? UNION SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all().catch(() => ({ results: [] })),
-					n(t, Date.now()).catch(() => null)
-				]);
-				O = (r.results ?? []).map((e) => e.blocked_id).filter(Boolean), k = (i.results ?? []).map((e) => e.other_id).filter(Boolean), A = a;
-			}
-			let j = await this.listRecentViralEpisodeIds(Date.now()).catch(() => []);
-			return {
-				likesByEpisode: m,
-				commentsByEpisode: h,
-				lastCommentByEpisode: g,
-				recommendationsByEpisode: _,
-				ratingsByEpisode: v,
-				likedEpisodeIds: y,
-				recommendedEpisodeIds: b,
-				myRatingsByEpisode: x,
-				liveListenersByEpisode: S,
-				avatarByUserId: C,
-				registeredCount: (l.results ?? []).length,
-				reactionsByEpisode: w,
-				myReactionsByEpisode: T,
-				followingIds: E,
-				favoriteUserIds: D,
-				blockedUserIds: O,
-				hiddenUserIds: k,
-				safety: A,
-				viralEpisodeIds: j
-			};
-		},
-		async toggleEpisodeLike(n, i, a, o) {
-			let s = await e.prepare("SELECT 1 AS found FROM episode_likes WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, i).first(), c;
-			s ? (await e.prepare("DELETE FROM episode_likes WHERE episode_id = ? AND user_id = ?").bind(n, i).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_likes (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, i, Date.now()).run(), c = !0, a && await t({
-				eventType: "like",
-				episodeId: n,
-				episodeTitle: o ?? "",
-				userId: i,
-				username: a
-			}));
-			let l = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(n).first();
-			return await r(n), {
-				episodeId: n,
-				liked: c,
-				count: Number(l?.cnt ?? 0)
-			};
-		},
-		async toggleEpisodeRecommendation(n, i, a, o) {
-			let s = await e.prepare("SELECT 1 AS found FROM episode_recommendations WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, i).first(), c;
-			s ? (await e.prepare("DELETE FROM episode_recommendations WHERE episode_id = ? AND user_id = ?").bind(n, i).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_recommendations (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, i, Date.now()).run(), c = !0, await t({
-				eventType: "recommend",
-				episodeId: n,
-				episodeTitle: o,
-				userId: i,
-				username: a
-			}));
-			let l = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_recommendations WHERE episode_id = ?").bind(n).first();
-			return await r(n), {
-				episodeId: n,
-				recommended: c,
-				count: Number(l?.cnt ?? 0)
-			};
-		},
-		async rateEpisode(n, i, a, o, s) {
-			let c = Date.now();
-			await e.prepare("INSERT INTO episode_ratings (episode_id, user_id, rating, updated_at)\n           VALUES (?, ?, ?, ?)\n           ON CONFLICT(episode_id, user_id) DO UPDATE SET rating = excluded.rating, updated_at = excluded.updated_at").bind(n, i, o, c).run();
-			let l = await e.prepare("SELECT SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings WHERE episode_id = ?").bind(n).first();
-			return o >= 4 && await t({
-				eventType: "rating",
-				episodeId: n,
-				episodeTitle: s,
-				userId: i,
-				username: a,
-				rating: o
-			}), await r(n), {
-				episodeId: n,
-				rating: o,
-				stats: fo(Number(l?.total ?? o), Number(l?.cnt ?? 1))
-			};
-		},
-		async listRecentActivity(t = 20) {
-			let n = Math.max(1, Math.min(40, Math.floor(t)));
-			return ((await e.prepare("SELECT id, event_type, episode_id, episode_title, username, rating, created_at FROM social_activity ORDER BY created_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
-				id: e.id,
-				eventType: e.event_type,
-				episodeId: e.episode_id,
-				episodeTitle: e.episode_title,
-				username: e.username,
-				rating: e.rating === null || e.rating === void 0 ? null : Number(e.rating),
-				createdAt: Number(e.created_at)
-			}));
-		},
-		async getUserTasteProfile(t) {
-			return (await e.prepare("SELECT profile_json FROM user_taste_profiles WHERE user_id = ? LIMIT 1").bind(t).first())?.profile_json ?? null;
-		},
-		async saveUserTasteProfile(t, n) {
-			await e.prepare("INSERT INTO user_taste_profiles (user_id, profile_json, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET profile_json = excluded.profile_json, updated_at = excluded.updated_at").bind(t, n, Date.now()).run();
-		},
-		async listEpisodeComments(t, n = 80) {
-			let r = Math.max(1, Math.min(120, Math.floor(n)));
-			return ((await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r).all()).results ?? []).map((e) => ({
-				id: e.id,
-				episodeId: e.episode_id,
-				userId: e.user_id,
-				username: e.username,
-				body: e.body,
-				parentId: e.parent_id ?? null,
-				createdAt: Number(e.created_at)
-			}));
-		},
-		async listEpisodeCommentsPage(t, n = 20, r = null) {
-			let i = Math.max(1, Math.min(50, Math.floor(n))), a = i + 1, o = (typeof r == "number" && Number.isFinite(r) && r > 0 ? await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? AND created_at < ? ORDER BY created_at DESC LIMIT ?").bind(t, r, a).all() : await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, a).all()).results ?? [], s = o.length > i, c = (s ? o.slice(0, i) : o).map((e) => ({
-				id: e.id,
-				episodeId: e.episode_id,
-				userId: e.user_id,
-				username: e.username,
-				body: e.body,
-				parentId: e.parent_id ?? null,
-				createdAt: Number(e.created_at)
-			}));
-			return {
-				comments: c,
-				hasMore: s,
-				nextBefore: s && c.length > 0 ? c[c.length - 1].createdAt : null
-			};
-		},
-		async addEpisodeComment({ episodeId: n, userId: i, username: a, body: o, episodeTitle: s, parentId: c = null }) {
-			let l = null, u = null;
-			if (c && typeof c == "string" && c.trim()) {
-				let t = await e.prepare("SELECT id, user_id, parent_id FROM episode_comments WHERE id = ? AND episode_id = ? LIMIT 1").bind(c.trim(), n).first();
-				t && (l = t.parent_id || t.id, u = t.user_id);
-			}
-			let d = U(), f = Date.now();
-			await e.prepare("INSERT INTO episode_comments (id, episode_id, user_id, username, body, parent_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(d, n, i, a, o, l, f).run(), await t({
-				eventType: "comment",
-				episodeId: n,
-				episodeTitle: s ?? "",
-				userId: i,
-				username: a
-			});
-			let p = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(n).first();
-			return await r(n), {
-				comment: {
-					id: d,
-					episodeId: n,
-					userId: i,
-					username: a,
-					body: o,
-					parentId: l,
-					createdAt: f
-				},
-				totalCount: Number(p?.cnt ?? 1),
-				parentAuthorId: u
-			};
-		},
-		async deleteEpisodeComment(t, n) {
-			let i = await e.prepare("SELECT episode_id FROM episode_comments WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first();
-			if (!i) return {
-				deleted: !1,
-				episodeId: null
-			};
-			let a = await e.prepare("DELETE FROM episode_comments WHERE id = ? AND user_id = ?").bind(t, n).run(), o = Number(a.meta?.changes ?? 0);
-			return await r(i.episode_id), {
-				deleted: o > 0 || a.success !== !1,
-				episodeId: i.episode_id
-			};
-		},
-		async listTopicRequests(t, n = 60) {
-			let r = Math.max(1, Math.min(100, Math.floor(n))), i = await e.prepare("SELECT\n             r.id,\n             r.title,\n             r.category,\n             r.note,\n             r.user_id,\n             r.username,\n             r.created_at,\n             r.fulfilled_episode_id,\n             COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           GROUP BY r.id\n           ORDER BY vote_count DESC, r.created_at DESC\n           LIMIT ?").bind(r).all(), a = /* @__PURE__ */ new Set();
-			if (t) {
-				let n = await e.prepare("SELECT request_id FROM topic_votes WHERE user_id = ?").bind(t).all();
-				for (let e of n.results ?? []) e.request_id && a.add(e.request_id);
-			}
-			return (i.results ?? []).map((e) => ({
-				id: e.id,
-				title: e.title,
-				category: pa.has(e.category) ? e.category : "Libros",
-				note: e.note || "",
-				userId: e.user_id,
-				username: e.username,
-				createdAt: Number(e.created_at),
-				voteCount: Number(e.vote_count ?? 0),
-				votedByMe: a.has(e.id),
-				fulfilledEpisodeId: e.fulfilled_episode_id ?? null
-			}));
-		},
-		async createTopicRequest({ title: t, category: n, note: r, userId: i, username: a }) {
-			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = ma(t);
-			for (let e of o.results ?? []) if (ma(e.title) === s) return { duplicate: !0 };
-			let c = U(), l = Date.now();
-			return await e.prepare("INSERT INTO topic_requests (id, title, category, note, user_id, username, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(c, t, n, r, i, a, l).run(), await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(c, i, l).run(), {
-				duplicate: !1,
-				request: {
-					id: c,
-					title: t,
-					category: n,
-					note: r,
-					userId: i,
-					username: a,
-					createdAt: l,
-					voteCount: 1,
-					votedByMe: !0,
-					fulfilledEpisodeId: null
-				}
-			};
-		},
-		async toggleTopicVote(t, n) {
-			if (!await e.prepare("SELECT id FROM topic_requests WHERE id = ? LIMIT 1").bind(t).first()) return null;
-			let r = await e.prepare("SELECT 1 AS found FROM topic_votes WHERE request_id = ? AND user_id = ? LIMIT 1").bind(t, n).first(), i;
-			r ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ? AND user_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
-			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM topic_votes WHERE request_id = ?").bind(t).first();
-			return {
-				requestId: t,
-				voted: i,
-				voteCount: Number(a?.cnt ?? 0)
-			};
-		},
-		async deleteTopicRequest(t, n) {
-			return await e.prepare("SELECT id FROM topic_requests WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ?").bind(t).run(), await e.prepare("DELETE FROM topic_requests WHERE id = ? AND user_id = ?").bind(t, n).run(), { deleted: !0 }) : { deleted: !1 };
-		},
-		async upsertPushSubscription({ endpoint: t, p256dh: n, auth: r, userId: i, username: a }) {
-			let o = Date.now();
-			await e.prepare("INSERT INTO push_subscriptions (endpoint, p256dh, auth, user_id, username, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(endpoint) DO UPDATE SET\n             p256dh = excluded.p256dh,\n             auth = excluded.auth,\n             user_id = COALESCE(excluded.user_id, push_subscriptions.user_id),\n             username = COALESCE(excluded.username, push_subscriptions.username),\n             updated_at = excluded.updated_at").bind(t, n, r, i, a, o, o).run();
-		},
-		async deletePushSubscription(t) {
-			let n = await e.prepare("DELETE FROM push_subscriptions WHERE endpoint = ?").bind(t).run();
-			return { deleted: Number(n.meta?.changes ?? 0) > 0 };
-		},
-		async getPushSubscriptionByEndpoint(t) {
-			let n = await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions WHERE endpoint = ? LIMIT 1").bind(t).first();
-			return n ? {
-				endpoint: n.endpoint,
-				p256dh: n.p256dh,
-				auth: n.auth,
-				userId: n.user_id,
-				username: n.username,
-				categories: ts(n.categories_json),
-				socialEnabled: n.social_enabled !== 0,
-				createdAt: Number(n.created_at),
-				updatedAt: Number(n.updated_at),
-				lastReengageAt: n.last_reengage_at !== null && n.last_reengage_at !== void 0 ? Number(n.last_reengage_at) : null
-			} : null;
-		},
-		async listPushSubscriptions(t = 500) {
-			let n = Math.max(1, Math.min(2e3, Math.floor(t)));
-			return ((await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions ORDER BY updated_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
-				endpoint: e.endpoint,
-				p256dh: e.p256dh,
-				auth: e.auth,
-				userId: e.user_id,
-				username: e.username,
-				categories: ts(e.categories_json),
-				socialEnabled: e.social_enabled !== 0,
-				createdAt: Number(e.created_at),
-				updatedAt: Number(e.updated_at),
-				lastReengageAt: e.last_reengage_at !== null && e.last_reengage_at !== void 0 ? Number(e.last_reengage_at) : null
-			}));
-		},
-		async markPushReengageSent(t, n) {
-			await e.prepare("UPDATE push_subscriptions SET last_reengage_at = ? WHERE endpoint = ?").bind(n, t).run();
-		},
-		async listPushSubscriptionsByUserIds(t) {
-			let n = Array.from(new Set(t.filter((e) => typeof e == "string" && e.trim())));
-			if (n.length === 0) return [];
-			let r = n.slice(0, 20), i = r.map(() => "?").join(",");
-			return ((await e.prepare(`SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at
-           FROM push_subscriptions
-           WHERE user_id IN (${i})`).bind(...r).all()).results ?? []).map((e) => ({
-				endpoint: e.endpoint,
-				p256dh: e.p256dh,
-				auth: e.auth,
-				userId: e.user_id,
-				username: e.username,
-				categories: ts(e.categories_json),
-				socialEnabled: e.social_enabled !== 0,
-				createdAt: Number(e.created_at),
-				updatedAt: Number(e.updated_at)
-			}));
-		},
-		async getTopicRequestById(t) {
-			let n = await e.prepare("SELECT r.id, r.title, r.category, r.note, r.user_id, r.username, r.created_at, r.fulfilled_episode_id, COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           WHERE r.id = ?\n           GROUP BY r.id\n           LIMIT 1").bind(t).first();
-			return n ? {
-				id: n.id,
-				title: n.title,
-				category: n.category,
-				note: n.note,
-				userId: n.user_id,
-				username: n.username,
-				createdAt: Number(n.created_at),
-				voteCount: Number(n.vote_count ?? 0),
-				votedByMe: !1,
-				fulfilledEpisodeId: n.fulfilled_episode_id ?? null
-			} : null;
-		},
-		async listRecentEpisodeCommenterIds(t, n, r = 5) {
-			let i = Math.max(1, Math.min(20, Math.floor(r)));
-			return ((await e.prepare("SELECT DISTINCT user_id\n           FROM episode_comments\n           WHERE episode_id = ? AND user_id != ?\n           ORDER BY created_at DESC\n           LIMIT ?").bind(t, n, i).all()).results ?? []).map((e) => e.user_id).filter(Boolean);
-		},
-		async getKnownPushEpisodeIds() {
-			let t = await e.prepare("SELECT value FROM push_feed_state WHERE key = ? LIMIT 1").bind("known_episode_ids").first();
-			if (!t?.value) return null;
-			try {
-				let e = JSON.parse(t.value);
-				return Array.isArray(e) ? e.filter((e) => typeof e == "string") : null;
-			} catch {
-				return null;
-			}
-		},
-		async setKnownPushEpisodeIds(t) {
-			let n = Array.from(new Set(t)).slice(0, 500);
-			await e.prepare("INSERT INTO push_feed_state (key, value, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(key) DO UPDATE SET\n             value = excluded.value,\n             updated_at = excluded.updated_at").bind("known_episode_ids", JSON.stringify(n), Date.now()).run();
-		},
-		async updatePushPreferences(t, { categories: n, socialEnabled: r }) {
-			let i = await e.prepare("UPDATE push_subscriptions SET categories_json = ?, social_enabled = ?, updated_at = ? WHERE endpoint = ?").bind(JSON.stringify(n), +!!r, Date.now(), t).run();
-			return Number(i.meta?.changes ?? 0) > 0;
-		},
-		async listPublicEpisodeNotes(t, n = 50) {
-			let r = Math.max(1, Math.min(100, Math.floor(n)));
-			return ((await e.prepare("SELECT id, episode_id, user_id, username, timestamp_seconds, body, created_at\n           FROM public_episode_notes\n           WHERE episode_id = ?\n           ORDER BY timestamp_seconds ASC, created_at DESC\n           LIMIT ?").bind(t, r).all()).results ?? []).map((e) => ({
-				id: e.id,
-				episodeId: e.episode_id,
-				userId: e.user_id,
-				username: e.username,
-				timestampSeconds: Number(e.timestamp_seconds),
-				body: e.body,
-				createdAt: Number(e.created_at)
-			}));
-		},
-		async addPublicEpisodeNote({ episodeId: t, userId: n, username: r, timestampSeconds: i, body: a }) {
-			let o = U(), s = Date.now();
-			return await e.prepare("INSERT INTO public_episode_notes (id, episode_id, user_id, username, timestamp_seconds, body, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)").bind(o, t, n, r, i, a, s).run(), {
-				id: o,
-				episodeId: t,
-				userId: n,
-				username: r,
-				timestampSeconds: i,
-				body: a,
-				createdAt: s
-			};
-		},
-		async deletePublicEpisodeNote(t, n) {
-			let r = await e.prepare("SELECT episode_id FROM public_episode_notes WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first();
-			if (!r) return {
-				deleted: !1,
-				episodeId: null
-			};
-			let i = await e.prepare("DELETE FROM public_episode_notes WHERE id = ? AND user_id = ?").bind(t, n).run();
-			return {
-				deleted: Number(i.meta?.changes ?? 0) > 0 || i.success !== !1,
-				episodeId: r.episode_id
-			};
-		},
-		async getPublicUserStats({ userId: t, username: n }) {
-			let r = t?.trim() || null, i = n?.trim() || "";
-			if (!r && i) {
-				let t = i.toLowerCase(), n = await e.prepare("SELECT user_id, username FROM episode_comments WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM topic_requests WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM social_activity WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM public_episode_notes WHERE LOWER(username) = ? LIMIT 1").bind(t).first();
-				n && (r = n.user_id, i = n.username);
-			}
-			if (!r && !i) return null;
-			if (r && !i && (i = (await e.prepare("SELECT username FROM episode_comments WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(r).first() || await e.prepare("SELECT username FROM social_activity WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(r).first())?.username || "Oyente"), !r) return {
-				userId: null,
-				username: i,
-				recommendedEpisodeIds: [],
-				commentsCount: 0,
-				likesCount: 0,
-				requestsCount: 0,
-				notesCount: 0
-			};
-			let [a, o, s, c, l] = await Promise.all([
-				e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ? ORDER BY created_at DESC LIMIT 12").bind(r).all(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE user_id = ?").bind(r).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE user_id = ?").bind(r).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM topic_requests WHERE user_id = ?").bind(r).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM public_episode_notes WHERE user_id = ?").bind(r).first()
-			]);
-			return {
-				userId: r,
-				username: i,
-				recommendedEpisodeIds: (a.results ?? []).map((e) => e.episode_id),
-				commentsCount: Number(o?.cnt ?? 0),
-				likesCount: Number(s?.cnt ?? 0),
-				requestsCount: Number(c?.cnt ?? 0),
-				notesCount: Number(l?.cnt ?? 0)
-			};
-		},
-		async listOpenTopicRequests() {
-			return ((await e.prepare("SELECT id, title, category FROM topic_requests WHERE fulfilled_episode_id IS NULL ORDER BY created_at DESC LIMIT 100").all()).results ?? []).map((e) => ({
-				id: e.id,
-				title: e.title,
-				category: pa.has(e.category) ? e.category : "Libros"
-			}));
-		},
-		async markTopicRequestFulfilled(t, n) {
-			await e.prepare("UPDATE topic_requests SET fulfilled_episode_id = ? WHERE id = ?").bind(n, t).run();
-		},
-		async listTopicRequestVoterIds(t) {
-			return ((await e.prepare("SELECT user_id FROM topic_votes WHERE request_id = ? LIMIT 100").bind(t).all()).results ?? []).map((e) => e.user_id).filter(Boolean);
-		},
-		async setLiveListener({ sessionKey: t, episodeId: n, active: r, nowMs: i }) {
-			let a = i ?? Date.now(), o = a - to;
-			try {
-				if (r && n ? await e.prepare("INSERT INTO episode_live_listeners (session_key, episode_id, updated_at)\n               VALUES (?, ?, ?)\n               ON CONFLICT(session_key) DO UPDATE SET\n                 episode_id = excluded.episode_id,\n                 updated_at = excluded.updated_at").bind(t, n, a).run() : await e.prepare("DELETE FROM episode_live_listeners WHERE session_key = ?").bind(t).run(), Math.random() < .2 && await e.prepare("DELETE FROM episode_live_listeners WHERE updated_at < ?").bind(o).run(), !n) return {
-					episodeId: null,
-					liveCount: 0
-				};
-				let i = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_live_listeners WHERE episode_id = ? AND updated_at >= ?").bind(n, o).first();
-				return {
-					episodeId: n,
-					liveCount: Number(i?.cnt ?? 0)
-				};
-			} catch {
-				return {
-					episodeId: n,
-					liveCount: 0
-				};
-			}
-		},
-		async getLiveListenersByEpisode(t) {
-			let n = (t ?? Date.now()) - to;
-			try {
-				let t = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_live_listeners WHERE updated_at >= ? GROUP BY episode_id").bind(n).all(), r = {};
-				for (let e of t.results ?? []) e.episode_id && Number(e.cnt) > 0 && (r[e.episode_id] = Number(e.cnt));
-				return r;
-			} catch {
-				return {};
-			}
-		},
-		async upsertCommunityProfile({ userId: t, username: n, avatarSeed: r, currentEpisodeId: i, currentEpisodeTitle: a, markActive: o = !0, nowMs: s }) {
-			let c = s ?? Date.now(), l = r && da(r) ? r.trim() : V(t || n), u = n.trim().slice(0, 40) || "Oyente", d = i !== void 0, f = d ? i : null, p = d && a ? a.slice(0, 140) : null;
-			try {
-				if (d) {
-					let n = 1, r = lo(c);
-					if (o && f) try {
-						let i = await e.prepare("SELECT streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first(), a = uo(Number(i?.streak_days ?? 0), i?.last_listen_day ?? null, c);
-						n = a.streakDays, r = a.listenDay;
-					} catch {}
-					try {
-						await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, streak_days, last_listen_day)\n                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\n                 ON CONFLICT(user_id) DO UPDATE SET\n                   username = excluded.username,\n                   current_episode_id = excluded.current_episode_id,\n                   current_episode_title = excluded.current_episode_title,\n                   last_active_at = excluded.last_active_at,\n                   streak_days = CASE WHEN ? = 1 THEN excluded.streak_days ELSE community_profiles.streak_days END,\n                   last_listen_day = CASE WHEN ? = 1 THEN excluded.last_listen_day ELSE community_profiles.last_listen_day END").bind(t, u, l, f, p, c, c, n, r, o && f ? 1 : 0, o && f ? 1 : 0).run();
-					} catch {
-						await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at)\n                 VALUES (?, ?, ?, ?, ?, ?, ?)\n                 ON CONFLICT(user_id) DO UPDATE SET\n                   username = excluded.username,\n                   current_episode_id = excluded.current_episode_id,\n                   current_episode_title = excluded.current_episode_title,\n                   last_active_at = excluded.last_active_at").bind(t, u, l, f, p, c, c).run();
-					}
-				} else await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n               VALUES (?, ?, ?, ?, ?)\n               ON CONFLICT(user_id) DO UPDATE SET\n                 username = excluded.username,\n                 last_active_at = CASE WHEN ? = 1 THEN excluded.last_active_at ELSE community_profiles.last_active_at END").bind(t, u, l, c, c, +!!o).run();
-				let n = null;
-				try {
-					n = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first();
-				} catch {
-					n = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first();
-				}
-				if (n) return {
-					userId: n.user_id,
-					username: n.username,
-					avatarSeed: n.avatar_seed,
-					currentEpisodeId: n.current_episode_id,
-					currentEpisodeTitle: n.current_episode_title,
-					lastActiveAt: Number(n.last_active_at),
-					createdAt: Number(n.created_at),
-					bio: n.bio ?? "",
-					favoriteEpisodeId: n.favorite_episode_id ?? null,
-					streakDays: Number(n.streak_days ?? 0),
-					lastListenDay: n.last_listen_day ?? null
-				};
-			} catch {}
-			return {
-				userId: t,
-				username: u,
-				avatarSeed: l,
-				currentEpisodeId: f,
-				currentEpisodeTitle: p,
-				lastActiveAt: c,
-				createdAt: c,
-				bio: "",
-				favoriteEpisodeId: null,
-				streakDays: 0,
-				lastListenDay: null
-			};
-		},
-		async updateUserAvatar(t, n, r) {
-			let i = Date.now(), a = n.trim().slice(0, 40) || "Oyente";
-			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n           VALUES (?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             avatar_seed = excluded.avatar_seed,\n             last_active_at = excluded.last_active_at").bind(t, a, r, i, i).run(), r;
-		},
-		async listCommunityListeners(t = 50, n) {
-			let r = n ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(t))), a = r - to;
-			try {
-				let [t, n] = await Promise.all([e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first(), e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, bio, streak_days\n               FROM community_profiles\n               ORDER BY last_active_at DESC\n               LIMIT ?").bind(i).all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at\n                   FROM community_profiles\n                   ORDER BY last_active_at DESC\n                   LIMIT ?").bind(i).all())]), r = (n.results ?? []).map((e) => {
-					let t = Number(e.last_active_at);
-					return {
-						userId: e.user_id,
-						username: e.username,
-						avatarSeed: e.avatar_seed || V(e.user_id),
-						currentEpisodeId: e.current_episode_id,
-						currentEpisodeTitle: e.current_episode_title,
-						isListeningNow: !!(e.current_episode_id && t >= a),
-						lastActiveAt: t,
-						streakDays: Number(e.streak_days ?? 0),
-						bio: e.bio ?? "",
-						isHost: B(e.username)
-					};
-				});
-				return r.sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt), {
-					totalRegistered: Number(t?.cnt ?? r.length),
-					listeners: r
-				};
-			} catch {
-				return {
-					totalRegistered: 0,
-					listeners: []
-				};
-			}
-		},
-		async getCommunityProfile({ userId: t, username: n }) {
-			try {
-				let r = null;
-				return t?.trim() ? r = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t.trim()).first().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t.trim()).first()) : n?.trim() && (r = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE LOWER(username) = ? LIMIT 1").bind(n.trim().toLowerCase()).first().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE LOWER(username) = ? LIMIT 1").bind(n.trim().toLowerCase()).first())), r ? {
-					userId: r.user_id,
-					username: r.username,
-					avatarSeed: r.avatar_seed,
-					currentEpisodeId: r.current_episode_id,
-					currentEpisodeTitle: r.current_episode_title,
-					lastActiveAt: Number(r.last_active_at),
-					createdAt: Number(r.created_at),
-					bio: r.bio ?? "",
-					favoriteEpisodeId: r.favorite_episode_id ?? null,
-					streakDays: Number(r.streak_days ?? 0),
-					lastListenDay: r.last_listen_day ?? null
-				} : null;
-			} catch {
-				return null;
-			}
-		},
-		async toggleEpisodeReaction(n, r, i, a, o) {
-			let s = await e.prepare("SELECT 1 AS found FROM episode_reactions WHERE episode_id = ? AND user_id = ? AND reaction = ? LIMIT 1").bind(n, r, a).first(), c;
-			s ? (await e.prepare("DELETE FROM episode_reactions WHERE episode_id = ? AND user_id = ? AND reaction = ?").bind(n, r, a).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_reactions (episode_id, user_id, reaction, created_at) VALUES (?, ?, ?, ?)").bind(n, r, a, Date.now()).run(), c = !0, i && o && await t({
-				eventType: "like",
-				episodeId: n,
-				episodeTitle: o,
-				userId: r,
-				username: i
-			}));
-			let l = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM episode_reactions WHERE episode_id = ? GROUP BY reaction").bind(n).all(), u = {};
-			for (let e of l.results ?? []) na(e.reaction) && Number(e.cnt) > 0 && (u[e.reaction] = Number(e.cnt));
-			return {
-				episodeId: n,
-				reaction: a,
-				reacted: c,
-				counts: u
-			};
-		},
-		async toggleUserFollow(t, n) {
-			let r = await e.prepare("SELECT 1 AS found FROM user_follows WHERE follower_id = ? AND following_id = ? LIMIT 1").bind(t, n).first(), i;
-			r ? (await e.prepare("DELETE FROM user_follows WHERE follower_id = ? AND following_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO user_follows (follower_id, following_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
-			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE following_id = ?").bind(n).first();
-			return {
-				targetUserId: n,
-				following: i,
-				followersCount: Number(a?.cnt ?? 0)
-			};
-		},
-		async getFollowCounts(t, n) {
-			try {
-				let [r, i, a] = await Promise.all([
-					e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE following_id = ?").bind(t).first(),
-					e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE follower_id = ?").bind(t).first(),
-					n && n !== t ? e.prepare("SELECT 1 AS found FROM user_follows WHERE follower_id = ? AND following_id = ? LIMIT 1").bind(n, t).first() : Promise.resolve(null)
-				]);
-				return {
-					followersCount: Number(r?.cnt ?? 0),
-					followingCount: Number(i?.cnt ?? 0),
-					isFollowedByMe: !!a
-				};
-			} catch {
-				return {
-					followersCount: 0,
-					followingCount: 0,
-					isFollowedByMe: !1
-				};
-			}
-		},
-		async listFollowerIds(t, n = 15) {
-			let r = Math.max(1, Math.min(50, Math.floor(n)));
-			try {
-				return ((await e.prepare("SELECT follower_id FROM user_follows WHERE following_id = ? LIMIT ?").bind(t, r).all()).results ?? []).map((e) => e.follower_id).filter(Boolean);
-			} catch {
-				return [];
-			}
-		},
-		async updateProfileMeta(t, n, { bio: r, favoriteEpisodeId: i }) {
-			let a = Date.now(), o = n.trim().slice(0, 40) || "Oyente", s = V(t || o);
-			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at, bio, favorite_episode_id)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             bio = excluded.bio,\n             favorite_episode_id = excluded.favorite_episode_id").bind(t, o, s, a, a, r, i).run(), {
-				bio: r,
-				favoriteEpisodeId: i
-			};
-		},
-		async listClubDebateReplies(t, n = 40) {
-			let r = Math.max(1, Math.min(100, Math.floor(n)));
-			try {
-				let [n, i] = await Promise.all([e.prepare("SELECT id, topic_id, user_id, username, body, created_at FROM club_debate_replies WHERE topic_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r).all(), e.prepare("SELECT user_id, avatar_seed FROM community_profiles LIMIT 500").all().catch(() => ({ results: [] }))]), a = /* @__PURE__ */ new Map();
-				for (let e of i.results ?? []) e.user_id && e.avatar_seed && a.set(e.user_id, e.avatar_seed);
-				return (n.results ?? []).map((e) => ({
-					id: e.id,
-					topicId: e.topic_id,
-					userId: e.user_id,
-					username: e.username,
-					avatarSeed: a.get(e.user_id) || V(e.user_id || e.username),
-					isHost: B(e.username),
-					body: e.body,
-					createdAt: Number(e.created_at)
-				}));
-			} catch {
-				return [];
-			}
-		},
-		async addClubDebateReply({ topicId: t, userId: n, username: r, body: i }) {
-			let a = U(), o = Date.now();
-			return await e.prepare("INSERT INTO club_debate_replies (id, topic_id, user_id, username, body, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(a, t, n, r, i, o).run(), {
-				id: a,
-				topicId: t,
-				userId: n,
-				username: r,
-				avatarSeed: (await e.prepare("SELECT avatar_seed FROM community_profiles WHERE user_id = ? LIMIT 1").bind(n).first().catch(() => null))?.avatar_seed || V(n || r),
-				isHost: B(r),
-				body: i,
-				createdAt: o
-			};
-		},
-		async deleteClubDebateReply(t, n) {
-			let r = await e.prepare("DELETE FROM club_debate_replies WHERE id = ? AND user_id = ?").bind(t, n).run();
-			return { deleted: Number(r.meta?.changes ?? 0) > 0 };
-		},
-		async getCommunityHubData(t, n, r) {
-			let i = r ?? Date.now(), a = la(i), o = i - to, [s, c, l, u, d, f, p, m, h, g, _] = await Promise.all([
-				e.prepare("SELECT id, topic_id, user_id, username, body, created_at FROM club_debate_replies WHERE topic_id = ? ORDER BY created_at DESC LIMIT 30").bind(a.topicId).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT id, episode_id, user_id, username, body, created_at FROM episode_comments ORDER BY created_at DESC LIMIT 40").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT id, episode_id, user_id, username, timestamp_seconds, body, created_at FROM public_episode_notes ORDER BY created_at DESC LIMIT 30").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, last_active_at, streak_days FROM community_profiles LIMIT 200").all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, last_active_at FROM community_profiles LIMIT 200").all().catch(() => ({ results: [] }))),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_comments GROUP BY user_id").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY user_id").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM public_episode_notes GROUP BY user_id").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_reactions GROUP BY user_id").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_likes GROUP BY user_id").all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM club_debate_replies GROUP BY user_id").all().catch(() => ({ results: [] })),
-				t ? e.prepare("SELECT following_id FROM user_follows WHERE follower_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })
-			]), v = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map();
-			for (let e of u.results ?? []) {
-				let t = Number(e.last_active_at ?? 0), n = e.avatar_seed || V(e.user_id || e.username);
-				v.set(e.user_id, n), y.set(e.user_id, {
-					username: e.username,
-					avatarSeed: n,
-					streakDays: Number(e.streak_days ?? 0),
-					lastActiveAt: t,
-					isListeningNow: !!(e.current_episode_id && t >= o)
-				});
-			}
-			let b = (e) => {
-				let t = /* @__PURE__ */ new Map();
-				for (let n of e ?? []) n.user_id && t.set(n.user_id, Number(n.cnt ?? 0));
-				return t;
-			}, x = b(d.results), S = b(f.results), C = b(p.results), w = b(m.results), T = b(h.results), E = b(g.results), D = [];
-			for (let [e, t] of y.entries()) {
-				let n = x.get(e) ?? 0, r = S.get(e) ?? 0, i = C.get(e) ?? 0, a = w.get(e) ?? 0, o = T.get(e) ?? 0, s = E.get(e) ?? 0, c = n * 3 + r * 3 + i * 2 + a + o + s * 2 + t.streakDays * 2;
-				D.push({
-					userId: e,
-					username: t.username,
-					avatarSeed: t.avatarSeed,
-					isHost: B(t.username),
-					score: c,
-					streakDays: t.streakDays,
-					commentsCount: n,
-					recommendationsCount: r,
-					notesCount: i,
-					isListeningNow: t.isListeningNow
-				});
-			}
-			D.sort((e, t) => {
-				if (t.score !== e.score) return t.score - e.score;
-				let n = y.get(e.userId)?.lastActiveAt ?? 0;
-				return (y.get(t.userId)?.lastActiveAt ?? 0) - n;
-			});
-			let O = (_.results ?? []).map((e) => e.following_id).filter(Boolean), k = new Set(O);
-			t && k.add(t);
-			let A = (e) => n !== "following" || !!t && k.has(e), j = (c.results ?? []).filter((e) => A(e.user_id)).slice(0, 20).map((e) => ({
-				id: e.id,
-				episodeId: e.episode_id,
-				userId: e.user_id,
-				username: e.username,
-				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: B(e.username),
-				body: e.body,
-				createdAt: Number(e.created_at)
-			})), ee = (l.results ?? []).filter((e) => A(e.user_id)).slice(0, 12).map((e) => ({
-				id: e.id,
-				episodeId: e.episode_id,
-				userId: e.user_id,
-				username: e.username,
-				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: B(e.username),
-				timestampSeconds: Number(e.timestamp_seconds),
-				body: e.body,
-				createdAt: Number(e.created_at)
-			})), M = (s.results ?? []).map((e) => ({
-				id: e.id,
-				topicId: e.topic_id,
-				userId: e.user_id,
-				username: e.username,
-				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
-				isHost: B(e.username),
-				body: e.body,
-				createdAt: Number(e.created_at)
-			}));
-			return {
-				debate: {
-					...a,
-					replies: M
-				},
-				podium: D.slice(0, 5),
-				recentComments: j,
-				recentNotes: ee,
-				followingIds: O,
-				filter: n
-			};
-		},
-		async toggleFavoriteUser(t, n) {
-			return await e.prepare("SELECT 1 AS found FROM user_favorites WHERE user_id = ? AND favorite_user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM user_favorites WHERE user_id = ? AND favorite_user_id = ?").bind(t, n).run(), {
-				targetUserId: n,
-				favorited: !1
-			}) : (await e.prepare("INSERT OR IGNORE INTO user_favorites (user_id, favorite_user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), {
-				targetUserId: n,
-				favorited: !0
-			});
-		},
-		async isFavoriteUser(t, n) {
-			try {
-				return !!await e.prepare("SELECT 1 AS found FROM user_favorites WHERE user_id = ? AND favorite_user_id = ? LIMIT 1").bind(t, n).first();
-			} catch {
-				return !1;
-			}
-		},
-		async createRoomInvite(t) {
-			let n = t.nowMs ?? Date.now(), r = await e.prepare("SELECT id FROM room_invites\n           WHERE room_id = ? AND from_user_id = ? AND to_user_id = ? AND status = 'pending'\n           LIMIT 1").bind(t.roomId, t.fromUserId, t.toUserId).first();
-			if (r?.id) return await e.prepare("UPDATE room_invites\n             SET episode_id = ?, episode_title = ?, from_username = ?, from_avatar_seed = ?, created_at = ?\n             WHERE id = ?").bind(t.episodeId, t.episodeTitle, t.fromUsername, t.fromAvatarSeed, n, r.id).run(), {
-				id: r.id,
-				roomId: t.roomId,
-				episodeId: t.episodeId,
-				episodeTitle: t.episodeTitle,
-				fromUserId: t.fromUserId,
-				fromUsername: t.fromUsername,
-				fromAvatarSeed: t.fromAvatarSeed,
-				toUserId: t.toUserId,
-				status: "pending",
-				createdAt: n,
-				respondedAt: null
-			};
-			let i = U();
-			return await e.prepare("INSERT INTO room_invites\n           (id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, NULL)").bind(i, t.roomId, t.episodeId, t.episodeTitle, t.fromUserId, t.fromUsername, t.fromAvatarSeed, t.toUserId, n).run(), {
-				id: i,
-				roomId: t.roomId,
-				episodeId: t.episodeId,
-				episodeTitle: t.episodeTitle,
-				fromUserId: t.fromUserId,
-				fromUsername: t.fromUsername,
-				fromAvatarSeed: t.fromAvatarSeed,
-				toUserId: t.toUserId,
-				status: "pending",
-				createdAt: n,
-				respondedAt: null
-			};
-		},
-		async listPendingRoomInvites(t, n) {
-			let r = (n ?? Date.now()) - no;
-			try {
-				return ((await e.prepare("SELECT id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at\n             FROM room_invites\n             WHERE to_user_id = ? AND status = 'pending' AND created_at >= ?\n             ORDER BY created_at DESC\n             LIMIT 10").bind(t, r).all()).results ?? []).map((e) => ({
-					id: e.id,
-					roomId: e.room_id,
-					episodeId: e.episode_id,
-					episodeTitle: e.episode_title,
-					fromUserId: e.from_user_id,
-					fromUsername: e.from_username,
-					fromAvatarSeed: e.from_avatar_seed || V(e.from_user_id || e.from_username),
-					toUserId: e.to_user_id,
-					status: "pending",
-					createdAt: Number(e.created_at),
-					respondedAt: e.responded_at === null ? null : Number(e.responded_at)
-				}));
-			} catch {
-				return [];
-			}
-		},
-		async respondRoomInvite(t, n, r, i) {
-			let a = i ?? Date.now(), o = await e.prepare("SELECT id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at\n           FROM room_invites\n           WHERE id = ? AND to_user_id = ?\n           LIMIT 1").bind(t, n).first();
-			return o ? (await e.prepare("UPDATE room_invites SET status = ?, responded_at = ? WHERE id = ? AND to_user_id = ?").bind(r, a, t, n).run(), {
-				id: o.id,
-				roomId: o.room_id,
-				episodeId: o.episode_id,
-				episodeTitle: o.episode_title,
-				fromUserId: o.from_user_id,
-				fromUsername: o.from_username,
-				fromAvatarSeed: o.from_avatar_seed || V(o.from_user_id || o.from_username),
-				toUserId: o.to_user_id,
-				status: r,
-				createdAt: Number(o.created_at),
-				respondedAt: a
-			}) : null;
-		},
-		async getUserSafetyStatus(e, t) {
-			return n(e, t ?? Date.now());
-		},
-		async saveSafetyConsent(t) {
-			let r = t.nowMs ?? Date.now(), i = await e.prepare("SELECT is_adult FROM user_safety_consents WHERE user_id = ? LIMIT 1").bind(t.userId).first().catch(() => null);
-			return i && Number(i.is_adult) === 0 ? {
-				ok: !1,
-				error: "Esta cuenta quedó registrada como menor de 18 años y no puede acceder a salas ni al chat en vivo."
-			} : (await e.prepare("INSERT INTO user_safety_consents\n           (user_id, is_adult, birth_year, birth_month, birth_day, terms_version, accepted_at, ip_hash, user_agent)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             terms_version = excluded.terms_version,\n             accepted_at = excluded.accepted_at,\n             ip_hash = excluded.ip_hash,\n             user_agent = excluded.user_agent").bind(t.userId, +!!t.isAdult, t.birthYear, t.birthMonth, t.birthDay, t.termsVersion, r, t.ipHash, t.userAgent.slice(0, 220)).run(), {
-				ok: !0,
-				safety: await n(t.userId, r)
-			});
-		},
-		async blockUser(t, n, r = "") {
-			t && n && t !== n && await e.prepare("INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id, reason, created_at)\n           VALUES (?, ?, ?, ?)").bind(t, n, r.slice(0, 80), Date.now()).run();
-		},
-		async unblockUser(t, n) {
-			await e.prepare("DELETE FROM user_blocks WHERE blocker_id = ? AND blocked_id = ?").bind(t, n).run();
-		},
-		async listBlockedUsers(t) {
-			try {
-				return ((await e.prepare("SELECT b.blocked_id, b.created_at, p.username, p.avatar_seed\n             FROM user_blocks b\n             LEFT JOIN community_profiles p ON p.user_id = b.blocked_id\n             WHERE b.blocker_id = ?\n             ORDER BY b.created_at DESC\n             LIMIT 100").bind(t).all()).results ?? []).map((e) => ({
-					userId: e.blocked_id,
-					username: e.username || "Usuario bloqueado",
-					avatarSeed: e.avatar_seed || V(e.blocked_id),
-					createdAt: Number(e.created_at)
-				}));
-			} catch {
-				return [];
-			}
-		},
-		async listHiddenUserIds(t) {
-			try {
-				return ((await e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ?\n             UNION\n             SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all()).results ?? []).map((e) => e.other_id).filter(Boolean);
-			} catch {
-				return [];
-			}
-		},
-		async isBlockedBetween(t, n) {
-			if (!t || !n) return !1;
-			try {
-				return !!await e.prepare("SELECT 1 AS found FROM user_blocks\n             WHERE (blocker_id = ? AND blocked_id = ?) OR (blocker_id = ? AND blocked_id = ?)\n             LIMIT 1").bind(t, n, n, t).first();
-			} catch {
-				return !1;
-			}
-		},
-		async createUserReport(t) {
-			let r = t.nowMs ?? Date.now(), i = U();
-			await e.prepare("INSERT INTO user_reports\n           (id, reporter_id, reporter_username, reported_user_id, reported_username, reason, details, room_id, episode_id, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(i, t.reporterId, t.reporterUsername, t.reportedUserId, t.reportedUsername, t.reason, t.details, t.roomId, t.episodeId, r).run(), await e.prepare("INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id, reason, created_at)\n           VALUES (?, ?, ?, ?)").bind(t.reporterId, t.reportedUserId, `report:${t.reason}`, r).run();
-			let a = await e.prepare("SELECT strike_count, last_sanction_at, permanent, voice_banned_until, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t.reportedUserId).first().catch(() => null), o = Number(a?.last_sanction_at ?? 0), [s, c] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ? AND created_at > ?").bind(t.reportedUserId, o).first(), e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ?").bind(t.reportedUserId).first()]), l = Number(s?.cnt ?? 1), u = Number(c?.cnt ?? l), d = dt({
-				prevStrikeCount: Number(a?.strike_count ?? 0),
-				uniqueReportersInWindow: l,
-				nowMs: r
-			});
-			if (d.triggered) {
-				let n = `Modo Solo automático (${d.durationLabel}) por acumulación de ${l} reportes de usuarios distintos.`;
-				await e.prepare("INSERT INTO user_sanctions\n             (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n             VALUES (?, ?, ?, ?, ?, ?, ?)\n             ON CONFLICT(user_id) DO UPDATE SET\n               strike_count = excluded.strike_count,\n               voice_banned_until = excluded.voice_banned_until,\n               permanent = excluded.permanent,\n               last_sanction_at = excluded.last_sanction_at,\n               reason = excluded.reason,\n               updated_at = excluded.updated_at").bind(t.reportedUserId, d.strikeCount, d.voiceBannedUntil, +!!d.permanent, r, n, r).run();
-			}
-			let f = await n(t.reportedUserId, r);
-			return {
-				reportId: i,
-				autoBlocked: !0,
-				uniqueReportersInWindow: l,
-				totalUniqueReporters: u,
-				sanctionTriggered: d.triggered,
-				sanctionDurationLabel: d.durationLabel,
-				safety: f
-			};
-		},
-		async listRecentReportsForAdmin(t = 50) {
-			let n = Math.max(1, Math.min(100, Math.floor(t)));
-			try {
-				let [t, r, i] = await Promise.all([
-					e.prepare("SELECT id, reporter_id, reporter_username, reported_user_id, reported_username, reason, details, room_id, episode_id, created_at\n               FROM user_reports\n               ORDER BY created_at DESC\n               LIMIT ?").bind(n).all(),
-					e.prepare("SELECT reported_user_id, COUNT(DISTINCT reporter_id) AS cnt FROM user_reports GROUP BY reported_user_id").all(),
-					e.prepare("SELECT user_id, strike_count, permanent, voice_banned_until, reason FROM user_sanctions").all()
-				]), a = /* @__PURE__ */ new Map();
-				for (let e of r.results ?? []) a.set(e.reported_user_id, Number(e.cnt ?? 0));
-				let o = /* @__PURE__ */ new Map();
-				for (let e of i.results ?? []) o.set(e.user_id, {
-					strikeCount: Number(e.strike_count ?? 0),
-					permanent: Number(e.permanent) === 1,
-					voiceBannedUntil: e.voice_banned_until === null ? null : Number(e.voice_banned_until),
-					reason: e.reason || ""
-				});
-				return (t.results ?? []).map((e) => ({
-					id: e.id,
-					reporterId: e.reporter_id,
-					reporterUsername: e.reporter_username,
-					reportedUserId: e.reported_user_id,
-					reportedUsername: e.reported_username,
-					reason: e.reason,
-					details: e.details || "",
-					roomId: e.room_id,
-					episodeId: e.episode_id,
-					createdAt: Number(e.created_at),
-					uniqueReportsCount: a.get(e.reported_user_id) ?? 1,
-					sanction: o.get(e.reported_user_id) ?? null
-				}));
-			} catch {
-				return [];
-			}
-		},
-		async applyAdminSanction(t, r, i, a) {
-			let o = a ?? Date.now();
-			if (r === "clear") return await e.prepare("DELETE FROM user_sanctions WHERE user_id = ?").bind(t).run(), n(t, o);
-			let s = r === "solo-30d" ? 1 : r === "solo-60d" ? 2 : 3, c = +(r === "permanent"), l = r === "solo-30d" ? o + at : r === "solo-60d" ? o + ot : null;
-			return await e.prepare("INSERT INTO user_sanctions\n           (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             strike_count = excluded.strike_count,\n             voice_banned_until = excluded.voice_banned_until,\n             permanent = excluded.permanent,\n             last_sanction_at = excluded.last_sanction_at,\n             reason = excluded.reason,\n             updated_at = excluded.updated_at").bind(t, s, l, c, o, i.slice(0, 180), o).run(), n(t, o);
-		},
-		async upsertPublicRoom(t) {
-			let n = t.nowMs ?? Date.now(), r = Math.max(1, Math.min(50, Math.floor(t.peerCount || 1)));
-			return await e.prepare("INSERT INTO active_public_rooms\n           (room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(room_id) DO UPDATE SET\n             host_user_id = excluded.host_user_id,\n             host_username = excluded.host_username,\n             host_avatar_seed = excluded.host_avatar_seed,\n             episode_id = excluded.episode_id,\n             episode_title = excluded.episode_title,\n             topic = excluded.topic,\n             peer_count = excluded.peer_count,\n             max_peers = excluded.max_peers,\n             is_locked = excluded.is_locked,\n             updated_at = excluded.updated_at").bind(t.roomId, t.hostUserId, t.hostUsername, t.hostAvatarSeed, t.episodeId, t.episodeTitle, t.topic, r, 50, +!!t.isLocked, n, n).run(), {
-				roomId: t.roomId,
-				hostUserId: t.hostUserId,
-				hostUsername: t.hostUsername,
-				hostAvatarSeed: t.hostAvatarSeed,
-				episodeId: t.episodeId,
-				episodeTitle: t.episodeTitle,
-				topic: t.topic,
-				peerCount: r,
-				maxPeers: 50,
-				isLocked: t.isLocked,
-				createdAt: n,
-				updatedAt: n
-			};
-		},
-		async closePublicRoom(t, n) {
-			await e.prepare("DELETE FROM active_public_rooms WHERE room_id = ? AND host_user_id = ?").bind(t, n).run();
-		},
-		async listActivePublicRooms(t, n) {
-			let r = (n ?? Date.now()) - st;
-			try {
-				let [n, i] = await Promise.all([e.prepare("SELECT room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at\n               FROM active_public_rooms\n               WHERE updated_at >= ? AND is_locked = 0 AND peer_count < max_peers\n               ORDER BY updated_at DESC\n               LIMIT 30").bind(r).all(), t ? e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ?\n                   UNION\n                   SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })]), a = new Set((i.results ?? []).map((e) => e.other_id));
-				return (n.results ?? []).filter((e) => !a.has(e.host_user_id)).map((e) => ({
-					roomId: e.room_id,
-					hostUserId: e.host_user_id,
-					hostUsername: e.host_username,
-					hostAvatarSeed: e.host_avatar_seed || V(e.host_user_id || e.host_username),
-					episodeId: e.episode_id,
-					episodeTitle: e.episode_title,
-					topic: e.topic || "",
-					peerCount: Number(e.peer_count ?? 1),
-					maxPeers: Number(e.max_peers ?? 50),
-					isLocked: Number(e.is_locked) === 1,
-					createdAt: Number(e.created_at),
-					updatedAt: Number(e.updated_at)
-				}));
-			} catch {
-				return [];
-			}
-		},
-		async evaluateAndRecordViralEpisode({ episodeId: t, episodeTitle: n, nowMs: r }) {
-			let i = r ?? Date.now(), a = i - ro;
-			try {
-				let [r, o] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT user_id) AS cnt FROM (\n                 SELECT user_id FROM episode_likes WHERE episode_id = ? AND created_at >= ?\n                 UNION\n                 SELECT user_id FROM episode_recommendations WHERE episode_id = ? AND created_at >= ?\n               )").bind(t, a, t, a).first(), e.prepare("SELECT value, updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(`viral:${t}`).first()]), s = Number(r?.cnt ?? 0);
-				if (s < 5) return {
-					triggered: !1,
-					recentUniqueCount: s,
-					excludeUserIds: []
-				};
-				let c = Number(o?.updated_at ?? o?.value ?? 0);
-				return c > 0 && i - c < 6048e5 ? {
-					triggered: !1,
-					recentUniqueCount: s,
-					excludeUserIds: []
-				} : (await e.prepare("INSERT INTO push_feed_state (key, value, updated_at)\n             VALUES (?, ?, ?)\n             ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(`viral:${t}`, String(i), i).run(), await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at)\n             VALUES (?, 'viral', ?, ?, 'system:viral', 'Comunidad', ?, ?)").bind(`viral-${t}-${i}`, t, (n || "").slice(0, 180), s, i).run().catch(() => void 0), {
-					triggered: !0,
-					recentUniqueCount: s,
-					excludeUserIds: ((await e.prepare("SELECT DISTINCT user_id FROM (\n               SELECT user_id FROM episode_likes WHERE episode_id = ?\n               UNION\n               SELECT user_id FROM episode_recommendations WHERE episode_id = ?\n             )").bind(t, t).all()).results ?? []).map((e) => e.user_id).filter(Boolean)
-				});
-			} catch {
-				return {
-					triggered: !1,
-					recentUniqueCount: 0,
-					excludeUserIds: []
-				};
-			}
-		},
-		async listRecentViralEpisodeIds(t) {
-			let n = (t ?? Date.now()) - io;
-			try {
-				return ((await e.prepare("SELECT key, updated_at FROM push_feed_state\n             WHERE key LIKE 'viral:%' AND updated_at >= ?\n             ORDER BY updated_at DESC\n             LIMIT 20").bind(n).all()).results ?? []).map((e) => e.key.slice(6)).filter(Boolean);
-			} catch {
-				return [];
-			}
-		},
-		async getListenerRankings(e, t = 10, n) {
-			let r = Math.max(1, Math.min(50, Math.floor(t))), i = (await this.getCommunityHubData(e, "all", n)).podium, a = i.slice(0, r), o = null;
-			if (e) {
-				let t = i.findIndex((t) => t.userId === e);
-				if (t >= 0) {
-					let e = i[t], n = t > 0 ? i[t - 1] : null;
-					o = {
-						rank: t + 1,
-						totalRanked: i.length,
-						score: e.score,
-						streakDays: e.streakDays,
-						nextRankScore: n ? n.score : null,
-						nextRankUsername: n ? n.username : null
-					};
-				} else o = {
-					rank: i.length + 1,
-					totalRanked: i.length + 1,
-					score: 0,
-					streakDays: 0,
-					nextRankScore: i.length > 0 ? i[i.length - 1].score : null,
-					nextRankUsername: i.length > 0 ? i[i.length - 1].username : null
-				};
-			}
-			return {
-				podium: a,
-				myRank: o
-			};
-		},
-		async getAllEpisodeChapters() {
-			let t = {};
-			try {
-				let n = await e.prepare("SELECT episode_id, chapters_json FROM episode_chapters WHERE status = 'ready'").all();
-				for (let e of n.results ?? []) try {
-					let n = JSON.parse(e.chapters_json);
-					Array.isArray(n) && n.length >= 2 && (t[e.episode_id] = n);
-				} catch {}
-			} catch {}
-			return t;
-		},
-		async listEpisodeChapterRecords() {
-			let t = {};
-			try {
-				let n = await e.prepare("SELECT episode_id, chapters_json, source, status, attempts, updated_at FROM episode_chapters").all();
-				for (let e of n.results ?? []) {
-					let n = [];
-					try {
-						let t = JSON.parse(e.chapters_json);
-						Array.isArray(t) && (n = t);
-					} catch {
-						n = [];
-					}
-					t[e.episode_id] = {
-						episodeId: e.episode_id,
-						chapters: n,
-						source: e.source || "ai",
-						status: e.status === "ready" ? "ready" : "failed",
-						attempts: Number(e.attempts ?? 0),
-						updatedAt: Number(e.updated_at ?? 0)
-					};
-				}
-			} catch {}
-			return t;
-		},
-		async saveEpisodeChapters(t, n, r = "ai") {
-			let i = Date.now();
-			await e.prepare("INSERT INTO episode_chapters (episode_id, chapters_json, source, status, attempts, updated_at)\n           VALUES (?, ?, ?, 'ready', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             chapters_json = excluded.chapters_json,\n             source = excluded.source,\n             status = 'ready',\n             attempts = episode_chapters.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, JSON.stringify(n), r, i).run();
-		},
-		async markEpisodeChaptersFailed(t) {
-			let n = Date.now();
-			await e.prepare("INSERT INTO episode_chapters (episode_id, chapters_json, source, status, attempts, updated_at)\n           VALUES (?, '[]', 'ai', 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_chapters.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n).run();
-		},
-		async listClubPosts(t) {
-			let n = Math.min(50, Math.max(1, Math.floor(t.limit ?? 25))), r = new Set(t.hiddenUserIds ?? []), i = t.viewerUserId ?? null, a = t.targetUserId ?? null, o = t.followingIds ?? [], s = [];
-			if (a) s = (await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at\n             FROM club_posts\n             WHERE user_id = ?\n             ORDER BY created_at DESC\n             LIMIT ?").bind(a, n).all()).results ?? [];
-			else {
-				let r = t.filter === "following" ? Math.min(120, n * 3) : n;
-				s = (await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at\n             FROM club_posts\n             ORDER BY created_at DESC\n             LIMIT ?").bind(r).all()).results ?? [];
-			}
-			let c = new Set(o), l = s.filter((e) => {
-				let n = String(e.user_id || "");
-				return r.has(n) ? !1 : !a && t.filter === "following" ? n === i || c.has(n) : !0;
-			}).slice(0, n);
-			if (l.length === 0) return [];
-			let u = l.map((e) => String(e.id)), d = u.map(() => "?").join(","), [f, p] = await Promise.all([e.prepare(`SELECT id, post_id, user_id, username, avatar_seed, body, sticker_id, gif_url, created_at
-             FROM club_post_comments
-             WHERE post_id IN (${d})
-             ORDER BY created_at ASC`).bind(...u).all(), e.prepare(`SELECT post_id, user_id, reaction
-             FROM club_post_reactions
-             WHERE post_id IN (${d})`).bind(...u).all()]), m = /* @__PURE__ */ new Map();
-			for (let e of f.results ?? []) {
-				let t = String(e.user_id || "");
-				if (r.has(t)) continue;
-				let n = String(e.post_id), i = m.get(n) ?? [];
-				i.push({
-					id: String(e.id),
-					postId: n,
-					userId: t,
-					username: String(e.username || "Oyente"),
-					avatarSeed: String(e.avatar_seed || V(t)),
-					body: String(e.body || ""),
-					stickerId: e.sticker_id ? String(e.sticker_id) : null,
-					gifUrl: e.gif_url ? String(e.gif_url) : null,
-					createdAt: Number(e.created_at || 0)
-				}), m.set(n, i);
-			}
-			let h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map();
-			for (let e of p.results ?? []) {
-				let t = String(e.post_id), n = String(e.reaction);
-				if (!mi(n)) continue;
-				let r = h.get(t) ?? {};
-				if (r[n] = (r[n] ?? 0) + 1, h.set(t, r), i && String(e.user_id) === i) {
-					let e = g.get(t) ?? [];
-					e.includes(n) || e.push(n), g.set(t, e);
-				}
-			}
-			return l.map((e) => {
-				let t = String(e.id), n = String(e.user_id || ""), r = String(e.username || "Oyente"), i = null;
-				if (typeof e.meta_json == "string" && e.meta_json.trim()) try {
-					i = JSON.parse(e.meta_json);
-				} catch {
-					i = null;
-				}
-				let a = String(e.post_type || "note"), o = a === "share" || a === "minigame" || a === "activity" ? a : "note";
-				return {
-					id: t,
-					userId: n,
-					username: r,
-					avatarSeed: String(e.avatar_seed || V(n)),
-					isHost: B(r),
-					body: String(e.body || ""),
-					stickerId: e.sticker_id ? String(e.sticker_id) : null,
-					gifUrl: e.gif_url ? String(e.gif_url) : null,
-					postType: o,
-					episodeId: e.episode_id ? String(e.episode_id) : null,
-					episodeTitle: e.episode_title ? String(e.episode_title) : null,
-					meta: i,
-					createdAt: Number(e.created_at || 0),
-					reactions: h.get(t) ?? {},
-					myReactions: g.get(t) ?? [],
-					comments: m.get(t) ?? []
-				};
-			});
-		},
-		async createClubPost(t) {
-			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 420), a = z(t.stickerId) ? t.stickerId.trim() : null, o = me(t.gifUrl) ? t.gifUrl.trim() : null, s = t.postType ?? "note", c = t.episodeId ? t.episodeId.trim().slice(0, 180) : null, l = t.episodeTitle ? t.episodeTitle.trim().slice(0, 200) : null, u = t.meta ? JSON.stringify(t.meta) : null, d = da(t.avatarSeed) ? t.avatarSeed : V(t.userId);
-			return await e.prepare("INSERT INTO club_posts (id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, d, i, a, o, s, c, l, u, r).run(), {
-				id: n,
-				userId: t.userId,
-				username: t.username,
-				avatarSeed: d,
-				isHost: B(t.username),
-				body: i,
-				stickerId: a,
-				gifUrl: o,
-				postType: s,
-				episodeId: c,
-				episodeTitle: l,
-				meta: t.meta ?? null,
-				createdAt: r,
-				reactions: {},
-				myReactions: [],
-				comments: []
-			};
-		},
-		async deleteClubPost(t, n) {
-			let r = await e.prepare("SELECT user_id FROM club_posts WHERE id = ?").bind(t).first();
-			return !r || r.user_id !== n ? !1 : (await Promise.all([
-				e.prepare("DELETE FROM club_posts WHERE id = ?").bind(t).run(),
-				e.prepare("DELETE FROM club_post_comments WHERE post_id = ?").bind(t).run(),
-				e.prepare("DELETE FROM club_post_reactions WHERE post_id = ?").bind(t).run()
-			]), !0);
-		},
-		async createClubPostComment(t) {
-			let n = await e.prepare("SELECT id, user_id FROM club_posts WHERE id = ?").bind(t.postId).first();
-			if (!n) return null;
-			let r = U(), i = Date.now(), a = t.body.replace(/\s+/g, " ").trim().slice(0, 280), o = z(t.stickerId) ? t.stickerId.trim() : null, s = me(t.gifUrl) ? t.gifUrl.trim() : null, c = da(t.avatarSeed) ? t.avatarSeed : V(t.userId);
-			return await e.prepare("INSERT INTO club_post_comments (id, post_id, user_id, username, avatar_seed, body, sticker_id, gif_url, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(r, t.postId, t.userId, t.username, c, a, o, s, i).run(), {
-				comment: {
-					id: r,
-					postId: t.postId,
-					userId: t.userId,
-					username: t.username,
-					avatarSeed: c,
-					body: a,
-					stickerId: o,
-					gifUrl: s,
-					createdAt: i
-				},
-				postOwnerId: n.user_id
-			};
-		},
-		async deleteClubPostComment(t, n) {
-			let r = await e.prepare("SELECT user_id FROM club_post_comments WHERE id = ?").bind(t).first();
-			return !r || r.user_id !== n ? !1 : (await e.prepare("DELETE FROM club_post_comments WHERE id = ?").bind(t).run(), !0);
-		},
-		async toggleClubPostReaction(t, n, r) {
-			let i = await e.prepare("SELECT 1 AS ok FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
-			i ? (await e.prepare("DELETE FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run(), a = !1) : (await e.prepare("INSERT OR IGNORE INTO club_post_reactions (post_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
-			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_post_reactions WHERE post_id = ? GROUP BY reaction").bind(t).all(), s = {};
-			for (let e of o.results ?? []) mi(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
-			return {
-				postId: t,
-				reaction: r,
-				active: a,
-				reactions: s
-			};
-		},
-		async createDirectAudioShare(t) {
-			let n = U(), r = Date.now(), i = (t.message || "").replace(/\s+/g, " ").trim().slice(0, 220), a = z(t.stickerId) ? t.stickerId.trim() : null, o = t.sagaId ? t.sagaId.trim().slice(0, 160) : null, s = da(t.fromAvatarSeed) ? t.fromAvatarSeed : V(t.fromUserId);
-			return await e.prepare("INSERT INTO direct_audio_shares (id, from_user_id, from_username, from_avatar_seed, to_user_id, episode_id, episode_title, saga_id, message, sticker_id, read_at, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)").bind(n, t.fromUserId, t.fromUsername, s, t.toUserId, t.episodeId.slice(0, 180), t.episodeTitle.slice(0, 200), o, i, a, r).run(), {
-				id: n,
-				fromUserId: t.fromUserId,
-				fromUsername: t.fromUsername,
-				fromAvatarSeed: s,
-				toUserId: t.toUserId,
-				episodeId: t.episodeId.slice(0, 180),
-				episodeTitle: t.episodeTitle.slice(0, 200),
-				sagaId: o,
-				message: i,
-				stickerId: a,
-				readAt: null,
-				createdAt: r
-			};
-		},
-		async listDirectAudioShares(t, n = [], r = 40) {
-			let i = Math.min(80, Math.max(1, Math.floor(r))), a = await e.prepare("SELECT id, from_user_id, from_username, from_avatar_seed, to_user_id, episode_id, episode_title, saga_id, message, sticker_id, read_at, created_at\n           FROM direct_audio_shares\n           WHERE to_user_id = ?\n           ORDER BY created_at DESC\n           LIMIT ?").bind(t, i).all(), o = new Set(n), s = [], c = 0;
-			for (let e of a.results ?? []) {
-				let n = String(e.from_user_id || "");
-				if (o.has(n)) continue;
-				let r = e.read_at !== null && e.read_at !== void 0 ? Number(e.read_at) : null;
-				r || (c += 1), s.push({
-					id: String(e.id),
-					fromUserId: n,
-					fromUsername: String(e.from_username || "Oyente"),
-					fromAvatarSeed: String(e.from_avatar_seed || V(n)),
-					toUserId: String(e.to_user_id || t),
-					episodeId: String(e.episode_id || ""),
-					episodeTitle: String(e.episode_title || ""),
-					sagaId: e.saga_id ? String(e.saga_id) : null,
-					message: String(e.message || ""),
-					stickerId: e.sticker_id ? String(e.sticker_id) : null,
-					readAt: r,
-					createdAt: Number(e.created_at || 0)
-				});
-			}
-			return {
-				shares: s,
-				unreadCount: c
-			};
-		},
-		async markDirectAudioSharesRead(t, n) {
-			let r = Date.now();
-			if (n && n.length > 0) {
-				let i = n.slice(0, 50), a = i.map(() => "?").join(",");
-				await e.prepare(`UPDATE direct_audio_shares SET read_at = ? WHERE to_user_id = ? AND read_at IS NULL AND id IN (${a})`).bind(r, t, ...i).run();
-			} else await e.prepare("UPDATE direct_audio_shares SET read_at = ? WHERE to_user_id = ? AND read_at IS NULL").bind(r, t).run();
-		},
-		async getEpisodeMinigame(t) {
-			let n = await e.prepare("SELECT payload_json, status FROM episode_minigames WHERE episode_id = ?").bind(t).first();
-			if (!n || n.status !== "ready" || !n.payload_json) return null;
-			try {
-				return JSON.parse(n.payload_json);
-			} catch {
-				return null;
-			}
-		},
-		async listEpisodeMinigameRecords() {
-			let t = await e.prepare("SELECT episode_id, kind, status, attempts, updated_at FROM episode_minigames").all(), n = {};
-			for (let e of t.results ?? []) n[e.episode_id] = {
-				episodeId: e.episode_id,
-				kind: e.kind,
-				status: e.status,
-				attempts: Number(e.attempts || 0),
-				updatedAt: Number(e.updated_at || 0)
-			};
-			return n;
-		},
-		async saveEpisodeMinigame(t, n) {
-			let r = Date.now();
-			await e.prepare("INSERT INTO episode_minigames (episode_id, kind, payload_json, status, attempts, updated_at)\n           VALUES (?, ?, ?, 'ready', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             kind = excluded.kind,\n             payload_json = excluded.payload_json,\n             status = 'ready',\n             attempts = episode_minigames.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n.kind, JSON.stringify(n), r).run();
-		},
-		async markEpisodeMinigameFailed(t, n = "quiz") {
-			let r = Date.now();
-			await e.prepare("INSERT INTO episode_minigames (episode_id, kind, payload_json, status, attempts, updated_at)\n           VALUES (?, ?, '{}', 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_minigames.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n, r).run();
-		},
-		async saveEpisodeMinigameScore(t) {
-			let n = Date.now(), r = await e.prepare("SELECT score, max_score, best_streak FROM episode_minigame_scores WHERE episode_id = ? AND user_id = ?").bind(t.episodeId, t.userId).first(), i = Math.max(1, Math.floor(t.maxScore)), a = Math.max(0, Math.min(i, Math.floor(t.score))), o = Math.max(0, Math.floor(t.bestStreak)), s = !r || a > Number(r.score || 0), c = r ? Math.max(Number(r.score || 0), a) : a, l = r ? Math.max(Number(r.best_streak || 0), o) : o;
-			return await e.prepare("INSERT INTO episode_minigame_scores (episode_id, user_id, username, score, max_score, best_streak, played_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(episode_id, user_id) DO UPDATE SET\n             username = excluded.username,\n             score = excluded.score,\n             max_score = excluded.max_score,\n             best_streak = excluded.best_streak,\n             played_at = excluded.played_at").bind(t.episodeId, t.userId, t.username, c, i, l, n).run(), {
-				entry: {
-					userId: t.userId,
-					username: t.username,
-					score: c,
-					maxScore: i,
-					bestStreak: l,
-					playedAt: n
-				},
-				isNewBest: s
-			};
-		},
-		async getEpisodeMinigameLeaderboard(t, n = 10) {
-			let r = Math.min(25, Math.max(1, Math.floor(n)));
-			return ((await e.prepare("SELECT s.user_id, s.username, s.score, s.max_score, s.best_streak, s.played_at, p.avatar_seed\n           FROM episode_minigame_scores s\n           LEFT JOIN community_profiles p ON p.user_id = s.user_id\n           WHERE s.episode_id = ?\n           ORDER BY s.score DESC, s.best_streak DESC, s.played_at ASC\n           LIMIT ?").bind(t, r).all()).results ?? []).map((e) => {
-				let t = String(e.user_id || "");
-				return {
-					userId: t,
-					username: String(e.username || "Oyente"),
-					avatarSeed: String(e.avatar_seed || V(t)),
-					score: Number(e.score || 0),
-					maxScore: Number(e.max_score || 1),
-					bestStreak: Number(e.best_streak || 0),
-					playedAt: Number(e.played_at || 0)
-				};
-			});
-		},
-		async getUserMinigameStats(t) {
-			let [n, r, i] = await Promise.all([
-				e.prepare("SELECT COUNT(*) AS played, SUM(CASE WHEN score >= max_score AND max_score > 0 THEN 1 ELSE 0 END) AS perfect\n             FROM episode_minigame_scores WHERE user_id = ?").bind(t).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM club_posts WHERE user_id = ?").bind(t).first(),
-				e.prepare("SELECT COUNT(*) AS cnt FROM direct_audio_shares WHERE from_user_id = ?").bind(t).first()
-			]);
-			return {
-				minigamesPlayed: Number(n?.played || 0),
-				perfectScores: Number(n?.perfect || 0),
-				clubPostsCount: Number(r?.cnt || 0),
-				sharesSentCount: Number(i?.cnt || 0)
-			};
-		},
-		async listUserMinigameScores(t) {
-			let n = await e.prepare("SELECT episode_id, user_id, username, score, max_score, best_streak, played_at\n           FROM episode_minigame_scores\n           WHERE user_id = ?").bind(t).all(), r = {};
-			for (let e of n.results ?? []) {
-				let n = String(e.episode_id || "");
-				n && (r[n] = {
-					userId: String(e.user_id || t),
-					username: String(e.username || "Oyente"),
-					score: Number(e.score || 0),
-					maxScore: Number(e.max_score || 1),
-					bestStreak: Number(e.best_streak || 0),
-					playedAt: Number(e.played_at || 0)
-				});
-			}
-			return r;
-		},
-		async listGlobalChatMessages(t) {
-			let n = Math.min(100, Math.max(1, Math.floor(t.limit ?? 80))), r = new Set(t.hiddenUserIds ?? []), i = t.viewerUserId ?? null, a = ((await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at\n           FROM club_global_chat\n           ORDER BY created_at DESC\n           LIMIT ?").bind(n).all()).results ?? []).filter((e) => !r.has(String(e.user_id || ""))).reverse();
-			if (a.length === 0) return [];
-			let o = a.map((e) => String(e.id)), s = o.map(() => "?").join(","), c = await e.prepare(`SELECT message_id, user_id, reaction
-           FROM club_global_chat_reactions
-           WHERE message_id IN (${s})`).bind(...o).all(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map();
-			for (let e of c.results ?? []) {
-				let t = String(e.message_id), n = String(e.reaction);
-				if (!mi(n)) continue;
-				let r = l.get(t) ?? {};
-				if (r[n] = (r[n] ?? 0) + 1, l.set(t, r), i && String(e.user_id) === i) {
-					let e = u.get(t) ?? [];
-					e.includes(n) || e.push(n), u.set(t, e);
-				}
-			}
-			return a.map((e) => {
-				let t = String(e.id), n = String(e.user_id || ""), r = String(e.username || "Oyente");
-				return {
-					id: t,
-					userId: n,
-					username: r,
-					avatarSeed: String(e.avatar_seed || V(n)),
-					isHost: B(r),
-					body: String(e.body || ""),
-					stickerId: e.sticker_id ? String(e.sticker_id) : null,
-					gifUrl: e.gif_url ? String(e.gif_url) : null,
-					replyToId: e.reply_to_id ? String(e.reply_to_id) : null,
-					replyToUsername: e.reply_to_username ? String(e.reply_to_username) : null,
-					replyToBody: e.reply_to_body ? String(e.reply_to_body) : null,
-					episodeId: e.episode_id ? String(e.episode_id) : null,
-					episodeTitle: e.episode_title ? String(e.episode_title) : null,
-					createdAt: Number(e.created_at || 0),
-					reactions: l.get(t) ?? {},
-					myReactions: u.get(t) ?? []
-				};
-			});
-		},
-		async createGlobalChatMessage(t) {
-			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 320), a = z(t.stickerId) ? t.stickerId.trim() : null, o = me(t.gifUrl) ? t.gifUrl.trim() : null, s = da(t.avatarSeed) ? t.avatarSeed : V(t.userId), c = t.replyToId ? t.replyToId.slice(0, 80) : null, l = t.replyToUsername ? t.replyToUsername.slice(0, 40) : null, u = t.replyToBody ? t.replyToBody.slice(0, 120) : null, d = t.episodeId ? t.episodeId.slice(0, 180) : null, f = t.episodeTitle ? t.episodeTitle.slice(0, 200) : null;
-			return await e.prepare("INSERT INTO club_global_chat (id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, s, i, a, o, c, l, u, d, f, r).run(), await e.prepare("DELETE FROM club_global_chat WHERE id NOT IN (\n             SELECT id FROM club_global_chat ORDER BY created_at DESC LIMIT 200\n           )").run(), {
-				id: n,
-				userId: t.userId,
-				username: t.username,
-				avatarSeed: s,
-				isHost: B(t.username),
-				body: i,
-				stickerId: a,
-				gifUrl: o,
-				replyToId: c,
-				replyToUsername: l,
-				replyToBody: u,
-				episodeId: d,
-				episodeTitle: f,
-				createdAt: r,
-				reactions: {},
-				myReactions: []
-			};
-		},
-		async deleteGlobalChatMessage(t, n, r = !1) {
-			let i = await e.prepare("SELECT user_id FROM club_global_chat WHERE id = ?").bind(t).first();
-			return !i || !r && i.user_id !== n ? !1 : (await Promise.all([e.prepare("DELETE FROM club_global_chat WHERE id = ?").bind(t).run(), e.prepare("DELETE FROM club_global_chat_reactions WHERE message_id = ?").bind(t).run()]), !0);
-		},
-		async toggleGlobalChatReaction(t, n, r) {
-			let i = await e.prepare("SELECT 1 AS ok FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
-			i ? await e.prepare("DELETE FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run() : (await e.prepare("INSERT OR IGNORE INTO club_global_chat_reactions (message_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
-			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_global_chat_reactions WHERE message_id = ? GROUP BY reaction").bind(t).all(), s = {};
-			for (let e of o.results ?? []) mi(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
-			return {
-				messageId: t,
-				reaction: r,
-				active: a,
-				reactions: s
-			};
-		},
-		async recordReferral(t) {
-			let n = t.referrerCode.replace(/\s+/g, " ").trim();
-			if (!n || n.length < 2) return { recorded: !1 };
-			let r = t.nowMs ?? Date.now();
-			try {
-				await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), await e.prepare("CREATE INDEX IF NOT EXISTS idx_user_referrals_referrer ON user_referrals (referrer_user_id, created_at DESC)").run(), await e.prepare("CREATE INDEX IF NOT EXISTS idx_user_referrals_ip_time ON user_referrals (ip_hash, created_at DESC)").run();
-			} catch {}
-			if (await e.prepare("SELECT invited_user_id FROM user_referrals WHERE invited_user_id = ? LIMIT 1").bind(t.invitedUserId).first()) return { recorded: !1 };
-			let i = n.toLowerCase().replace(/[^a-z0-9]/g, ""), a = await e.prepare("SELECT user_id, username FROM community_profiles\n           WHERE LOWER(TRIM(username)) = LOWER(?)\n           LIMIT 1").bind(n).first();
-			if (!a && i.length >= 2 && (a = ((await e.prepare("SELECT user_id, username FROM community_profiles LIMIT 500").all()).results ?? []).find((e) => e.username.toLowerCase().replace(/[^a-z0-9]/g, "") === i) ?? null), !a || a.user_id === t.invitedUserId) return { recorded: !1 };
-			if (t.ipHash) {
-				let n = r - 864e5, i = await e.prepare("SELECT COUNT(*) AS cnt FROM user_referrals WHERE ip_hash = ? AND created_at >= ?").bind(t.ipHash, n).first();
-				if (Number(i?.cnt || 0) >= 3) return { recorded: !1 };
-			}
-			return await e.prepare("INSERT OR IGNORE INTO user_referrals\n           (invited_user_id, referrer_user_id, referrer_username, invited_username, ip_hash, created_at)\n           VALUES (?, ?, ?, ?, ?, ?)").bind(t.invitedUserId, a.user_id, a.username, t.invitedUsername, t.ipHash ?? null, r).run(), {
-				recorded: !0,
-				referrerUserId: a.user_id,
-				referrerUsername: a.username
-			};
-		},
-		async getCommunityGrowthStats(t = null, n) {
-			let r = n ?? Date.now(), i = 18e6, a = /* @__PURE__ */ new Date(r - i), o = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()) + i, s = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first().catch(() => ({ cnt: 0 })), c = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at >= ?").bind(o).first().catch(() => ({ cnt: 0 })), l = Number(s?.cnt || 0), u = Number(c?.cnt || 0), d = 0, f = null, p = [], m = [];
-			try {
-				if (await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), m = ((await e.prepare("SELECT p.username AS username,\n                    p.created_at AS created_at,\n                    r.referrer_username AS invited_by\n             FROM community_profiles p\n             LEFT JOIN user_referrals r ON r.invited_user_id = p.user_id\n             ORDER BY p.created_at DESC\n             LIMIT 12").all()).results ?? []).map((e) => ({
-					username: e.username,
-					invitedBy: e.invited_by || null,
-					createdAt: Number(e.created_at || r)
-				})), p = ((await e.prepare("SELECT r.referrer_user_id AS user_id,\n                    r.referrer_username AS username,\n                    p.avatar_seed AS avatar_seed,\n                    COUNT(*) AS cnt\n             FROM user_referrals r\n             LEFT JOIN community_profiles p ON p.user_id = r.referrer_user_id\n             GROUP BY r.referrer_user_id\n             HAVING cnt > 0\n             ORDER BY cnt DESC, MAX(r.created_at) ASC\n             LIMIT 10").all()).results ?? []).map((e) => ({
-					userId: e.user_id,
-					username: e.username,
-					avatarSeed: e.avatar_seed || V(e.user_id),
-					referralCount: Number(e.cnt || 0)
-				})), t) {
-					let n = await e.prepare("SELECT COUNT(*) AS cnt FROM user_referrals WHERE referrer_user_id = ?").bind(t).first();
-					d = Number(n?.cnt || 0);
-				}
-			} catch {}
-			if (t) {
-				let n = await e.prepare("SELECT created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null);
-				if (n) {
-					let t = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at <= ?").bind(Number(n.created_at || r)).first().catch(() => null);
-					f = t ? Number(t.cnt || 1) : l;
-				}
-			}
-			let h = 1e4;
-			return {
-				totalRegisteredUsers: l,
-				goalUsers: h,
-				remainingUsers: Math.max(0, h - l),
-				todayNewUsers: u,
-				dailyGoal: 5,
-				myReferralCount: d,
-				myMemberNumber: f,
-				topAmbassadors: p,
-				recentRegistrations: m
-			};
-		},
-		async createDonation(t) {
-			let n = t.nowMs ?? Date.now();
-			return await e.prepare("CREATE TABLE IF NOT EXISTS donations (\n            id TEXT PRIMARY KEY,\n            reference TEXT NOT NULL UNIQUE,\n            payment_link_id TEXT NOT NULL,\n            tier_id TEXT NOT NULL,\n            tier_name TEXT NOT NULL,\n            tier_emoji TEXT NOT NULL,\n            amount_usd INTEGER NOT NULL,\n            amount_cop INTEGER NOT NULL,\n            currency TEXT NOT NULL DEFAULT 'COP',\n            status TEXT NOT NULL DEFAULT 'pending',\n            user_id TEXT,\n            donor_display_name TEXT NOT NULL,\n            show_name INTEGER NOT NULL DEFAULT 0,\n            created_at INTEGER NOT NULL,\n            approved_at INTEGER\n          )").run().catch(() => void 0), await e.prepare("INSERT INTO donations (\n            id, reference, payment_link_id, tier_id, tier_name, tier_emoji,\n            amount_usd, amount_cop, currency, status, user_id,\n            donor_display_name, show_name, created_at, approved_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, NULL)").bind(t.id, t.reference, t.paymentLinkId, t.tierId, t.tierName, t.tierEmoji, Math.round(t.amountUsd), Math.round(t.amountCop), t.currency, t.userId, t.donorDisplayName, +!!t.showName, n).run(), {
-				id: t.id,
-				reference: t.reference,
-				paymentLinkId: t.paymentLinkId,
-				tierId: t.tierId,
-				tierName: t.tierName,
-				tierEmoji: t.tierEmoji,
-				amountUsd: Math.round(t.amountUsd),
-				amountCop: Math.round(t.amountCop),
-				currency: t.currency,
-				status: "pending",
-				userId: t.userId,
-				donorDisplayName: t.donorDisplayName,
-				showName: t.showName,
-				createdAt: n,
-				approvedAt: null
-			};
-		},
-		async getDonationByReference(t) {
-			let n = await e.prepare("SELECT * FROM donations WHERE reference = ? LIMIT 1").bind(t).first().catch(() => null);
-			return n ? {
-				id: String(n.id),
-				reference: String(n.reference),
-				paymentLinkId: String(n.payment_link_id),
-				tierId: String(n.tier_id),
-				tierName: String(n.tier_name),
-				tierEmoji: String(n.tier_emoji),
-				amountUsd: Number(n.amount_usd || 0),
-				amountCop: Number(n.amount_cop || 0),
-				currency: String(n.currency) === "USD" ? "USD" : "COP",
-				status: String(n.status) || "pending",
-				userId: n.user_id ? String(n.user_id) : null,
-				donorDisplayName: String(n.donor_display_name || "Un oyente"),
-				showName: Number(n.show_name || 0) === 1,
-				createdAt: Number(n.created_at || 0),
-				approvedAt: n.approved_at ? Number(n.approved_at) : null
-			} : null;
-		},
-		async getDonationByPaymentLinkId(t) {
-			let n = await e.prepare("SELECT * FROM donations WHERE payment_link_id = ? LIMIT 1").bind(t).first().catch(() => null);
-			return n ? {
-				id: String(n.id),
-				reference: String(n.reference),
-				paymentLinkId: String(n.payment_link_id),
-				tierId: String(n.tier_id),
-				tierName: String(n.tier_name),
-				tierEmoji: String(n.tier_emoji),
-				amountUsd: Number(n.amount_usd || 0),
-				amountCop: Number(n.amount_cop || 0),
-				currency: String(n.currency) === "USD" ? "USD" : "COP",
-				status: String(n.status) || "pending",
-				userId: n.user_id ? String(n.user_id) : null,
-				donorDisplayName: String(n.donor_display_name || "Un oyente"),
-				showName: Number(n.show_name || 0) === 1,
-				createdAt: Number(n.created_at || 0),
-				approvedAt: n.approved_at ? Number(n.approved_at) : null
-			} : null;
-		},
-		async markDonationApproved(t, n) {
-			let r = n ?? Date.now(), i = await e.prepare("UPDATE donations SET status = 'approved', approved_at = ? WHERE id = ? AND status != 'approved'").bind(r, t).run(), a = Number(i.meta?.changes || 0) > 0, o = await e.prepare("SELECT * FROM donations WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
-			return o ? {
-				transitioned: a,
-				donation: {
-					id: String(o.id),
-					reference: String(o.reference),
-					paymentLinkId: String(o.payment_link_id),
-					tierId: String(o.tier_id),
-					tierName: String(o.tier_name),
-					tierEmoji: String(o.tier_emoji),
-					amountUsd: Number(o.amount_usd || 0),
-					amountCop: Number(o.amount_cop || 0),
-					currency: String(o.currency) === "USD" ? "USD" : "COP",
-					status: String(o.status) || "approved",
-					userId: o.user_id ? String(o.user_id) : null,
-					donorDisplayName: String(o.donor_display_name || "Un oyente"),
-					showName: Number(o.show_name || 0) === 1,
-					createdAt: Number(o.created_at || 0),
-					approvedAt: o.approved_at ? Number(o.approved_at) : null
-				}
-			} : {
-				transitioned: !1,
-				donation: null
-			};
-		},
-		async createGlobalCelebration(t) {
-			let n = t.nowMs ?? Date.now(), r = n + (t.ttlMs ?? 864e5);
-			await e.prepare("CREATE TABLE IF NOT EXISTS global_celebrations (\n            id TEXT PRIMARY KEY,\n            donation_id TEXT NOT NULL UNIQUE,\n            tier_id TEXT NOT NULL,\n            tier_name TEXT NOT NULL,\n            amount_usd INTEGER NOT NULL,\n            donor_display_name TEXT NOT NULL,\n            applause_count INTEGER NOT NULL DEFAULT 0,\n            created_at INTEGER NOT NULL,\n            expires_at INTEGER NOT NULL\n          )").run().catch(() => void 0), await e.prepare("INSERT OR IGNORE INTO global_celebrations (\n            id, donation_id, tier_id, tier_name, amount_usd,\n            donor_display_name, applause_count, created_at, expires_at\n          ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)").bind(t.id, t.donationId, t.tierId, t.tierName, Math.round(t.amountUsd), t.donorDisplayName, n, r).run();
-			let i = await e.prepare("SELECT * FROM global_celebrations WHERE donation_id = ? LIMIT 1").bind(t.donationId).first();
-			return {
-				id: String(i?.id ?? t.id),
-				donationId: String(i?.donation_id ?? t.donationId),
-				tierId: String(i?.tier_id ?? t.tierId),
-				tierName: String(i?.tier_name ?? t.tierName),
-				amountUsd: Number(i?.amount_usd ?? t.amountUsd),
-				donorDisplayName: String(i?.donor_display_name ?? t.donorDisplayName),
-				applauseCount: Number(i?.applause_count ?? 0),
-				createdAt: Number(i?.created_at ?? n),
-				expiresAt: Number(i?.expires_at ?? r)
-			};
-		},
-		async getLatestActiveCelebration(t) {
-			let n = t ?? Date.now(), r = await e.prepare("SELECT * FROM global_celebrations WHERE expires_at > ? ORDER BY created_at DESC LIMIT 1").bind(n).first().catch(() => null);
-			return r ? {
-				id: String(r.id),
-				donationId: String(r.donation_id),
-				tierId: String(r.tier_id),
-				tierName: String(r.tier_name),
-				amountUsd: Number(r.amount_usd || 0),
-				donorDisplayName: String(r.donor_display_name || "Un oyente"),
-				applauseCount: Number(r.applause_count || 0),
-				createdAt: Number(r.created_at || 0),
-				expiresAt: Number(r.expires_at || 0)
-			} : null;
-		},
-		async incrementCelebrationApplause(t) {
-			let n = await e.prepare("UPDATE global_celebrations SET applause_count = applause_count + 1 WHERE id = ?").bind(t).run().catch(() => ({ meta: { changes: 0 } }));
-			if (Number(n.meta?.changes || 0) === 0) return null;
-			let r = await e.prepare("SELECT applause_count FROM global_celebrations WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
-			return r ? Number(r.applause_count || 0) : null;
-		},
-		async setActiveSession(t, n) {
-			await e.prepare("INSERT INTO user_active_sessions (user_id, session_id, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET session_id = excluded.session_id, updated_at = excluded.updated_at").bind(t, n, Date.now()).run().catch(() => void 0);
-		},
-		async getActiveSessionId(t) {
-			let n = await e.prepare("SELECT session_id FROM user_active_sessions WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null);
-			return n?.session_id ? String(n.session_id) : null;
-		},
-		async clearActiveSession(t, n) {
-			n ? await e.prepare("DELETE FROM user_active_sessions WHERE user_id = ? AND session_id = ?").bind(t, n).run().catch(() => void 0) : await e.prepare("DELETE FROM user_active_sessions WHERE user_id = ?").bind(t).run().catch(() => void 0);
-		},
-		async getUsernameOwner(t) {
-			let n = t.trim().toLowerCase();
-			if (!n) return null;
-			let r = await e.prepare("SELECT user_id, username FROM username_registry WHERE slug = ? LIMIT 1").bind(n).first().catch(() => null);
-			return r?.user_id ? {
-				userId: String(r.user_id),
-				username: String(r.username)
-			} : null;
-		},
-		async claimUsername(t, n, r) {
-			let i = t.trim().toLowerCase();
-			if (!i) return !1;
-			let a = await e.prepare("SELECT user_id FROM username_registry WHERE slug = ? LIMIT 1").bind(i).first().catch(() => null);
-			if (a?.user_id) return String(a.user_id) === n;
-			await e.prepare("INSERT OR IGNORE INTO username_registry (slug, user_id, username, created_at) VALUES (?, ?, ?, ?)").bind(i, n, r, Date.now()).run().catch(() => void 0);
-			let o = await e.prepare("SELECT user_id FROM username_registry WHERE slug = ? LIMIT 1").bind(i).first().catch(() => null);
-			return !o?.user_id || String(o.user_id) === n;
-		},
-		async listEpisodeInsights() {
-			let t = await e.prepare("SELECT episode_id, headline, takeaways_json, who_is_it_for,\n                  search_tags_json, problems_solved_json, moods_json, updated_at\n           FROM episode_insights\n           WHERE status = 'ready'").all().catch(() => ({ results: [] })), n = {};
-			for (let e of t.results ?? []) {
-				let t = String(e.episode_id || "");
-				if (t) try {
-					n[t] = {
-						episodeId: t,
-						headline: String(e.headline || ""),
-						takeaways: JSON.parse(String(e.takeaways_json || "[]")),
-						whoIsItFor: String(e.who_is_it_for || ""),
-						searchTags: JSON.parse(String(e.search_tags_json || "[]")),
-						problemsSolved: JSON.parse(String(e.problems_solved_json || "[]")),
-						moods: JSON.parse(String(e.moods_json || "[]")),
-						updatedAt: Number(e.updated_at || 0)
-					};
-				} catch {}
-			}
-			return n;
-		},
-		async listEpisodeInsightRecords() {
-			let t = await e.prepare("SELECT episode_id, status, attempts, updated_at FROM episode_insights").all().catch(() => ({ results: [] })), n = {};
-			for (let e of t.results ?? []) e.episode_id && (n[e.episode_id] = {
-				status: String(e.status || "pending"),
-				attempts: Number(e.attempts || 0),
-				updatedAt: Number(e.updated_at || 0)
-			});
-			return n;
-		},
-		async saveEpisodeInsight(t, n) {
-			await e.prepare("INSERT INTO episode_insights (\n            episode_id, headline, takeaways_json, who_is_it_for,\n            search_tags_json, problems_solved_json, moods_json, status, attempts, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, 'ready', 1, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            headline = excluded.headline,\n            takeaways_json = excluded.takeaways_json,\n            who_is_it_for = excluded.who_is_it_for,\n            search_tags_json = excluded.search_tags_json,\n            problems_solved_json = excluded.problems_solved_json,\n            moods_json = excluded.moods_json,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t, n.headline, JSON.stringify(n.takeaways), n.whoIsItFor, JSON.stringify(n.searchTags), JSON.stringify(n.problemsSolved), JSON.stringify(n.moods), Date.now()).run();
-		},
-		async markEpisodeInsightFailed(t) {
-			await e.prepare("INSERT INTO episode_insights (episode_id, status, attempts, updated_at)\n           VALUES (?, 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_insights.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, Date.now()).run().catch(() => void 0);
-		},
-		async listEpisodeGuideSummaries() {
-			let t = await e.prepare("SELECT id, episode_id, guide_index, title, subtitle, category,\n                  reading_minutes, page_count, price_usd, outline_json\n           FROM episode_guides\n           WHERE status = 'ready'\n           ORDER BY episode_id ASC, guide_index ASC").all().catch(() => ({ results: [] })), n = {};
-			for (let e of t.results ?? []) {
-				let t = String(e.episode_id || "");
-				if (!t) continue;
-				let r = [];
-				try {
-					r = JSON.parse(String(e.outline_json || "[]"));
-				} catch {
-					r = [];
-				}
-				let i = n[t] ?? [];
-				i.push({
-					id: String(e.id),
-					episodeId: t,
-					guideIndex: Number(e.guide_index || 1),
-					title: String(e.title || ""),
-					subtitle: String(e.subtitle || ""),
-					category: String(e.category || "Libros"),
-					readingMinutes: Number(e.reading_minutes || 15),
-					pageCount: Number(e.page_count || 6),
-					priceUsd: Number(e.price_usd || 2),
-					outline: r
-				}), n[t] = i;
-			}
-			return n;
-		},
-		async getEpisodeGuideFull(t) {
-			let n = await e.prepare("SELECT id, episode_id, guide_index, title, subtitle, category,\n                  reading_minutes, page_count, price_usd, outline_json, pages_json\n           FROM episode_guides\n           WHERE id = ? AND status = 'ready'\n           LIMIT 1").bind(t).first().catch(() => null);
-			if (!n) return null;
-			try {
-				return {
-					id: String(n.id),
-					episodeId: String(n.episode_id),
-					guideIndex: Number(n.guide_index || 1),
-					title: String(n.title || ""),
-					subtitle: String(n.subtitle || ""),
-					category: String(n.category || "Libros"),
-					readingMinutes: Number(n.reading_minutes || 15),
-					pageCount: Number(n.page_count || 6),
-					priceUsd: Number(n.price_usd || 2),
-					outline: JSON.parse(String(n.outline_json || "[]")),
-					pages: JSON.parse(String(n.pages_json || "[]"))
-				};
-			} catch {
-				return null;
-			}
-		},
-		async saveEpisodeGuide(t) {
-			let n = Date.now();
-			await e.prepare("INSERT INTO episode_guides (\n            id, episode_id, guide_index, title, subtitle, category,\n            reading_minutes, page_count, price_usd, outline_json, pages_json,\n            status, created_at, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', ?, ?)\n          ON CONFLICT(id) DO UPDATE SET\n            title = excluded.title,\n            subtitle = excluded.subtitle,\n            reading_minutes = excluded.reading_minutes,\n            page_count = excluded.page_count,\n            outline_json = excluded.outline_json,\n            pages_json = excluded.pages_json,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t.id, t.episodeId, t.guideIndex, t.title, t.subtitle, t.category, t.readingMinutes, t.pageCount, t.priceUsd, JSON.stringify(t.outline), JSON.stringify(t.pages), n, n).run();
-		},
-		async countEpisodeGuides(t) {
-			let n = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_guides WHERE episode_id = ? AND status = 'ready'").bind(t).first().catch(() => null);
-			return Number(n?.cnt ?? 0);
-		},
-		async createGuideOrder(t) {
-			let n = t.nowMs ?? Date.now();
-			return await e.prepare("INSERT INTO guide_orders (\n            id, reference, payment_link_id, guide_id, episode_id, user_id,\n            username, amount_usd, amount_cop, status, created_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)").bind(t.id, t.reference, t.paymentLinkId, t.guideId, t.episodeId, t.userId, t.username, Math.round(t.amountUsd), Math.round(t.amountCop), n).run(), {
-				id: t.id,
-				reference: t.reference,
-				paymentLinkId: t.paymentLinkId,
-				guideId: t.guideId,
-				episodeId: t.episodeId,
-				userId: t.userId,
-				username: t.username,
-				amountUsd: Math.round(t.amountUsd),
-				amountCop: Math.round(t.amountCop),
-				status: "pending",
-				createdAt: n,
-				approvedAt: null
-			};
-		},
-		async getGuideOrderByReference(t) {
-			let n = await e.prepare("SELECT * FROM guide_orders WHERE reference = ? LIMIT 1").bind(t).first().catch(() => null);
-			return n ? {
-				id: String(n.id),
-				reference: String(n.reference),
-				paymentLinkId: String(n.payment_link_id),
-				guideId: String(n.guide_id),
-				episodeId: String(n.episode_id),
-				userId: String(n.user_id),
-				username: String(n.username || ""),
-				amountUsd: Number(n.amount_usd || 2),
-				amountCop: Number(n.amount_cop || 8e3),
-				status: String(n.status || "pending"),
-				createdAt: Number(n.created_at || 0),
-				approvedAt: n.approved_at ? Number(n.approved_at) : null
-			} : null;
-		},
-		async getGuideOrderByPaymentLinkId(t) {
-			let n = await e.prepare("SELECT * FROM guide_orders WHERE payment_link_id = ? LIMIT 1").bind(t).first().catch(() => null);
-			return n ? {
-				id: String(n.id),
-				reference: String(n.reference),
-				paymentLinkId: String(n.payment_link_id),
-				guideId: String(n.guide_id),
-				episodeId: String(n.episode_id),
-				userId: String(n.user_id),
-				username: String(n.username || ""),
-				amountUsd: Number(n.amount_usd || 2),
-				amountCop: Number(n.amount_cop || 8e3),
-				status: String(n.status || "pending"),
-				createdAt: Number(n.created_at || 0),
-				approvedAt: n.approved_at ? Number(n.approved_at) : null
-			} : null;
-		},
-		async markGuideOrderApproved(t, n) {
-			let r = n ?? Date.now(), i = await e.prepare("UPDATE guide_orders SET status = 'approved', approved_at = ? WHERE id = ? AND status != 'approved'").bind(r, t).run(), a = Number(i.meta?.changes || 0) > 0, o = await e.prepare("SELECT * FROM guide_orders WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
-			if (!o) return {
-				transitioned: !1,
-				order: null
-			};
-			let s = {
-				id: String(o.id),
-				reference: String(o.reference),
-				paymentLinkId: String(o.payment_link_id),
-				guideId: String(o.guide_id),
-				episodeId: String(o.episode_id),
-				userId: String(o.user_id),
-				username: String(o.username || ""),
-				amountUsd: Number(o.amount_usd || 2),
-				amountCop: Number(o.amount_cop || 8e3),
-				status: String(o.status || "approved"),
-				createdAt: Number(o.created_at || 0),
-				approvedAt: o.approved_at ? Number(o.approved_at) : r
-			};
-			return await e.prepare("INSERT OR IGNORE INTO user_guide_unlocks (user_id, guide_id, episode_id, order_reference, unlocked_at)\n           VALUES (?, ?, ?, ?, ?)").bind(s.userId, s.guideId, s.episodeId, s.reference, r).run(), {
-				transitioned: a,
-				order: s
-			};
-		},
-		async listUserUnlockedGuideIds(t) {
-			return ((await e.prepare("SELECT guide_id FROM user_guide_unlocks WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] }))).results ?? []).map((e) => String(e.guide_id)).filter(Boolean);
-		},
-		async hasUserUnlockedGuide(t, n) {
-			return !!(await e.prepare("SELECT 1 AS found FROM user_guide_unlocks WHERE user_id = ? AND guide_id = ? LIMIT 1").bind(t, n).first().catch(() => null))?.found;
-		},
-		async listEngagedPositiveUserIdsForEpisode(t, n = 200) {
-			let r = Math.max(1, Math.min(500, Math.floor(n))), [i, a, o, s, c] = await Promise.all([
-				e.prepare("SELECT DISTINCT user_id FROM episode_likes WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT DISTINCT user_id FROM episode_recommendations WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT DISTINCT user_id FROM episode_ratings WHERE episode_id = ? AND rating >= 4 LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT DISTINCT user_id FROM episode_reactions WHERE episode_id = ? AND reaction IN ('mindblown', 'inspired', 'heart', 'fire') LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
-				e.prepare("SELECT user_id, body FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r * 2).all().catch(() => ({ results: [] }))
-			]), l = /* @__PURE__ */ new Set();
-			for (let e of i.results ?? []) e.user_id && l.add(e.user_id);
-			for (let e of a.results ?? []) e.user_id && l.add(e.user_id);
-			for (let e of o.results ?? []) e.user_id && l.add(e.user_id);
-			for (let e of s.results ?? []) e.user_id && l.add(e.user_id);
-			for (let e of c.results ?? []) e.user_id && ea(e.body || "") && l.add(e.user_id);
-			return Array.from(l).slice(0, r);
-		},
-		async claimValueContentPushSlot(t, n = gi, r = Date.now()) {
-			let i = `guide_push:${t}`, a = await e.prepare("SELECT updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(i).first().catch(() => null);
-			return a && r - Number(a.updated_at || 0) < n ? !1 : (await e.prepare("INSERT INTO push_feed_state (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(i, String(r), r).run().catch(() => void 0), !0);
-		}
-	};
-}
-// server/webPush.ts
-var as = 1e4, os = 43200, ss = 2048, cs = new TextEncoder();
-function ls(e) {
-	let t = "";
-	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
-	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-function us(e) {
-	let t = e.trim();
-	if (!t || /[^A-Za-z0-9\-_=]/.test(t)) throw Error("Invalid base64url string");
-	let n = t.replace(/-/g, "+").replace(/_/g, "/"), r = n + "=".repeat((4 - n.length % 4) % 4), i = atob(r), a = new Uint8Array(i.length);
-	for (let e = 0; e < i.length; e += 1) a[e] = i.charCodeAt(e);
-	return a;
-}
-function ds(...e) {
-	let t = 0;
-	for (let n of e) t += n.length;
-	let n = new Uint8Array(t), r = 0;
-	for (let t of e) n.set(t, r), r += t.length;
-	return n;
-}
-function fs(e) {
-	let t = new Uint8Array(e.byteLength);
-	return t.set(e), t.buffer;
-}
-function ps(e) {
-	let t = e.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
-	if (!t) return !1;
-	let n = t.slice(1).map((e) => Number.parseInt(e, 10));
-	if (n.some((e) => e < 0 || e > 255)) return !0;
-	let [r, i] = n;
-	return r === 0 || r === 10 || r === 127 || r === 169 && i === 254 || r === 172 && i >= 16 && i <= 31 || r === 192 && i === 168 || r === 100 && i >= 64 && i <= 127;
-}
-function ms(e) {
-	if (typeof e != "string") return !1;
-	let t = e.trim(), n;
-	if (!t || t.length > ss) return !1;
-	try {
-		n = new URL(t);
-	} catch {
-		return !1;
-	}
-	if (n.protocol !== "https:" || n.username || n.password || n.port && n.port !== "443") return !1;
-	let r = n.hostname.toLowerCase();
-	return !(!r || !r.includes(".") || r.startsWith("[") || r.includes(":") || r === "localhost" || r.endsWith(".localhost") || r.endsWith(".local") || r.endsWith(".internal") || ps(r));
-}
-function hs(e, t) {
-	if (typeof e != "string" || typeof t != "string") return !1;
-	try {
-		let n = us(e), r = us(t);
-		return n.length === 65 && n[0] === 4 && r.length === 16;
-	} catch {
-		return !1;
-	}
-}
-async function gs(e) {
-	let t = us(e.publicKey);
-	if (t.length !== 65 || t[0] !== 4) throw Error("Invalid VAPID public key length");
-	let n = ls(t.slice(1, 33)), r = ls(t.slice(33, 65));
-	return crypto.subtle.importKey("jwk", {
-		kty: "EC",
-		crv: "P-256",
-		x: n,
-		y: r,
-		d: e.privateKey.trim(),
-		ext: !0
-	}, {
-		name: "ECDSA",
-		namedCurve: "P-256"
-	}, !1, ["sign"]);
-}
-async function _s(e, t, n = Math.floor(Date.now() / 1e3)) {
-	let r = new URL(e).origin, i = `${ls(cs.encode(JSON.stringify({
-		typ: "JWT",
-		alg: "ES256"
-	})))}.${ls(cs.encode(JSON.stringify({
-		aud: r,
-		exp: n + os,
-		sub: t.subject
-	})))}`, a = await gs(t);
-	return `vapid t=${i}.${ls(new Uint8Array(await crypto.subtle.sign({
-		name: "ECDSA",
-		hash: "SHA-256"
-	}, a, fs(cs.encode(i)))))}, k=${t.publicKey.trim()}`;
-}
-async function ec(e, t, n, r) {
-	let i = await crypto.subtle.importKey("raw", fs(t), "HKDF", !1, ["deriveBits"]), a = await crypto.subtle.deriveBits({
-		name: "HKDF",
-		hash: "SHA-256",
-		salt: fs(e),
-		info: fs(n)
-	}, i, r * 8);
-	return new Uint8Array(a);
-}
-async function tc(e, t, n) {
-	let r = us(t), i = us(n);
-	if (r.length !== 65 || r[0] !== 4) throw Error("Invalid subscriber p256dh key");
-	if (i.length !== 16) throw Error("Invalid subscriber auth secret");
-	let a = await crypto.subtle.importKey("raw", fs(r), {
-		name: "ECDH",
-		namedCurve: "P-256"
-	}, !1, []), o = await crypto.subtle.generateKey({
-		name: "ECDH",
-		namedCurve: "P-256"
-	}, !0, ["deriveBits"]), s = new Uint8Array(await crypto.subtle.exportKey("raw", o.publicKey)), c = await ec(i, new Uint8Array(await crypto.subtle.deriveBits({
-		name: "ECDH",
-		public: a
-	}, o.privateKey, 256)), ds(cs.encode("WebPush: info\0"), r, s), 32), l = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), u = cs.encode("Content-Encoding: aes128gcm\0"), d = cs.encode("Content-Encoding: nonce\0"), f = await ec(l, c, u, 16), p = await ec(l, c, d, 12), m = await crypto.subtle.importKey("raw", fs(f), "AES-GCM", !1, ["encrypt"]), h = ds(cs.encode(e), new Uint8Array([2])), g = new Uint8Array(await crypto.subtle.encrypt({
-		name: "AES-GCM",
-		iv: fs(p),
-		tagLength: 128
-	}, m, fs(h))), _ = /* @__PURE__ */ new Uint8Array(4);
-	return new DataView(_.buffer).setUint32(0, 4096, !1), ds(l, _, new Uint8Array([s.length]), s, g);
-}
-async function nc(e, t, n) {
-	if (!ms(e.endpoint) || !hs(e.p256dh, e.auth)) return {
-		ok: !1,
-		status: 400,
-		gone: !0
-	};
-	let r = await tc(JSON.stringify(t), e.p256dh, e.auth), i = await _s(e.endpoint, n), a = new AbortController(), o = setTimeout(() => a.abort(), as);
-	try {
-		let t = await fetch(e.endpoint, {
-			method: "POST",
-			headers: {
-				Authorization: i,
-				"Content-Encoding": "aes128gcm",
-				"Content-Type": "application/octet-stream",
-				TTL: "86400",
-				Urgency: "high"
-			},
-			body: fs(r),
-			signal: a.signal
-		}), n = t.status;
-		return {
-			ok: t.ok,
-			status: n,
-			gone: n === 404 || n === 410
-		};
-	} catch {
-		return {
-			ok: !1,
-			status: 0,
-			gone: !1
-		};
-	} finally {
-		clearTimeout(o);
-	}
-}
-// src/utils/sagaGrouping.ts
-var rc = /* @__PURE__ */ new Set([
-	"el",
-	"la",
-	"los",
-	"las",
-	"un",
-	"una",
-	"unos",
-	"unas",
-	"de",
-	"del",
-	"resumen",
-	"historia",
-	"libro",
-	"pelicula",
-	"serie",
-	"documental",
-	"curso",
-	"guia",
-	"parte",
-	"capitulo",
-	"episodio",
-	"nivel",
-	"temporada",
-	"vol",
-	"volumen"
-]), ic = /\s*\((\d{4})\)\s*$/, ac = /^(.+?)(?::|\s+[—–-]\s+)(.+)$/, oc = /\s+(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(?:\d+|[ivx]+)\s*$/iu, sc = /\s+(?:principiante|b[aá]sico|inicial|intermedio|avanzado|experto|introducci[oó]n)\s*$/iu, cc = /\b(?:principiante|b[aá]sico|intermedio|avanzado|nivel)\b/iu, lc = {
-	i: 1,
-	ii: 2,
-	iii: 3,
-	iv: 4,
-	v: 5,
-	vi: 6,
-	vii: 7,
-	viii: 8,
-	ix: 9,
-	x: 10,
-	xi: 11,
-	xii: 12
-};
-function W(e) {
-	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
-}
-function uc(e) {
-	return e.replace(ic, "").trim();
-}
-function dc(e) {
-	let t = e.match(ic);
-	if (!t) return null;
-	let n = Number.parseInt(t[1], 10);
-	return Number.isFinite(n) ? n : null;
-}
-function fc(e) {
-	let t = e.trim();
-	if (t.length < 4) return !1;
-	let n = W(t);
-	return !(n.length < 4 || rc.has(n));
-}
-function pc(e) {
-	let t = uc(e), n = W(t), r = t.match(ac);
-	if (r) {
-		let e = r[1].trim();
-		if (fc(e)) return {
-			noYear: t,
-			baseKey: n,
-			candidateRoot: e,
-			candidateKey: W(e)
-		};
-	}
-	let i = t;
-	return oc.test(i) ? i = i.replace(oc, "").trim() : sc.test(i) && (i = i.replace(sc, "").trim()), i.length < t.length && fc(i) ? {
-		noYear: t,
-		baseKey: n,
-		candidateRoot: i,
-		candidateKey: W(i)
-	} : {
-		noYear: t,
-		baseKey: n,
-		candidateRoot: null,
-		candidateKey: null
-	};
-}
-function mc(e) {
-	let t = W(e);
-	return /\b(?:principiante|basico|inicial|introduccion|fundamentos)\b/.test(t) ? 1 : /\b(?:intermedio|medio)\b/.test(t) ? 2 : /\b(?:avanzado|experto|pro)\b/.test(t) ? 3 : /\b(?:master|maestria)\b/.test(t) ? 4 : null;
-}
-function hc(e) {
-	let t = e.toLowerCase().trim();
-	if (/^\d+$/.test(t)) {
-		let e = Number.parseInt(t, 10);
-		return Number.isFinite(e) ? e : null;
-	}
-	return lc[t] ?? null;
-}
-function gc(e) {
-	let t = e.match(/\b(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(\d+|[ivx]+)\b/iu);
-	if (t) return hc(t[1]);
-	let n = e.match(/#\s*(\d+)\b/);
-	if (n) return hc(n[1]);
-	let r = e.match(/\b(ii|iii|iv|v|vi|vii|viii|ix|x)\s*$/iu);
-	return r ? hc(r[1]) : null;
-}
-function _c(e, t) {
-	let n = e.trim(), r = t.trim();
-	if (!r) return n;
-	let i = uc(n), a = dc(n), o = a ? ` (${a})` : "", s = W(i), c = W(r);
-	if (s === c) return o.trim();
-	let l = r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), u = RegExp(`^${l}(?:\\s*(?::|[—–-])\\s*|\\s+)(.*)$`, "iu"), d = i.match(u);
-	if (d) {
-		let e = d[1].trim();
-		return e ? `${e}${o}` : o.trim();
-	}
-	let f = i.match(ac);
-	if (f && W(f[1]) === c) {
-		let e = f[2].trim();
-		return e ? `${e}${o}` : o.trim();
-	}
-	return n;
-}
-function el(e, t) {
-	let n = uc(_c(e.title, t)), r = uc(e.title), i = W(r) === W(t) && gc(r) === null && mc(r) === null, a = mc(n) ?? mc(r), o = gc(n) ?? gc(r), s = dc(e.title) ?? 9999;
-	return a === null ? i ? {
-		group: 0,
-		rank: 0,
-		year: s,
-		pubTimestamp: e.pubTimestamp || 0,
-		editionNumber: e.editionNumber || 0
-	} : o === null ? {
-		group: 3,
-		rank: 0,
-		year: s,
-		pubTimestamp: e.pubTimestamp || 0,
-		editionNumber: e.editionNumber || 0
-	} : {
-		group: 2,
-		rank: o,
-		year: s,
-		pubTimestamp: e.pubTimestamp || 0,
-		editionNumber: e.editionNumber || 0
-	} : {
-		group: 1,
-		rank: a,
-		year: s,
-		pubTimestamp: e.pubTimestamp || 0,
-		editionNumber: e.editionNumber || 0
-	};
-}
-function tl(e, t) {
-	return [...e].sort((e, n) => {
-		let r = el(e, t), i = el(n, t);
-		return r.group === i.group ? r.rank === i.rank ? r.year === i.year ? r.pubTimestamp === i.pubTimestamp ? r.editionNumber - i.editionNumber : r.pubTimestamp - i.pubTimestamp : r.year - i.year : r.rank - i.rank : r.group - i.group;
-	});
-}
-function nl(e) {
-	let t = Math.max(1, Math.round(Math.max(0, e) / 60));
-	if (t >= 60) {
-		let e = Math.floor(t / 60), n = t % 60;
-		return n > 0 ? `${e}h ${n}m` : `${e}h`;
-	}
-	return `${t} min`;
-}
-function rl(e, t) {
-	let n = t.length;
-	return e === "Estudio" && t.some((e) => cc.test(e.title)) ? `${n} niveles` : e === "Películas" ? `${n} películas` : e === "Series" ? `${n} episodios` : `${n} partes`;
-}
-function il(e) {
-	let t = /* @__PURE__ */ new Map();
-	for (let n of e) {
-		let e = t.get(n.category);
-		e ? e.push(n) : t.set(n.category, [n]);
-	}
-	let n = [];
-	for (let [e, r] of t.entries()) {
-		let t = /* @__PURE__ */ new Map(), i = r.map((e) => {
-			let n = e.sagaTitle?.trim() || null, r = n ? W(n) : null, i = pc(e.title);
-			return n && r ? t.set(r, n) : i.candidateRoot && i.candidateKey && !t.has(i.candidateKey) && t.set(i.candidateKey, i.candidateRoot), {
-				ep: e,
-				explicitRoot: n,
-				explicitKey: r,
-				...i
-			};
-		}), a = /* @__PURE__ */ new Map();
-		for (let e of i) {
-			let n = null, r = null;
-			if (e.explicitKey && e.explicitRoot ? (n = e.explicitKey, r = t.get(e.explicitKey) ?? e.explicitRoot) : e.baseKey && t.has(e.baseKey) ? (n = e.baseKey, r = t.get(e.baseKey) ?? e.noYear) : e.candidateKey && e.candidateRoot && (n = e.candidateKey, r = t.get(e.candidateKey) ?? e.candidateRoot), !n || !r) continue;
-			let i = a.get(n);
-			i ? i.members.push(e.ep) : a.set(n, {
-				title: r,
-				members: [e.ep]
-			});
-		}
-		for (let [t, r] of a.entries()) {
-			if (r.members.length < 2) continue;
-			let i = tl(r.members, r.title), a = i.reduce((e, t) => e + (Number.isFinite(t.durationSeconds) ? t.durationSeconds : 0), 0), o = i.reduce((e, t) => Math.max(e, t.pubTimestamp || 0), 0), s = i[0].imageUrl;
-			n.push({
-				id: `${W(e)}::${t}`,
-				title: r.title,
-				category: e,
-				episodes: i,
-				coverUrl: s,
-				totalDurationSeconds: a,
-				totalDurationLabel: nl(a),
-				badgeLabel: rl(e, i),
-				latestPubTimestamp: o
-			});
-		}
-	}
-	return n;
-}
-// src/utils/audioUtils.ts
-var al = [
-	"Todos",
-	"Películas",
-	"Series",
-	"Documentales",
-	"Historia",
-	"Biografías",
-	"Espiritualidad",
-	"Estudio",
-	"Libros"
-];
-function ol(e) {
-	if (!Number.isFinite(e) || e < 0) return "00:00";
-	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
-	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
-}
-// server/seo.ts
-function sl(e) {
-	return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-}
-function cl(e, t) {
-	if (typeof e == "number" && Number.isFinite(e) && e > 0) try {
-		return new Date(e).toISOString().slice(0, 10);
-	} catch {
-		return null;
-	}
-	if (t) {
-		let e = Date.parse(t);
-		if (Number.isFinite(e) && e > 0) return new Date(e).toISOString().slice(0, 10);
-	}
-	return null;
-}
-function ll(e) {
-	if (!Number.isFinite(e) || e <= 0) return;
-	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = "PT";
-	return n > 0 && (a += `${n}H`), r > 0 && (a += `${r}M`), (i > 0 || n === 0 && r === 0) && (a += `${i}S`), a;
-}
-function ul(e, t, n) {
-	let r = n.replace(/\/$/, ""), i = cl(e.reduce((e, t) => t.pubTimestamp > e ? t.pubTimestamp : e, 0)), a = [];
-	a.push([
-		"  <url>",
-		`    <loc>${sl(`${r}/`)}</loc>`,
-		i ? `    <lastmod>${i}</lastmod>` : null,
-		"    <changefreq>daily</changefreq>",
-		"    <priority>1.0</priority>",
-		"  </url>"
-	].filter(Boolean).join("\n"));
-	for (let t of e) {
-		if (!t.id) continue;
-		let e = cl(t.pubTimestamp, t.pubDate);
-		a.push([
-			"  <url>",
-			`    <loc>${sl(`${r}/?ep=${encodeURIComponent(t.id)}`)}</loc>`,
-			e ? `    <lastmod>${e}</lastmod>` : null,
-			"    <changefreq>monthly</changefreq>",
-			"    <priority>0.8</priority>",
-			"  </url>"
-		].filter(Boolean).join("\n"));
-	}
-	for (let e of t) {
-		if (!e.id) continue;
-		let t = cl(e.latestPubTimestamp);
-		a.push([
-			"  <url>",
-			`    <loc>${sl(`${r}/?saga=${encodeURIComponent(e.id)}`)}</loc>`,
-			t ? `    <lastmod>${t}</lastmod>` : null,
-			"    <changefreq>weekly</changefreq>",
-			"    <priority>0.7</priority>",
-			"  </url>"
-		].filter(Boolean).join("\n"));
-	}
-	return [
-		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
-		"<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
-		...a,
-		"</urlset>",
-		""
-	].join("\n");
-}
-function dl(e, t, n, r) {
-	let i = t.replace(/\/$/, ""), a = (e.summary || "").replace(/\s+/g, " ").trim(), o = ll(e.durationSeconds), s = e.pubTimestamp > 0 && Number.isFinite(e.pubTimestamp) ? new Date(e.pubTimestamp).toISOString() : void 0, c = {
-		"@context": "https://schema.org",
-		"@type": "PodcastEpisode",
-		name: e.title,
-		url: n,
-		description: a || `Resumen completo en audio de ${e.title} (${e.category}) gratis en EnResumido.`,
-		image: r || `${i}/og-enresumido-v5.png`,
-		inLanguage: "es",
-		isAccessibleForFree: !0,
-		partOfSeries: {
-			"@type": "PodcastSeries",
-			name: "EnResumido",
-			url: `${i}/`,
-			inLanguage: "es",
-			image: `${i}/icon-512-v5.png`
-		}
-	};
-	return o && (c.timeRequired = o), s && (c.datePublished = s), e.category && (c.genre = e.category), JSON.stringify(c).replace(/<\//g, "<\\/");
-}
-// server/ogRenderer.ts
-function fl(e) {
-	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
-}
-function pl(e, t = "landscape") {
-	let n = e?.trim() || "";
-	return /^https?:\/\//i.test(n) ? t === "square" ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1080&h=1080&fit=cover&output=jpg&q=88` : `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1200&h=630&fit=contain&cbg=10100e&output=jpg&q=85` : null;
-}
-function ml(e) {
-	let t = e.origin.replace(/\/$/, ""), n = e.imageUrl?.trim() || "", r = /^https?:\/\//i.test(n);
-	return r && e.episodeId ? {
-		url: `${t}/api/og-image?ep=${encodeURIComponent(e.episodeId)}&v=2`,
-		width: 1200,
-		height: 630,
-		mimeType: "image/jpeg"
-	} : r && e.sagaId ? {
-		url: `${t}/api/og-image?saga=${encodeURIComponent(e.sagaId)}&v=2`,
-		width: 1200,
-		height: 630,
-		mimeType: "image/jpeg"
-	} : {
-		url: `${t}/og-enresumido-v5.png`,
-		width: 1200,
-		height: 630,
-		mimeType: "image/png"
-	};
-}
-function hl(e) {
-	if (!e) return null;
-	let t = e.trim();
-	if (!/^\d+$/.test(t)) return null;
-	let n = Number.parseInt(t, 10);
-	return !Number.isFinite(n) || n < 1 || n > 86400 ? null : n;
-}
-function gl(e, t) {
-	return e.replace(t, "");
-}
-function _l(e) {
-	let t = fl(e.ogImg.url);
-	return [
-		`<link rel="canonical" href="${e.escUrl}" />`,
-		`<meta name="description" content="${e.escDesc}" />`,
-		"<meta property=\"og:type\" content=\"article\" />",
-		"<meta property=\"og:locale\" content=\"es_CO\" />",
-		"<meta property=\"og:locale:alternate\" content=\"es_419\" />",
-		"<meta property=\"og:site_name\" content=\"EnResumido\" />",
-		`<meta property="og:url" content="${e.escUrl}" />`,
-		`<meta property="og:title" content="${e.escTitle}" />`,
-		`<meta property="og:description" content="${e.escDesc}" />`,
-		`<meta property="og:image" content="${t}" />`,
-		`<meta property="og:image:secure_url" content="${t}" />`,
-		`<meta property="og:image:width" content="${e.ogImg.width}" />`,
-		`<meta property="og:image:height" content="${e.ogImg.height}" />`,
-		`<meta property="og:image:type" content="${e.ogImg.mimeType}" />`,
-		`<meta property="og:image:alt" content="${e.escTitle}" />`,
-		"<meta name=\"twitter:card\" content=\"summary_large_image\" />",
-		`<meta name="twitter:url" content="${e.escUrl}" />`,
-		`<meta name="twitter:title" content="${e.escTitle}" />`,
-		`<meta name="twitter:description" content="${e.escDesc}" />`,
-		`<meta name="twitter:image" content="${t}" />`,
-		`<meta name="twitter:image:alt" content="${e.escTitle}" />`
-	].join("\n    ");
-}
-function eu(e, t) {
-	let n = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
-	return n = gl(n, /<link\s+rel="canonical"[^>]*\/?>\s*/gi), n = gl(n, /<meta\s+name="description"[^>]*\/?>\s*/gi), n = gl(n, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), n = gl(n, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi), n = gl(n, /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi);
-}
-function tu(e, t, n, r, i) {
-	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = rt(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${ol(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con chat y reacciones en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = ml({
-		origin: a,
-		imageUrl: t.imageUrl,
-		episodeId: t.id
-	}), m = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, h = fl(c), g = fl(f), _ = fl(m), v = eu(e, h), y = _l({
-		escTitle: h,
-		escDesc: g,
-		escUrl: _,
-		ogImg: p
-	}), b = `<script type="application/ld+json">${dl(t, a, m, p.url)}<\/script>`;
-	return /<\/head>/i.test(v) && (v = v.replace(/<\/head>/i, `    ${y}
-    ${b}
-  </head>`)), v;
-}
-function nu(e, t, n) {
-	let r = n.replace(/\/$/, ""), i = `${t.title} (${t.badgeLabel}) — EnResumido`, a = (t.episodes[0]?.summary || "").replace(/\s+/g, " ").trim(), o = a.length > 140 ? `${a.slice(0, 137).trimEnd()}...` : a, s = o ? `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} — ${o}` : `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} · Escúchala en EnResumido`, c = ml({
-		origin: r,
-		imageUrl: t.coverUrl,
-		sagaId: t.id
-	}), l = `${r}/?saga=${encodeURIComponent(t.id)}`, u = fl(i), d = fl(s), f = fl(l), p = eu(e, u), m = _l({
-		escTitle: u,
-		escDesc: d,
-		escUrl: f,
-		ogImg: c
-	});
-	return /<\/head>/i.test(p) && (p = p.replace(/<\/head>/i, `    ${m}
-  </head>`)), p;
-}
-// src/utils/minigames.ts
-var ru = [
-	{
-		level: 1,
-		title: "Oyente Nuevo",
-		minXp: 0
-	},
-	{
-		level: 2,
-		title: "Explorador",
-		minXp: 60
-	},
-	{
-		level: 3,
-		title: "Crítico del Club",
-		minXp: 180
-	},
-	{
-		level: 4,
-		title: "Sabio del Club",
-		minXp: 400
-	},
-	{
-		level: 5,
-		title: "Leyenda EnResumido",
-		minXp: 750
-	}
-];
-function iu(e) {
-	let t = Math.max(0, e.referralsCount ?? 0), n = Math.max(0, e.listenedCount) * 15 + Math.max(0, e.streakDays) * 10 + Math.max(0, e.minigamesPlayed) * 20 + Math.max(0, e.perfectScores) * 30 + Math.max(0, e.clubPostsCount) * 12 + Math.max(0, e.commentsCount) * 8 + Math.max(0, e.sharesSentCount) * 10 + t * 30, r = ru[0], i = ru[1].minXp;
-	for (let e = 0; e < ru.length; e += 1) n >= ru[e].minXp && (r = ru[e], i = e + 1 < ru.length ? ru[e + 1].minXp : null);
-	let a = i === null ? 100 : Math.max(0, Math.min(100, Math.round((n - r.minXp) / (i - r.minXp) * 100))), o = [];
-	return e.isHost && o.push("host"), e.streakDays >= 3 && o.push("racha-3"), e.streakDays >= 7 && o.push("racha-7"), e.perfectScores >= 1 && o.push("perfect-score"), e.minigamesPlayed >= 5 && o.push("player-5"), e.sharesSentCount >= 1 && o.push("sharer"), e.clubPostsCount + e.commentsCount >= 5 && o.push("commenter"), t >= 1 && o.push("ref-1"), t >= 5 && o.push("ref-5"), t >= 15 && o.push("ref-15"), t >= 50 && o.push("ref-50"), t >= 100 && o.push("ref-100"), {
-		level: {
-			level: r.level,
-			title: r.title,
-			xp: n,
-			nextLevelXp: i,
-			progressPercent: a
-		},
-		badges: o
-	};
-}
-// server/wsToken.ts
-var au = new TextEncoder();
-new TextDecoder();
-function ou(e) {
-	let t = "";
-	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
-	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-async function su(e) {
-	return crypto.subtle.importKey("raw", au.encode(e), {
-		name: "HMAC",
-		hash: "SHA-256"
-	}, !1, ["sign"]);
-}
-async function cu(e, t, n = 3e5, r = Date.now()) {
-	let i = e.trim();
-	if (!i) throw Error("Missing CLUB_LIVE_SECRET");
-	let a = {
-		uid: t.uid.trim().slice(0, 80),
-		name: t.name.trim().slice(0, 40) || "Oyente",
-		adultOk: !!t.adultOk,
-		exp: r + Math.max(1e3, n)
-	}, o = ou(au.encode(JSON.stringify(a))), s = await su(i), c = await crypto.subtle.sign("HMAC", s, au.encode(o));
-	return `${o}.${ou(new Uint8Array(c))}`;
-}
-// src/utils/smartSearch.ts
-function lu(e) {
-	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-var uu = /* @__PURE__ */ new Set(/* @__PURE__ */ "el.la.los.las.un.una.unos.unas.de.del.en.y.o.a.para.por.con.sin.sobre.que.como.quiero.necesito.busco.me.mi.mis.algo.aprender.saber.entender.escuchar.mejor.mas.muy.estoy.siento.tengo.hacer.ser.esta.este.esa.ese.lo.al.se".split(".")), du = [
-	{
-		category: "Estudio",
-		terms: [
-			"bolsa",
-			"acciones",
-			"inversion",
-			"invertir",
-			"inversiones",
-			"trading",
-			"cripto",
-			"finanzas",
-			"dinero",
-			"ahorro",
-			"ahorrar",
-			"deudas",
-			"deuda",
-			"presupuesto",
-			"riqueza",
-			"ingresos",
-			"economia",
-			"interes",
-			"etf",
-			"dividendos",
-			"capital",
-			"patrimonio",
-			"millonario"
-		]
-	},
-	{
-		category: "Estudio",
-		terms: [
-			"negocio",
-			"negocios",
-			"emprender",
-			"emprendimiento",
-			"empresa",
-			"startup",
-			"ventas",
-			"vender",
-			"clientes",
-			"marketing",
-			"liderazgo",
-			"gestion",
-			"estrategia",
-			"planeacion",
-			"producto",
-			"marca",
-			"negociacion",
-			"ingresos"
-		]
-	},
-	{
-		category: "Libros",
-		terms: [
-			"habito",
-			"habitos",
-			"disciplina",
-			"procrastinacion",
-			"procrastinar",
-			"enfoque",
-			"productividad",
-			"constancia",
-			"rutina",
-			"organizacion",
-			"tiempo",
-			"pereza",
-			"metas",
-			"objetivos",
-			"exito",
-			"crecimiento"
-		]
-	},
-	{
-		category: "Libros",
-		terms: [
-			"ansiedad",
-			"estres",
-			"estresado",
-			"calma",
-			"paz",
-			"emociones",
-			"emocional",
-			"autoestima",
-			"confianza",
-			"inseguridad",
-			"miedo",
-			"depresion",
-			"triste",
-			"tristeza",
-			"burnout",
-			"agotado",
-			"agotamiento",
-			"psicologia",
-			"mente",
-			"mental",
-			"felicidad",
-			"terapia"
-		]
-	},
-	{
-		category: "Espiritualidad",
-		terms: [
-			"biblia",
-			"dios",
-			"jesus",
-			"fe",
-			"oracion",
-			"proposito",
-			"perdido",
-			"esperanza",
-			"perdon",
-			"sabiduria",
-			"proverbios",
-			"salmos",
-			"alma",
-			"espiritual",
-			"reflexion",
-			"duelo",
-			"perdida",
-			"consuelo"
-		]
-	},
-	{
-		category: "Películas",
-		terms: [
-			"pelicula",
-			"cine",
-			"thriller",
-			"suspenso",
-			"misterio",
-			"crimen",
-			"terror",
-			"drama",
-			"accion",
-			"ciencia ficcion",
-			"aventura",
-			"final explicado",
-			"entretenimiento",
-			"historia atrapante"
-		]
-	},
-	{
-		category: "Historia",
-		terms: [
-			"historia",
-			"guerra",
-			"imperio",
-			"civilizacion",
-			"antiguo",
-			"titanic",
-			"barco",
-			"desastre",
-			"siglo",
-			"pasado",
-			"batalla",
-			"roma",
-			"egipto"
-		]
-	},
-	{
-		category: "Biografías",
-		terms: [
-			"biografia",
-			"vida",
-			"lider",
-			"genio",
-			"cientifico",
-			"inventor",
-			"fundador",
-			"superacion",
-			"inspiracion",
-			"inspirador"
-		]
-	},
-	{
-		category: "Documentales",
-		terms: [
-			"documental",
-			"investigacion",
-			"caso real",
-			"realidad",
-			"misterio real",
-			"ciencia",
-			"universo",
-			"espacio",
-			"naturaleza"
-		]
-	}
-];
-function fu(e) {
-	let t = new Set(e), n = null, r = 0;
-	for (let i of du) {
-		let a = 0;
-		for (let t of e) i.terms.some((e) => e === t || t.length >= 4 && e.includes(t)) && (a += 1);
-		if (a > 0) {
-			a > r && (r = a, n = i.category);
-			for (let e of i.terms) t.add(e);
-		}
-	}
-	return {
-		expanded: t,
-		inferredCategory: n
-	};
-}
-function pu(e, t, n, r = "Todos") {
-	let i = lu(n), a = e.filter((e) => r === "Todos" || e.category === r);
-	if (!i) return {
-		exactMatches: a.map((e) => ({
-			episode: e,
-			score: 1,
-			matchReason: ""
-		})),
-		relatedSuggestions: [],
-		suggestedCategory: r === "Todos" ? "Libros" : r
-	};
-	let o = function(e) {
-		let t = lu(e).split(/[^a-z0-9ñ]+/).filter((e) => e.length >= 2), n = t.filter((e) => !uu.has(e));
-		return n.length > 0 ? n : t;
-	}(i), { expanded: s, inferredCategory: c } = fu(o), l = r === "Todos" ? c ?? "Libros" : r, u = [], d = [];
-	for (let e of a) {
-		let n = t[e.id], r = lu(`${e.title} ${e.sagaTitle || ""}`), a = lu(`${e.author} ${e.category}`), l = lu(`${e.summary} ${(e.chapters ?? []).map((e) => e.title).join(" ")}`), f = lu((n?.searchTags ?? []).join(" ")), p = lu((n?.problemsSolved ?? []).join(" ")), m = lu((n?.moods ?? []).join(" ")), h = lu(`${n?.headline || ""} ${(n?.takeaways ?? []).join(" ")} ${n?.whoIsItFor || ""}`), g = 0, _ = 0, v = "";
-		r.includes(i) ? (g += 120, _ += o.length, v = "Coincide con el título") : f.includes(i) || p.includes(i) ? (g += 95, _ += o.length, v = n?.problemsSolved[0] ? `Te ayuda con: ${n.problemsSolved[0]}` : `Incluye: ${i}`) : (l.includes(i) || h.includes(i)) && (g += 70, _ += o.length, v = n?.headline || "Responde a lo que buscas");
-		for (let e of o) {
-			let t = !1;
-			r.includes(e) && (g += 30, t = !0, v ||= "Coincide con el título"), a.includes(e) && (g += 20, t = !0), f.includes(e) && (g += 28, t = !0, v ||= `Tema: ${e}`), p.includes(e) && (g += 26, t = !0, !v && n?.problemsSolved[0] && (v = `Resuelve: ${n.problemsSolved[0]}`)), m.includes(e) && (g += 22, t = !0, !v && n?.moods[0] && (v = `Estado: ${n.moods[0]}`)), (l.includes(e) || h.includes(e)) && (g += 14, t = !0, v ||= n?.headline || "Mencionado en el episodio"), t && (_ += 1);
-		}
-		if (_ > 0) u.push({
-			episode: e,
-			score: g,
-			matchReason: v
-		});
-		else {
-			let t = 0, n = `${r} ${a} ${l} ${f} ${p} ${m} ${h}`;
-			for (let e of s) e.length >= 4 && n.includes(e) && (t += 8);
-			c && e.category === c && (t += 6), t >= 12 && d.push({
-				episode: e,
-				score: t
-			});
-		}
-	}
-	return u.sort((e, t) => t.score - e.score || t.episode.pubTimestamp - e.episode.pubTimestamp), d.sort((e, t) => t.score - e.score || t.episode.pubTimestamp - e.episode.pubTimestamp), {
-		exactMatches: u,
-		relatedSuggestions: d.slice(0, 4).map((e) => e.episode),
-		suggestedCategory: l
-	};
-}
 // src/utils/bibleCitations.ts
-var mu = [
+var hi = [
 	{
 		id: 1,
 		name: "Génesis",
@@ -5410,21 +2290,21 @@ var mu = [
 			"ap"
 		]
 	}
-], hu = 12, gu = 176;
-function _u(e) {
+], gi = 12, _i = 176;
+function ea(e) {
 	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
-var ed = /* @__PURE__ */ new Map(), td = [];
-for (let e of mu) {
-	let t = /* @__PURE__ */ new Set([_u(e.name), ...e.aliases.map(_u)]);
+var ta = /* @__PURE__ */ new Map(), na = [];
+for (let e of hi) {
+	let t = /* @__PURE__ */ new Set([ea(e.name), ...e.aliases.map(ea)]);
 	for (let n of t) {
 		let t = n.replace(/\s+/g, " ").trim();
-		ed.has(t) || (ed.set(t, e), td.push(t));
+		ta.has(t) || (ta.set(t, e), na.push(t));
 	}
 }
-td.sort((e, t) => t.length - e.length);
-var nd = td.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|"), rd = RegExp(`(?<![a-z0-9])(${nd})\\.?\\s+(\\d{1,3})\\s*[:.,]\\s*(\\d{1,3})(?:\\s*[-–—]\\s*(\\d{1,3}))?(?![a-z0-9:])`, "gi");
-function id(e) {
+na.sort((e, t) => t.length - e.length);
+var ra = na.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|"), ia = RegExp(`(?<![a-z0-9])(${ra})\\.?\\s+(\\d{1,3})\\s*[:.,]\\s*(\\d{1,3})(?:\\s*[-–—]\\s*(\\d{1,3}))?(?![a-z0-9:])`, "gi");
+function aa(e) {
 	let t = "", n = [], r = [];
 	for (let i = 0; i < e.length;) {
 		let a = e.codePointAt(i) > 65535 ? 2 : 1, o = e.slice(i, i + a).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -5437,14 +2317,14 @@ function id(e) {
 		origEnd: r
 	};
 }
-function ad(e, t, n, r) {
+function oa(e, t, n, r) {
 	return r > n ? `${e} ${t}:${n}-${r}` : `${e} ${t}:${n}`;
 }
-function od(e) {
+function sa(e) {
 	if (!e || e.length < 5) return [];
-	let { folded: t, origStart: n, origEnd: r } = id(e), i = [], a = new RegExp(rd.source, "gi"), o;
+	let { folded: t, origStart: n, origEnd: r } = aa(e), i = [], a = new RegExp(ia.source, "gi"), o;
 	for (; (o = a.exec(t)) !== null;) {
-		let a = o[1].replace(/\s+/g, " ").trim().toLowerCase(), s = ed.get(a);
+		let a = o[1].replace(/\s+/g, " ").trim().toLowerCase(), s = ta.get(a);
 		if (!s) continue;
 		let c = t.slice(o.index, o.index + o[0].length).match(/^\S+(?:\s+\S+)?\.?\s+\d{1,3}\s*([:.,])\s*\d{1,3}/)?.[1] ?? ":";
 		if (a.length <= 2 && c !== ":") continue;
@@ -5453,13 +2333,13 @@ function od(e) {
 			if (/\d\s*$/.test(e) || c !== ":") continue;
 		}
 		let l = Number(o[2]), u = Number(o[3]), d = o[4] ? Number(o[4]) : u;
-		if (!Number.isInteger(l) || l < 1 || l > s.maxChapter || !Number.isInteger(u) || u < 1 || u > gu) continue;
+		if (!Number.isInteger(l) || l < 1 || l > s.maxChapter || !Number.isInteger(u) || u < 1 || u > _i) continue;
 		let f = u;
-		Number.isInteger(d) && d >= u && d <= gu && (f = Math.min(d, u + hu));
+		Number.isInteger(d) && d >= u && d <= _i && (f = Math.min(d, u + gi));
 		let p = n[o.index] ?? o.index, m = r[o.index + o[0].length - 1] ?? p + o[0].length, h = e.slice(p, m);
 		i.push({
 			rawMatch: h,
-			canonicalRef: ad(s.name, l, u, f),
+			canonicalRef: oa(s.name, l, u, f),
 			bookId: s.id,
 			bookName: s.name,
 			chapter: l,
@@ -5471,21 +2351,21 @@ function od(e) {
 	}
 	return i;
 }
-function sd(e) {
+function ca(e) {
 	if (!e || typeof e != "string") return null;
 	let t = e.trim();
 	if (t.length < 4 || t.length > 80) return null;
-	let n = od(t);
+	let n = sa(t);
 	if (n.length !== 1) return null;
 	let r = n[0];
 	return `${t.slice(0, r.startIndex)}${t.slice(r.endIndex)}`.replace(/[().,;:\s]/g, "").length > 0 ? null : r;
 }
-function cd(e) {
+function la(e) {
 	let t = /* @__PURE__ */ new Set(), n = [];
-	for (let r of e) if (r) for (let e of od(r)) t.has(e.canonicalRef) || (t.add(e.canonicalRef), n.push(e));
+	for (let r of e) if (r) for (let e of sa(r)) t.has(e.canonicalRef) || (t.add(e.canonicalRef), n.push(e));
 	return n;
 }
-var ld = [
+var ua = [
 	{
 		pattern: /\b(trigo y la cizana|cizana)\b/,
 		refs: ["Mateo 13:24-30", "Mateo 13:36-43"]
@@ -5627,8 +2507,8 @@ var ld = [
 		pattern: /\b(la creacion|principio creo dios)\b/,
 		refs: ["Génesis 1:1-5", "Génesis 1:26-31"]
 	}
-], ud = RegExp(`(?<![a-z0-9])(${nd})\\.?\\s+(\\d{1,3})(?![\\s]*[:.,]\\s*\\d|[a-z0-9])`, "gi"), dd = /* @__PURE__ */ new Set(/* @__PURE__ */ "am.is.he.la.ex.pr.os.mr.ga.ef.mt.mc.lc.jn.ro.rm.gn.lv.nm.dt.jc.rt.sl.ec.ct.jr.lm.ez.dn.jl.mi.na.ap.col.est.job".split("."));
-function fd(e) {
+], da = RegExp(`(?<![a-z0-9])(${ra})\\.?\\s+(\\d{1,3})(?![\\s]*[:.,]\\s*\\d|[a-z0-9])`, "gi"), fa = /* @__PURE__ */ new Set(/* @__PURE__ */ "am.is.he.la.ex.pr.os.mr.ga.ef.mt.mc.lc.jn.ro.rm.gn.lv.nm.dt.jc.rt.sl.ec.ct.jr.lm.ez.dn.jl.mi.na.ap.col.est.job".split("."));
+function pa(e) {
 	let t = [
 		e.title ?? "",
 		e.summary ?? "",
@@ -5636,25 +2516,3145 @@ function fd(e) {
 	].filter(Boolean), n = /* @__PURE__ */ new Set(), r = [], i = (e) => {
 		!e || n.has(e.canonicalRef) || r.length >= 6 || (n.add(e.canonicalRef), r.push(e));
 	};
-	for (let e of cd(t)) i(e);
+	for (let e of la(t)) i(e);
 	if (e.category !== "Espiritualidad" || r.length >= 6) return r;
-	let a = _u(t.join(" "));
-	for (let e of ld) {
+	let a = ea(t.join(" "));
+	for (let e of ua) {
 		if (r.length >= 6) break;
-		if (e.pattern.test(a)) for (let t of e.refs) i(sd(t));
+		if (e.pattern.test(a)) for (let t of e.refs) i(ca(t));
 	}
 	if (r.length < 6) {
-		let e = new RegExp(ud.source, "gi"), t;
+		let e = new RegExp(da.source, "gi"), t;
 		for (; (t = e.exec(a)) !== null && r.length < 6;) {
 			let e = t[1].replace(/\s+/g, " ").trim().toLowerCase();
-			if (e.length <= 2 || dd.has(e)) continue;
-			let n = ed.get(e);
+			if (e.length <= 2 || fa.has(e)) continue;
+			let n = ta.get(e);
 			if (!n) continue;
 			let r = Number(t[2]);
-			!Number.isInteger(r) || r < 1 || r > n.maxChapter || i(sd(`${n.name} ${r}:1-6`));
+			!Number.isInteger(r) || r < 1 || r > n.maxChapter || i(ca(`${n.name} ${r}:1-6`));
 		}
 	}
 	return r;
+}
+// src/utils/exclusiveGuides.ts
+function ma(e) {
+	return {
+		id: e.id,
+		episodeId: e.episodeId,
+		guideIndex: e.guideIndex,
+		title: e.title,
+		subtitle: e.subtitle,
+		category: e.category,
+		readingMinutes: e.readingMinutes,
+		pageCount: e.pageCount,
+		priceUsd: e.priceUsd,
+		outline: e.outline
+	};
+}
+// src/utils/valueContentNotifications.ts
+var ha = 864e5, ga = [
+	/\bno\s+me\s+gust[oó]\b/,
+	/\bmuy\s+mal[oa]\b/,
+	/\bpesim[oa]\b/,
+	/\bhorrible\b/,
+	/\baburrid[oa]\b/,
+	/\bbasura\b/,
+	/\bperdida\s+de\s+tiempo\b/,
+	/\bdecepcion\b/,
+	/\bdecepcionante\b/,
+	/\bodio\b/,
+	/\bdetesto\b/,
+	/\bterrible\b/,
+	/\bmalisim[oa]\b/,
+	/\bno\s+sirve\b/,
+	/\buna\s+porqueria\b/,
+	/\bno\s+lo\s+recomiendo\b/,
+	/\bmalo\s+el\s+audio\b/
+];
+function _a(e) {
+	let t = (e || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+	if (t.length < 4) return !1;
+	for (let e of ga) if (e.test(t)) return !1;
+	return !0;
+}
+var eo = new Set([
+	{
+		id: "fire",
+		emoji: "🔥",
+		label: "Brutal"
+	},
+	{
+		id: "mindblown",
+		emoji: "🤯",
+		label: "Qué giro"
+	},
+	{
+		id: "insight",
+		emoji: "🧠",
+		label: "Gran dato"
+	},
+	{
+		id: "loved",
+		emoji: "❤️",
+		label: "Me encantó"
+	}
+].map((e) => e.id));
+function to(e) {
+	return typeof e == "string" && eo.has(e);
+}
+var no = /* @__PURE__ */ new Set(["miguel", "enresumido"]), ro = /* @__PURE__ */ new Set([
+	"miguel",
+	"enresumido",
+	"antonio"
+]);
+function io(e) {
+	return e ? e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase() : "";
+}
+function B(e) {
+	return no.has(io(e));
+}
+function ao(e) {
+	return ro.has(io(e));
+}
+var oo = [
+	{
+		question: "¿Qué película, serie o libro te voló la cabeza y merece un audio resumen ya?",
+		subtitle: "Comparte el título y por qué te dejó pensando. La comunidad toma nota."
+	},
+	{
+		question: "¿Cuál ha sido el giro final más inesperado que escuchaste en EnResumido?",
+		subtitle: "Cuéntanos sin spoilers grandes qué resumen te dejó con la boca abierta."
+	},
+	{
+		question: "Si solo pudieras recomendar UN audio de la biblioteca a un amigo hoy, ¿cuál sería?",
+		subtitle: "Arma tu recomendación en una o dos líneas para los nuevos oyentes."
+	},
+	{
+		question: "¿En qué momento del día sueles escuchar tus resúmenes: tráfico, gimnasio o antes de dormir?",
+		subtitle: "Queremos conocer el ritual de escucha de la comunidad."
+	},
+	{
+		question: "¿Qué villano de película o serie crees que en realidad tenía parte de razón?",
+		subtitle: "Debate abierto y respetuoso. Defiende tu postura."
+	},
+	{
+		question: "¿Prefieres resúmenes de historias reales (historia/documentales) o de ficción (películas/series)?",
+		subtitle: "Dinos qué vibra quieres escuchar más en los próximos estrenos."
+	},
+	{
+		question: "¿Qué enseñanza de un libro o biografía te ayudó de verdad en tu vida diaria?",
+		subtitle: "Un buen dato compartido puede cambiarle la semana a otro oyente."
+	},
+	{
+		question: "¿Cuál es esa historia infravalorada que casi nadie conoce pero tú recomiendas a ciegas?",
+		subtitle: "Buscamos joyas ocultas para descubrir juntos esta semana."
+	}
+];
+function so(e) {
+	let t = new Date(e), n = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())), r = n.getUTCDay() || 7;
+	n.setUTCDate(n.getUTCDate() + 4 - r);
+	let i = new Date(Date.UTC(n.getUTCFullYear(), 0, 1)), a = Math.ceil(((n.getTime() - i.getTime()) / 864e5 + 1) / 7);
+	return {
+		year: n.getUTCFullYear(),
+		week: a
+	};
+}
+function co(e = Date.now()) {
+	let { year: t, week: n } = so(e), r = String(n).padStart(2, "0"), i = oo[(t * 53 + n) % oo.length] ?? oo[0];
+	return {
+		topicId: `week-${t}-${r}`,
+		question: i.question,
+		subtitle: i.subtitle
+	};
+}
+// src/utils/pixelAvatar.ts
+function lo(e) {
+	let t = 0x811c9dc5;
+	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
+	return t >>> 0;
+}
+function uo(e) {
+	return typeof e == "string" && /^[A-Za-z0-9_-]{3,48}$/.test(e.trim());
+}
+function V(e) {
+	return `px_${lo((e || "oyente").trim()).toString(36).padStart(7, "0")}`;
+}
+// server/socialStore.ts
+function fo(e, t, n) {
+	let r = t ? Math.max(0, Math.floor(t.strikeCount || 0)) : 0, i = !!t?.permanent, a = t?.voiceBannedUntil ?? null, o = t?.reason ?? "", s = ft({
+		permanent: i,
+		voiceBannedUntil: a
+	}, n);
+	return e && !e.isAdult ? {
+		ageVerified: !0,
+		isAdult: !1,
+		termsVersion: e.termsVersion,
+		acceptedAt: e.acceptedAt,
+		canUseVoice: !1,
+		blockedReason: "underage",
+		strikeCount: r,
+		permanent: i,
+		voiceBannedUntil: a,
+		sanctionReason: o
+	} : i ? {
+		ageVerified: !!e,
+		isAdult: !!e?.isAdult,
+		termsVersion: e?.termsVersion ?? null,
+		acceptedAt: e?.acceptedAt ?? null,
+		canUseVoice: !1,
+		blockedReason: "sanctioned-permanent",
+		strikeCount: r,
+		permanent: !0,
+		voiceBannedUntil: null,
+		sanctionReason: o
+	} : s ? {
+		ageVerified: !!e,
+		isAdult: !!e?.isAdult,
+		termsVersion: e?.termsVersion ?? null,
+		acceptedAt: e?.acceptedAt ?? null,
+		canUseVoice: !1,
+		blockedReason: "sanctioned-temp",
+		strikeCount: r,
+		permanent: !1,
+		voiceBannedUntil: a,
+		sanctionReason: o
+	} : e ? {
+		ageVerified: !0,
+		isAdult: !0,
+		termsVersion: e.termsVersion,
+		acceptedAt: e.acceptedAt,
+		canUseVoice: !0,
+		blockedReason: null,
+		strikeCount: r,
+		permanent: !1,
+		voiceBannedUntil: null,
+		sanctionReason: o
+	} : {
+		ageVerified: !1,
+		isAdult: !1,
+		termsVersion: null,
+		acceptedAt: null,
+		canUseVoice: !1,
+		blockedReason: "needs-verification",
+		strikeCount: r,
+		permanent: !1,
+		voiceBannedUntil: null,
+		sanctionReason: o
+	};
+}
+var po = /* @__PURE__ */ new Set([
+	"Películas",
+	"Series",
+	"Documentales",
+	"Historia",
+	"Biografías",
+	"Espiritualidad",
+	"Estudio",
+	"Libros"
+]);
+function mo(e) {
+	return e.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+}
+var ho = 3, go = 4.2, _o = 80, es = 8192, ts = 36e4, ns = 18e5, rs = 216e5, is = 2592e5;
+function as(e) {
+	if (typeof e != "string") return null;
+	let t = e.trim();
+	return t.length < 8 || t.length > 80 ? null : /^[A-Za-z0-9_-]+$/.test(t) ? t : null;
+}
+function os(e) {
+	if (typeof e != "string") return null;
+	let t = e.trim();
+	return uo(t) ? t : null;
+}
+function ss(e) {
+	if (typeof e != "string") return null;
+	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
+	return t.length > 90 ? null : t;
+}
+function cs(e) {
+	if (typeof e != "string") return null;
+	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+	return t.length < 2 || t.length > 240 ? null : t;
+}
+function ls(e) {
+	let t = new Date(e);
+	return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+}
+function us(e, t, n) {
+	let r = ls(n), i = Number.isFinite(e) && e > 0 ? Math.floor(e) : 0;
+	if (!t || t === r) return {
+		streakDays: Math.max(1, i),
+		listenDay: r
+	};
+	let a = Date.parse(`${t}T00:00:00Z`), o = Date.parse(`${r}T00:00:00Z`), s = Math.round((o - a) / 864e5);
+	return s === 1 ? {
+		streakDays: i + 1,
+		listenDay: r
+	} : s < 0 ? {
+		streakDays: Math.max(1, i),
+		listenDay: t
+	} : {
+		streakDays: 1,
+		listenDay: r
+	};
+}
+function ds(e, t) {
+	let n = Math.max(0, Math.floor(t));
+	return n === 0 ? {
+		avg: 0,
+		count: 0,
+		weighted: 0
+	} : {
+		avg: Math.round(e / n * 10) / 10,
+		count: n,
+		weighted: Math.round((e + ho * go) / (n + ho) * 100) / 100
+	};
+}
+function H(e) {
+	if (typeof e != "string") return null;
+	let t = e.trim();
+	return t.length < 1 || t.length > 120 ? null : t;
+}
+function fs(e) {
+	return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 140) : "";
+}
+function ps(e) {
+	let t = typeof e == "string" ? e : e && typeof e == "object" ? JSON.stringify(e) : null;
+	if (!t || t.length > es) return null;
+	try {
+		let e = JSON.parse(t);
+		return !e || typeof e != "object" || !Array.isArray(e.events) ? null : JSON.stringify(e);
+	} catch {
+		return null;
+	}
+}
+function ms(e) {
+	if (typeof e != "string") return null;
+	let t = e.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+	return t.length < 2 || t.length > 280 ? null : t;
+}
+function hs(e) {
+	if (typeof e != "string") return null;
+	let t = e.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
+	return t.length < 2 || t.length > 180 ? null : t;
+}
+function gs(e) {
+	if (typeof e != "number" || !Number.isFinite(e)) return null;
+	let t = Math.floor(e);
+	return t < 0 || t > 86400 ? null : t;
+}
+function _s(e) {
+	if (!Array.isArray(e)) return [];
+	let t = [];
+	for (let n of e) typeof n == "string" && po.has(n) && !t.includes(n) && t.push(n);
+	return t;
+}
+function ec(e) {
+	if (!e) return [];
+	try {
+		return _s(JSON.parse(e));
+	} catch {
+		return [];
+	}
+}
+function tc(e, t) {
+	let n = mo(e).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(), r = mo(t).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+	if (r.length < 4 || n.length < 4) return !1;
+	if (n.includes(r) || r.length >= 6 && r.includes(n)) return !0;
+	let i = r.split(" ").filter((e) => e.length >= 4);
+	if (i.length === 0) return !1;
+	let a = new Set(n.split(" ")), o = 0;
+	for (let e of i) a.has(e) && (o += 1);
+	return i.length >= 2 && o === i.length;
+}
+function nc(e) {
+	let t = typeof e.title == "string" ? e.title.trim().replace(/\s+/g, " ") : "";
+	if (t.length < 3 || t.length > 90) return { error: "El título debe tener entre 3 y 90 caracteres." };
+	let n = typeof e.category == "string" ? e.category.trim() : "";
+	if (!po.has(n)) return { error: "Selecciona una categoría válida." };
+	let r = typeof e.note == "string" ? e.note.replace(/\r\n/g, " ").replace(/\s+/g, " ").trim() : "";
+	return r.length > 160 ? { error: "La nota opcional no puede superar los 160 caracteres." } : {
+		title: t,
+		category: n,
+		note: r
+	};
+}
+function U() {
+	return typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+function rc(e) {
+	async function t(t) {
+		if (t.username) try {
+			await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(U(), t.eventType, t.episodeId, t.episodeTitle || "un episodio", t.userId, t.username, t.rating ?? null, Date.now()).run(), await e.prepare(`DELETE FROM social_activity WHERE id NOT IN (SELECT id FROM social_activity ORDER BY created_at DESC LIMIT ${_o})`).run();
+		} catch {}
+	}
+	async function n(t, n) {
+		let [r, i] = await Promise.all([e.prepare("SELECT is_adult, terms_version, accepted_at FROM user_safety_consents WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null), e.prepare("SELECT strike_count, voice_banned_until, permanent, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null)]);
+		return fo(r ? {
+			isAdult: Number(r.is_adult) === 1,
+			termsVersion: r.terms_version,
+			acceptedAt: Number(r.accepted_at)
+		} : null, i ? {
+			strikeCount: Number(i.strike_count ?? 0),
+			voiceBannedUntil: i.voice_banned_until === null ? null : Number(i.voice_banned_until),
+			permanent: Number(i.permanent) === 1,
+			reason: i.reason || ""
+		} : null, n);
+	}
+	async function r(t) {
+		if (t) try {
+			let [n, r, i, a, o] = await Promise.all([
+				e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(t).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(t).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM episode_recommendations WHERE episode_id = ?").bind(t).first(),
+				e.prepare("SELECT SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings WHERE episode_id = ?").bind(t).first(),
+				e.prepare("SELECT c.user_id, c.username, c.created_at, COALESCE(p.avatar_seed, '') AS avatar_seed\n             FROM episode_comments c\n             LEFT JOIN community_profiles p ON p.user_id = c.user_id\n             WHERE c.episode_id = ?\n             ORDER BY c.created_at DESC\n             LIMIT 1").bind(t).first()
+			]);
+			await e.prepare("INSERT INTO episode_counters (\n            episode_id, like_count, comment_count, recommendation_count,\n            rating_sum, rating_count, last_comment_user_id, last_comment_username,\n            last_comment_avatar_seed, last_comment_at, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            like_count = excluded.like_count,\n            comment_count = excluded.comment_count,\n            recommendation_count = excluded.recommendation_count,\n            rating_sum = excluded.rating_sum,\n            rating_count = excluded.rating_count,\n            last_comment_user_id = excluded.last_comment_user_id,\n            last_comment_username = excluded.last_comment_username,\n            last_comment_avatar_seed = excluded.last_comment_avatar_seed,\n            last_comment_at = excluded.last_comment_at,\n            updated_at = excluded.updated_at").bind(t, Number(n?.cnt ?? 0), Number(r?.cnt ?? 0), Number(i?.cnt ?? 0), Number(a?.total ?? 0), Number(a?.cnt ?? 0), o?.user_id ?? null, o?.username ?? null, o?.avatar_seed ?? null, o?.created_at ?? null, Date.now()).run();
+		} catch {}
+	}
+	return {
+		async getSocialSummary(t) {
+			let r = Date.now() - ts, [i, a, o, s, c, l, u, d, f, p] = await Promise.all([
+				e.prepare("SELECT episode_id, like_count, comment_count, recommendation_count,\n                      rating_sum, rating_count, last_comment_user_id, last_comment_username,\n                      last_comment_avatar_seed, last_comment_at\n               FROM episode_counters").all().catch(() => ({ results: null })),
+				t ? e.prepare("SELECT episode_id FROM episode_likes WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT episode_id, rating FROM episode_ratings WHERE user_id = ?").bind(t).all() : Promise.resolve({ results: [] }),
+				e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_live_listeners WHERE updated_at >= ? GROUP BY episode_id").bind(r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, avatar_seed FROM community_profiles LIMIT 500").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT episode_id, reaction, COUNT(*) AS cnt FROM episode_reactions GROUP BY episode_id, reaction").all().catch(() => ({ results: [] })),
+				t ? e.prepare("SELECT episode_id, reaction FROM episode_reactions WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT following_id FROM user_follows WHERE follower_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] }),
+				t ? e.prepare("SELECT favorite_user_id FROM user_favorites WHERE user_id = ? ORDER BY created_at DESC").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })
+			]), m = {}, h = {}, g = {}, _ = {}, v = {};
+			if (i.results && i.results.length > 0) for (let e of i.results) {
+				if (!e.episode_id) continue;
+				let t = Number(e.like_count ?? 0), n = Number(e.comment_count ?? 0), r = Number(e.recommendation_count ?? 0), i = Number(e.rating_count ?? 0);
+				t > 0 && (m[e.episode_id] = t), n > 0 && (h[e.episode_id] = n), r > 0 && (_[e.episode_id] = r), i > 0 && (v[e.episode_id] = ds(Number(e.rating_sum ?? 0), i)), n > 0 && e.last_comment_username && (g[e.episode_id] = {
+					userId: e.last_comment_user_id ?? "",
+					username: e.last_comment_username,
+					avatarSeed: e.last_comment_avatar_seed ?? "",
+					createdAt: Number(e.last_comment_at ?? 0),
+					count: n
+				});
+			}
+			else {
+				let [t, n, r, i] = await Promise.all([
+					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_likes GROUP BY episode_id").all(),
+					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_comments GROUP BY episode_id").all(),
+					e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY episode_id").all(),
+					e.prepare("SELECT episode_id, SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings GROUP BY episode_id").all()
+				]);
+				for (let e of t.results ?? []) e.episode_id && Number(e.cnt) > 0 && (m[e.episode_id] = Number(e.cnt));
+				for (let e of n.results ?? []) e.episode_id && Number(e.cnt) > 0 && (h[e.episode_id] = Number(e.cnt));
+				for (let e of r.results ?? []) e.episode_id && Number(e.cnt) > 0 && (_[e.episode_id] = Number(e.cnt));
+				for (let e of i.results ?? []) {
+					let t = Number(e.cnt ?? 0);
+					e.episode_id && t > 0 && (v[e.episode_id] = ds(Number(e.total ?? 0), t));
+				}
+			}
+			let y = [];
+			for (let e of a.results ?? []) e.episode_id && y.push(e.episode_id);
+			let b = [];
+			for (let e of o.results ?? []) e.episode_id && b.push(e.episode_id);
+			let x = {};
+			for (let e of s.results ?? []) e.episode_id && Number(e.rating) >= 1 && Number(e.rating) <= 5 && (x[e.episode_id] = Number(e.rating));
+			let S = {};
+			for (let e of c.results ?? []) e.episode_id && Number(e.cnt) > 0 && (S[e.episode_id] = Number(e.cnt));
+			let C = {};
+			for (let e of l.results ?? []) e.user_id && e.avatar_seed && (C[e.user_id] = e.avatar_seed);
+			let w = {};
+			for (let e of u.results ?? []) if (e.episode_id && to(e.reaction) && Number(e.cnt) > 0) {
+				let t = w[e.episode_id] ?? {};
+				t[e.reaction] = Number(e.cnt), w[e.episode_id] = t;
+			}
+			let T = {};
+			for (let e of d.results ?? []) if (e.episode_id && to(e.reaction)) {
+				let t = T[e.episode_id] ?? [];
+				t.includes(e.reaction) || t.push(e.reaction), T[e.episode_id] = t;
+			}
+			let E = [];
+			for (let e of f.results ?? []) e.following_id && E.push(e.following_id);
+			let D = [];
+			for (let e of p.results ?? []) e.favorite_user_id && D.push(e.favorite_user_id);
+			let O = [], k = [], A = null;
+			if (t) {
+				let [r, i, a] = await Promise.all([
+					e.prepare("SELECT blocked_id FROM user_blocks WHERE blocker_id = ?").bind(t).all().catch(() => ({ results: [] })),
+					e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ? UNION SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all().catch(() => ({ results: [] })),
+					n(t, Date.now()).catch(() => null)
+				]);
+				O = (r.results ?? []).map((e) => e.blocked_id).filter(Boolean), k = (i.results ?? []).map((e) => e.other_id).filter(Boolean), A = a;
+			}
+			let j = await this.listRecentViralEpisodeIds(Date.now()).catch(() => []);
+			return {
+				likesByEpisode: m,
+				commentsByEpisode: h,
+				lastCommentByEpisode: g,
+				recommendationsByEpisode: _,
+				ratingsByEpisode: v,
+				likedEpisodeIds: y,
+				recommendedEpisodeIds: b,
+				myRatingsByEpisode: x,
+				liveListenersByEpisode: S,
+				avatarByUserId: C,
+				registeredCount: (l.results ?? []).length,
+				reactionsByEpisode: w,
+				myReactionsByEpisode: T,
+				followingIds: E,
+				favoriteUserIds: D,
+				blockedUserIds: O,
+				hiddenUserIds: k,
+				safety: A,
+				viralEpisodeIds: j
+			};
+		},
+		async toggleEpisodeLike(n, i, a, o) {
+			let s = await e.prepare("SELECT 1 AS found FROM episode_likes WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, i).first(), c;
+			s ? (await e.prepare("DELETE FROM episode_likes WHERE episode_id = ? AND user_id = ?").bind(n, i).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_likes (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, i, Date.now()).run(), c = !0, a && await t({
+				eventType: "like",
+				episodeId: n,
+				episodeTitle: o ?? "",
+				userId: i,
+				username: a
+			}));
+			let l = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE episode_id = ?").bind(n).first();
+			return await r(n), {
+				episodeId: n,
+				liked: c,
+				count: Number(l?.cnt ?? 0)
+			};
+		},
+		async toggleEpisodeRecommendation(n, i, a, o) {
+			let s = await e.prepare("SELECT 1 AS found FROM episode_recommendations WHERE episode_id = ? AND user_id = ? LIMIT 1").bind(n, i).first(), c;
+			s ? (await e.prepare("DELETE FROM episode_recommendations WHERE episode_id = ? AND user_id = ?").bind(n, i).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_recommendations (episode_id, user_id, created_at) VALUES (?, ?, ?)").bind(n, i, Date.now()).run(), c = !0, await t({
+				eventType: "recommend",
+				episodeId: n,
+				episodeTitle: o,
+				userId: i,
+				username: a
+			}));
+			let l = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_recommendations WHERE episode_id = ?").bind(n).first();
+			return await r(n), {
+				episodeId: n,
+				recommended: c,
+				count: Number(l?.cnt ?? 0)
+			};
+		},
+		async rateEpisode(n, i, a, o, s) {
+			let c = Date.now();
+			await e.prepare("INSERT INTO episode_ratings (episode_id, user_id, rating, updated_at)\n           VALUES (?, ?, ?, ?)\n           ON CONFLICT(episode_id, user_id) DO UPDATE SET rating = excluded.rating, updated_at = excluded.updated_at").bind(n, i, o, c).run();
+			let l = await e.prepare("SELECT SUM(rating) AS total, COUNT(*) AS cnt FROM episode_ratings WHERE episode_id = ?").bind(n).first();
+			return o >= 4 && await t({
+				eventType: "rating",
+				episodeId: n,
+				episodeTitle: s,
+				userId: i,
+				username: a,
+				rating: o
+			}), await r(n), {
+				episodeId: n,
+				rating: o,
+				stats: ds(Number(l?.total ?? o), Number(l?.cnt ?? 1))
+			};
+		},
+		async listRecentActivity(t = 20) {
+			let n = Math.max(1, Math.min(40, Math.floor(t)));
+			return ((await e.prepare("SELECT id, event_type, episode_id, episode_title, username, rating, created_at FROM social_activity ORDER BY created_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
+				id: e.id,
+				eventType: e.event_type,
+				episodeId: e.episode_id,
+				episodeTitle: e.episode_title,
+				username: e.username,
+				rating: e.rating === null || e.rating === void 0 ? null : Number(e.rating),
+				createdAt: Number(e.created_at)
+			}));
+		},
+		async getUserTasteProfile(t) {
+			return (await e.prepare("SELECT profile_json FROM user_taste_profiles WHERE user_id = ? LIMIT 1").bind(t).first())?.profile_json ?? null;
+		},
+		async saveUserTasteProfile(t, n) {
+			await e.prepare("INSERT INTO user_taste_profiles (user_id, profile_json, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET profile_json = excluded.profile_json, updated_at = excluded.updated_at").bind(t, n, Date.now()).run();
+		},
+		async listEpisodeComments(t, n = 80) {
+			let r = Math.max(1, Math.min(120, Math.floor(n)));
+			return ((await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r).all()).results ?? []).map((e) => ({
+				id: e.id,
+				episodeId: e.episode_id,
+				userId: e.user_id,
+				username: e.username,
+				body: e.body,
+				parentId: e.parent_id ?? null,
+				createdAt: Number(e.created_at)
+			}));
+		},
+		async listEpisodeCommentsPage(t, n = 20, r = null) {
+			let i = Math.max(1, Math.min(50, Math.floor(n))), a = i + 1, o = (typeof r == "number" && Number.isFinite(r) && r > 0 ? await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? AND created_at < ? ORDER BY created_at DESC LIMIT ?").bind(t, r, a).all() : await e.prepare("SELECT id, episode_id, user_id, username, body, parent_id, created_at FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, a).all()).results ?? [], s = o.length > i, c = (s ? o.slice(0, i) : o).map((e) => ({
+				id: e.id,
+				episodeId: e.episode_id,
+				userId: e.user_id,
+				username: e.username,
+				body: e.body,
+				parentId: e.parent_id ?? null,
+				createdAt: Number(e.created_at)
+			}));
+			return {
+				comments: c,
+				hasMore: s,
+				nextBefore: s && c.length > 0 ? c[c.length - 1].createdAt : null
+			};
+		},
+		async addEpisodeComment({ episodeId: n, userId: i, username: a, body: o, episodeTitle: s, parentId: c = null }) {
+			let l = null, u = null;
+			if (c && typeof c == "string" && c.trim()) {
+				let t = await e.prepare("SELECT id, user_id, parent_id FROM episode_comments WHERE id = ? AND episode_id = ? LIMIT 1").bind(c.trim(), n).first();
+				t && (l = t.parent_id || t.id, u = t.user_id);
+			}
+			let d = U(), f = Date.now();
+			await e.prepare("INSERT INTO episode_comments (id, episode_id, user_id, username, body, parent_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(d, n, i, a, o, l, f).run(), await t({
+				eventType: "comment",
+				episodeId: n,
+				episodeTitle: s ?? "",
+				userId: i,
+				username: a
+			});
+			let p = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE episode_id = ?").bind(n).first();
+			return await r(n), {
+				comment: {
+					id: d,
+					episodeId: n,
+					userId: i,
+					username: a,
+					body: o,
+					parentId: l,
+					createdAt: f
+				},
+				totalCount: Number(p?.cnt ?? 1),
+				parentAuthorId: u
+			};
+		},
+		async deleteEpisodeComment(t, n) {
+			let i = await e.prepare("SELECT episode_id FROM episode_comments WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first();
+			if (!i) return {
+				deleted: !1,
+				episodeId: null
+			};
+			let a = await e.prepare("DELETE FROM episode_comments WHERE id = ? AND user_id = ?").bind(t, n).run(), o = Number(a.meta?.changes ?? 0);
+			return await r(i.episode_id), {
+				deleted: o > 0 || a.success !== !1,
+				episodeId: i.episode_id
+			};
+		},
+		async listTopicRequests(t, n = 60) {
+			let r = Math.max(1, Math.min(100, Math.floor(n))), i = await e.prepare("SELECT\n             r.id,\n             r.title,\n             r.category,\n             r.note,\n             r.user_id,\n             r.username,\n             r.created_at,\n             r.fulfilled_episode_id,\n             COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           GROUP BY r.id\n           ORDER BY vote_count DESC, r.created_at DESC\n           LIMIT ?").bind(r).all(), a = /* @__PURE__ */ new Set();
+			if (t) {
+				let n = await e.prepare("SELECT request_id FROM topic_votes WHERE user_id = ?").bind(t).all();
+				for (let e of n.results ?? []) e.request_id && a.add(e.request_id);
+			}
+			return (i.results ?? []).map((e) => ({
+				id: e.id,
+				title: e.title,
+				category: po.has(e.category) ? e.category : "Libros",
+				note: e.note || "",
+				userId: e.user_id,
+				username: e.username,
+				createdAt: Number(e.created_at),
+				voteCount: Number(e.vote_count ?? 0),
+				votedByMe: a.has(e.id),
+				fulfilledEpisodeId: e.fulfilled_episode_id ?? null
+			}));
+		},
+		async createTopicRequest({ title: t, category: n, note: r, userId: i, username: a }) {
+			let o = await e.prepare("SELECT title FROM topic_requests").all(), s = mo(t);
+			for (let e of o.results ?? []) if (mo(e.title) === s) return { duplicate: !0 };
+			let c = U(), l = Date.now();
+			return await e.prepare("INSERT INTO topic_requests (id, title, category, note, user_id, username, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(c, t, n, r, i, a, l).run(), await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(c, i, l).run(), {
+				duplicate: !1,
+				request: {
+					id: c,
+					title: t,
+					category: n,
+					note: r,
+					userId: i,
+					username: a,
+					createdAt: l,
+					voteCount: 1,
+					votedByMe: !0,
+					fulfilledEpisodeId: null
+				}
+			};
+		},
+		async toggleTopicVote(t, n) {
+			if (!await e.prepare("SELECT id FROM topic_requests WHERE id = ? LIMIT 1").bind(t).first()) return null;
+			let r = await e.prepare("SELECT 1 AS found FROM topic_votes WHERE request_id = ? AND user_id = ? LIMIT 1").bind(t, n).first(), i;
+			r ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ? AND user_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO topic_votes (request_id, user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
+			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM topic_votes WHERE request_id = ?").bind(t).first();
+			return {
+				requestId: t,
+				voted: i,
+				voteCount: Number(a?.cnt ?? 0)
+			};
+		},
+		async deleteTopicRequest(t, n) {
+			return await e.prepare("SELECT id FROM topic_requests WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ?").bind(t).run(), await e.prepare("DELETE FROM topic_requests WHERE id = ? AND user_id = ?").bind(t, n).run(), { deleted: !0 }) : { deleted: !1 };
+		},
+		async upsertPushSubscription({ endpoint: t, p256dh: n, auth: r, userId: i, username: a }) {
+			let o = Date.now();
+			await e.prepare("INSERT INTO push_subscriptions (endpoint, p256dh, auth, user_id, username, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(endpoint) DO UPDATE SET\n             p256dh = excluded.p256dh,\n             auth = excluded.auth,\n             user_id = COALESCE(excluded.user_id, push_subscriptions.user_id),\n             username = COALESCE(excluded.username, push_subscriptions.username),\n             updated_at = excluded.updated_at").bind(t, n, r, i, a, o, o).run();
+		},
+		async deletePushSubscription(t) {
+			let n = await e.prepare("DELETE FROM push_subscriptions WHERE endpoint = ?").bind(t).run();
+			return { deleted: Number(n.meta?.changes ?? 0) > 0 };
+		},
+		async getPushSubscriptionByEndpoint(t) {
+			let n = await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions WHERE endpoint = ? LIMIT 1").bind(t).first();
+			return n ? {
+				endpoint: n.endpoint,
+				p256dh: n.p256dh,
+				auth: n.auth,
+				userId: n.user_id,
+				username: n.username,
+				categories: ec(n.categories_json),
+				socialEnabled: n.social_enabled !== 0,
+				createdAt: Number(n.created_at),
+				updatedAt: Number(n.updated_at),
+				lastReengageAt: n.last_reengage_at !== null && n.last_reengage_at !== void 0 ? Number(n.last_reengage_at) : null
+			} : null;
+		},
+		async listPushSubscriptions(t = 500) {
+			let n = Math.max(1, Math.min(2e3, Math.floor(t)));
+			return ((await e.prepare("SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at, last_reengage_at FROM push_subscriptions ORDER BY updated_at DESC LIMIT ?").bind(n).all()).results ?? []).map((e) => ({
+				endpoint: e.endpoint,
+				p256dh: e.p256dh,
+				auth: e.auth,
+				userId: e.user_id,
+				username: e.username,
+				categories: ec(e.categories_json),
+				socialEnabled: e.social_enabled !== 0,
+				createdAt: Number(e.created_at),
+				updatedAt: Number(e.updated_at),
+				lastReengageAt: e.last_reengage_at !== null && e.last_reengage_at !== void 0 ? Number(e.last_reengage_at) : null
+			}));
+		},
+		async markPushReengageSent(t, n) {
+			await e.prepare("UPDATE push_subscriptions SET last_reengage_at = ? WHERE endpoint = ?").bind(n, t).run();
+		},
+		async listPushSubscriptionsByUserIds(t) {
+			let n = Array.from(new Set(t.filter((e) => typeof e == "string" && e.trim())));
+			if (n.length === 0) return [];
+			let r = n.slice(0, 20), i = r.map(() => "?").join(",");
+			return ((await e.prepare(`SELECT endpoint, p256dh, auth, user_id, username, categories_json, social_enabled, created_at, updated_at
+           FROM push_subscriptions
+           WHERE user_id IN (${i})`).bind(...r).all()).results ?? []).map((e) => ({
+				endpoint: e.endpoint,
+				p256dh: e.p256dh,
+				auth: e.auth,
+				userId: e.user_id,
+				username: e.username,
+				categories: ec(e.categories_json),
+				socialEnabled: e.social_enabled !== 0,
+				createdAt: Number(e.created_at),
+				updatedAt: Number(e.updated_at)
+			}));
+		},
+		async getTopicRequestById(t) {
+			let n = await e.prepare("SELECT r.id, r.title, r.category, r.note, r.user_id, r.username, r.created_at, r.fulfilled_episode_id, COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           WHERE r.id = ?\n           GROUP BY r.id\n           LIMIT 1").bind(t).first();
+			return n ? {
+				id: n.id,
+				title: n.title,
+				category: n.category,
+				note: n.note,
+				userId: n.user_id,
+				username: n.username,
+				createdAt: Number(n.created_at),
+				voteCount: Number(n.vote_count ?? 0),
+				votedByMe: !1,
+				fulfilledEpisodeId: n.fulfilled_episode_id ?? null
+			} : null;
+		},
+		async listRecentEpisodeCommenterIds(t, n, r = 5) {
+			let i = Math.max(1, Math.min(20, Math.floor(r)));
+			return ((await e.prepare("SELECT DISTINCT user_id\n           FROM episode_comments\n           WHERE episode_id = ? AND user_id != ?\n           ORDER BY created_at DESC\n           LIMIT ?").bind(t, n, i).all()).results ?? []).map((e) => e.user_id).filter(Boolean);
+		},
+		async getKnownPushEpisodeIds() {
+			let t = await e.prepare("SELECT value FROM push_feed_state WHERE key = ? LIMIT 1").bind("known_episode_ids").first();
+			if (!t?.value) return null;
+			try {
+				let e = JSON.parse(t.value);
+				return Array.isArray(e) ? e.filter((e) => typeof e == "string") : null;
+			} catch {
+				return null;
+			}
+		},
+		async setKnownPushEpisodeIds(t) {
+			let n = Array.from(new Set(t)).slice(0, 500);
+			await e.prepare("INSERT INTO push_feed_state (key, value, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(key) DO UPDATE SET\n             value = excluded.value,\n             updated_at = excluded.updated_at").bind("known_episode_ids", JSON.stringify(n), Date.now()).run();
+		},
+		async updatePushPreferences(t, { categories: n, socialEnabled: r }) {
+			let i = await e.prepare("UPDATE push_subscriptions SET categories_json = ?, social_enabled = ?, updated_at = ? WHERE endpoint = ?").bind(JSON.stringify(n), +!!r, Date.now(), t).run();
+			return Number(i.meta?.changes ?? 0) > 0;
+		},
+		async listPublicEpisodeNotes(t, n = 50) {
+			let r = Math.max(1, Math.min(100, Math.floor(n)));
+			return ((await e.prepare("SELECT id, episode_id, user_id, username, timestamp_seconds, body, created_at\n           FROM public_episode_notes\n           WHERE episode_id = ?\n           ORDER BY timestamp_seconds ASC, created_at DESC\n           LIMIT ?").bind(t, r).all()).results ?? []).map((e) => ({
+				id: e.id,
+				episodeId: e.episode_id,
+				userId: e.user_id,
+				username: e.username,
+				timestampSeconds: Number(e.timestamp_seconds),
+				body: e.body,
+				createdAt: Number(e.created_at)
+			}));
+		},
+		async addPublicEpisodeNote({ episodeId: t, userId: n, username: r, timestampSeconds: i, body: a }) {
+			let o = U(), s = Date.now();
+			return await e.prepare("INSERT INTO public_episode_notes (id, episode_id, user_id, username, timestamp_seconds, body, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)").bind(o, t, n, r, i, a, s).run(), {
+				id: o,
+				episodeId: t,
+				userId: n,
+				username: r,
+				timestampSeconds: i,
+				body: a,
+				createdAt: s
+			};
+		},
+		async deletePublicEpisodeNote(t, n) {
+			let r = await e.prepare("SELECT episode_id FROM public_episode_notes WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first();
+			if (!r) return {
+				deleted: !1,
+				episodeId: null
+			};
+			let i = await e.prepare("DELETE FROM public_episode_notes WHERE id = ? AND user_id = ?").bind(t, n).run();
+			return {
+				deleted: Number(i.meta?.changes ?? 0) > 0 || i.success !== !1,
+				episodeId: r.episode_id
+			};
+		},
+		async getPublicUserStats({ userId: t, username: n }) {
+			let r = t?.trim() || null, i = n?.trim() || "";
+			if (!r && i) {
+				let t = i.toLowerCase(), n = await e.prepare("SELECT user_id, username FROM episode_comments WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM topic_requests WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM social_activity WHERE LOWER(username) = ? LIMIT 1").bind(t).first() || await e.prepare("SELECT user_id, username FROM public_episode_notes WHERE LOWER(username) = ? LIMIT 1").bind(t).first();
+				n && (r = n.user_id, i = n.username);
+			}
+			if (!r && !i) return null;
+			if (r && !i && (i = (await e.prepare("SELECT username FROM episode_comments WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(r).first() || await e.prepare("SELECT username FROM social_activity WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(r).first())?.username || "Oyente"), !r) return {
+				userId: null,
+				username: i,
+				recommendedEpisodeIds: [],
+				commentsCount: 0,
+				likesCount: 0,
+				requestsCount: 0,
+				notesCount: 0
+			};
+			let [a, o, s, c, l] = await Promise.all([
+				e.prepare("SELECT episode_id FROM episode_recommendations WHERE user_id = ? ORDER BY created_at DESC LIMIT 12").bind(r).all(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM episode_comments WHERE user_id = ?").bind(r).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM episode_likes WHERE user_id = ?").bind(r).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM topic_requests WHERE user_id = ?").bind(r).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM public_episode_notes WHERE user_id = ?").bind(r).first()
+			]);
+			return {
+				userId: r,
+				username: i,
+				recommendedEpisodeIds: (a.results ?? []).map((e) => e.episode_id),
+				commentsCount: Number(o?.cnt ?? 0),
+				likesCount: Number(s?.cnt ?? 0),
+				requestsCount: Number(c?.cnt ?? 0),
+				notesCount: Number(l?.cnt ?? 0)
+			};
+		},
+		async listOpenTopicRequests() {
+			return ((await e.prepare("SELECT id, title, category FROM topic_requests WHERE fulfilled_episode_id IS NULL ORDER BY created_at DESC LIMIT 100").all()).results ?? []).map((e) => ({
+				id: e.id,
+				title: e.title,
+				category: po.has(e.category) ? e.category : "Libros"
+			}));
+		},
+		async markTopicRequestFulfilled(t, n) {
+			await e.prepare("UPDATE topic_requests SET fulfilled_episode_id = ? WHERE id = ?").bind(n, t).run();
+		},
+		async listTopicRequestVoterIds(t) {
+			return ((await e.prepare("SELECT user_id FROM topic_votes WHERE request_id = ? LIMIT 100").bind(t).all()).results ?? []).map((e) => e.user_id).filter(Boolean);
+		},
+		async setLiveListener({ sessionKey: t, episodeId: n, active: r, nowMs: i }) {
+			let a = i ?? Date.now(), o = a - ts;
+			try {
+				if (r && n ? await e.prepare("INSERT INTO episode_live_listeners (session_key, episode_id, updated_at)\n               VALUES (?, ?, ?)\n               ON CONFLICT(session_key) DO UPDATE SET\n                 episode_id = excluded.episode_id,\n                 updated_at = excluded.updated_at").bind(t, n, a).run() : await e.prepare("DELETE FROM episode_live_listeners WHERE session_key = ?").bind(t).run(), Math.random() < .2 && await e.prepare("DELETE FROM episode_live_listeners WHERE updated_at < ?").bind(o).run(), !n) return {
+					episodeId: null,
+					liveCount: 0
+				};
+				let i = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_live_listeners WHERE episode_id = ? AND updated_at >= ?").bind(n, o).first();
+				return {
+					episodeId: n,
+					liveCount: Number(i?.cnt ?? 0)
+				};
+			} catch {
+				return {
+					episodeId: n,
+					liveCount: 0
+				};
+			}
+		},
+		async getLiveListenersByEpisode(t) {
+			let n = (t ?? Date.now()) - ts;
+			try {
+				let t = await e.prepare("SELECT episode_id, COUNT(*) AS cnt FROM episode_live_listeners WHERE updated_at >= ? GROUP BY episode_id").bind(n).all(), r = {};
+				for (let e of t.results ?? []) e.episode_id && Number(e.cnt) > 0 && (r[e.episode_id] = Number(e.cnt));
+				return r;
+			} catch {
+				return {};
+			}
+		},
+		async upsertCommunityProfile({ userId: t, username: n, avatarSeed: r, currentEpisodeId: i, currentEpisodeTitle: a, markActive: o = !0, nowMs: s }) {
+			let c = s ?? Date.now(), l = r && uo(r) ? r.trim() : V(t || n), u = n.trim().slice(0, 40) || "Oyente", d = i !== void 0, f = d ? i : null, p = d && a ? a.slice(0, 140) : null;
+			try {
+				if (d) {
+					let n = 1, r = ls(c);
+					if (o && f) try {
+						let i = await e.prepare("SELECT streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first(), a = us(Number(i?.streak_days ?? 0), i?.last_listen_day ?? null, c);
+						n = a.streakDays, r = a.listenDay;
+					} catch {}
+					try {
+						await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, streak_days, last_listen_day)\n                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\n                 ON CONFLICT(user_id) DO UPDATE SET\n                   username = excluded.username,\n                   current_episode_id = excluded.current_episode_id,\n                   current_episode_title = excluded.current_episode_title,\n                   last_active_at = excluded.last_active_at,\n                   streak_days = CASE WHEN ? = 1 THEN excluded.streak_days ELSE community_profiles.streak_days END,\n                   last_listen_day = CASE WHEN ? = 1 THEN excluded.last_listen_day ELSE community_profiles.last_listen_day END").bind(t, u, l, f, p, c, c, n, r, o && f ? 1 : 0, o && f ? 1 : 0).run();
+					} catch {
+						await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at)\n                 VALUES (?, ?, ?, ?, ?, ?, ?)\n                 ON CONFLICT(user_id) DO UPDATE SET\n                   username = excluded.username,\n                   current_episode_id = excluded.current_episode_id,\n                   current_episode_title = excluded.current_episode_title,\n                   last_active_at = excluded.last_active_at").bind(t, u, l, f, p, c, c).run();
+					}
+				} else await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n               VALUES (?, ?, ?, ?, ?)\n               ON CONFLICT(user_id) DO UPDATE SET\n                 username = excluded.username,\n                 last_active_at = CASE WHEN ? = 1 THEN excluded.last_active_at ELSE community_profiles.last_active_at END").bind(t, u, l, c, c, +!!o).run();
+				let n = null;
+				try {
+					n = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first();
+				} catch {
+					n = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first();
+				}
+				if (n) return {
+					userId: n.user_id,
+					username: n.username,
+					avatarSeed: n.avatar_seed,
+					currentEpisodeId: n.current_episode_id,
+					currentEpisodeTitle: n.current_episode_title,
+					lastActiveAt: Number(n.last_active_at),
+					createdAt: Number(n.created_at),
+					bio: n.bio ?? "",
+					favoriteEpisodeId: n.favorite_episode_id ?? null,
+					streakDays: Number(n.streak_days ?? 0),
+					lastListenDay: n.last_listen_day ?? null
+				};
+			} catch {}
+			return {
+				userId: t,
+				username: u,
+				avatarSeed: l,
+				currentEpisodeId: f,
+				currentEpisodeTitle: p,
+				lastActiveAt: c,
+				createdAt: c,
+				bio: "",
+				favoriteEpisodeId: null,
+				streakDays: 0,
+				lastListenDay: null
+			};
+		},
+		async updateUserAvatar(t, n, r) {
+			let i = Date.now(), a = n.trim().slice(0, 40) || "Oyente";
+			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n           VALUES (?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             avatar_seed = excluded.avatar_seed,\n             last_active_at = excluded.last_active_at").bind(t, a, r, i, i).run(), r;
+		},
+		async listCommunityListeners(t = 50, n) {
+			let r = n ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(t))), a = r - ts;
+			try {
+				let [t, n] = await Promise.all([e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first(), e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, bio, streak_days\n               FROM community_profiles\n               ORDER BY last_active_at DESC\n               LIMIT ?").bind(i).all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at\n                   FROM community_profiles\n                   ORDER BY last_active_at DESC\n                   LIMIT ?").bind(i).all())]), r = (n.results ?? []).map((e) => {
+					let t = Number(e.last_active_at);
+					return {
+						userId: e.user_id,
+						username: e.username,
+						avatarSeed: e.avatar_seed || V(e.user_id),
+						currentEpisodeId: e.current_episode_id,
+						currentEpisodeTitle: e.current_episode_title,
+						isListeningNow: !!(e.current_episode_id && t >= a),
+						lastActiveAt: t,
+						streakDays: Number(e.streak_days ?? 0),
+						bio: e.bio ?? "",
+						isHost: B(e.username)
+					};
+				});
+				return r.sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt), {
+					totalRegistered: Number(t?.cnt ?? r.length),
+					listeners: r
+				};
+			} catch {
+				return {
+					totalRegistered: 0,
+					listeners: []
+				};
+			}
+		},
+		async getCommunityProfile({ userId: t, username: n }) {
+			try {
+				let r = null;
+				return t?.trim() ? r = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t.trim()).first().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t.trim()).first()) : n?.trim() && (r = await e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, favorite_episode_id, streak_days, last_listen_day FROM community_profiles WHERE LOWER(username) = ? LIMIT 1").bind(n.trim().toLowerCase()).first().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at FROM community_profiles WHERE LOWER(username) = ? LIMIT 1").bind(n.trim().toLowerCase()).first())), r ? {
+					userId: r.user_id,
+					username: r.username,
+					avatarSeed: r.avatar_seed,
+					currentEpisodeId: r.current_episode_id,
+					currentEpisodeTitle: r.current_episode_title,
+					lastActiveAt: Number(r.last_active_at),
+					createdAt: Number(r.created_at),
+					bio: r.bio ?? "",
+					favoriteEpisodeId: r.favorite_episode_id ?? null,
+					streakDays: Number(r.streak_days ?? 0),
+					lastListenDay: r.last_listen_day ?? null
+				} : null;
+			} catch {
+				return null;
+			}
+		},
+		async toggleEpisodeReaction(n, r, i, a, o) {
+			let s = await e.prepare("SELECT 1 AS found FROM episode_reactions WHERE episode_id = ? AND user_id = ? AND reaction = ? LIMIT 1").bind(n, r, a).first(), c;
+			s ? (await e.prepare("DELETE FROM episode_reactions WHERE episode_id = ? AND user_id = ? AND reaction = ?").bind(n, r, a).run(), c = !1) : (await e.prepare("INSERT OR IGNORE INTO episode_reactions (episode_id, user_id, reaction, created_at) VALUES (?, ?, ?, ?)").bind(n, r, a, Date.now()).run(), c = !0, i && o && await t({
+				eventType: "like",
+				episodeId: n,
+				episodeTitle: o,
+				userId: r,
+				username: i
+			}));
+			let l = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM episode_reactions WHERE episode_id = ? GROUP BY reaction").bind(n).all(), u = {};
+			for (let e of l.results ?? []) to(e.reaction) && Number(e.cnt) > 0 && (u[e.reaction] = Number(e.cnt));
+			return {
+				episodeId: n,
+				reaction: a,
+				reacted: c,
+				counts: u
+			};
+		},
+		async toggleUserFollow(t, n) {
+			let r = await e.prepare("SELECT 1 AS found FROM user_follows WHERE follower_id = ? AND following_id = ? LIMIT 1").bind(t, n).first(), i;
+			r ? (await e.prepare("DELETE FROM user_follows WHERE follower_id = ? AND following_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO user_follows (follower_id, following_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
+			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE following_id = ?").bind(n).first();
+			return {
+				targetUserId: n,
+				following: i,
+				followersCount: Number(a?.cnt ?? 0)
+			};
+		},
+		async getFollowCounts(t, n) {
+			try {
+				let [r, i, a] = await Promise.all([
+					e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE following_id = ?").bind(t).first(),
+					e.prepare("SELECT COUNT(*) AS cnt FROM user_follows WHERE follower_id = ?").bind(t).first(),
+					n && n !== t ? e.prepare("SELECT 1 AS found FROM user_follows WHERE follower_id = ? AND following_id = ? LIMIT 1").bind(n, t).first() : Promise.resolve(null)
+				]);
+				return {
+					followersCount: Number(r?.cnt ?? 0),
+					followingCount: Number(i?.cnt ?? 0),
+					isFollowedByMe: !!a
+				};
+			} catch {
+				return {
+					followersCount: 0,
+					followingCount: 0,
+					isFollowedByMe: !1
+				};
+			}
+		},
+		async listFollowerIds(t, n = 15) {
+			let r = Math.max(1, Math.min(50, Math.floor(n)));
+			try {
+				return ((await e.prepare("SELECT follower_id FROM user_follows WHERE following_id = ? LIMIT ?").bind(t, r).all()).results ?? []).map((e) => e.follower_id).filter(Boolean);
+			} catch {
+				return [];
+			}
+		},
+		async updateProfileMeta(t, n, { bio: r, favoriteEpisodeId: i }) {
+			let a = Date.now(), o = n.trim().slice(0, 40) || "Oyente", s = V(t || o);
+			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at, bio, favorite_episode_id)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             bio = excluded.bio,\n             favorite_episode_id = excluded.favorite_episode_id").bind(t, o, s, a, a, r, i).run(), {
+				bio: r,
+				favoriteEpisodeId: i
+			};
+		},
+		async listClubDebateReplies(t, n = 40) {
+			let r = Math.max(1, Math.min(100, Math.floor(n)));
+			try {
+				let [n, i] = await Promise.all([e.prepare("SELECT id, topic_id, user_id, username, body, created_at FROM club_debate_replies WHERE topic_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r).all(), e.prepare("SELECT user_id, avatar_seed FROM community_profiles LIMIT 500").all().catch(() => ({ results: [] }))]), a = /* @__PURE__ */ new Map();
+				for (let e of i.results ?? []) e.user_id && e.avatar_seed && a.set(e.user_id, e.avatar_seed);
+				return (n.results ?? []).map((e) => ({
+					id: e.id,
+					topicId: e.topic_id,
+					userId: e.user_id,
+					username: e.username,
+					avatarSeed: a.get(e.user_id) || V(e.user_id || e.username),
+					isHost: B(e.username),
+					body: e.body,
+					createdAt: Number(e.created_at)
+				}));
+			} catch {
+				return [];
+			}
+		},
+		async addClubDebateReply({ topicId: t, userId: n, username: r, body: i }) {
+			let a = U(), o = Date.now();
+			return await e.prepare("INSERT INTO club_debate_replies (id, topic_id, user_id, username, body, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(a, t, n, r, i, o).run(), {
+				id: a,
+				topicId: t,
+				userId: n,
+				username: r,
+				avatarSeed: (await e.prepare("SELECT avatar_seed FROM community_profiles WHERE user_id = ? LIMIT 1").bind(n).first().catch(() => null))?.avatar_seed || V(n || r),
+				isHost: B(r),
+				body: i,
+				createdAt: o
+			};
+		},
+		async deleteClubDebateReply(t, n) {
+			let r = await e.prepare("DELETE FROM club_debate_replies WHERE id = ? AND user_id = ?").bind(t, n).run();
+			return { deleted: Number(r.meta?.changes ?? 0) > 0 };
+		},
+		async getCommunityHubData(t, n, r) {
+			let i = r ?? Date.now(), a = co(i), o = i - ts, [s, c, l, u, d, f, p, m, h, g, _] = await Promise.all([
+				e.prepare("SELECT id, topic_id, user_id, username, body, created_at FROM club_debate_replies WHERE topic_id = ? ORDER BY created_at DESC LIMIT 30").bind(a.topicId).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT id, episode_id, user_id, username, body, created_at FROM episode_comments ORDER BY created_at DESC LIMIT 40").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT id, episode_id, user_id, username, timestamp_seconds, body, created_at FROM public_episode_notes ORDER BY created_at DESC LIMIT 30").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, last_active_at, streak_days FROM community_profiles LIMIT 200").all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, last_active_at FROM community_profiles LIMIT 200").all().catch(() => ({ results: [] }))),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_comments GROUP BY user_id").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_recommendations GROUP BY user_id").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM public_episode_notes GROUP BY user_id").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_reactions GROUP BY user_id").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM episode_likes GROUP BY user_id").all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, COUNT(*) AS cnt FROM club_debate_replies GROUP BY user_id").all().catch(() => ({ results: [] })),
+				t ? e.prepare("SELECT following_id FROM user_follows WHERE follower_id = ?").bind(t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })
+			]), v = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map();
+			for (let e of u.results ?? []) {
+				let t = Number(e.last_active_at ?? 0), n = e.avatar_seed || V(e.user_id || e.username);
+				v.set(e.user_id, n), y.set(e.user_id, {
+					username: e.username,
+					avatarSeed: n,
+					streakDays: Number(e.streak_days ?? 0),
+					lastActiveAt: t,
+					isListeningNow: !!(e.current_episode_id && t >= o)
+				});
+			}
+			let b = (e) => {
+				let t = /* @__PURE__ */ new Map();
+				for (let n of e ?? []) n.user_id && t.set(n.user_id, Number(n.cnt ?? 0));
+				return t;
+			}, x = b(d.results), S = b(f.results), C = b(p.results), w = b(m.results), T = b(h.results), E = b(g.results), D = [];
+			for (let [e, t] of y.entries()) {
+				let n = x.get(e) ?? 0, r = S.get(e) ?? 0, i = C.get(e) ?? 0, a = w.get(e) ?? 0, o = T.get(e) ?? 0, s = E.get(e) ?? 0, c = n * 3 + r * 3 + i * 2 + a + o + s * 2 + t.streakDays * 2;
+				D.push({
+					userId: e,
+					username: t.username,
+					avatarSeed: t.avatarSeed,
+					isHost: B(t.username),
+					score: c,
+					streakDays: t.streakDays,
+					commentsCount: n,
+					recommendationsCount: r,
+					notesCount: i,
+					isListeningNow: t.isListeningNow
+				});
+			}
+			D.sort((e, t) => {
+				if (t.score !== e.score) return t.score - e.score;
+				let n = y.get(e.userId)?.lastActiveAt ?? 0;
+				return (y.get(t.userId)?.lastActiveAt ?? 0) - n;
+			});
+			let O = (_.results ?? []).map((e) => e.following_id).filter(Boolean), k = new Set(O);
+			t && k.add(t);
+			let A = (e) => n !== "following" || !!t && k.has(e), j = (c.results ?? []).filter((e) => A(e.user_id)).slice(0, 20).map((e) => ({
+				id: e.id,
+				episodeId: e.episode_id,
+				userId: e.user_id,
+				username: e.username,
+				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
+				isHost: B(e.username),
+				body: e.body,
+				createdAt: Number(e.created_at)
+			})), ee = (l.results ?? []).filter((e) => A(e.user_id)).slice(0, 12).map((e) => ({
+				id: e.id,
+				episodeId: e.episode_id,
+				userId: e.user_id,
+				username: e.username,
+				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
+				isHost: B(e.username),
+				timestampSeconds: Number(e.timestamp_seconds),
+				body: e.body,
+				createdAt: Number(e.created_at)
+			})), M = (s.results ?? []).map((e) => ({
+				id: e.id,
+				topicId: e.topic_id,
+				userId: e.user_id,
+				username: e.username,
+				avatarSeed: v.get(e.user_id) || V(e.user_id || e.username),
+				isHost: B(e.username),
+				body: e.body,
+				createdAt: Number(e.created_at)
+			}));
+			return {
+				debate: {
+					...a,
+					replies: M
+				},
+				podium: D.slice(0, 5),
+				recentComments: j,
+				recentNotes: ee,
+				followingIds: O,
+				filter: n
+			};
+		},
+		async toggleFavoriteUser(t, n) {
+			return await e.prepare("SELECT 1 AS found FROM user_favorites WHERE user_id = ? AND favorite_user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM user_favorites WHERE user_id = ? AND favorite_user_id = ?").bind(t, n).run(), {
+				targetUserId: n,
+				favorited: !1
+			}) : (await e.prepare("INSERT OR IGNORE INTO user_favorites (user_id, favorite_user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), {
+				targetUserId: n,
+				favorited: !0
+			});
+		},
+		async isFavoriteUser(t, n) {
+			try {
+				return !!await e.prepare("SELECT 1 AS found FROM user_favorites WHERE user_id = ? AND favorite_user_id = ? LIMIT 1").bind(t, n).first();
+			} catch {
+				return !1;
+			}
+		},
+		async createRoomInvite(t) {
+			let n = t.nowMs ?? Date.now(), r = await e.prepare("SELECT id FROM room_invites\n           WHERE room_id = ? AND from_user_id = ? AND to_user_id = ? AND status = 'pending'\n           LIMIT 1").bind(t.roomId, t.fromUserId, t.toUserId).first();
+			if (r?.id) return await e.prepare("UPDATE room_invites\n             SET episode_id = ?, episode_title = ?, from_username = ?, from_avatar_seed = ?, created_at = ?\n             WHERE id = ?").bind(t.episodeId, t.episodeTitle, t.fromUsername, t.fromAvatarSeed, n, r.id).run(), {
+				id: r.id,
+				roomId: t.roomId,
+				episodeId: t.episodeId,
+				episodeTitle: t.episodeTitle,
+				fromUserId: t.fromUserId,
+				fromUsername: t.fromUsername,
+				fromAvatarSeed: t.fromAvatarSeed,
+				toUserId: t.toUserId,
+				status: "pending",
+				createdAt: n,
+				respondedAt: null
+			};
+			let i = U();
+			return await e.prepare("INSERT INTO room_invites\n           (id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, NULL)").bind(i, t.roomId, t.episodeId, t.episodeTitle, t.fromUserId, t.fromUsername, t.fromAvatarSeed, t.toUserId, n).run(), {
+				id: i,
+				roomId: t.roomId,
+				episodeId: t.episodeId,
+				episodeTitle: t.episodeTitle,
+				fromUserId: t.fromUserId,
+				fromUsername: t.fromUsername,
+				fromAvatarSeed: t.fromAvatarSeed,
+				toUserId: t.toUserId,
+				status: "pending",
+				createdAt: n,
+				respondedAt: null
+			};
+		},
+		async listPendingRoomInvites(t, n) {
+			let r = (n ?? Date.now()) - ns;
+			try {
+				return ((await e.prepare("SELECT id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at\n             FROM room_invites\n             WHERE to_user_id = ? AND status = 'pending' AND created_at >= ?\n             ORDER BY created_at DESC\n             LIMIT 10").bind(t, r).all()).results ?? []).map((e) => ({
+					id: e.id,
+					roomId: e.room_id,
+					episodeId: e.episode_id,
+					episodeTitle: e.episode_title,
+					fromUserId: e.from_user_id,
+					fromUsername: e.from_username,
+					fromAvatarSeed: e.from_avatar_seed || V(e.from_user_id || e.from_username),
+					toUserId: e.to_user_id,
+					status: "pending",
+					createdAt: Number(e.created_at),
+					respondedAt: e.responded_at === null ? null : Number(e.responded_at)
+				}));
+			} catch {
+				return [];
+			}
+		},
+		async respondRoomInvite(t, n, r, i) {
+			let a = i ?? Date.now(), o = await e.prepare("SELECT id, room_id, episode_id, episode_title, from_user_id, from_username, from_avatar_seed, to_user_id, status, created_at, responded_at\n           FROM room_invites\n           WHERE id = ? AND to_user_id = ?\n           LIMIT 1").bind(t, n).first();
+			return o ? (await e.prepare("UPDATE room_invites SET status = ?, responded_at = ? WHERE id = ? AND to_user_id = ?").bind(r, a, t, n).run(), {
+				id: o.id,
+				roomId: o.room_id,
+				episodeId: o.episode_id,
+				episodeTitle: o.episode_title,
+				fromUserId: o.from_user_id,
+				fromUsername: o.from_username,
+				fromAvatarSeed: o.from_avatar_seed || V(o.from_user_id || o.from_username),
+				toUserId: o.to_user_id,
+				status: r,
+				createdAt: Number(o.created_at),
+				respondedAt: a
+			}) : null;
+		},
+		async getUserSafetyStatus(e, t) {
+			return n(e, t ?? Date.now());
+		},
+		async saveSafetyConsent(t) {
+			let r = t.nowMs ?? Date.now(), i = await e.prepare("SELECT is_adult FROM user_safety_consents WHERE user_id = ? LIMIT 1").bind(t.userId).first().catch(() => null);
+			return i && Number(i.is_adult) === 0 ? {
+				ok: !1,
+				error: "Esta cuenta quedó registrada como menor de 18 años y no puede acceder a salas ni al chat en vivo."
+			} : (await e.prepare("INSERT INTO user_safety_consents\n           (user_id, is_adult, birth_year, birth_month, birth_day, terms_version, accepted_at, ip_hash, user_agent)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             terms_version = excluded.terms_version,\n             accepted_at = excluded.accepted_at,\n             ip_hash = excluded.ip_hash,\n             user_agent = excluded.user_agent").bind(t.userId, +!!t.isAdult, t.birthYear, t.birthMonth, t.birthDay, t.termsVersion, r, t.ipHash, t.userAgent.slice(0, 220)).run(), {
+				ok: !0,
+				safety: await n(t.userId, r)
+			});
+		},
+		async blockUser(t, n, r = "") {
+			t && n && t !== n && await e.prepare("INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id, reason, created_at)\n           VALUES (?, ?, ?, ?)").bind(t, n, r.slice(0, 80), Date.now()).run();
+		},
+		async unblockUser(t, n) {
+			await e.prepare("DELETE FROM user_blocks WHERE blocker_id = ? AND blocked_id = ?").bind(t, n).run();
+		},
+		async listBlockedUsers(t) {
+			try {
+				return ((await e.prepare("SELECT b.blocked_id, b.created_at, p.username, p.avatar_seed\n             FROM user_blocks b\n             LEFT JOIN community_profiles p ON p.user_id = b.blocked_id\n             WHERE b.blocker_id = ?\n             ORDER BY b.created_at DESC\n             LIMIT 100").bind(t).all()).results ?? []).map((e) => ({
+					userId: e.blocked_id,
+					username: e.username || "Usuario bloqueado",
+					avatarSeed: e.avatar_seed || V(e.blocked_id),
+					createdAt: Number(e.created_at)
+				}));
+			} catch {
+				return [];
+			}
+		},
+		async listHiddenUserIds(t) {
+			try {
+				return ((await e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ?\n             UNION\n             SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all()).results ?? []).map((e) => e.other_id).filter(Boolean);
+			} catch {
+				return [];
+			}
+		},
+		async isBlockedBetween(t, n) {
+			if (!t || !n) return !1;
+			try {
+				return !!await e.prepare("SELECT 1 AS found FROM user_blocks\n             WHERE (blocker_id = ? AND blocked_id = ?) OR (blocker_id = ? AND blocked_id = ?)\n             LIMIT 1").bind(t, n, n, t).first();
+			} catch {
+				return !1;
+			}
+		},
+		async createUserReport(t) {
+			let r = t.nowMs ?? Date.now(), i = U();
+			await e.prepare("INSERT INTO user_reports\n           (id, reporter_id, reporter_username, reported_user_id, reported_username, reason, details, room_id, episode_id, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(i, t.reporterId, t.reporterUsername, t.reportedUserId, t.reportedUsername, t.reason, t.details, t.roomId, t.episodeId, r).run(), await e.prepare("INSERT OR IGNORE INTO user_blocks (blocker_id, blocked_id, reason, created_at)\n           VALUES (?, ?, ?, ?)").bind(t.reporterId, t.reportedUserId, `report:${t.reason}`, r).run();
+			let a = await e.prepare("SELECT strike_count, last_sanction_at, permanent, voice_banned_until, reason FROM user_sanctions WHERE user_id = ? LIMIT 1").bind(t.reportedUserId).first().catch(() => null), o = Number(a?.last_sanction_at ?? 0), [s, c] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ? AND created_at > ?").bind(t.reportedUserId, o).first(), e.prepare("SELECT COUNT(DISTINCT reporter_id) AS cnt FROM user_reports WHERE reported_user_id = ?").bind(t.reportedUserId).first()]), l = Number(s?.cnt ?? 1), u = Number(c?.cnt ?? l), d = dt({
+				prevStrikeCount: Number(a?.strike_count ?? 0),
+				uniqueReportersInWindow: l,
+				nowMs: r
+			});
+			if (d.triggered) {
+				let n = `Modo Solo automático (${d.durationLabel}) por acumulación de ${l} reportes de usuarios distintos.`;
+				await e.prepare("INSERT INTO user_sanctions\n             (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n             VALUES (?, ?, ?, ?, ?, ?, ?)\n             ON CONFLICT(user_id) DO UPDATE SET\n               strike_count = excluded.strike_count,\n               voice_banned_until = excluded.voice_banned_until,\n               permanent = excluded.permanent,\n               last_sanction_at = excluded.last_sanction_at,\n               reason = excluded.reason,\n               updated_at = excluded.updated_at").bind(t.reportedUserId, d.strikeCount, d.voiceBannedUntil, +!!d.permanent, r, n, r).run();
+			}
+			let f = await n(t.reportedUserId, r);
+			return {
+				reportId: i,
+				autoBlocked: !0,
+				uniqueReportersInWindow: l,
+				totalUniqueReporters: u,
+				sanctionTriggered: d.triggered,
+				sanctionDurationLabel: d.durationLabel,
+				safety: f
+			};
+		},
+		async listRecentReportsForAdmin(t = 50) {
+			let n = Math.max(1, Math.min(100, Math.floor(t)));
+			try {
+				let [t, r, i] = await Promise.all([
+					e.prepare("SELECT id, reporter_id, reporter_username, reported_user_id, reported_username, reason, details, room_id, episode_id, created_at\n               FROM user_reports\n               ORDER BY created_at DESC\n               LIMIT ?").bind(n).all(),
+					e.prepare("SELECT reported_user_id, COUNT(DISTINCT reporter_id) AS cnt FROM user_reports GROUP BY reported_user_id").all(),
+					e.prepare("SELECT user_id, strike_count, permanent, voice_banned_until, reason FROM user_sanctions").all()
+				]), a = /* @__PURE__ */ new Map();
+				for (let e of r.results ?? []) a.set(e.reported_user_id, Number(e.cnt ?? 0));
+				let o = /* @__PURE__ */ new Map();
+				for (let e of i.results ?? []) o.set(e.user_id, {
+					strikeCount: Number(e.strike_count ?? 0),
+					permanent: Number(e.permanent) === 1,
+					voiceBannedUntil: e.voice_banned_until === null ? null : Number(e.voice_banned_until),
+					reason: e.reason || ""
+				});
+				return (t.results ?? []).map((e) => ({
+					id: e.id,
+					reporterId: e.reporter_id,
+					reporterUsername: e.reporter_username,
+					reportedUserId: e.reported_user_id,
+					reportedUsername: e.reported_username,
+					reason: e.reason,
+					details: e.details || "",
+					roomId: e.room_id,
+					episodeId: e.episode_id,
+					createdAt: Number(e.created_at),
+					uniqueReportsCount: a.get(e.reported_user_id) ?? 1,
+					sanction: o.get(e.reported_user_id) ?? null
+				}));
+			} catch {
+				return [];
+			}
+		},
+		async applyAdminSanction(t, r, i, a) {
+			let o = a ?? Date.now();
+			if (r === "clear") return await e.prepare("DELETE FROM user_sanctions WHERE user_id = ?").bind(t).run(), n(t, o);
+			let s = r === "solo-30d" ? 1 : r === "solo-60d" ? 2 : 3, c = +(r === "permanent"), l = r === "solo-30d" ? o + at : r === "solo-60d" ? o + ot : null;
+			return await e.prepare("INSERT INTO user_sanctions\n           (user_id, strike_count, voice_banned_until, permanent, last_sanction_at, reason, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             strike_count = excluded.strike_count,\n             voice_banned_until = excluded.voice_banned_until,\n             permanent = excluded.permanent,\n             last_sanction_at = excluded.last_sanction_at,\n             reason = excluded.reason,\n             updated_at = excluded.updated_at").bind(t, s, l, c, o, i.slice(0, 180), o).run(), n(t, o);
+		},
+		async upsertPublicRoom(t) {
+			let n = t.nowMs ?? Date.now(), r = Math.max(1, Math.min(50, Math.floor(t.peerCount || 1)));
+			return await e.prepare("INSERT INTO active_public_rooms\n           (room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(room_id) DO UPDATE SET\n             host_user_id = excluded.host_user_id,\n             host_username = excluded.host_username,\n             host_avatar_seed = excluded.host_avatar_seed,\n             episode_id = excluded.episode_id,\n             episode_title = excluded.episode_title,\n             topic = excluded.topic,\n             peer_count = excluded.peer_count,\n             max_peers = excluded.max_peers,\n             is_locked = excluded.is_locked,\n             updated_at = excluded.updated_at").bind(t.roomId, t.hostUserId, t.hostUsername, t.hostAvatarSeed, t.episodeId, t.episodeTitle, t.topic, r, 50, +!!t.isLocked, n, n).run(), {
+				roomId: t.roomId,
+				hostUserId: t.hostUserId,
+				hostUsername: t.hostUsername,
+				hostAvatarSeed: t.hostAvatarSeed,
+				episodeId: t.episodeId,
+				episodeTitle: t.episodeTitle,
+				topic: t.topic,
+				peerCount: r,
+				maxPeers: 50,
+				isLocked: t.isLocked,
+				createdAt: n,
+				updatedAt: n
+			};
+		},
+		async closePublicRoom(t, n) {
+			await e.prepare("DELETE FROM active_public_rooms WHERE room_id = ? AND host_user_id = ?").bind(t, n).run();
+		},
+		async listActivePublicRooms(t, n) {
+			let r = (n ?? Date.now()) - st;
+			try {
+				let [n, i] = await Promise.all([e.prepare("SELECT room_id, host_user_id, host_username, host_avatar_seed, episode_id, episode_title, topic, peer_count, max_peers, is_locked, created_at, updated_at\n               FROM active_public_rooms\n               WHERE updated_at >= ? AND is_locked = 0 AND peer_count < max_peers\n               ORDER BY updated_at DESC\n               LIMIT 30").bind(r).all(), t ? e.prepare("SELECT blocked_id AS other_id FROM user_blocks WHERE blocker_id = ?\n                   UNION\n                   SELECT blocker_id AS other_id FROM user_blocks WHERE blocked_id = ?").bind(t, t).all().catch(() => ({ results: [] })) : Promise.resolve({ results: [] })]), a = new Set((i.results ?? []).map((e) => e.other_id));
+				return (n.results ?? []).filter((e) => !a.has(e.host_user_id)).map((e) => ({
+					roomId: e.room_id,
+					hostUserId: e.host_user_id,
+					hostUsername: e.host_username,
+					hostAvatarSeed: e.host_avatar_seed || V(e.host_user_id || e.host_username),
+					episodeId: e.episode_id,
+					episodeTitle: e.episode_title,
+					topic: e.topic || "",
+					peerCount: Number(e.peer_count ?? 1),
+					maxPeers: Number(e.max_peers ?? 50),
+					isLocked: Number(e.is_locked) === 1,
+					createdAt: Number(e.created_at),
+					updatedAt: Number(e.updated_at)
+				}));
+			} catch {
+				return [];
+			}
+		},
+		async evaluateAndRecordViralEpisode({ episodeId: t, episodeTitle: n, nowMs: r }) {
+			let i = r ?? Date.now(), a = i - rs;
+			try {
+				let [r, o] = await Promise.all([e.prepare("SELECT COUNT(DISTINCT user_id) AS cnt FROM (\n                 SELECT user_id FROM episode_likes WHERE episode_id = ? AND created_at >= ?\n                 UNION\n                 SELECT user_id FROM episode_recommendations WHERE episode_id = ? AND created_at >= ?\n               )").bind(t, a, t, a).first(), e.prepare("SELECT value, updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(`viral:${t}`).first()]), s = Number(r?.cnt ?? 0);
+				if (s < 5) return {
+					triggered: !1,
+					recentUniqueCount: s,
+					excludeUserIds: []
+				};
+				let c = Number(o?.updated_at ?? o?.value ?? 0);
+				return c > 0 && i - c < 6048e5 ? {
+					triggered: !1,
+					recentUniqueCount: s,
+					excludeUserIds: []
+				} : (await e.prepare("INSERT INTO push_feed_state (key, value, updated_at)\n             VALUES (?, ?, ?)\n             ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(`viral:${t}`, String(i), i).run(), await e.prepare("INSERT INTO social_activity (id, event_type, episode_id, episode_title, user_id, username, rating, created_at)\n             VALUES (?, 'viral', ?, ?, 'system:viral', 'Comunidad', ?, ?)").bind(`viral-${t}-${i}`, t, (n || "").slice(0, 180), s, i).run().catch(() => void 0), {
+					triggered: !0,
+					recentUniqueCount: s,
+					excludeUserIds: ((await e.prepare("SELECT DISTINCT user_id FROM (\n               SELECT user_id FROM episode_likes WHERE episode_id = ?\n               UNION\n               SELECT user_id FROM episode_recommendations WHERE episode_id = ?\n             )").bind(t, t).all()).results ?? []).map((e) => e.user_id).filter(Boolean)
+				});
+			} catch {
+				return {
+					triggered: !1,
+					recentUniqueCount: 0,
+					excludeUserIds: []
+				};
+			}
+		},
+		async listRecentViralEpisodeIds(t) {
+			let n = (t ?? Date.now()) - is;
+			try {
+				return ((await e.prepare("SELECT key, updated_at FROM push_feed_state\n             WHERE key LIKE 'viral:%' AND updated_at >= ?\n             ORDER BY updated_at DESC\n             LIMIT 20").bind(n).all()).results ?? []).map((e) => e.key.slice(6)).filter(Boolean);
+			} catch {
+				return [];
+			}
+		},
+		async getListenerRankings(e, t = 10, n) {
+			let r = Math.max(1, Math.min(50, Math.floor(t))), i = (await this.getCommunityHubData(e, "all", n)).podium, a = i.slice(0, r), o = null;
+			if (e) {
+				let t = i.findIndex((t) => t.userId === e);
+				if (t >= 0) {
+					let e = i[t], n = t > 0 ? i[t - 1] : null;
+					o = {
+						rank: t + 1,
+						totalRanked: i.length,
+						score: e.score,
+						streakDays: e.streakDays,
+						nextRankScore: n ? n.score : null,
+						nextRankUsername: n ? n.username : null
+					};
+				} else o = {
+					rank: i.length + 1,
+					totalRanked: i.length + 1,
+					score: 0,
+					streakDays: 0,
+					nextRankScore: i.length > 0 ? i[i.length - 1].score : null,
+					nextRankUsername: i.length > 0 ? i[i.length - 1].username : null
+				};
+			}
+			return {
+				podium: a,
+				myRank: o
+			};
+		},
+		async getAllEpisodeChapters() {
+			let t = {};
+			try {
+				let n = await e.prepare("SELECT episode_id, chapters_json FROM episode_chapters WHERE status = 'ready'").all();
+				for (let e of n.results ?? []) try {
+					let n = JSON.parse(e.chapters_json);
+					Array.isArray(n) && n.length >= 2 && (t[e.episode_id] = n);
+				} catch {}
+			} catch {}
+			return t;
+		},
+		async listEpisodeChapterRecords() {
+			let t = {};
+			try {
+				let n = await e.prepare("SELECT episode_id, chapters_json, source, status, attempts, updated_at FROM episode_chapters").all();
+				for (let e of n.results ?? []) {
+					let n = [];
+					try {
+						let t = JSON.parse(e.chapters_json);
+						Array.isArray(t) && (n = t);
+					} catch {
+						n = [];
+					}
+					t[e.episode_id] = {
+						episodeId: e.episode_id,
+						chapters: n,
+						source: e.source || "ai",
+						status: e.status === "ready" ? "ready" : "failed",
+						attempts: Number(e.attempts ?? 0),
+						updatedAt: Number(e.updated_at ?? 0)
+					};
+				}
+			} catch {}
+			return t;
+		},
+		async saveEpisodeChapters(t, n, r = "ai") {
+			let i = Date.now();
+			await e.prepare("INSERT INTO episode_chapters (episode_id, chapters_json, source, status, attempts, updated_at)\n           VALUES (?, ?, ?, 'ready', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             chapters_json = excluded.chapters_json,\n             source = excluded.source,\n             status = 'ready',\n             attempts = episode_chapters.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, JSON.stringify(n), r, i).run();
+		},
+		async markEpisodeChaptersFailed(t) {
+			let n = Date.now();
+			await e.prepare("INSERT INTO episode_chapters (episode_id, chapters_json, source, status, attempts, updated_at)\n           VALUES (?, '[]', 'ai', 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_chapters.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n).run();
+		},
+		async listClubPosts(t) {
+			let n = Math.min(50, Math.max(1, Math.floor(t.limit ?? 25))), r = new Set(t.hiddenUserIds ?? []), i = t.viewerUserId ?? null, a = t.targetUserId ?? null, o = t.followingIds ?? [], s = [];
+			if (a) s = (await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at\n             FROM club_posts\n             WHERE user_id = ?\n             ORDER BY created_at DESC\n             LIMIT ?").bind(a, n).all()).results ?? [];
+			else {
+				let r = t.filter === "following" ? Math.min(120, n * 3) : n;
+				s = (await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at\n             FROM club_posts\n             ORDER BY created_at DESC\n             LIMIT ?").bind(r).all()).results ?? [];
+			}
+			let c = new Set(o), l = s.filter((e) => {
+				let n = String(e.user_id || "");
+				return r.has(n) ? !1 : !a && t.filter === "following" ? n === i || c.has(n) : !0;
+			}).slice(0, n);
+			if (l.length === 0) return [];
+			let u = l.map((e) => String(e.id)), d = u.map(() => "?").join(","), [f, p] = await Promise.all([e.prepare(`SELECT id, post_id, user_id, username, avatar_seed, body, sticker_id, gif_url, created_at
+             FROM club_post_comments
+             WHERE post_id IN (${d})
+             ORDER BY created_at ASC`).bind(...u).all(), e.prepare(`SELECT post_id, user_id, reaction
+             FROM club_post_reactions
+             WHERE post_id IN (${d})`).bind(...u).all()]), m = /* @__PURE__ */ new Map();
+			for (let e of f.results ?? []) {
+				let t = String(e.user_id || "");
+				if (r.has(t)) continue;
+				let n = String(e.post_id), i = m.get(n) ?? [];
+				i.push({
+					id: String(e.id),
+					postId: n,
+					userId: t,
+					username: String(e.username || "Oyente"),
+					avatarSeed: String(e.avatar_seed || V(t)),
+					body: String(e.body || ""),
+					stickerId: e.sticker_id ? String(e.sticker_id) : null,
+					gifUrl: e.gif_url ? String(e.gif_url) : null,
+					createdAt: Number(e.created_at || 0)
+				}), m.set(n, i);
+			}
+			let h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map();
+			for (let e of p.results ?? []) {
+				let t = String(e.post_id), n = String(e.reaction);
+				if (!mi(n)) continue;
+				let r = h.get(t) ?? {};
+				if (r[n] = (r[n] ?? 0) + 1, h.set(t, r), i && String(e.user_id) === i) {
+					let e = g.get(t) ?? [];
+					e.includes(n) || e.push(n), g.set(t, e);
+				}
+			}
+			return l.map((e) => {
+				let t = String(e.id), n = String(e.user_id || ""), r = String(e.username || "Oyente"), i = null;
+				if (typeof e.meta_json == "string" && e.meta_json.trim()) try {
+					i = JSON.parse(e.meta_json);
+				} catch {
+					i = null;
+				}
+				let a = String(e.post_type || "note"), o = a === "share" || a === "minigame" || a === "activity" ? a : "note";
+				return {
+					id: t,
+					userId: n,
+					username: r,
+					avatarSeed: String(e.avatar_seed || V(n)),
+					isHost: B(r),
+					body: String(e.body || ""),
+					stickerId: e.sticker_id ? String(e.sticker_id) : null,
+					gifUrl: e.gif_url ? String(e.gif_url) : null,
+					postType: o,
+					episodeId: e.episode_id ? String(e.episode_id) : null,
+					episodeTitle: e.episode_title ? String(e.episode_title) : null,
+					meta: i,
+					createdAt: Number(e.created_at || 0),
+					reactions: h.get(t) ?? {},
+					myReactions: g.get(t) ?? [],
+					comments: m.get(t) ?? []
+				};
+			});
+		},
+		async createClubPost(t) {
+			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 420), a = z(t.stickerId) ? t.stickerId.trim() : null, o = me(t.gifUrl) ? t.gifUrl.trim() : null, s = t.postType ?? "note", c = t.episodeId ? t.episodeId.trim().slice(0, 180) : null, l = t.episodeTitle ? t.episodeTitle.trim().slice(0, 200) : null, u = t.meta ? JSON.stringify(t.meta) : null, d = uo(t.avatarSeed) ? t.avatarSeed : V(t.userId);
+			return await e.prepare("INSERT INTO club_posts (id, user_id, username, avatar_seed, body, sticker_id, gif_url, post_type, episode_id, episode_title, meta_json, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, d, i, a, o, s, c, l, u, r).run(), {
+				id: n,
+				userId: t.userId,
+				username: t.username,
+				avatarSeed: d,
+				isHost: B(t.username),
+				body: i,
+				stickerId: a,
+				gifUrl: o,
+				postType: s,
+				episodeId: c,
+				episodeTitle: l,
+				meta: t.meta ?? null,
+				createdAt: r,
+				reactions: {},
+				myReactions: [],
+				comments: []
+			};
+		},
+		async deleteClubPost(t, n) {
+			let r = await e.prepare("SELECT user_id FROM club_posts WHERE id = ?").bind(t).first();
+			return !r || r.user_id !== n ? !1 : (await Promise.all([
+				e.prepare("DELETE FROM club_posts WHERE id = ?").bind(t).run(),
+				e.prepare("DELETE FROM club_post_comments WHERE post_id = ?").bind(t).run(),
+				e.prepare("DELETE FROM club_post_reactions WHERE post_id = ?").bind(t).run()
+			]), !0);
+		},
+		async createClubPostComment(t) {
+			let n = await e.prepare("SELECT id, user_id FROM club_posts WHERE id = ?").bind(t.postId).first();
+			if (!n) return null;
+			let r = U(), i = Date.now(), a = t.body.replace(/\s+/g, " ").trim().slice(0, 280), o = z(t.stickerId) ? t.stickerId.trim() : null, s = me(t.gifUrl) ? t.gifUrl.trim() : null, c = uo(t.avatarSeed) ? t.avatarSeed : V(t.userId);
+			return await e.prepare("INSERT INTO club_post_comments (id, post_id, user_id, username, avatar_seed, body, sticker_id, gif_url, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(r, t.postId, t.userId, t.username, c, a, o, s, i).run(), {
+				comment: {
+					id: r,
+					postId: t.postId,
+					userId: t.userId,
+					username: t.username,
+					avatarSeed: c,
+					body: a,
+					stickerId: o,
+					gifUrl: s,
+					createdAt: i
+				},
+				postOwnerId: n.user_id
+			};
+		},
+		async deleteClubPostComment(t, n) {
+			let r = await e.prepare("SELECT user_id FROM club_post_comments WHERE id = ?").bind(t).first();
+			return !r || r.user_id !== n ? !1 : (await e.prepare("DELETE FROM club_post_comments WHERE id = ?").bind(t).run(), !0);
+		},
+		async toggleClubPostReaction(t, n, r) {
+			let i = await e.prepare("SELECT 1 AS ok FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
+			i ? (await e.prepare("DELETE FROM club_post_reactions WHERE post_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run(), a = !1) : (await e.prepare("INSERT OR IGNORE INTO club_post_reactions (post_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
+			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_post_reactions WHERE post_id = ? GROUP BY reaction").bind(t).all(), s = {};
+			for (let e of o.results ?? []) mi(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
+			return {
+				postId: t,
+				reaction: r,
+				active: a,
+				reactions: s
+			};
+		},
+		async createDirectAudioShare(t) {
+			let n = U(), r = Date.now(), i = (t.message || "").replace(/\s+/g, " ").trim().slice(0, 220), a = z(t.stickerId) ? t.stickerId.trim() : null, o = t.sagaId ? t.sagaId.trim().slice(0, 160) : null, s = uo(t.fromAvatarSeed) ? t.fromAvatarSeed : V(t.fromUserId);
+			return await e.prepare("INSERT INTO direct_audio_shares (id, from_user_id, from_username, from_avatar_seed, to_user_id, episode_id, episode_title, saga_id, message, sticker_id, read_at, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)").bind(n, t.fromUserId, t.fromUsername, s, t.toUserId, t.episodeId.slice(0, 180), t.episodeTitle.slice(0, 200), o, i, a, r).run(), {
+				id: n,
+				fromUserId: t.fromUserId,
+				fromUsername: t.fromUsername,
+				fromAvatarSeed: s,
+				toUserId: t.toUserId,
+				episodeId: t.episodeId.slice(0, 180),
+				episodeTitle: t.episodeTitle.slice(0, 200),
+				sagaId: o,
+				message: i,
+				stickerId: a,
+				readAt: null,
+				createdAt: r
+			};
+		},
+		async listDirectAudioShares(t, n = [], r = 40) {
+			let i = Math.min(80, Math.max(1, Math.floor(r))), a = await e.prepare("SELECT id, from_user_id, from_username, from_avatar_seed, to_user_id, episode_id, episode_title, saga_id, message, sticker_id, read_at, created_at\n           FROM direct_audio_shares\n           WHERE to_user_id = ?\n           ORDER BY created_at DESC\n           LIMIT ?").bind(t, i).all(), o = new Set(n), s = [], c = 0;
+			for (let e of a.results ?? []) {
+				let n = String(e.from_user_id || "");
+				if (o.has(n)) continue;
+				let r = e.read_at !== null && e.read_at !== void 0 ? Number(e.read_at) : null;
+				r || (c += 1), s.push({
+					id: String(e.id),
+					fromUserId: n,
+					fromUsername: String(e.from_username || "Oyente"),
+					fromAvatarSeed: String(e.from_avatar_seed || V(n)),
+					toUserId: String(e.to_user_id || t),
+					episodeId: String(e.episode_id || ""),
+					episodeTitle: String(e.episode_title || ""),
+					sagaId: e.saga_id ? String(e.saga_id) : null,
+					message: String(e.message || ""),
+					stickerId: e.sticker_id ? String(e.sticker_id) : null,
+					readAt: r,
+					createdAt: Number(e.created_at || 0)
+				});
+			}
+			return {
+				shares: s,
+				unreadCount: c
+			};
+		},
+		async markDirectAudioSharesRead(t, n) {
+			let r = Date.now();
+			if (n && n.length > 0) {
+				let i = n.slice(0, 50), a = i.map(() => "?").join(",");
+				await e.prepare(`UPDATE direct_audio_shares SET read_at = ? WHERE to_user_id = ? AND read_at IS NULL AND id IN (${a})`).bind(r, t, ...i).run();
+			} else await e.prepare("UPDATE direct_audio_shares SET read_at = ? WHERE to_user_id = ? AND read_at IS NULL").bind(r, t).run();
+		},
+		async getEpisodeMinigame(t) {
+			let n = await e.prepare("SELECT payload_json, status FROM episode_minigames WHERE episode_id = ?").bind(t).first();
+			if (!n || n.status !== "ready" || !n.payload_json) return null;
+			try {
+				return JSON.parse(n.payload_json);
+			} catch {
+				return null;
+			}
+		},
+		async listEpisodeMinigameRecords() {
+			let t = await e.prepare("SELECT episode_id, kind, status, attempts, updated_at FROM episode_minigames").all(), n = {};
+			for (let e of t.results ?? []) n[e.episode_id] = {
+				episodeId: e.episode_id,
+				kind: e.kind,
+				status: e.status,
+				attempts: Number(e.attempts || 0),
+				updatedAt: Number(e.updated_at || 0)
+			};
+			return n;
+		},
+		async saveEpisodeMinigame(t, n) {
+			let r = Date.now();
+			await e.prepare("INSERT INTO episode_minigames (episode_id, kind, payload_json, status, attempts, updated_at)\n           VALUES (?, ?, ?, 'ready', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             kind = excluded.kind,\n             payload_json = excluded.payload_json,\n             status = 'ready',\n             attempts = episode_minigames.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n.kind, JSON.stringify(n), r).run();
+		},
+		async markEpisodeMinigameFailed(t, n = "quiz") {
+			let r = Date.now();
+			await e.prepare("INSERT INTO episode_minigames (episode_id, kind, payload_json, status, attempts, updated_at)\n           VALUES (?, ?, '{}', 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_minigames.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, n, r).run();
+		},
+		async saveEpisodeMinigameScore(t) {
+			let n = Date.now(), r = await e.prepare("SELECT score, max_score, best_streak FROM episode_minigame_scores WHERE episode_id = ? AND user_id = ?").bind(t.episodeId, t.userId).first(), i = Math.max(1, Math.floor(t.maxScore)), a = Math.max(0, Math.min(i, Math.floor(t.score))), o = Math.max(0, Math.floor(t.bestStreak)), s = !r || a > Number(r.score || 0), c = r ? Math.max(Number(r.score || 0), a) : a, l = r ? Math.max(Number(r.best_streak || 0), o) : o;
+			return await e.prepare("INSERT INTO episode_minigame_scores (episode_id, user_id, username, score, max_score, best_streak, played_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(episode_id, user_id) DO UPDATE SET\n             username = excluded.username,\n             score = excluded.score,\n             max_score = excluded.max_score,\n             best_streak = excluded.best_streak,\n             played_at = excluded.played_at").bind(t.episodeId, t.userId, t.username, c, i, l, n).run(), {
+				entry: {
+					userId: t.userId,
+					username: t.username,
+					score: c,
+					maxScore: i,
+					bestStreak: l,
+					playedAt: n
+				},
+				isNewBest: s
+			};
+		},
+		async getEpisodeMinigameLeaderboard(t, n = 10) {
+			let r = Math.min(25, Math.max(1, Math.floor(n)));
+			return ((await e.prepare("SELECT s.user_id, s.username, s.score, s.max_score, s.best_streak, s.played_at, p.avatar_seed\n           FROM episode_minigame_scores s\n           LEFT JOIN community_profiles p ON p.user_id = s.user_id\n           WHERE s.episode_id = ?\n           ORDER BY s.score DESC, s.best_streak DESC, s.played_at ASC\n           LIMIT ?").bind(t, r).all()).results ?? []).map((e) => {
+				let t = String(e.user_id || "");
+				return {
+					userId: t,
+					username: String(e.username || "Oyente"),
+					avatarSeed: String(e.avatar_seed || V(t)),
+					score: Number(e.score || 0),
+					maxScore: Number(e.max_score || 1),
+					bestStreak: Number(e.best_streak || 0),
+					playedAt: Number(e.played_at || 0)
+				};
+			});
+		},
+		async getUserMinigameStats(t) {
+			let [n, r, i] = await Promise.all([
+				e.prepare("SELECT COUNT(*) AS played, SUM(CASE WHEN score >= max_score AND max_score > 0 THEN 1 ELSE 0 END) AS perfect\n             FROM episode_minigame_scores WHERE user_id = ?").bind(t).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM club_posts WHERE user_id = ?").bind(t).first(),
+				e.prepare("SELECT COUNT(*) AS cnt FROM direct_audio_shares WHERE from_user_id = ?").bind(t).first()
+			]);
+			return {
+				minigamesPlayed: Number(n?.played || 0),
+				perfectScores: Number(n?.perfect || 0),
+				clubPostsCount: Number(r?.cnt || 0),
+				sharesSentCount: Number(i?.cnt || 0)
+			};
+		},
+		async listUserMinigameScores(t) {
+			let n = await e.prepare("SELECT episode_id, user_id, username, score, max_score, best_streak, played_at\n           FROM episode_minigame_scores\n           WHERE user_id = ?").bind(t).all(), r = {};
+			for (let e of n.results ?? []) {
+				let n = String(e.episode_id || "");
+				n && (r[n] = {
+					userId: String(e.user_id || t),
+					username: String(e.username || "Oyente"),
+					score: Number(e.score || 0),
+					maxScore: Number(e.max_score || 1),
+					bestStreak: Number(e.best_streak || 0),
+					playedAt: Number(e.played_at || 0)
+				});
+			}
+			return r;
+		},
+		async listGlobalChatMessages(t) {
+			let n = Math.min(100, Math.max(1, Math.floor(t.limit ?? 80))), r = new Set(t.hiddenUserIds ?? []), i = t.viewerUserId ?? null, a = ((await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at\n           FROM club_global_chat\n           ORDER BY created_at DESC\n           LIMIT ?").bind(n).all()).results ?? []).filter((e) => !r.has(String(e.user_id || ""))).reverse();
+			if (a.length === 0) return [];
+			let o = a.map((e) => String(e.id)), s = o.map(() => "?").join(","), c = await e.prepare(`SELECT message_id, user_id, reaction
+           FROM club_global_chat_reactions
+           WHERE message_id IN (${s})`).bind(...o).all(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map();
+			for (let e of c.results ?? []) {
+				let t = String(e.message_id), n = String(e.reaction);
+				if (!mi(n)) continue;
+				let r = l.get(t) ?? {};
+				if (r[n] = (r[n] ?? 0) + 1, l.set(t, r), i && String(e.user_id) === i) {
+					let e = u.get(t) ?? [];
+					e.includes(n) || e.push(n), u.set(t, e);
+				}
+			}
+			return a.map((e) => {
+				let t = String(e.id), n = String(e.user_id || ""), r = String(e.username || "Oyente");
+				return {
+					id: t,
+					userId: n,
+					username: r,
+					avatarSeed: String(e.avatar_seed || V(n)),
+					isHost: B(r),
+					body: String(e.body || ""),
+					stickerId: e.sticker_id ? String(e.sticker_id) : null,
+					gifUrl: e.gif_url ? String(e.gif_url) : null,
+					replyToId: e.reply_to_id ? String(e.reply_to_id) : null,
+					replyToUsername: e.reply_to_username ? String(e.reply_to_username) : null,
+					replyToBody: e.reply_to_body ? String(e.reply_to_body) : null,
+					episodeId: e.episode_id ? String(e.episode_id) : null,
+					episodeTitle: e.episode_title ? String(e.episode_title) : null,
+					createdAt: Number(e.created_at || 0),
+					reactions: l.get(t) ?? {},
+					myReactions: u.get(t) ?? []
+				};
+			});
+		},
+		async createGlobalChatMessage(t) {
+			let n = U(), r = Date.now(), i = t.body.replace(/\s+/g, " ").trim().slice(0, 320), a = z(t.stickerId) ? t.stickerId.trim() : null, o = me(t.gifUrl) ? t.gifUrl.trim() : null, s = uo(t.avatarSeed) ? t.avatarSeed : V(t.userId), c = t.replyToId ? t.replyToId.slice(0, 80) : null, l = t.replyToUsername ? t.replyToUsername.slice(0, 40) : null, u = t.replyToBody ? t.replyToBody.slice(0, 120) : null, d = t.episodeId ? t.episodeId.slice(0, 180) : null, f = t.episodeTitle ? t.episodeTitle.slice(0, 200) : null;
+			return await e.prepare("INSERT INTO club_global_chat (id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(n, t.userId, t.username, s, i, a, o, c, l, u, d, f, r).run(), await e.prepare("DELETE FROM club_global_chat WHERE id NOT IN (\n             SELECT id FROM club_global_chat ORDER BY created_at DESC LIMIT 200\n           )").run(), {
+				id: n,
+				userId: t.userId,
+				username: t.username,
+				avatarSeed: s,
+				isHost: B(t.username),
+				body: i,
+				stickerId: a,
+				gifUrl: o,
+				replyToId: c,
+				replyToUsername: l,
+				replyToBody: u,
+				episodeId: d,
+				episodeTitle: f,
+				createdAt: r,
+				reactions: {},
+				myReactions: []
+			};
+		},
+		async deleteGlobalChatMessage(t, n, r = !1) {
+			let i = await e.prepare("SELECT user_id FROM club_global_chat WHERE id = ?").bind(t).first();
+			return !i || !r && i.user_id !== n ? !1 : (await Promise.all([e.prepare("DELETE FROM club_global_chat WHERE id = ?").bind(t).run(), e.prepare("DELETE FROM club_global_chat_reactions WHERE message_id = ?").bind(t).run()]), !0);
+		},
+		async toggleGlobalChatReaction(t, n, r) {
+			let i = await e.prepare("SELECT 1 AS ok FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).first(), a = !1;
+			i ? await e.prepare("DELETE FROM club_global_chat_reactions WHERE message_id = ? AND user_id = ? AND reaction = ?").bind(t, n, r).run() : (await e.prepare("INSERT OR IGNORE INTO club_global_chat_reactions (message_id, user_id, reaction, created_at)\n             VALUES (?, ?, ?, ?)").bind(t, n, r, Date.now()).run(), a = !0);
+			let o = await e.prepare("SELECT reaction, COUNT(*) AS cnt FROM club_global_chat_reactions WHERE message_id = ? GROUP BY reaction").bind(t).all(), s = {};
+			for (let e of o.results ?? []) mi(e.reaction) && (s[e.reaction] = Number(e.cnt || 0));
+			return {
+				messageId: t,
+				reaction: r,
+				active: a,
+				reactions: s
+			};
+		},
+		async recordReferral(t) {
+			let n = t.referrerCode.replace(/\s+/g, " ").trim();
+			if (!n || n.length < 2) return { recorded: !1 };
+			let r = t.nowMs ?? Date.now();
+			try {
+				await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), await e.prepare("CREATE INDEX IF NOT EXISTS idx_user_referrals_referrer ON user_referrals (referrer_user_id, created_at DESC)").run(), await e.prepare("CREATE INDEX IF NOT EXISTS idx_user_referrals_ip_time ON user_referrals (ip_hash, created_at DESC)").run();
+			} catch {}
+			if (await e.prepare("SELECT invited_user_id FROM user_referrals WHERE invited_user_id = ? LIMIT 1").bind(t.invitedUserId).first()) return { recorded: !1 };
+			let i = n.toLowerCase().replace(/[^a-z0-9]/g, ""), a = await e.prepare("SELECT user_id, username FROM community_profiles\n           WHERE LOWER(TRIM(username)) = LOWER(?)\n           LIMIT 1").bind(n).first();
+			if (!a && i.length >= 2 && (a = ((await e.prepare("SELECT user_id, username FROM community_profiles LIMIT 500").all()).results ?? []).find((e) => e.username.toLowerCase().replace(/[^a-z0-9]/g, "") === i) ?? null), !a || a.user_id === t.invitedUserId) return { recorded: !1 };
+			if (t.ipHash) {
+				let n = r - 864e5, i = await e.prepare("SELECT COUNT(*) AS cnt FROM user_referrals WHERE ip_hash = ? AND created_at >= ?").bind(t.ipHash, n).first();
+				if (Number(i?.cnt || 0) >= 3) return { recorded: !1 };
+			}
+			return await e.prepare("INSERT OR IGNORE INTO user_referrals\n           (invited_user_id, referrer_user_id, referrer_username, invited_username, ip_hash, created_at)\n           VALUES (?, ?, ?, ?, ?, ?)").bind(t.invitedUserId, a.user_id, a.username, t.invitedUsername, t.ipHash ?? null, r).run(), {
+				recorded: !0,
+				referrerUserId: a.user_id,
+				referrerUsername: a.username
+			};
+		},
+		async getCommunityGrowthStats(t = null, n) {
+			let r = n ?? Date.now(), i = 18e6, a = /* @__PURE__ */ new Date(r - i), o = Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()) + i, s = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first().catch(() => ({ cnt: 0 })), c = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at >= ?").bind(o).first().catch(() => ({ cnt: 0 })), l = Number(s?.cnt || 0), u = Number(c?.cnt || 0), d = 0, f = null, p = [], m = [];
+			try {
+				if (await e.prepare("CREATE TABLE IF NOT EXISTS user_referrals (\n              invited_user_id TEXT PRIMARY KEY,\n              referrer_user_id TEXT NOT NULL,\n              referrer_username TEXT NOT NULL,\n              invited_username TEXT NOT NULL,\n              ip_hash TEXT,\n              created_at INTEGER NOT NULL\n            )").run(), m = ((await e.prepare("SELECT p.username AS username,\n                    p.created_at AS created_at,\n                    r.referrer_username AS invited_by\n             FROM community_profiles p\n             LEFT JOIN user_referrals r ON r.invited_user_id = p.user_id\n             ORDER BY p.created_at DESC\n             LIMIT 12").all()).results ?? []).map((e) => ({
+					username: e.username,
+					invitedBy: e.invited_by || null,
+					createdAt: Number(e.created_at || r)
+				})), p = ((await e.prepare("SELECT r.referrer_user_id AS user_id,\n                    r.referrer_username AS username,\n                    p.avatar_seed AS avatar_seed,\n                    COUNT(*) AS cnt\n             FROM user_referrals r\n             LEFT JOIN community_profiles p ON p.user_id = r.referrer_user_id\n             GROUP BY r.referrer_user_id\n             HAVING cnt > 0\n             ORDER BY cnt DESC, MAX(r.created_at) ASC\n             LIMIT 10").all()).results ?? []).map((e) => ({
+					userId: e.user_id,
+					username: e.username,
+					avatarSeed: e.avatar_seed || V(e.user_id),
+					referralCount: Number(e.cnt || 0)
+				})), t) {
+					let n = await e.prepare("SELECT COUNT(*) AS cnt FROM user_referrals WHERE referrer_user_id = ?").bind(t).first();
+					d = Number(n?.cnt || 0);
+				}
+			} catch {}
+			if (t) {
+				let n = await e.prepare("SELECT created_at FROM community_profiles WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null);
+				if (n) {
+					let t = await e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles WHERE created_at <= ?").bind(Number(n.created_at || r)).first().catch(() => null);
+					f = t ? Number(t.cnt || 1) : l;
+				}
+			}
+			let h = 1e4;
+			return {
+				totalRegisteredUsers: l,
+				goalUsers: h,
+				remainingUsers: Math.max(0, h - l),
+				todayNewUsers: u,
+				dailyGoal: 5,
+				myReferralCount: d,
+				myMemberNumber: f,
+				topAmbassadors: p,
+				recentRegistrations: m
+			};
+		},
+		async createDonation(t) {
+			let n = t.nowMs ?? Date.now();
+			return await e.prepare("CREATE TABLE IF NOT EXISTS donations (\n            id TEXT PRIMARY KEY,\n            reference TEXT NOT NULL UNIQUE,\n            payment_link_id TEXT NOT NULL,\n            tier_id TEXT NOT NULL,\n            tier_name TEXT NOT NULL,\n            tier_emoji TEXT NOT NULL,\n            amount_usd INTEGER NOT NULL,\n            amount_cop INTEGER NOT NULL,\n            currency TEXT NOT NULL DEFAULT 'COP',\n            status TEXT NOT NULL DEFAULT 'pending',\n            user_id TEXT,\n            donor_display_name TEXT NOT NULL,\n            show_name INTEGER NOT NULL DEFAULT 0,\n            created_at INTEGER NOT NULL,\n            approved_at INTEGER\n          )").run().catch(() => void 0), await e.prepare("INSERT INTO donations (\n            id, reference, payment_link_id, tier_id, tier_name, tier_emoji,\n            amount_usd, amount_cop, currency, status, user_id,\n            donor_display_name, show_name, created_at, approved_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, NULL)").bind(t.id, t.reference, t.paymentLinkId, t.tierId, t.tierName, t.tierEmoji, Math.round(t.amountUsd), Math.round(t.amountCop), t.currency, t.userId, t.donorDisplayName, +!!t.showName, n).run(), {
+				id: t.id,
+				reference: t.reference,
+				paymentLinkId: t.paymentLinkId,
+				tierId: t.tierId,
+				tierName: t.tierName,
+				tierEmoji: t.tierEmoji,
+				amountUsd: Math.round(t.amountUsd),
+				amountCop: Math.round(t.amountCop),
+				currency: t.currency,
+				status: "pending",
+				userId: t.userId,
+				donorDisplayName: t.donorDisplayName,
+				showName: t.showName,
+				createdAt: n,
+				approvedAt: null
+			};
+		},
+		async getDonationByReference(t) {
+			let n = await e.prepare("SELECT * FROM donations WHERE reference = ? LIMIT 1").bind(t).first().catch(() => null);
+			return n ? {
+				id: String(n.id),
+				reference: String(n.reference),
+				paymentLinkId: String(n.payment_link_id),
+				tierId: String(n.tier_id),
+				tierName: String(n.tier_name),
+				tierEmoji: String(n.tier_emoji),
+				amountUsd: Number(n.amount_usd || 0),
+				amountCop: Number(n.amount_cop || 0),
+				currency: String(n.currency) === "USD" ? "USD" : "COP",
+				status: String(n.status) || "pending",
+				userId: n.user_id ? String(n.user_id) : null,
+				donorDisplayName: String(n.donor_display_name || "Un oyente"),
+				showName: Number(n.show_name || 0) === 1,
+				createdAt: Number(n.created_at || 0),
+				approvedAt: n.approved_at ? Number(n.approved_at) : null
+			} : null;
+		},
+		async getDonationByPaymentLinkId(t) {
+			let n = await e.prepare("SELECT * FROM donations WHERE payment_link_id = ? LIMIT 1").bind(t).first().catch(() => null);
+			return n ? {
+				id: String(n.id),
+				reference: String(n.reference),
+				paymentLinkId: String(n.payment_link_id),
+				tierId: String(n.tier_id),
+				tierName: String(n.tier_name),
+				tierEmoji: String(n.tier_emoji),
+				amountUsd: Number(n.amount_usd || 0),
+				amountCop: Number(n.amount_cop || 0),
+				currency: String(n.currency) === "USD" ? "USD" : "COP",
+				status: String(n.status) || "pending",
+				userId: n.user_id ? String(n.user_id) : null,
+				donorDisplayName: String(n.donor_display_name || "Un oyente"),
+				showName: Number(n.show_name || 0) === 1,
+				createdAt: Number(n.created_at || 0),
+				approvedAt: n.approved_at ? Number(n.approved_at) : null
+			} : null;
+		},
+		async markDonationApproved(t, n) {
+			let r = n ?? Date.now(), i = await e.prepare("UPDATE donations SET status = 'approved', approved_at = ? WHERE id = ? AND status != 'approved'").bind(r, t).run(), a = Number(i.meta?.changes || 0) > 0, o = await e.prepare("SELECT * FROM donations WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
+			return o ? {
+				transitioned: a,
+				donation: {
+					id: String(o.id),
+					reference: String(o.reference),
+					paymentLinkId: String(o.payment_link_id),
+					tierId: String(o.tier_id),
+					tierName: String(o.tier_name),
+					tierEmoji: String(o.tier_emoji),
+					amountUsd: Number(o.amount_usd || 0),
+					amountCop: Number(o.amount_cop || 0),
+					currency: String(o.currency) === "USD" ? "USD" : "COP",
+					status: String(o.status) || "approved",
+					userId: o.user_id ? String(o.user_id) : null,
+					donorDisplayName: String(o.donor_display_name || "Un oyente"),
+					showName: Number(o.show_name || 0) === 1,
+					createdAt: Number(o.created_at || 0),
+					approvedAt: o.approved_at ? Number(o.approved_at) : null
+				}
+			} : {
+				transitioned: !1,
+				donation: null
+			};
+		},
+		async createGlobalCelebration(t) {
+			let n = t.nowMs ?? Date.now(), r = n + (t.ttlMs ?? 864e5);
+			await e.prepare("CREATE TABLE IF NOT EXISTS global_celebrations (\n            id TEXT PRIMARY KEY,\n            donation_id TEXT NOT NULL UNIQUE,\n            tier_id TEXT NOT NULL,\n            tier_name TEXT NOT NULL,\n            amount_usd INTEGER NOT NULL,\n            donor_display_name TEXT NOT NULL,\n            applause_count INTEGER NOT NULL DEFAULT 0,\n            created_at INTEGER NOT NULL,\n            expires_at INTEGER NOT NULL\n          )").run().catch(() => void 0), await e.prepare("INSERT OR IGNORE INTO global_celebrations (\n            id, donation_id, tier_id, tier_name, amount_usd,\n            donor_display_name, applause_count, created_at, expires_at\n          ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)").bind(t.id, t.donationId, t.tierId, t.tierName, Math.round(t.amountUsd), t.donorDisplayName, n, r).run();
+			let i = await e.prepare("SELECT * FROM global_celebrations WHERE donation_id = ? LIMIT 1").bind(t.donationId).first();
+			return {
+				id: String(i?.id ?? t.id),
+				donationId: String(i?.donation_id ?? t.donationId),
+				tierId: String(i?.tier_id ?? t.tierId),
+				tierName: String(i?.tier_name ?? t.tierName),
+				amountUsd: Number(i?.amount_usd ?? t.amountUsd),
+				donorDisplayName: String(i?.donor_display_name ?? t.donorDisplayName),
+				applauseCount: Number(i?.applause_count ?? 0),
+				createdAt: Number(i?.created_at ?? n),
+				expiresAt: Number(i?.expires_at ?? r)
+			};
+		},
+		async getLatestActiveCelebration(t) {
+			let n = t ?? Date.now(), r = await e.prepare("SELECT * FROM global_celebrations WHERE expires_at > ? ORDER BY created_at DESC LIMIT 1").bind(n).first().catch(() => null);
+			return r ? {
+				id: String(r.id),
+				donationId: String(r.donation_id),
+				tierId: String(r.tier_id),
+				tierName: String(r.tier_name),
+				amountUsd: Number(r.amount_usd || 0),
+				donorDisplayName: String(r.donor_display_name || "Un oyente"),
+				applauseCount: Number(r.applause_count || 0),
+				createdAt: Number(r.created_at || 0),
+				expiresAt: Number(r.expires_at || 0)
+			} : null;
+		},
+		async incrementCelebrationApplause(t) {
+			let n = await e.prepare("UPDATE global_celebrations SET applause_count = applause_count + 1 WHERE id = ?").bind(t).run().catch(() => ({ meta: { changes: 0 } }));
+			if (Number(n.meta?.changes || 0) === 0) return null;
+			let r = await e.prepare("SELECT applause_count FROM global_celebrations WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
+			return r ? Number(r.applause_count || 0) : null;
+		},
+		async setActiveSession(t, n) {
+			await e.prepare("INSERT INTO user_active_sessions (user_id, session_id, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET session_id = excluded.session_id, updated_at = excluded.updated_at").bind(t, n, Date.now()).run().catch(() => void 0);
+		},
+		async getActiveSessionId(t) {
+			let n = await e.prepare("SELECT session_id FROM user_active_sessions WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null);
+			return n?.session_id ? String(n.session_id) : null;
+		},
+		async clearActiveSession(t, n) {
+			n ? await e.prepare("DELETE FROM user_active_sessions WHERE user_id = ? AND session_id = ?").bind(t, n).run().catch(() => void 0) : await e.prepare("DELETE FROM user_active_sessions WHERE user_id = ?").bind(t).run().catch(() => void 0);
+		},
+		async getUsernameOwner(t) {
+			let n = t.trim().toLowerCase();
+			if (!n) return null;
+			let r = await e.prepare("SELECT user_id, username FROM username_registry WHERE slug = ? LIMIT 1").bind(n).first().catch(() => null);
+			return r?.user_id ? {
+				userId: String(r.user_id),
+				username: String(r.username)
+			} : null;
+		},
+		async claimUsername(t, n, r) {
+			let i = t.trim().toLowerCase();
+			if (!i) return !1;
+			let a = await e.prepare("SELECT user_id FROM username_registry WHERE slug = ? LIMIT 1").bind(i).first().catch(() => null);
+			if (a?.user_id) return String(a.user_id) === n;
+			await e.prepare("INSERT OR IGNORE INTO username_registry (slug, user_id, username, created_at) VALUES (?, ?, ?, ?)").bind(i, n, r, Date.now()).run().catch(() => void 0);
+			let o = await e.prepare("SELECT user_id FROM username_registry WHERE slug = ? LIMIT 1").bind(i).first().catch(() => null);
+			return !o?.user_id || String(o.user_id) === n;
+		},
+		async listEpisodeInsights() {
+			let t = await e.prepare("SELECT episode_id, headline, takeaways_json, who_is_it_for,\n                  search_tags_json, problems_solved_json, moods_json, updated_at\n           FROM episode_insights\n           WHERE status = 'ready'").all().catch(() => ({ results: [] })), n = {};
+			for (let e of t.results ?? []) {
+				let t = String(e.episode_id || "");
+				if (t) try {
+					n[t] = {
+						episodeId: t,
+						headline: String(e.headline || ""),
+						takeaways: JSON.parse(String(e.takeaways_json || "[]")),
+						whoIsItFor: String(e.who_is_it_for || ""),
+						searchTags: JSON.parse(String(e.search_tags_json || "[]")),
+						problemsSolved: JSON.parse(String(e.problems_solved_json || "[]")),
+						moods: JSON.parse(String(e.moods_json || "[]")),
+						updatedAt: Number(e.updated_at || 0)
+					};
+				} catch {}
+			}
+			return n;
+		},
+		async listEpisodeInsightRecords() {
+			let t = await e.prepare("SELECT episode_id, status, attempts, updated_at FROM episode_insights").all().catch(() => ({ results: [] })), n = {};
+			for (let e of t.results ?? []) e.episode_id && (n[e.episode_id] = {
+				status: String(e.status || "pending"),
+				attempts: Number(e.attempts || 0),
+				updatedAt: Number(e.updated_at || 0)
+			});
+			return n;
+		},
+		async saveEpisodeInsight(t, n) {
+			await e.prepare("INSERT INTO episode_insights (\n            episode_id, headline, takeaways_json, who_is_it_for,\n            search_tags_json, problems_solved_json, moods_json, status, attempts, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, 'ready', 1, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            headline = excluded.headline,\n            takeaways_json = excluded.takeaways_json,\n            who_is_it_for = excluded.who_is_it_for,\n            search_tags_json = excluded.search_tags_json,\n            problems_solved_json = excluded.problems_solved_json,\n            moods_json = excluded.moods_json,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t, n.headline, JSON.stringify(n.takeaways), n.whoIsItFor, JSON.stringify(n.searchTags), JSON.stringify(n.problemsSolved), JSON.stringify(n.moods), Date.now()).run();
+		},
+		async markEpisodeInsightFailed(t) {
+			await e.prepare("INSERT INTO episode_insights (episode_id, status, attempts, updated_at)\n           VALUES (?, 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_insights.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, Date.now()).run().catch(() => void 0);
+		},
+		async listEpisodeGuideSummaries() {
+			let t = await e.prepare("SELECT id, episode_id, guide_index, title, subtitle, category,\n                  reading_minutes, page_count, price_usd, outline_json\n           FROM episode_guides\n           WHERE status = 'ready'\n           ORDER BY episode_id ASC, guide_index ASC").all().catch(() => ({ results: [] })), n = {};
+			for (let e of t.results ?? []) {
+				let t = String(e.episode_id || "");
+				if (!t) continue;
+				let r = [];
+				try {
+					r = JSON.parse(String(e.outline_json || "[]"));
+				} catch {
+					r = [];
+				}
+				let i = n[t] ?? [];
+				i.push({
+					id: String(e.id),
+					episodeId: t,
+					guideIndex: Number(e.guide_index || 1),
+					title: String(e.title || ""),
+					subtitle: String(e.subtitle || ""),
+					category: String(e.category || "Libros"),
+					readingMinutes: Number(e.reading_minutes || 15),
+					pageCount: Number(e.page_count || 6),
+					priceUsd: Number(e.price_usd || 2),
+					outline: r
+				}), n[t] = i;
+			}
+			return n;
+		},
+		async getEpisodeGuideFull(t) {
+			let n = await e.prepare("SELECT id, episode_id, guide_index, title, subtitle, category,\n                  reading_minutes, page_count, price_usd, outline_json, pages_json\n           FROM episode_guides\n           WHERE id = ? AND status = 'ready'\n           LIMIT 1").bind(t).first().catch(() => null);
+			if (!n) return null;
+			try {
+				return {
+					id: String(n.id),
+					episodeId: String(n.episode_id),
+					guideIndex: Number(n.guide_index || 1),
+					title: String(n.title || ""),
+					subtitle: String(n.subtitle || ""),
+					category: String(n.category || "Libros"),
+					readingMinutes: Number(n.reading_minutes || 15),
+					pageCount: Number(n.page_count || 6),
+					priceUsd: Number(n.price_usd || 2),
+					outline: JSON.parse(String(n.outline_json || "[]")),
+					pages: JSON.parse(String(n.pages_json || "[]"))
+				};
+			} catch {
+				return null;
+			}
+		},
+		async saveEpisodeGuide(t) {
+			let n = Date.now();
+			await e.prepare("INSERT INTO episode_guides (\n            id, episode_id, guide_index, title, subtitle, category,\n            reading_minutes, page_count, price_usd, outline_json, pages_json,\n            status, created_at, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', ?, ?)\n          ON CONFLICT(id) DO UPDATE SET\n            title = excluded.title,\n            subtitle = excluded.subtitle,\n            reading_minutes = excluded.reading_minutes,\n            page_count = excluded.page_count,\n            outline_json = excluded.outline_json,\n            pages_json = excluded.pages_json,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t.id, t.episodeId, t.guideIndex, t.title, t.subtitle, t.category, t.readingMinutes, t.pageCount, t.priceUsd, JSON.stringify(t.outline), JSON.stringify(t.pages), n, n).run();
+		},
+		async countEpisodeGuides(t) {
+			let n = await e.prepare("SELECT COUNT(*) AS cnt FROM episode_guides WHERE episode_id = ? AND status = 'ready'").bind(t).first().catch(() => null);
+			return Number(n?.cnt ?? 0);
+		},
+		async createGuideOrder(t) {
+			let n = t.nowMs ?? Date.now();
+			return await e.prepare("INSERT INTO guide_orders (\n            id, reference, payment_link_id, guide_id, episode_id, user_id,\n            username, amount_usd, amount_cop, status, created_at\n          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)").bind(t.id, t.reference, t.paymentLinkId, t.guideId, t.episodeId, t.userId, t.username, Math.round(t.amountUsd), Math.round(t.amountCop), n).run(), {
+				id: t.id,
+				reference: t.reference,
+				paymentLinkId: t.paymentLinkId,
+				guideId: t.guideId,
+				episodeId: t.episodeId,
+				userId: t.userId,
+				username: t.username,
+				amountUsd: Math.round(t.amountUsd),
+				amountCop: Math.round(t.amountCop),
+				status: "pending",
+				createdAt: n,
+				approvedAt: null
+			};
+		},
+		async getGuideOrderByReference(t) {
+			let n = await e.prepare("SELECT * FROM guide_orders WHERE reference = ? LIMIT 1").bind(t).first().catch(() => null);
+			return n ? {
+				id: String(n.id),
+				reference: String(n.reference),
+				paymentLinkId: String(n.payment_link_id),
+				guideId: String(n.guide_id),
+				episodeId: String(n.episode_id),
+				userId: String(n.user_id),
+				username: String(n.username || ""),
+				amountUsd: Number(n.amount_usd || 2),
+				amountCop: Number(n.amount_cop || 8e3),
+				status: String(n.status || "pending"),
+				createdAt: Number(n.created_at || 0),
+				approvedAt: n.approved_at ? Number(n.approved_at) : null
+			} : null;
+		},
+		async getGuideOrderByPaymentLinkId(t) {
+			let n = await e.prepare("SELECT * FROM guide_orders WHERE payment_link_id = ? LIMIT 1").bind(t).first().catch(() => null);
+			return n ? {
+				id: String(n.id),
+				reference: String(n.reference),
+				paymentLinkId: String(n.payment_link_id),
+				guideId: String(n.guide_id),
+				episodeId: String(n.episode_id),
+				userId: String(n.user_id),
+				username: String(n.username || ""),
+				amountUsd: Number(n.amount_usd || 2),
+				amountCop: Number(n.amount_cop || 8e3),
+				status: String(n.status || "pending"),
+				createdAt: Number(n.created_at || 0),
+				approvedAt: n.approved_at ? Number(n.approved_at) : null
+			} : null;
+		},
+		async markGuideOrderApproved(t, n) {
+			let r = n ?? Date.now(), i = await e.prepare("UPDATE guide_orders SET status = 'approved', approved_at = ? WHERE id = ? AND status != 'approved'").bind(r, t).run(), a = Number(i.meta?.changes || 0) > 0, o = await e.prepare("SELECT * FROM guide_orders WHERE id = ? LIMIT 1").bind(t).first().catch(() => null);
+			if (!o) return {
+				transitioned: !1,
+				order: null
+			};
+			let s = {
+				id: String(o.id),
+				reference: String(o.reference),
+				paymentLinkId: String(o.payment_link_id),
+				guideId: String(o.guide_id),
+				episodeId: String(o.episode_id),
+				userId: String(o.user_id),
+				username: String(o.username || ""),
+				amountUsd: Number(o.amount_usd || 2),
+				amountCop: Number(o.amount_cop || 8e3),
+				status: String(o.status || "approved"),
+				createdAt: Number(o.created_at || 0),
+				approvedAt: o.approved_at ? Number(o.approved_at) : r
+			};
+			return await e.prepare("INSERT OR IGNORE INTO user_guide_unlocks (user_id, guide_id, episode_id, order_reference, unlocked_at)\n           VALUES (?, ?, ?, ?, ?)").bind(s.userId, s.guideId, s.episodeId, s.reference, r).run(), {
+				transitioned: a,
+				order: s
+			};
+		},
+		async listUserUnlockedGuideIds(t) {
+			return ((await e.prepare("SELECT guide_id FROM user_guide_unlocks WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] }))).results ?? []).map((e) => String(e.guide_id)).filter(Boolean);
+		},
+		async hasUserUnlockedGuide(t, n) {
+			return !!(await e.prepare("SELECT 1 AS found FROM user_guide_unlocks WHERE user_id = ? AND guide_id = ? LIMIT 1").bind(t, n).first().catch(() => null))?.found;
+		},
+		async listEngagedPositiveUserIdsForEpisode(t, n = 200) {
+			let r = Math.max(1, Math.min(500, Math.floor(n))), [i, a, o, s, c] = await Promise.all([
+				e.prepare("SELECT DISTINCT user_id FROM episode_likes WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_recommendations WHERE episode_id = ? LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_ratings WHERE episode_id = ? AND rating >= 4 LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT DISTINCT user_id FROM episode_reactions WHERE episode_id = ? AND reaction IN ('mindblown', 'inspired', 'heart', 'fire') LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })),
+				e.prepare("SELECT user_id, body FROM episode_comments WHERE episode_id = ? ORDER BY created_at DESC LIMIT ?").bind(t, r * 2).all().catch(() => ({ results: [] }))
+			]), l = /* @__PURE__ */ new Set();
+			for (let e of i.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of a.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of o.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of s.results ?? []) e.user_id && l.add(e.user_id);
+			for (let e of c.results ?? []) e.user_id && _a(e.body || "") && l.add(e.user_id);
+			return Array.from(l).slice(0, r);
+		},
+		async claimValueContentPushSlot(t, n = ha, r = Date.now()) {
+			let i = `guide_push:${t}`, a = await e.prepare("SELECT updated_at FROM push_feed_state WHERE key = ? LIMIT 1").bind(i).first().catch(() => null);
+			return a && r - Number(a.updated_at || 0) < n ? !1 : (await e.prepare("INSERT INTO push_feed_state (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(i, String(r), r).run().catch(() => void 0), !0);
+		}
+	};
+}
+// server/webPush.ts
+var ic = 1e4, ac = 43200, oc = 2048, sc = new TextEncoder();
+function cc(e) {
+	let t = "";
+	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
+	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function lc(e) {
+	let t = e.trim();
+	if (!t || /[^A-Za-z0-9\-_=]/.test(t)) throw Error("Invalid base64url string");
+	let n = t.replace(/-/g, "+").replace(/_/g, "/"), r = n + "=".repeat((4 - n.length % 4) % 4), i = atob(r), a = new Uint8Array(i.length);
+	for (let e = 0; e < i.length; e += 1) a[e] = i.charCodeAt(e);
+	return a;
+}
+function uc(...e) {
+	let t = 0;
+	for (let n of e) t += n.length;
+	let n = new Uint8Array(t), r = 0;
+	for (let t of e) n.set(t, r), r += t.length;
+	return n;
+}
+function dc(e) {
+	let t = new Uint8Array(e.byteLength);
+	return t.set(e), t.buffer;
+}
+function fc(e) {
+	let t = e.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+	if (!t) return !1;
+	let n = t.slice(1).map((e) => Number.parseInt(e, 10));
+	if (n.some((e) => e < 0 || e > 255)) return !0;
+	let [r, i] = n;
+	return r === 0 || r === 10 || r === 127 || r === 169 && i === 254 || r === 172 && i >= 16 && i <= 31 || r === 192 && i === 168 || r === 100 && i >= 64 && i <= 127;
+}
+function pc(e) {
+	if (typeof e != "string") return !1;
+	let t = e.trim(), n;
+	if (!t || t.length > oc) return !1;
+	try {
+		n = new URL(t);
+	} catch {
+		return !1;
+	}
+	if (n.protocol !== "https:" || n.username || n.password || n.port && n.port !== "443") return !1;
+	let r = n.hostname.toLowerCase();
+	return !(!r || !r.includes(".") || r.startsWith("[") || r.includes(":") || r === "localhost" || r.endsWith(".localhost") || r.endsWith(".local") || r.endsWith(".internal") || fc(r));
+}
+function mc(e, t) {
+	if (typeof e != "string" || typeof t != "string") return !1;
+	try {
+		let n = lc(e), r = lc(t);
+		return n.length === 65 && n[0] === 4 && r.length === 16;
+	} catch {
+		return !1;
+	}
+}
+async function hc(e) {
+	let t = lc(e.publicKey);
+	if (t.length !== 65 || t[0] !== 4) throw Error("Invalid VAPID public key length");
+	let n = cc(t.slice(1, 33)), r = cc(t.slice(33, 65));
+	return crypto.subtle.importKey("jwk", {
+		kty: "EC",
+		crv: "P-256",
+		x: n,
+		y: r,
+		d: e.privateKey.trim(),
+		ext: !0
+	}, {
+		name: "ECDSA",
+		namedCurve: "P-256"
+	}, !1, ["sign"]);
+}
+async function gc(e, t, n = Math.floor(Date.now() / 1e3)) {
+	let r = new URL(e).origin, i = `${cc(sc.encode(JSON.stringify({
+		typ: "JWT",
+		alg: "ES256"
+	})))}.${cc(sc.encode(JSON.stringify({
+		aud: r,
+		exp: n + ac,
+		sub: t.subject
+	})))}`, a = await hc(t);
+	return `vapid t=${i}.${cc(new Uint8Array(await crypto.subtle.sign({
+		name: "ECDSA",
+		hash: "SHA-256"
+	}, a, dc(sc.encode(i)))))}, k=${t.publicKey.trim()}`;
+}
+async function _c(e, t, n, r) {
+	let i = await crypto.subtle.importKey("raw", dc(t), "HKDF", !1, ["deriveBits"]), a = await crypto.subtle.deriveBits({
+		name: "HKDF",
+		hash: "SHA-256",
+		salt: dc(e),
+		info: dc(n)
+	}, i, r * 8);
+	return new Uint8Array(a);
+}
+async function el(e, t, n) {
+	let r = lc(t), i = lc(n);
+	if (r.length !== 65 || r[0] !== 4) throw Error("Invalid subscriber p256dh key");
+	if (i.length !== 16) throw Error("Invalid subscriber auth secret");
+	let a = await crypto.subtle.importKey("raw", dc(r), {
+		name: "ECDH",
+		namedCurve: "P-256"
+	}, !1, []), o = await crypto.subtle.generateKey({
+		name: "ECDH",
+		namedCurve: "P-256"
+	}, !0, ["deriveBits"]), s = new Uint8Array(await crypto.subtle.exportKey("raw", o.publicKey)), c = await _c(i, new Uint8Array(await crypto.subtle.deriveBits({
+		name: "ECDH",
+		public: a
+	}, o.privateKey, 256)), uc(sc.encode("WebPush: info\0"), r, s), 32), l = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), u = sc.encode("Content-Encoding: aes128gcm\0"), d = sc.encode("Content-Encoding: nonce\0"), f = await _c(l, c, u, 16), p = await _c(l, c, d, 12), m = await crypto.subtle.importKey("raw", dc(f), "AES-GCM", !1, ["encrypt"]), h = uc(sc.encode(e), new Uint8Array([2])), g = new Uint8Array(await crypto.subtle.encrypt({
+		name: "AES-GCM",
+		iv: dc(p),
+		tagLength: 128
+	}, m, dc(h))), _ = /* @__PURE__ */ new Uint8Array(4);
+	return new DataView(_.buffer).setUint32(0, 4096, !1), uc(l, _, new Uint8Array([s.length]), s, g);
+}
+async function tl(e, t, n) {
+	if (!pc(e.endpoint) || !mc(e.p256dh, e.auth)) return {
+		ok: !1,
+		status: 400,
+		gone: !0
+	};
+	let r = await el(JSON.stringify(t), e.p256dh, e.auth), i = await gc(e.endpoint, n), a = new AbortController(), o = setTimeout(() => a.abort(), ic);
+	try {
+		let t = await fetch(e.endpoint, {
+			method: "POST",
+			headers: {
+				Authorization: i,
+				"Content-Encoding": "aes128gcm",
+				"Content-Type": "application/octet-stream",
+				TTL: "86400",
+				Urgency: "high"
+			},
+			body: dc(r),
+			signal: a.signal
+		}), n = t.status;
+		return {
+			ok: t.ok,
+			status: n,
+			gone: n === 404 || n === 410
+		};
+	} catch {
+		return {
+			ok: !1,
+			status: 0,
+			gone: !1
+		};
+	} finally {
+		clearTimeout(o);
+	}
+}
+// src/utils/sagaGrouping.ts
+var nl = /* @__PURE__ */ new Set([
+	"el",
+	"la",
+	"los",
+	"las",
+	"un",
+	"una",
+	"unos",
+	"unas",
+	"de",
+	"del",
+	"resumen",
+	"historia",
+	"libro",
+	"pelicula",
+	"serie",
+	"documental",
+	"curso",
+	"guia",
+	"parte",
+	"capitulo",
+	"episodio",
+	"nivel",
+	"temporada",
+	"vol",
+	"volumen"
+]), rl = /\s*\((\d{4})\)\s*$/, il = /^(.+?)(?::|\s+[—–-]\s+)(.+)$/, al = /\s+(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(?:\d+|[ivx]+)\s*$/iu, ol = /\s+(?:principiante|b[aá]sico|inicial|intermedio|avanzado|experto|introducci[oó]n)\s*$/iu, sl = /\b(?:principiante|b[aá]sico|intermedio|avanzado|nivel)\b/iu, cl = {
+	i: 1,
+	ii: 2,
+	iii: 3,
+	iv: 4,
+	v: 5,
+	vi: 6,
+	vii: 7,
+	viii: 8,
+	ix: 9,
+	x: 10,
+	xi: 11,
+	xii: 12
+};
+function W(e) {
+	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function ll(e) {
+	return e.replace(rl, "").trim();
+}
+function ul(e) {
+	let t = e.match(rl);
+	if (!t) return null;
+	let n = Number.parseInt(t[1], 10);
+	return Number.isFinite(n) ? n : null;
+}
+function dl(e) {
+	let t = e.trim();
+	if (t.length < 4) return !1;
+	let n = W(t);
+	return !(n.length < 4 || nl.has(n));
+}
+function fl(e) {
+	let t = ll(e), n = W(t), r = t.match(il);
+	if (r) {
+		let e = r[1].trim();
+		if (dl(e)) return {
+			noYear: t,
+			baseKey: n,
+			candidateRoot: e,
+			candidateKey: W(e)
+		};
+	}
+	let i = t;
+	return al.test(i) ? i = i.replace(al, "").trim() : ol.test(i) && (i = i.replace(ol, "").trim()), i.length < t.length && dl(i) ? {
+		noYear: t,
+		baseKey: n,
+		candidateRoot: i,
+		candidateKey: W(i)
+	} : {
+		noYear: t,
+		baseKey: n,
+		candidateRoot: null,
+		candidateKey: null
+	};
+}
+function pl(e) {
+	let t = W(e);
+	return /\b(?:principiante|basico|inicial|introduccion|fundamentos)\b/.test(t) ? 1 : /\b(?:intermedio|medio)\b/.test(t) ? 2 : /\b(?:avanzado|experto|pro)\b/.test(t) ? 3 : /\b(?:master|maestria)\b/.test(t) ? 4 : null;
+}
+function ml(e) {
+	let t = e.toLowerCase().trim();
+	if (/^\d+$/.test(t)) {
+		let e = Number.parseInt(t, 10);
+		return Number.isFinite(e) ? e : null;
+	}
+	return cl[t] ?? null;
+}
+function hl(e) {
+	let t = e.match(/\b(?:parte|part|vol\.?|volumen|temporada|temp\.?|season|cap\.?|cap[ií]tulo|episodio|ep\.?|m[oó]dulo|nivel|level|libro|tomo)\s*(\d+|[ivx]+)\b/iu);
+	if (t) return ml(t[1]);
+	let n = e.match(/#\s*(\d+)\b/);
+	if (n) return ml(n[1]);
+	let r = e.match(/\b(ii|iii|iv|v|vi|vii|viii|ix|x)\s*$/iu);
+	return r ? ml(r[1]) : null;
+}
+function gl(e, t) {
+	let n = e.trim(), r = t.trim();
+	if (!r) return n;
+	let i = ll(n), a = ul(n), o = a ? ` (${a})` : "", s = W(i), c = W(r);
+	if (s === c) return o.trim();
+	let l = r.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), u = RegExp(`^${l}(?:\\s*(?::|[—–-])\\s*|\\s+)(.*)$`, "iu"), d = i.match(u);
+	if (d) {
+		let e = d[1].trim();
+		return e ? `${e}${o}` : o.trim();
+	}
+	let f = i.match(il);
+	if (f && W(f[1]) === c) {
+		let e = f[2].trim();
+		return e ? `${e}${o}` : o.trim();
+	}
+	return n;
+}
+function _l(e, t) {
+	let n = ll(gl(e.title, t)), r = ll(e.title), i = W(r) === W(t) && hl(r) === null && pl(r) === null, a = pl(n) ?? pl(r), o = hl(n) ?? hl(r), s = ul(e.title) ?? 9999;
+	return a === null ? i ? {
+		group: 0,
+		rank: 0,
+		year: s,
+		pubTimestamp: e.pubTimestamp || 0,
+		editionNumber: e.editionNumber || 0
+	} : o === null ? {
+		group: 3,
+		rank: 0,
+		year: s,
+		pubTimestamp: e.pubTimestamp || 0,
+		editionNumber: e.editionNumber || 0
+	} : {
+		group: 2,
+		rank: o,
+		year: s,
+		pubTimestamp: e.pubTimestamp || 0,
+		editionNumber: e.editionNumber || 0
+	} : {
+		group: 1,
+		rank: a,
+		year: s,
+		pubTimestamp: e.pubTimestamp || 0,
+		editionNumber: e.editionNumber || 0
+	};
+}
+function eu(e, t) {
+	return [...e].sort((e, n) => {
+		let r = _l(e, t), i = _l(n, t);
+		return r.group === i.group ? r.rank === i.rank ? r.year === i.year ? r.pubTimestamp === i.pubTimestamp ? r.editionNumber - i.editionNumber : r.pubTimestamp - i.pubTimestamp : r.year - i.year : r.rank - i.rank : r.group - i.group;
+	});
+}
+function tu(e) {
+	let t = Math.max(1, Math.round(Math.max(0, e) / 60));
+	if (t >= 60) {
+		let e = Math.floor(t / 60), n = t % 60;
+		return n > 0 ? `${e}h ${n}m` : `${e}h`;
+	}
+	return `${t} min`;
+}
+function nu(e, t) {
+	let n = t.length;
+	return e === "Estudio" && t.some((e) => sl.test(e.title)) ? `${n} niveles` : e === "Películas" ? `${n} películas` : e === "Series" ? `${n} episodios` : `${n} partes`;
+}
+function ru(e) {
+	let t = /* @__PURE__ */ new Map();
+	for (let n of e) {
+		let e = t.get(n.category);
+		e ? e.push(n) : t.set(n.category, [n]);
+	}
+	let n = [];
+	for (let [e, r] of t.entries()) {
+		let t = /* @__PURE__ */ new Map(), i = r.map((e) => {
+			let n = e.sagaTitle?.trim() || null, r = n ? W(n) : null, i = fl(e.title);
+			return n && r ? t.set(r, n) : i.candidateRoot && i.candidateKey && !t.has(i.candidateKey) && t.set(i.candidateKey, i.candidateRoot), {
+				ep: e,
+				explicitRoot: n,
+				explicitKey: r,
+				...i
+			};
+		}), a = /* @__PURE__ */ new Map();
+		for (let e of i) {
+			let n = null, r = null;
+			if (e.explicitKey && e.explicitRoot ? (n = e.explicitKey, r = t.get(e.explicitKey) ?? e.explicitRoot) : e.baseKey && t.has(e.baseKey) ? (n = e.baseKey, r = t.get(e.baseKey) ?? e.noYear) : e.candidateKey && e.candidateRoot && (n = e.candidateKey, r = t.get(e.candidateKey) ?? e.candidateRoot), !n || !r) continue;
+			let i = a.get(n);
+			i ? i.members.push(e.ep) : a.set(n, {
+				title: r,
+				members: [e.ep]
+			});
+		}
+		for (let [t, r] of a.entries()) {
+			if (r.members.length < 2) continue;
+			let i = eu(r.members, r.title), a = i.reduce((e, t) => e + (Number.isFinite(t.durationSeconds) ? t.durationSeconds : 0), 0), o = i.reduce((e, t) => Math.max(e, t.pubTimestamp || 0), 0), s = i[0].imageUrl;
+			n.push({
+				id: `${W(e)}::${t}`,
+				title: r.title,
+				category: e,
+				episodes: i,
+				coverUrl: s,
+				totalDurationSeconds: a,
+				totalDurationLabel: tu(a),
+				badgeLabel: nu(e, i),
+				latestPubTimestamp: o
+			});
+		}
+	}
+	return n;
+}
+// src/utils/audioUtils.ts
+var iu = [
+	"Todos",
+	"Películas",
+	"Series",
+	"Documentales",
+	"Historia",
+	"Biografías",
+	"Espiritualidad",
+	"Estudio",
+	"Libros"
+];
+function au(e) {
+	if (!Number.isFinite(e) || e < 0) return "00:00";
+	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
+	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
+}
+// server/seo.ts
+function ou(e) {
+	return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function su(e, t) {
+	if (typeof e == "number" && Number.isFinite(e) && e > 0) try {
+		return new Date(e).toISOString().slice(0, 10);
+	} catch {
+		return null;
+	}
+	if (t) {
+		let e = Date.parse(t);
+		if (Number.isFinite(e) && e > 0) return new Date(e).toISOString().slice(0, 10);
+	}
+	return null;
+}
+function cu(e) {
+	if (!Number.isFinite(e) || e <= 0) return;
+	let t = Math.floor(e), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = "PT";
+	return n > 0 && (a += `${n}H`), r > 0 && (a += `${r}M`), (i > 0 || n === 0 && r === 0) && (a += `${i}S`), a;
+}
+function lu(e, t, n) {
+	let r = n.replace(/\/$/, ""), i = su(e.reduce((e, t) => t.pubTimestamp > e ? t.pubTimestamp : e, 0)), a = [];
+	a.push([
+		"  <url>",
+		`    <loc>${ou(`${r}/`)}</loc>`,
+		i ? `    <lastmod>${i}</lastmod>` : null,
+		"    <changefreq>daily</changefreq>",
+		"    <priority>1.0</priority>",
+		"  </url>"
+	].filter(Boolean).join("\n"));
+	for (let t of e) {
+		if (!t.id) continue;
+		let e = su(t.pubTimestamp, t.pubDate);
+		a.push([
+			"  <url>",
+			`    <loc>${ou(`${r}/?ep=${encodeURIComponent(t.id)}`)}</loc>`,
+			e ? `    <lastmod>${e}</lastmod>` : null,
+			"    <changefreq>monthly</changefreq>",
+			"    <priority>0.8</priority>",
+			"  </url>"
+		].filter(Boolean).join("\n"));
+	}
+	for (let e of t) {
+		if (!e.id) continue;
+		let t = su(e.latestPubTimestamp);
+		a.push([
+			"  <url>",
+			`    <loc>${ou(`${r}/?saga=${encodeURIComponent(e.id)}`)}</loc>`,
+			t ? `    <lastmod>${t}</lastmod>` : null,
+			"    <changefreq>weekly</changefreq>",
+			"    <priority>0.7</priority>",
+			"  </url>"
+		].filter(Boolean).join("\n"));
+	}
+	return [
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+		"<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+		...a,
+		"</urlset>",
+		""
+	].join("\n");
+}
+function uu(e, t, n, r) {
+	let i = t.replace(/\/$/, ""), a = (e.summary || "").replace(/\s+/g, " ").trim(), o = cu(e.durationSeconds), s = e.pubTimestamp > 0 && Number.isFinite(e.pubTimestamp) ? new Date(e.pubTimestamp).toISOString() : void 0, c = {
+		"@context": "https://schema.org",
+		"@type": "PodcastEpisode",
+		name: e.title,
+		url: n,
+		description: a || `Resumen completo en audio de ${e.title} (${e.category}) gratis en EnResumido.`,
+		image: r || `${i}/og-enresumido-v5.png`,
+		inLanguage: "es",
+		isAccessibleForFree: !0,
+		partOfSeries: {
+			"@type": "PodcastSeries",
+			name: "EnResumido",
+			url: `${i}/`,
+			inLanguage: "es",
+			image: `${i}/icon-512-v5.png`
+		}
+	};
+	return o && (c.timeRequired = o), s && (c.datePublished = s), e.category && (c.genre = e.category), JSON.stringify(c).replace(/<\//g, "<\\/");
+}
+// server/ogRenderer.ts
+function du(e) {
+	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
+}
+function fu(e, t = "landscape") {
+	let n = e?.trim() || "";
+	return /^https?:\/\//i.test(n) ? t === "square" ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1080&h=1080&fit=cover&output=jpg&q=88` : `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1200&h=630&fit=contain&cbg=10100e&output=jpg&q=85` : null;
+}
+function pu(e) {
+	let t = e.origin.replace(/\/$/, ""), n = e.imageUrl?.trim() || "", r = /^https?:\/\//i.test(n);
+	return r && e.episodeId ? {
+		url: `${t}/api/og-image?ep=${encodeURIComponent(e.episodeId)}&v=2`,
+		width: 1200,
+		height: 630,
+		mimeType: "image/jpeg"
+	} : r && e.sagaId ? {
+		url: `${t}/api/og-image?saga=${encodeURIComponent(e.sagaId)}&v=2`,
+		width: 1200,
+		height: 630,
+		mimeType: "image/jpeg"
+	} : {
+		url: `${t}/og-enresumido-v5.png`,
+		width: 1200,
+		height: 630,
+		mimeType: "image/png"
+	};
+}
+function mu(e) {
+	if (!e) return null;
+	let t = e.trim();
+	if (!/^\d+$/.test(t)) return null;
+	let n = Number.parseInt(t, 10);
+	return !Number.isFinite(n) || n < 1 || n > 86400 ? null : n;
+}
+function hu(e, t) {
+	return e.replace(t, "");
+}
+function gu(e) {
+	let t = du(e.ogImg.url);
+	return [
+		`<link rel="canonical" href="${e.escUrl}" />`,
+		`<meta name="description" content="${e.escDesc}" />`,
+		"<meta property=\"og:type\" content=\"article\" />",
+		"<meta property=\"og:locale\" content=\"es_CO\" />",
+		"<meta property=\"og:locale:alternate\" content=\"es_419\" />",
+		"<meta property=\"og:site_name\" content=\"EnResumido\" />",
+		`<meta property="og:url" content="${e.escUrl}" />`,
+		`<meta property="og:title" content="${e.escTitle}" />`,
+		`<meta property="og:description" content="${e.escDesc}" />`,
+		`<meta property="og:image" content="${t}" />`,
+		`<meta property="og:image:secure_url" content="${t}" />`,
+		`<meta property="og:image:width" content="${e.ogImg.width}" />`,
+		`<meta property="og:image:height" content="${e.ogImg.height}" />`,
+		`<meta property="og:image:type" content="${e.ogImg.mimeType}" />`,
+		`<meta property="og:image:alt" content="${e.escTitle}" />`,
+		"<meta name=\"twitter:card\" content=\"summary_large_image\" />",
+		`<meta name="twitter:url" content="${e.escUrl}" />`,
+		`<meta name="twitter:title" content="${e.escTitle}" />`,
+		`<meta name="twitter:description" content="${e.escDesc}" />`,
+		`<meta name="twitter:image" content="${t}" />`,
+		`<meta name="twitter:image:alt" content="${e.escTitle}" />`
+	].join("\n    ");
+}
+function _u(e, t) {
+	let n = e.replace(/<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
+	return n = hu(n, /<link\s+rel="canonical"[^>]*\/?>\s*/gi), n = hu(n, /<meta\s+name="description"[^>]*\/?>\s*/gi), n = hu(n, /<meta\s+property="og:[^"]+"[^>]*\/?>\s*/gi), n = hu(n, /<meta\s+name="twitter:[^"]+"[^>]*\/?>\s*/gi), n = hu(n, /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi);
+}
+function ed(e, t, n, r, i) {
+	let a = n.replace(/\/$/, ""), o = typeof r == "number" && Number.isFinite(r) && r >= 1 ? Math.floor(r) : null, s = rt(i), c = s ? `Escucha conmigo: ${t.title} · EnResumido` : `${t.title} — EnResumido`, l = (t.summary || "").replace(/\s+/g, " ").trim(), u = l.length > 140 ? `${l.slice(0, 137).trimEnd()}...` : l, d = o ? ` · Desde ${au(o)}` : "", f = s ? "Únete a mi sala en vivo para escuchar y comentar este resumen juntos con chat y reacciones en tiempo real." : u ? `${t.durationFormatted} · ${t.category}${d} — ${u}` : `${t.durationFormatted} · ${t.category}${d} · Escúchalo en EnResumido`, p = pu({
+		origin: a,
+		imageUrl: t.imageUrl,
+		episodeId: t.id
+	}), m = `${a}/?ep=${encodeURIComponent(t.id)}${o ? `&t=${o}` : ""}${s ? `&room=${encodeURIComponent(s)}` : ""}`, h = du(c), g = du(f), _ = du(m), v = _u(e, h), y = gu({
+		escTitle: h,
+		escDesc: g,
+		escUrl: _,
+		ogImg: p
+	}), b = `<script type="application/ld+json">${uu(t, a, m, p.url)}<\/script>`;
+	return /<\/head>/i.test(v) && (v = v.replace(/<\/head>/i, `    ${y}
+    ${b}
+  </head>`)), v;
+}
+function td(e, t, n) {
+	let r = n.replace(/\/$/, ""), i = `${t.title} (${t.badgeLabel}) — EnResumido`, a = (t.episodes[0]?.summary || "").replace(/\s+/g, " ").trim(), o = a.length > 140 ? `${a.slice(0, 137).trimEnd()}...` : a, s = o ? `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} — ${o}` : `${t.badgeLabel} · ${t.totalDurationLabel} · ${t.category} · Escúchala en EnResumido`, c = pu({
+		origin: r,
+		imageUrl: t.coverUrl,
+		sagaId: t.id
+	}), l = `${r}/?saga=${encodeURIComponent(t.id)}`, u = du(i), d = du(s), f = du(l), p = _u(e, u), m = gu({
+		escTitle: u,
+		escDesc: d,
+		escUrl: f,
+		ogImg: c
+	});
+	return /<\/head>/i.test(p) && (p = p.replace(/<\/head>/i, `    ${m}
+  </head>`)), p;
+}
+// src/utils/minigames.ts
+var nd = [
+	{
+		level: 1,
+		title: "Oyente Nuevo",
+		minXp: 0
+	},
+	{
+		level: 2,
+		title: "Explorador",
+		minXp: 60
+	},
+	{
+		level: 3,
+		title: "Crítico del Club",
+		minXp: 180
+	},
+	{
+		level: 4,
+		title: "Sabio del Club",
+		minXp: 400
+	},
+	{
+		level: 5,
+		title: "Leyenda EnResumido",
+		minXp: 750
+	}
+];
+function rd(e) {
+	let t = Math.max(0, e.referralsCount ?? 0), n = Math.max(0, e.listenedCount) * 15 + Math.max(0, e.streakDays) * 10 + Math.max(0, e.minigamesPlayed) * 20 + Math.max(0, e.perfectScores) * 30 + Math.max(0, e.clubPostsCount) * 12 + Math.max(0, e.commentsCount) * 8 + Math.max(0, e.sharesSentCount) * 10 + t * 30, r = nd[0], i = nd[1].minXp;
+	for (let e = 0; e < nd.length; e += 1) n >= nd[e].minXp && (r = nd[e], i = e + 1 < nd.length ? nd[e + 1].minXp : null);
+	let a = i === null ? 100 : Math.max(0, Math.min(100, Math.round((n - r.minXp) / (i - r.minXp) * 100))), o = [];
+	return e.isHost && o.push("host"), e.streakDays >= 3 && o.push("racha-3"), e.streakDays >= 7 && o.push("racha-7"), e.perfectScores >= 1 && o.push("perfect-score"), e.minigamesPlayed >= 5 && o.push("player-5"), e.sharesSentCount >= 1 && o.push("sharer"), e.clubPostsCount + e.commentsCount >= 5 && o.push("commenter"), t >= 1 && o.push("ref-1"), t >= 5 && o.push("ref-5"), t >= 15 && o.push("ref-15"), t >= 50 && o.push("ref-50"), t >= 100 && o.push("ref-100"), {
+		level: {
+			level: r.level,
+			title: r.title,
+			xp: n,
+			nextLevelXp: i,
+			progressPercent: a
+		},
+		badges: o
+	};
+}
+// server/wsToken.ts
+var id = new TextEncoder();
+new TextDecoder();
+function ad(e) {
+	let t = "";
+	for (let n = 0; n < e.length; n += 1) t += String.fromCharCode(e[n]);
+	return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+async function od(e) {
+	return crypto.subtle.importKey("raw", id.encode(e), {
+		name: "HMAC",
+		hash: "SHA-256"
+	}, !1, ["sign"]);
+}
+async function sd(e, t, n = 3e5, r = Date.now()) {
+	let i = e.trim();
+	if (!i) throw Error("Missing CLUB_LIVE_SECRET");
+	let a = {
+		uid: t.uid.trim().slice(0, 80),
+		name: t.name.trim().slice(0, 40) || "Oyente",
+		adultOk: !!t.adultOk,
+		exp: r + Math.max(1e3, n)
+	}, o = ad(id.encode(JSON.stringify(a))), s = await od(i), c = await crypto.subtle.sign("HMAC", s, id.encode(o));
+	return `${o}.${ad(new Uint8Array(c))}`;
+}
+// src/utils/smartSearch.ts
+function cd(e) {
+	return e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+var ld = /* @__PURE__ */ new Set(/* @__PURE__ */ "el.la.los.las.un.una.unos.unas.de.del.en.y.o.a.para.por.con.sin.sobre.que.como.quiero.necesito.busco.me.mi.mis.algo.aprender.saber.entender.escuchar.mejor.mas.muy.estoy.siento.tengo.hacer.ser.esta.este.esa.ese.lo.al.se".split(".")), ud = [
+	{
+		category: "Estudio",
+		terms: [
+			"bolsa",
+			"acciones",
+			"inversion",
+			"invertir",
+			"inversiones",
+			"trading",
+			"cripto",
+			"finanzas",
+			"dinero",
+			"ahorro",
+			"ahorrar",
+			"deudas",
+			"deuda",
+			"presupuesto",
+			"riqueza",
+			"ingresos",
+			"economia",
+			"interes",
+			"etf",
+			"dividendos",
+			"capital",
+			"patrimonio",
+			"millonario"
+		]
+	},
+	{
+		category: "Estudio",
+		terms: [
+			"negocio",
+			"negocios",
+			"emprender",
+			"emprendimiento",
+			"empresa",
+			"startup",
+			"ventas",
+			"vender",
+			"clientes",
+			"marketing",
+			"liderazgo",
+			"gestion",
+			"estrategia",
+			"planeacion",
+			"producto",
+			"marca",
+			"negociacion",
+			"ingresos"
+		]
+	},
+	{
+		category: "Libros",
+		terms: [
+			"habito",
+			"habitos",
+			"disciplina",
+			"procrastinacion",
+			"procrastinar",
+			"enfoque",
+			"productividad",
+			"constancia",
+			"rutina",
+			"organizacion",
+			"tiempo",
+			"pereza",
+			"metas",
+			"objetivos",
+			"exito",
+			"crecimiento"
+		]
+	},
+	{
+		category: "Libros",
+		terms: [
+			"ansiedad",
+			"estres",
+			"estresado",
+			"calma",
+			"paz",
+			"emociones",
+			"emocional",
+			"autoestima",
+			"confianza",
+			"inseguridad",
+			"miedo",
+			"depresion",
+			"triste",
+			"tristeza",
+			"burnout",
+			"agotado",
+			"agotamiento",
+			"psicologia",
+			"mente",
+			"mental",
+			"felicidad",
+			"terapia"
+		]
+	},
+	{
+		category: "Espiritualidad",
+		terms: [
+			"biblia",
+			"dios",
+			"jesus",
+			"fe",
+			"oracion",
+			"proposito",
+			"perdido",
+			"esperanza",
+			"perdon",
+			"sabiduria",
+			"proverbios",
+			"salmos",
+			"alma",
+			"espiritual",
+			"reflexion",
+			"duelo",
+			"perdida",
+			"consuelo"
+		]
+	},
+	{
+		category: "Películas",
+		terms: [
+			"pelicula",
+			"cine",
+			"thriller",
+			"suspenso",
+			"misterio",
+			"crimen",
+			"terror",
+			"drama",
+			"accion",
+			"ciencia ficcion",
+			"aventura",
+			"final explicado",
+			"entretenimiento",
+			"historia atrapante"
+		]
+	},
+	{
+		category: "Historia",
+		terms: [
+			"historia",
+			"guerra",
+			"imperio",
+			"civilizacion",
+			"antiguo",
+			"titanic",
+			"barco",
+			"desastre",
+			"siglo",
+			"pasado",
+			"batalla",
+			"roma",
+			"egipto"
+		]
+	},
+	{
+		category: "Biografías",
+		terms: [
+			"biografia",
+			"vida",
+			"lider",
+			"genio",
+			"cientifico",
+			"inventor",
+			"fundador",
+			"superacion",
+			"inspiracion",
+			"inspirador"
+		]
+	},
+	{
+		category: "Documentales",
+		terms: [
+			"documental",
+			"investigacion",
+			"caso real",
+			"realidad",
+			"misterio real",
+			"ciencia",
+			"universo",
+			"espacio",
+			"naturaleza"
+		]
+	}
+];
+function dd(e) {
+	let t = new Set(e), n = null, r = 0;
+	for (let i of ud) {
+		let a = 0;
+		for (let t of e) i.terms.some((e) => e === t || t.length >= 4 && e.includes(t)) && (a += 1);
+		if (a > 0) {
+			a > r && (r = a, n = i.category);
+			for (let e of i.terms) t.add(e);
+		}
+	}
+	return {
+		expanded: t,
+		inferredCategory: n
+	};
+}
+function fd(e, t, n, r = "Todos") {
+	let i = cd(n), a = e.filter((e) => r === "Todos" || e.category === r);
+	if (!i) return {
+		exactMatches: a.map((e) => ({
+			episode: e,
+			score: 1,
+			matchReason: ""
+		})),
+		relatedSuggestions: [],
+		suggestedCategory: r === "Todos" ? "Libros" : r
+	};
+	let o = function(e) {
+		let t = cd(e).split(/[^a-z0-9ñ]+/).filter((e) => e.length >= 2), n = t.filter((e) => !ld.has(e));
+		return n.length > 0 ? n : t;
+	}(i), { expanded: s, inferredCategory: c } = dd(o), l = r === "Todos" ? c ?? "Libros" : r, u = [], d = [];
+	for (let e of a) {
+		let n = t[e.id], r = cd(`${e.title} ${e.sagaTitle || ""}`), a = cd(`${e.author} ${e.category}`), l = cd(`${e.summary} ${(e.chapters ?? []).map((e) => e.title).join(" ")}`), f = cd((n?.searchTags ?? []).join(" ")), p = cd((n?.problemsSolved ?? []).join(" ")), m = cd((n?.moods ?? []).join(" ")), h = cd(`${n?.headline || ""} ${(n?.takeaways ?? []).join(" ")} ${n?.whoIsItFor || ""}`), g = 0, _ = 0, v = "";
+		r.includes(i) ? (g += 120, _ += o.length, v = "Coincide con el título") : f.includes(i) || p.includes(i) ? (g += 95, _ += o.length, v = n?.problemsSolved[0] ? `Te ayuda con: ${n.problemsSolved[0]}` : `Incluye: ${i}`) : (l.includes(i) || h.includes(i)) && (g += 70, _ += o.length, v = n?.headline || "Responde a lo que buscas");
+		for (let e of o) {
+			let t = !1;
+			r.includes(e) && (g += 30, t = !0, v ||= "Coincide con el título"), a.includes(e) && (g += 20, t = !0), f.includes(e) && (g += 28, t = !0, v ||= `Tema: ${e}`), p.includes(e) && (g += 26, t = !0, !v && n?.problemsSolved[0] && (v = `Resuelve: ${n.problemsSolved[0]}`)), m.includes(e) && (g += 22, t = !0, !v && n?.moods[0] && (v = `Estado: ${n.moods[0]}`)), (l.includes(e) || h.includes(e)) && (g += 14, t = !0, v ||= n?.headline || "Mencionado en el episodio"), t && (_ += 1);
+		}
+		if (_ > 0) u.push({
+			episode: e,
+			score: g,
+			matchReason: v
+		});
+		else {
+			let t = 0, n = `${r} ${a} ${l} ${f} ${p} ${m} ${h}`;
+			for (let e of s) e.length >= 4 && n.includes(e) && (t += 8);
+			c && e.category === c && (t += 6), t >= 12 && d.push({
+				episode: e,
+				score: t
+			});
+		}
+	}
+	return u.sort((e, t) => t.score - e.score || t.episode.pubTimestamp - e.episode.pubTimestamp), d.sort((e, t) => t.score - e.score || t.episode.pubTimestamp - e.episode.pubTimestamp), {
+		exactMatches: u,
+		relatedSuggestions: d.slice(0, 4).map((e) => e.episode),
+		suggestedCategory: l
+	};
 }
 // server/bibleApi.ts
 var pd = "RV1960", md = "Reina-Valera 1960", hd = 400, gd = /* @__PURE__ */ new WeakSet(), _d = /* @__PURE__ */ new Map(), ef = {
@@ -5769,7 +5769,7 @@ async function of(e) {
 	} catch {}
 }
 async function sf(e, t, n) {
-	let r = sd(t);
+	let r = ca(t);
 	if (!r) return null;
 	let i = `${pd}:${r.bookId}:${r.chapter}:${r.verseStart}-${r.verseEnd}`, a = _d.get(i);
 	if (a) return {
@@ -5855,7 +5855,7 @@ async function sf(e, t, n) {
 }
 function cf(e) {
 	if (!e || typeof e != "string") return null;
-	let t = od(e);
+	let t = sa(e);
 	if (t.length > 0) return {
 		ref: t[0].canonicalRef,
 		reason: "Cita solicitada directamente",
@@ -5902,9 +5902,9 @@ async function df(e) {
 		await e.prepare("CREATE TABLE IF NOT EXISTS episode_bible_citations (\n          episode_id TEXT PRIMARY KEY,\n          citations_json TEXT NOT NULL,\n          updated_at INTEGER NOT NULL\n        )").run(), lf.add(e);
 	} catch {}
 }
-async function ff(e, t) {
-	let n = fd(t);
-	if (n.length > 0) return n.map((e) => e.canonicalRef);
+async function ff(e, t, n) {
+	let r = pa(t);
+	if (r.length > 0) return r.map((e) => e.canonicalRef);
 	if (t.category !== "Espiritualidad") return [];
 	if (e.DB) {
 		await df(e.DB);
@@ -5913,14 +5913,14 @@ async function ff(e, t) {
 			if (n?.citations_json) {
 				let e = JSON.parse(n.citations_json);
 				if (Array.isArray(e)) {
-					let t = e.filter((e) => typeof e == "string").map((e) => sd(e)?.canonicalRef).filter((e) => !!e);
+					let t = e.filter((e) => typeof e == "string").map((e) => ca(e)?.canonicalRef).filter((e) => !!e);
 					if (t.length > 0) return t;
 				}
 			}
 		} catch {}
 	}
-	if (!e.AI) return [];
-	let r = [{
+	if (!e.AI || n?.consumeBudget && !await n.consumeBudget(30)) return [];
+	let i = [{
 		role: "system",
 		content: "Identifica entre 2 y 4 citas bíblicas exactas (en español, formato Reina-Valera 1960 como \"Mateo 13:24-30\") que correspondan directamente al pasaje, parábola o tema bíblico de este episodio. Si no trata sobre ningún pasaje bíblico real, responde {\"citations\":[]}. Responde EXCLUSIVAMENTE en JSON válido: {\"citations\":[\"Libro C:V-V\"]}."
 	}, {
@@ -5930,31 +5930,31 @@ async function ff(e, t) {
 			t.summary,
 			t.paragraphs.slice(0, 2).join(" ")
 		].filter(Boolean).join("\n").slice(0, 1200)
-	}], i = [];
+	}], a = [];
 	for (let t of uf) try {
 		let n = await e.AI.run(t, {
-			messages: r,
+			messages: i,
 			max_tokens: 180,
 			temperature: .2
-		}), a = typeof n?.response == "string" ? n.response : typeof n?.choices?.[0]?.message?.content == "string" ? n.choices[0].message.content : "", o = a.indexOf("{"), s = a.lastIndexOf("}");
+		}), r = typeof n?.response == "string" ? n.response : typeof n?.choices?.[0]?.message?.content == "string" ? n.choices[0].message.content : "", o = r.indexOf("{"), s = r.lastIndexOf("}");
 		if (o < 0 || s <= o) continue;
-		let c = JSON.parse(a.slice(o, s + 1));
+		let c = JSON.parse(r.slice(o, s + 1));
 		if (!Array.isArray(c.citations)) continue;
 		let l = /* @__PURE__ */ new Set();
 		for (let e of c.citations) {
 			if (typeof e != "string") continue;
-			let t = sd(e);
-			if (t && !l.has(t.canonicalRef) && (l.add(t.canonicalRef), i.push(t.canonicalRef), i.length >= 6)) break;
+			let t = ca(e);
+			if (t && !l.has(t.canonicalRef) && (l.add(t.canonicalRef), a.push(t.canonicalRef), a.length >= 6)) break;
 		}
 		break;
 	} catch {}
 	if (e.DB) {
 		await df(e.DB);
 		try {
-			await e.DB.prepare("INSERT INTO episode_bible_citations (episode_id, citations_json, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             citations_json = excluded.citations_json,\n             updated_at = excluded.updated_at").bind(t.id, JSON.stringify(i), Date.now()).run();
+			await e.DB.prepare("INSERT INTO episode_bible_citations (episode_id, citations_json, updated_at)\n           VALUES (?, ?, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             citations_json = excluded.citations_json,\n             updated_at = excluded.updated_at").bind(t.id, JSON.stringify(a), Date.now()).run();
 		} catch {}
 	}
-	return i;
+	return a;
 }
 // server/curatorEngine.ts
 var pf = "@cf/baai/bge-m3", mf = [
@@ -5963,7 +5963,7 @@ var pf = "@cf/baai/bge-m3", mf = [
 	"@cf/meta/llama-3.1-8b-instruct-fast"
 ];
 mf[0];
-var hf = new Set(al.filter((e) => e !== "Todos")), gf = 6e5, _f = /* @__PURE__ */ new WeakSet(), ep = null;
+var hf = new Set(iu.filter((e) => e !== "Todos")), gf = 6e5, _f = /* @__PURE__ */ new WeakSet(), ep = null;
 function tp(e, t) {
 	let n = [
 		`Título: ${e.title}`,
@@ -6027,7 +6027,7 @@ function sp(e) {
 }
 function cp(e, t = []) {
 	let n = e.trim(), r = sp(n);
-	if (od(n).length > 0 || /\b(biblia|versiculo|salmo|salmos|proverbios|evangelio|oracion|orar|dios|jesus|cristo|espiritual|espiritualidad|palabra de dios|fe)\b/.test(r)) return "scripture_or_faith";
+	if (sa(n).length > 0 || /\b(biblia|versiculo|salmo|salmos|proverbios|evangelio|oracion|orar|dios|jesus|cristo|espiritual|espiritualidad|palabra de dios|fe)\b/.test(r)) return "scripture_or_faith";
 	let i = /\b(finanzas|invertir|inversion|bolsa|dinero|negocio|negocios|empresa|emprender|libro de|audio de|pelicula de|serie de|documental de|biografia de)\b/.test(r);
 	if (/\b(triste|tristeza|llorar|llorando|deprimid[oa]|depresion|ansiedad|ansios[oa]|estres|estresad[oa]|angustia|preocupad[oa]|miedo|temor|solo|sola|soledad|duelo|luto|vacio|desanimad[oa]|corazon roto|me duele|sufriendo|cansad[oa]|agotad[oa]|exhaust[oa]|sin fuerzas|ya no puedo|rendirme|abrumad[oa]|me siento mal|no estoy bien|mal dia|necesito hablar|desahogarme|escuchame|acompaname|consejo personal|confundid[oa]|perdid[oa]|no se que hacer)\b/.test(r) && !i) return "emotional_support";
 	if (!/\b(recomiend|sugiere|sugiereme|que audio|que libro|que escucho|que me recom|sorprendeme|que hay nuevo|recien lanzad|busco un audio|quiero aprender|aprender sobre)\b/.test(r) && !i) {
@@ -6239,7 +6239,7 @@ async function _p(e, t, n, r = 12) {
 	}
 }
 async function em(e, t) {
-	let n = t.category ?? "Todos", r = Math.max(1, Math.min(20, t.limit ?? 10)), i = t.query.trim(), a = pu([...t.episodes], t.insightsByEpisode, i, n), o = /* @__PURE__ */ new Map();
+	let n = t.category ?? "Todos", r = Math.max(1, Math.min(20, t.limit ?? 10)), i = t.query.trim(), a = fd([...t.episodes], t.insightsByEpisode, i, n), o = /* @__PURE__ */ new Map();
 	if (a.exactMatches.forEach((e, t) => {
 		o.set(e.episode.id, Math.max(.45, .96 - t * .04));
 	}), !e.AI || i.length < 2) return {
@@ -6480,7 +6480,7 @@ function oh(e) {
 var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0, hh = /* @__PURE__ */ new Map(), gh = /* @__PURE__ */ new Map(), _h = /* @__PURE__ */ new Map(), eg = /* @__PURE__ */ new Map(), tg = function() {
 	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), g = [], _ = /* @__PURE__ */ new Map(), v = [], y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), S = [], C = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), T = [], E = [], D = /* @__PURE__ */ new Map(), O = [], k = /* @__PURE__ */ new Map(), A = [], j = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), M = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), te = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = [], F = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), ie = [], ae = /* @__PURE__ */ new Map(), oe = /* @__PURE__ */ new Map(), se = [];
 	function L(e, t) {
-		return fa(F.get(e) ?? null, ae.get(e) ?? null, t);
+		return fo(F.get(e) ?? null, ae.get(e) ?? null, t);
 	}
 	function ce(e) {
 		let t = /* @__PURE__ */ new Set(), n = I.get(e);
@@ -6490,7 +6490,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 	}
 	let le = null;
 	function ue(e) {
-		let t = e - to, n = {};
+		let t = e - ts, n = {};
 		for (let [e, r] of C) r.updatedAt < t ? C.delete(e) : n[r.episodeId] = (n[r.episodeId] ?? 0) + 1;
 		return n;
 	}
@@ -6499,7 +6499,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			...e,
 			id: U(),
 			createdAt: Date.now()
-		}), g.length > _a && (g.length = _a);
+		}), g.length > _o && (g.length = _o);
 	}
 	return {
 		async getSocialSummary(e) {
@@ -6512,7 +6512,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				if (n.size === 0) continue;
 				let r = 0;
 				for (let [i, a] of n) r += a, e && i === e && (o[t] = a);
-				a[t] = fo(r, n.size);
+				a[t] = ds(r, n.size);
 			}
 			let s = {}, c = {};
 			for (let e of v) {
@@ -6537,7 +6537,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				}
 				Object.keys(r).length > 0 && (d[t] = r);
 			}
-			let g = e ? Array.from(P.get(e) ?? []) : [], _ = e ? Array.from(ne.get(e) ?? []) : [], y = e ? Array.from(I.get(e) ?? []) : [], b = e ? Array.from(ce(e)) : [], x = e ? L(e, Date.now()) : null, S = Date.now() - io, C = Array.from(m.entries()).filter(([, e]) => e >= S).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
+			let g = e ? Array.from(P.get(e) ?? []) : [], _ = e ? Array.from(ne.get(e) ?? []) : [], y = e ? Array.from(I.get(e) ?? []) : [], b = e ? Array.from(ce(e)) : [], x = e ? L(e, Date.now()) : null, S = Date.now() - is, C = Array.from(m.entries()).filter(([, e]) => e >= S).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
 			return {
 				likesByEpisode: t,
 				commentsByEpisode: s,
@@ -6606,7 +6606,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			}), {
 				episodeId: e,
 				rating: r,
-				stats: fo(o, a.size)
+				stats: ds(o, a.size)
 			};
 		},
 		async listRecentActivity(e = 20) {
@@ -6681,8 +6681,8 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			return n.sort((e, t) => t.voteCount - e.voteCount || t.createdAt - e.createdAt), n.slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async createTopicRequest({ title: e, category: t, note: n, userId: r, username: i }) {
-			let a = ma(e);
-			for (let e of y.values()) if (ma(e.title) === a) return { duplicate: !0 };
+			let a = mo(e);
+			for (let e of y.values()) if (mo(e.title) === a) return { duplicate: !0 };
 			let o = U(), s = {
 				id: o,
 				title: e,
@@ -6870,9 +6870,9 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			return ue(e ?? Date.now());
 		},
 		async upsertCommunityProfile({ userId: e, username: t, avatarSeed: n, currentEpisodeId: r, currentEpisodeTitle: i, markActive: a = !0, nowMs: o }) {
-			let s = o ?? Date.now(), c = N.get(e), l = c?.avatarSeed ?? (n && da(n) ? n.trim() : V(e || t)), u = r === void 0 ? c?.currentEpisodeId ?? null : r, d = c?.streakDays ?? 0, f = c?.lastListenDay ?? null;
+			let s = o ?? Date.now(), c = N.get(e), l = c?.avatarSeed ?? (n && uo(n) ? n.trim() : V(e || t)), u = r === void 0 ? c?.currentEpisodeId ?? null : r, d = c?.streakDays ?? 0, f = c?.lastListenDay ?? null;
 			if (r !== void 0 && r && a) {
-				let e = uo(d, f, s);
+				let e = us(d, f, s);
 				d = e.streakDays, f = e.listenDay;
 			}
 			let p = {
@@ -6907,7 +6907,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			}), n;
 		},
 		async listCommunityListeners(e = 50, t) {
-			let n = (t ?? Date.now()) - to, r = Array.from(N.values()).map((e) => ({
+			let n = (t ?? Date.now()) - ts, r = Array.from(N.values()).map((e) => ({
 				userId: e.userId,
 				username: e.username,
 				avatarSeed: e.avatarSeed,
@@ -7018,7 +7018,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			return n === -1 ? { deleted: !1 } : (se.splice(n, 1), { deleted: !0 });
 		},
 		async getCommunityHubData(e, t, n) {
-			let r = n ?? Date.now(), i = la(r), a = r - to, o = e ? Array.from(P.get(e) ?? []) : [], s = new Set(o);
+			let r = n ?? Date.now(), i = co(r), a = r - ts, o = e ? Array.from(P.get(e) ?? []) : [], s = new Set(o);
 			e && s.add(e);
 			let c = (n) => t !== "following" || !!e && s.has(n), l = (e, t) => N.get(e)?.avatarSeed || V(e || t), d = [];
 			for (let e of N.values()) {
@@ -7115,7 +7115,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			return re.unshift(r), { ...r };
 		},
 		async listPendingRoomInvites(e, t) {
-			let n = (t ?? Date.now()) - no;
+			let n = (t ?? Date.now()) - ns;
 			return re.filter((t) => t.toUserId === e && t.status === "pending" && t.createdAt >= n).sort((e, t) => t.createdAt - e.createdAt).slice(0, 10).map((e) => ({ ...e }));
 		},
 		async respondRoomInvite(e, t, n, r) {
@@ -7262,7 +7262,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			return i.sort((e, t) => t.updatedAt - e.updatedAt), i.slice(0, 30);
 		},
 		async evaluateAndRecordViralEpisode({ episodeId: e, episodeTitle: t, nowMs: n }) {
-			let r = n ?? Date.now(), i = r - ro, a = /* @__PURE__ */ new Set(), o = d.get(e);
+			let r = n ?? Date.now(), i = r - rs, a = /* @__PURE__ */ new Set(), o = d.get(e);
 			if (o) for (let [e, t] of o) t >= i && a.add(e);
 			let s = p.get(e);
 			if (s) for (let [e, t] of s) t >= i && a.add(e);
@@ -7295,7 +7295,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			};
 		},
 		async listRecentViralEpisodeIds(e) {
-			let t = (e ?? Date.now()) - io;
+			let t = (e ?? Date.now()) - is;
 			return Array.from(m.entries()).filter(([, e]) => e >= t).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
 		},
 		async getListenerRankings(e, t = 10, n) {
@@ -7381,7 +7381,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				id: U(),
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: da(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				avatarSeed: uo(e.avatarSeed) ? e.avatarSeed : V(e.userId),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 420),
 				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
 				gifUrl: me(e.gifUrl) ? e.gifUrl.trim() : null,
@@ -7414,7 +7414,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				postId: e.postId,
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: da(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				avatarSeed: uo(e.avatarSeed) ? e.avatarSeed : V(e.userId),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 280),
 				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
 				gifUrl: me(e.gifUrl) ? e.gifUrl.trim() : null,
@@ -7450,7 +7450,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				id: U(),
 				fromUserId: e.fromUserId,
 				fromUsername: e.fromUsername,
-				fromAvatarSeed: da(e.fromAvatarSeed) ? e.fromAvatarSeed : V(e.fromUserId),
+				fromAvatarSeed: uo(e.fromAvatarSeed) ? e.fromAvatarSeed : V(e.fromUserId),
 				toUserId: e.toUserId,
 				episodeId: e.episodeId.slice(0, 180),
 				episodeTitle: e.episodeTitle.slice(0, 200),
@@ -7570,7 +7570,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				id: U(),
 				userId: e.userId,
 				username: e.username,
-				avatarSeed: da(e.avatarSeed) ? e.avatarSeed : V(e.userId),
+				avatarSeed: uo(e.avatarSeed) ? e.avatarSeed : V(e.userId),
 				isHost: B(e.username),
 				body: e.body.replace(/\s+/g, " ").trim().slice(0, 320),
 				stickerId: z(e.stickerId) ? e.stickerId.trim() : null,
@@ -7805,7 +7805,7 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 			let e = {};
 			for (let t of o.values()) {
 				let n = e[t.episodeId] ?? [];
-				n.push(hi(t)), n.sort((e, t) => e.guideIndex - t.guideIndex), e[t.episodeId] = n;
+				n.push(ma(t)), n.sort((e, t) => e.guideIndex - t.guideIndex), e[t.episodeId] = n;
 			}
 			return e;
 		},
@@ -7889,10 +7889,10 @@ var sh = 8, ch = 6e5, lh = 20, uh = 6e4, dh = 500, fh = 16384, ph = null, mh = 0
 				]);
 				for (let [t, n] of s.entries()) if (e.has(t)) for (let e of n) r.add(e);
 			}
-			for (let t of v) t.episodeId === e && t.userId && ea(t.body) && r.add(t.userId);
+			for (let t of v) t.episodeId === e && t.userId && _a(t.body) && r.add(t.userId);
 			return Array.from(r).slice(0, n);
 		},
-		async claimValueContentPushSlot(e, t = gi, n = Date.now()) {
+		async claimValueContentPushSlot(e, t = ha, n = Date.now()) {
 			let r = l.get(e) ?? 0;
 			return r > 0 && n - r < t ? !1 : (l.set(e, n), !0);
 		}
@@ -7984,7 +7984,7 @@ async function ig(e, t) {
 				status: 0,
 				gone: !1
 			};
-			let i = t[0], a = await nc(e, {
+			let i = t[0], a = await tl(e, {
 				title: t.length === 1 ? "¡Nuevo audio disponible!" : `${t.length} nuevos audios en EnResumido`,
 				body: t.length === 1 ? i.title : `${i.title} y ${t.length - 1} más ya están disponibles.`,
 				url: `/?ep=${encodeURIComponent(i.id)}`,
@@ -7997,7 +7997,7 @@ async function ig(e, t) {
 	}
 	try {
 		let t = await r.listOpenTopicRequests();
-		for (let n of c) for (let i of t) if (ns(n.title, i.title)) {
+		for (let n of c) for (let i of t) if (tc(n.title, i.title)) {
 			await r.markTopicRequestFulfilled(i.id, n.id);
 			let t = await r.listTopicRequestVoterIds(i.id);
 			t.length > 0 && await ag(e, t, {
@@ -8021,7 +8021,7 @@ async function ag(e, t, n) {
 	if (!r || t.length === 0) return;
 	let i = J(e), a = (await i.listPushSubscriptionsByUserIds(t)).filter((e) => e.socialEnabled !== !1);
 	a.length !== 0 && await Promise.all(a.map(async (e) => {
-		(await nc(e, n, r)).gone && await i.deletePushSubscription(e.endpoint);
+		(await tl(e, n, r)).gone && await i.deletePushSubscription(e.endpoint);
 	}));
 }
 async function og(e, t, n, r) {
@@ -8041,7 +8041,7 @@ async function og(e, t, n, r) {
 	let o = new Set(i.excludeUserIds), s = (await t.listPushSubscriptions(1e3)).filter((e) => e.socialEnabled !== !1 && (!e.userId || !o.has(e.userId))), c = 0;
 	for (let e = 0; e < s.length; e += 20) {
 		let o = s.slice(e, e + 20), l = await Promise.all(o.map(async (e) => {
-			let o = await nc(e, {
+			let o = await tl(e, {
 				title: "🔥 ¡Se volvió viral en EnResumido!",
 				body: `${i.recentUniqueCount} oyentes están recomendando «${r || "este resumen"}». ¡Escúchalo ahora!`,
 				url: `/?ep=${encodeURIComponent(n)}`,
@@ -8063,7 +8063,7 @@ async function sg(e, t, n, r) {
 	let a = (await t.listPushSubscriptions(1e3)).filter((e) => e.socialEnabled !== !1), o = r ? `👑 ¡${n.donorDisplayName} donó $${n.amountUsd} en EnResumido!` : `👑 ¡Un oyente acaba de donar $${n.amountUsd}!`, s = `/?celebrate=${encodeURIComponent(n.id)}`, c = 0;
 	for (let e = 0; e < a.length; e += 20) {
 		let r = a.slice(e, e + 20), l = await Promise.all(r.map(async (e) => {
-			let r = await nc(e, {
+			let r = await tl(e, {
 				title: o,
 				body: "Gracias a este apoyo increíble, EnResumido sigue 100% gratis para todos. ¡Entra a celebrar con el Club! 🎉",
 				url: s,
@@ -8143,7 +8143,7 @@ function ug(e, t) {
 	return p && D.push("", "[STACK TRACE]", p), T && D.push("", "[DETALLE TÉCNICO EXTRA]", T), E && D.push("", "[ÚLTIMOS EVENTOS (BREADCRUMBS)]", E), D.join("\n").slice(0, ih);
 }
 function J(e) {
-	return e.DB ? is(e.DB) : tg;
+	return e.DB ? rc(e.DB) : tg;
 }
 function dg(e) {
 	let t = new Headers(e);
@@ -8166,7 +8166,7 @@ function fg(e, t) {
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
 function pg(e, t, n, r) {
-	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n.startsWith("/api/guides/") || n.startsWith("/api/curator/") || n.startsWith("/api/admin/") || n.startsWith("/api/safety/") || n === "/api/club/ws-token" || n === "/api/stream" || n === "/api/audio-proxy")) return !1;
+	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n.startsWith("/api/guides/") || n.startsWith("/api/bible/") || n.startsWith("/api/curator/") || n.startsWith("/api/admin/") || n.startsWith("/api/safety/") || n === "/api/club/ws-token" || n === "/api/stream" || n === "/api/audio-proxy")) return !1;
 	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
 	if (n === "/api/stream" || n === "/api/audio-proxy") return !!(a === "navigate" || i && i !== "same-origin");
 	if (i && i !== "same-origin" && i !== "none") return !0;
@@ -8422,11 +8422,11 @@ async function c_(n, u, d) {
 		let n = f.searchParams.get("format") === "square" ? "square" : "landscape", r = "";
 		try {
 			let n = await s_(!1);
-			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : il(n.episodes).find((e) => e.id === t)?.coverUrl || "";
+			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : ru(n.episodes).find((e) => e.id === t)?.coverUrl || "";
 		} catch {
 			return Response.redirect(`${f.origin}/og-enresumido-v5.png`, 302);
 		}
-		let i = r ? pl(r, n) : null;
+		let i = r ? fu(r, n) : null;
 		if (!i) return Response.redirect(`${f.origin}/og-enresumido-v5.png`, 302);
 		let a = null;
 		try {
@@ -8474,7 +8474,7 @@ async function c_(n, u, d) {
 		if (!ng(`sub:${X(n)}`, cm)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		if (!K(u)) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "", r = e?.keys && typeof e.keys == "object" ? e.keys : null, i = typeof r?.p256dh == "string" ? r.p256dh.trim() : "", a = typeof r?.auth == "string" ? r.auth.trim() : "";
-		if (!ms(t) || !hs(i, a)) return Y({ error: "Suscripción de notificaciones inválida." }, 400);
+		if (!pc(t) || !mc(i, a)) return Y({ error: "Suscripción de notificaciones inválida." }, 400);
 		let o = await Q(n, u);
 		return await J(u).upsertPushSubscription({
 			endpoint: t,
@@ -8490,14 +8490,14 @@ async function c_(n, u, d) {
 	if (h === "/api/push/unsubscribe" && g === "POST") {
 		if (!ng(`unsub:${X(n)}`, cm)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
-		return ms(t) ? (await J(u).deletePushSubscription(t), Y({
+		return pc(t) ? (await J(u).deletePushSubscription(t), Y({
 			ok: !0,
 			subscribed: !1
 		})) : Y({ error: "Dirección de suscripción inválida." }, 400);
 	}
 	if (h === "/api/push/preferences" && g === "GET") {
 		let e = f.searchParams.get("endpoint")?.trim() || "";
-		if (!ms(e)) return Y({ error: "Dirección inválida." }, 400);
+		if (!pc(e)) return Y({ error: "Dirección inválida." }, 400);
 		let t = await J(u).getPushSubscriptionByEndpoint(e);
 		return Y(t ? {
 			categories: t.categories ?? [],
@@ -8510,8 +8510,8 @@ async function c_(n, u, d) {
 	if (h === "/api/push/preferences" && g === "POST") {
 		if (!ng(`prefs:${X(n)}`, cm)) return Y({ error: "Demasiados cambios seguidos. Espera un momento." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
-		if (!ms(t)) return Y({ error: "Dirección de suscripción inválida." }, 400);
-		let r = es(e?.categories), i = e?.socialEnabled !== !1;
+		if (!pc(t)) return Y({ error: "Dirección de suscripción inválida." }, 400);
+		let r = _s(e?.categories), i = e?.socialEnabled !== !1;
 		return await J(u).updatePushPreferences(t, {
 			categories: r,
 			socialEnabled: i
@@ -8526,10 +8526,10 @@ async function c_(n, u, d) {
 		let e = K(u);
 		if (!e) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let t = await $(n), r = typeof t?.endpoint == "string" ? t.endpoint.trim() : "";
-		if (!ms(r)) return Y({ error: "Dirección de suscripción inválida." }, 400);
+		if (!pc(r)) return Y({ error: "Dirección de suscripción inválida." }, 400);
 		let i = J(u), a = await i.getPushSubscriptionByEndpoint(r);
 		if (!a) return Y({ error: "Este dispositivo aún no está suscrito." }, 404);
-		let o = await nc(a, {
+		let o = await tl(a, {
 			title: "Notificaciones activas en EnResumido",
 			body: "Te avisaremos apenas se publique un nuevo audio, aunque la app esté cerrada.",
 			url: "/",
@@ -8913,7 +8913,7 @@ async function c_(n, u, d) {
 		let { episodes: t } = await rg((await s_(!1)).episodes, u), r = t.find((t) => t.id === e);
 		return r ? Y({
 			ok: !0,
-			citations: await ff(u, r)
+			citations: await ff(u, r, { consumeBudget: (e) => hp(u.DB, e) })
 		}, 200, { cacheControl: "public, max-age=3600, s-maxage=86400" }) : Y({
 			ok: !0,
 			citations: []
@@ -9024,7 +9024,7 @@ async function c_(n, u, d) {
 	if (h.startsWith("/api/guides/")) {
 		let e = J(u), t = X(n);
 		if (h === "/api/guides/catalog" && g === "GET") {
-			let t = f.searchParams.get("episodeId")?.trim() || "", r = await i_(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && oa(i.username));
+			let t = f.searchParams.get("episodeId")?.trim() || "", r = await i_(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && ao(i.username));
 			return Y({
 				ok: !0,
 				guides: o,
@@ -9045,7 +9045,7 @@ async function c_(n, u, d) {
 			}, 401, { setCookies: ei(v) });
 			let i = r.session;
 			if (!i) return Y({ error: "Inicia sesión en el Club para leer tus guías exclusivas." }, 401);
-			let a = oa(i.username);
+			let a = ao(i.username);
 			if (!(a || await e.hasUserUnlockedGuide(i.userId, t))) return Y({
 				error: "Desbloquea esta guía exclusiva ($2 USD) para leerla completa dentro de la app.",
 				locked: !0
@@ -9074,7 +9074,7 @@ async function c_(n, u, d) {
 			if (!o) return Y({ error: "Falta el identificador de la guía." }, 400);
 			let s = await e.getEpisodeGuideFull(o);
 			if (!s) return Y({ error: "Guía exclusiva no encontrada." }, 404);
-			if (oa(i.username) || await e.hasUserUnlockedGuide(i.userId, o)) return Y({
+			if (ao(i.username) || await e.hasUserUnlockedGuide(i.userId, o)) return Y({
 				ok: !0,
 				alreadyUnlocked: !0,
 				guideId: o
@@ -9205,7 +9205,7 @@ async function c_(n, u, d) {
 			leaderboard: g,
 			insightsByEpisode: _,
 			unlockedGuideIds: v,
-			isVipAllUnlocked: oa(o.username),
+			isVipAllUnlocked: ao(o.username),
 			activity: {
 				events: d,
 				liveListenersByEpisode: s.liveListenersByEpisode ?? {},
@@ -9245,7 +9245,7 @@ async function c_(n, u, d) {
 			return i;
 		}
 		if (h === "/api/social/listening" && g === "POST") {
-			let r = await $(n), i = ao(r?.sessionKey);
+			let r = await $(n), i = as(r?.sessionKey);
 			if (!i) return Y({ error: "Sesión de escucha inválida." }, 400);
 			if (!Z(`listen:${i.slice(0, 24)}:${t}`)) return Y({ error: "Demasiadas actualizaciones de escucha." }, 429);
 			let a = r?.active === !0, o = r?.episodeId, s = o == null || o === "" ? null : H(o);
@@ -9258,7 +9258,7 @@ async function c_(n, u, d) {
 			if (a && s && l) {
 				let t = await Q(n, u);
 				if (t) {
-					let n = po(r?.episodeTitle) || null;
+					let n = fs(r?.episodeTitle) || null;
 					await e.upsertCommunityProfile({
 						userId: t.userId,
 						username: t.username,
@@ -9298,7 +9298,7 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para cambiar tu foto de perfil." }, 401);
 			if (!Z(`avatar:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de volver a cambiar tu avatar." }, 429);
-			let i = oo((await $(n))?.avatarSeed);
+			let i = os((await $(n))?.avatarSeed);
 			return i ? Y({
 				ok: !0,
 				avatarSeed: await e.updateUserAvatar(r.userId, r.username, i)
@@ -9310,7 +9310,7 @@ async function c_(n, u, d) {
 			if (!Z(`like:${r.userId}:${t}`)) return Y({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
-			let o = po(i?.episodeTitle), s = await e.toggleEpisodeLike(a, r.userId, r.username, o);
+			let o = fs(i?.episodeTitle), s = await e.toggleEpisodeLike(a, r.userId, r.username, o);
 			if (s.liked) {
 				let t = og(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
@@ -9326,7 +9326,7 @@ async function c_(n, u, d) {
 			if (!Z(`rec:${r.userId}:${t}`)) return Y({ error: "Demasiadas acciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
-			let o = po(i?.episodeTitle), s = await e.toggleEpisodeRecommendation(a, r.userId, r.username, o);
+			let o = fs(i?.episodeTitle), s = await e.toggleEpisodeRecommendation(a, r.userId, r.username, o);
 			if (s.recommended) {
 				let t = og(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
@@ -9350,11 +9350,11 @@ async function c_(n, u, d) {
 			if (!r) return Y({ error: "Inicia sesión para reaccionar a este audio." }, 401);
 			if (!Z(`react:${r.userId}:${t}`)) return Y({ error: "Demasiadas reacciones seguidas. Espera un momento." }, 429);
 			let i = await $(n), a = H(i?.episodeId), o = function(e) {
-				return na(e) ? e : null;
+				return to(e) ? e : null;
 			}(i?.reaction);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (!o) return Y({ error: "Reacción inválida." }, 400);
-			let s = po(i?.episodeTitle);
+			let s = fs(i?.episodeTitle);
 			return Y(await e.toggleEpisodeReaction(a, r.userId, r.username, o, s));
 		}
 		if (h === "/api/social/follow" && g === "POST") {
@@ -9383,7 +9383,7 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para editar tu perfil." }, 401);
 			if (!Z(`meta:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de guardar de nuevo." }, 429);
-			let i = await $(n), a = so(i?.bio === void 0 || i?.bio === null ? "" : i.bio);
+			let i = await $(n), a = ss(i?.bio === void 0 || i?.bio === null ? "" : i.bio);
 			if (a === null) return Y({ error: "La biografía no puede superar los 90 caracteres." }, 400);
 			let o = i?.favoriteEpisodeId, s = o == null || o === "" ? null : H(o);
 			return o != null && o !== "" && !s ? Y({ error: "Audio favorito inválido." }, 400) : Y({
@@ -9402,9 +9402,9 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para participar en el debate." }, 401);
 			if (!Z(`debate:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de publicar otra respuesta." }, 429);
-			let i = co((await $(n))?.body);
+			let i = cs((await $(n))?.body);
 			if (!i) return Y({ error: "Escribe entre 2 y 240 caracteres." }, 400);
-			let { topicId: a } = la();
+			let { topicId: a } = co();
 			return Y({ reply: await e.addClubDebateReply({
 				topicId: a,
 				userId: r.userId,
@@ -9429,7 +9429,7 @@ async function c_(n, u, d) {
 			}(i?.rating);
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (o === null) return Y({ error: "La valoración debe ser entre 1 y 5 estrellas." }, 400);
-			let s = po(i?.episodeTitle);
+			let s = fs(i?.episodeTitle);
 			return Y(await e.rateEpisode(a, r.userId, r.username, o, s));
 		}
 		if (h === "/api/social/activity" && g === "GET") {
@@ -9467,10 +9467,10 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para comentar." }, 401);
 			if (!Z(`comment:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de publicar otro comentario." }, 429);
-			let i = await $(n), a = H(i?.episodeId), o = ho(i?.body), s = typeof i?.parentId == "string" ? i.parentId.trim().slice(0, 120) : null;
+			let i = await $(n), a = H(i?.episodeId), o = ms(i?.body), s = typeof i?.parentId == "string" ? i.parentId.trim().slice(0, 120) : null;
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			if (!o) return Y({ error: "Escribe entre 2 y 280 caracteres." }, 400);
-			let c = po(i?.episodeTitle), l = await e.addEpisodeComment({
+			let c = fs(i?.episodeTitle), l = await e.addEpisodeComment({
 				episodeId: a,
 				userId: r.userId,
 				username: r.username,
@@ -9516,7 +9516,7 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para compartir una nota." }, 401);
 			if (!Z(`note:${r.userId}:${t}`)) return Y({ error: "Espera unos segundos antes de compartir otra nota." }, 429);
-			let i = await $(n), a = H(i?.episodeId), o = _o(i?.timestampSeconds), s = go(i?.body);
+			let i = await $(n), a = H(i?.episodeId), o = gs(i?.timestampSeconds), s = hs(i?.body);
 			return a ? o === null ? Y({ error: "Minuto inválido." }, 400) : s ? Y({ note: await e.addPublicEpisodeNote({
 				episodeId: a,
 				userId: r.userId,
@@ -9575,7 +9575,7 @@ async function c_(n, u, d) {
 					b = Math.max(n, t.listened.length);
 				}
 			} catch {}
-			let S = en(b), C = a?.streakDays ?? 0, w = B(c), T = s ? await e.getCommunityGrowthStats(s) : null, E = iu({
+			let S = en(b), C = a?.streakDays ?? 0, w = B(c), T = s ? await e.getCommunityGrowthStats(s) : null, E = rd({
 				listenedCount: Math.max(x.length, b),
 				streakDays: C,
 				minigamesPlayed: y.minigamesPlayed,
@@ -9636,7 +9636,7 @@ async function c_(n, u, d) {
 			if (!Z(`request:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de enviar otra propuesta." }, 429);
 			let i = await $(n);
 			if (!i) return Y({ error: "Solicitud inválida." }, 400);
-			let a = rs(i);
+			let a = nc(i);
 			if ("error" in a) return Y({ error: a.error }, 400);
 			let o = await e.createTopicRequest({
 				...a,
@@ -9718,7 +9718,7 @@ async function c_(n, u, d) {
 			if (!r) return Y({ error: "Tiempo real no configurado." }, 503);
 			let i = await e.getUserSafetyStatus(t.userId), a = 3e5, o = Date.now();
 			return Y({
-				token: await cu(r, {
+				token: await sd(r, {
 					uid: t.userId,
 					name: t.username,
 					adultOk: !!i.canUseVoice
@@ -10082,7 +10082,7 @@ async function c_(n, u, d) {
 			s.getCommunityProfile({ userId: e.userId }),
 			s.getPublicUserStats({ userId: e.userId }),
 			s.getCommunityGrowthStats(e.userId)
-		]), { level: g, badges: _ } = iu({
+		]), { level: g, badges: _ } = rd({
 			listenedCount: m?.recommendedEpisodeIds?.length ?? 0,
 			streakDays: p?.streakDays ?? 0,
 			minigamesPlayed: f.minigamesPlayed,
@@ -10112,7 +10112,7 @@ async function c_(n, u, d) {
 			let r = await Q(n, u);
 			if (!r) return Y({ error: "Inicia sesión para invitar oyentes." }, 401);
 			if (!Z(`roominv:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de enviar más invitaciones." }, 429);
-			let i = await $(n), a = rt(typeof i?.roomId == "string" ? i.roomId : null), o = H(i?.episodeId), s = po(i?.episodeTitle), c = typeof i?.targetUserId == "string" ? i.targetUserId.trim() : "";
+			let i = await $(n), a = rt(typeof i?.roomId == "string" ? i.roomId : null), o = H(i?.episodeId), s = fs(i?.episodeTitle), c = typeof i?.targetUserId == "string" ? i.targetUserId.trim() : "";
 			if (!a) return Y({ error: "Código de sala inválido." }, 400);
 			if (!o) return Y({ error: "Episodio inválido." }, 400);
 			if (!c || c.length > 120) return Y({ error: "Usuario destino inválido." }, 400);
@@ -10191,7 +10191,7 @@ async function c_(n, u, d) {
 				error: S(i),
 				blockedReason: i.blockedReason
 			}, 403);
-			let a = await $(n), o = rt(typeof a?.roomId == "string" ? a.roomId : null), s = H(a?.episodeId), c = po(a?.episodeTitle), l = function(e) {
+			let a = await $(n), o = rt(typeof a?.roomId == "string" ? a.roomId : null), s = H(a?.episodeId), c = fs(a?.episodeTitle), l = function(e) {
 				return typeof e == "string" ? e.replace(/\s+/g, " ").trim().slice(0, 70) : "";
 			}(a?.topic), d = Number.isFinite(Number(a?.peerCount)) ? Number(a?.peerCount) : 1, f = !!a?.isLocked;
 			if (!o || !s) return Y({ error: "Datos de sala inválidos." }, 400);
@@ -10228,7 +10228,7 @@ async function c_(n, u, d) {
 			}, 403);
 			let a = await $(n), o = rt(typeof a?.roomId == "string" ? a.roomId : null);
 			if (!o) return Y({ error: "Código de sala inválido." }, 400);
-			let s = H(a?.episodeId) ?? "", c = po(a?.episodeTitle) || "tu sala en vivo", l = et(a?.messagePreview);
+			let s = H(a?.episodeId) ?? "", c = fs(a?.episodeTitle) || "tu sala en vivo", l = et(a?.messagePreview);
 			if (!l) return Y({ error: "Mensaje inválido." }, 400);
 			let f = l.length > 110 ? `${l.slice(0, 107).trimEnd()}...` : l, p = Array.isArray(a?.recipientUserIds) ? a.recipientUserIds : [], m = [], h = /* @__PURE__ */ new Set();
 			for (let e of p) {
@@ -10402,7 +10402,7 @@ async function c_(n, u, d) {
 		if (g === "POST") {
 			let r = X(n);
 			if (!Z(`taste:${e.userId}:${r}`)) return Y({ error: "Demasiadas sincronizaciones seguidas." }, 429);
-			let i = mo((await $(n))?.profile);
+			let i = ps((await $(n))?.profile);
 			return i ? (await t.saveUserTasteProfile(e.userId, i), Y({ ok: !0 })) : Y({ error: "Perfil de gustos inválido." }, 400);
 		}
 		return Y({ error: "Método no permitido." }, 405);
@@ -10624,10 +10624,10 @@ var l_ = { async fetch(e, t, n) {
 	if (i && r.pathname === "/sitemap.xml") {
 		let t;
 		try {
-			let e = await s_(!1), n = il(e.episodes);
-			t = ul(e.episodes, n, r.origin);
+			let e = await s_(!1), n = ru(e.episodes);
+			t = lu(e.episodes, n, r.origin);
 		} catch {
-			t = ul([], [], r.origin);
+			t = lu([], [], r.origin);
 		}
 		return new Response(e.method === "HEAD" ? null : t, {
 			status: 200,
@@ -10648,16 +10648,16 @@ var l_ = { async fetch(e, t, n) {
 			if (a) {
 				let n = t.episodes.find((e) => e.id === a);
 				if (n) {
-					let t = await i.text(), a = hl(r.searchParams.get("t")), o = r.searchParams.get("room"), s = tu(t, n, r.origin, a, o), c = new Headers(i.headers);
+					let t = await i.text(), a = mu(r.searchParams.get("t")), o = r.searchParams.get("room"), s = ed(t, n, r.origin, a, o), c = new Headers(i.headers);
 					return c.set("Content-Type", "text/html; charset=utf-8"), c.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(e.method === "HEAD" ? null : s, {
 						status: 200,
 						headers: c
 					});
 				}
 			} else if (o) {
-				let n = il(t.episodes).find((e) => e.id === o);
+				let n = ru(t.episodes).find((e) => e.id === o);
 				if (n) {
-					let t = nu(await i.text(), n, r.origin), a = new Headers(i.headers);
+					let t = td(await i.text(), n, r.origin), a = new Headers(i.headers);
 					return a.set("Content-Type", "text/html; charset=utf-8"), a.set("Cache-Control", "public, max-age=60, s-maxage=300"), new Response(e.method === "HEAD" ? null : t, {
 						status: 200,
 						headers: a
