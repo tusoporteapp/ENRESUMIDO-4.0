@@ -4990,33 +4990,76 @@ function cl(e) {
 			await e.prepare("INSERT INTO episode_insights (episode_id, status, attempts, updated_at)\n           VALUES (?, 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_insights.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, Date.now()).run().catch(() => void 0);
 		},
 		async listEpisodeClips() {
-			let t = await e.prepare("SELECT episode_id, start_seconds, end_seconds, hook_title, quote, updated_at\n           FROM episode_clips\n           WHERE status = 'ready'").all().catch(() => ({ results: [] })), n = {};
+			let t = await e.prepare("SELECT episode_id, start_seconds, end_seconds, hook_title, quote, clips_json, updated_at\n           FROM episode_clips\n           WHERE status = 'ready'").all().catch(() => e.prepare("SELECT episode_id, start_seconds, end_seconds, hook_title, quote, updated_at\n               FROM episode_clips\n               WHERE status = 'ready'").all().catch(() => ({ results: [] }))), n = {};
 			for (let e of t.results ?? []) {
 				let t = String(e.episode_id || "");
 				if (!t) continue;
-				let r = Number(e.start_seconds ?? 0), i = Number(e.end_seconds ?? 0), a = String(e.hook_title || ""), o = String(e.quote || "");
-				!Number.isFinite(r) || !Number.isFinite(i) || i <= r || (n[t] = {
-					episodeId: t,
-					startSeconds: r,
-					endSeconds: i,
-					hookTitle: a,
-					quote: o,
-					updatedAt: Number(e.updated_at || 0)
-				});
+				let r = Number(e.updated_at || 0), i = [], a = typeof e.clips_json == "string" ? e.clips_json.trim() : "";
+				if (a && a !== "[]") try {
+					let e = JSON.parse(a);
+					if (Array.isArray(e)) for (let n of e) {
+						if (!n || typeof n != "object") continue;
+						let e = n, a = Number(e.startSeconds ?? 0), o = Number(e.endSeconds ?? 0);
+						!Number.isFinite(a) || !Number.isFinite(o) || o <= a || i.push({
+							episodeId: t,
+							startSeconds: a,
+							endSeconds: o,
+							hookTitle: String(e.hookTitle || ""),
+							quote: String(e.quote || ""),
+							updatedAt: Number(e.updatedAt || r)
+						});
+					}
+				} catch {
+					i = [];
+				}
+				if (i.length === 0) {
+					let n = Number(e.start_seconds ?? 0), a = Number(e.end_seconds ?? 0), o = String(e.hook_title || ""), s = String(e.quote || "");
+					Number.isFinite(n) && Number.isFinite(a) && a > n && (i = [{
+						episodeId: t,
+						startSeconds: n,
+						endSeconds: a,
+						hookTitle: o,
+						quote: s,
+						updatedAt: r
+					}]);
+				}
+				i.length > 0 && (n[t] = i.slice(0, 5));
 			}
 			return n;
 		},
 		async listEpisodeClipRecords() {
-			let t = await e.prepare("SELECT episode_id, status, attempts, updated_at FROM episode_clips").all().catch(() => ({ results: [] })), n = {};
-			for (let e of t.results ?? []) e.episode_id && (n[e.episode_id] = {
-				status: String(e.status || "pending"),
-				attempts: Number(e.attempts || 0),
-				updatedAt: Number(e.updated_at || 0)
-			});
+			let t = await e.prepare("SELECT episode_id, start_seconds, end_seconds, clips_json, status, attempts, updated_at FROM episode_clips").all().catch(() => e.prepare("SELECT episode_id, start_seconds, end_seconds, status, attempts, updated_at FROM episode_clips").all().catch(() => ({ results: [] }))), n = {};
+			for (let e of t.results ?? []) {
+				if (!e.episode_id) continue;
+				let t = 0, r = "clips_json" in e && typeof e.clips_json == "string" ? e.clips_json.trim() : "";
+				if (r && r !== "[]") try {
+					let e = JSON.parse(r);
+					Array.isArray(e) && (t = e.length);
+				} catch {
+					t = 0;
+				}
+				t === 0 && String(e.status || "") === "ready" && Number(e.end_seconds || 0) > Number(e.start_seconds || 0) && (t = 1), n[e.episode_id] = {
+					status: String(e.status || "pending"),
+					attempts: Number(e.attempts || 0),
+					updatedAt: Number(e.updated_at || 0),
+					clipCount: t
+				};
+			}
 			return n;
 		},
-		async saveEpisodeClip(t, n) {
-			await e.prepare("INSERT INTO episode_clips (\n            episode_id, start_seconds, end_seconds, hook_title, quote, status, attempts, updated_at\n          ) VALUES (?, ?, ?, ?, ?, 'ready', 1, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            start_seconds = excluded.start_seconds,\n            end_seconds = excluded.end_seconds,\n            hook_title = excluded.hook_title,\n            quote = excluded.quote,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t, Math.floor(n.startSeconds), Math.floor(n.endSeconds), n.hookTitle, n.quote, Date.now()).run();
+		async saveEpisodeClips(t, n) {
+			let r = n.slice(0, 5).map((e) => ({
+				...e,
+				episodeId: t,
+				startSeconds: Math.floor(e.startSeconds),
+				endSeconds: Math.floor(e.endSeconds)
+			}));
+			if (r.length === 0) return;
+			let i = r[0], a = Date.now();
+			await e.prepare("INSERT INTO episode_clips (\n            episode_id, start_seconds, end_seconds, hook_title, quote, clips_json, status, attempts, updated_at\n          ) VALUES (?, ?, ?, ?, ?, ?, 'ready', 1, ?)\n          ON CONFLICT(episode_id) DO UPDATE SET\n            start_seconds = excluded.start_seconds,\n            end_seconds = excluded.end_seconds,\n            hook_title = excluded.hook_title,\n            quote = excluded.quote,\n            clips_json = excluded.clips_json,\n            status = 'ready',\n            updated_at = excluded.updated_at").bind(t, i.startSeconds, i.endSeconds, i.hookTitle, i.quote, JSON.stringify(r), a).run();
+		},
+		async saveEpisodeClip(e, t) {
+			await this.saveEpisodeClips(e, [t]);
 		},
 		async markEpisodeClipFailed(t) {
 			await e.prepare("INSERT INTO episode_clips (episode_id, start_seconds, end_seconds, status, attempts, updated_at)\n           VALUES (?, 0, 0, 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_clips.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, Date.now()).run().catch(() => void 0);
@@ -8701,7 +8744,7 @@ var e1 = 8, t1 = 6e5, n1 = 20, r1 = 6e4, i1 = 500, a1 = 16384, o1 = null, s1 = 0
 		},
 		async listEpisodeClips() {
 			let e = {};
-			for (let [t, n] of o) e[t] = { ...n };
+			for (let [t, n] of o) e[t] = n.map((e) => ({ ...e }));
 			return e;
 		},
 		async listEpisodeClipRecords() {
@@ -8709,22 +8752,28 @@ var e1 = 8, t1 = 6e5, n1 = 20, r1 = 6e4, i1 = 500, a1 = 16384, o1 = null, s1 = 0
 			for (let [t, n] of s) e[t] = { ...n };
 			return e;
 		},
-		async saveEpisodeClip(e, t) {
-			o.set(e, {
+		async saveEpisodeClips(e, t) {
+			let n = t.slice(0, 5).map((t) => ({
 				...t,
 				episodeId: e
-			}), s.set(e, {
+			}));
+			o.set(e, n), s.set(e, {
 				status: "ready",
 				attempts: 1,
-				updatedAt: Date.now()
+				updatedAt: Date.now(),
+				clipCount: n.length
 			});
+		},
+		async saveEpisodeClip(e, t) {
+			await this.saveEpisodeClips(e, [t]);
 		},
 		async markEpisodeClipFailed(e) {
 			let t = s.get(e);
 			s.set(e, {
 				status: "failed",
 				attempts: (t?.attempts ?? 0) + 1,
-				updatedAt: Date.now()
+				updatedAt: Date.now(),
+				clipCount: t?.clipCount ?? 0
 			});
 		},
 		async listEpisodeGuideSummaries() {
@@ -9765,18 +9814,20 @@ async function tv(n, u, d) {
 	if (h === "/api/clip-audio" && (g === "GET" || g === "HEAD")) {
 		let e = f.searchParams.get("ep")?.trim();
 		if (!e || e.length > 160) return Y({ error: "Falta el identificador del episodio." }, 400);
+		let t = f.searchParams.get("clip")?.trim() || "0", r = /^\d+$/.test(t) ? Number.parseInt(t, 10) : -1;
+		if (r < 0 || r >= 5) return Y({ error: "Índice de extracto inválido." }, 404);
 		try {
-			let t = J(u), [r, i] = await Promise.all([ev(!1), t.listEpisodeClips()]), a = r.episodes.find((t) => t.id === e), o = i[e];
-			if (!a || !o || o.endSeconds <= o.startSeconds) return Y({ error: "Este audio aún no tiene extracto disponible." }, 404);
-			let s = globalThis.caches?.default, c = new Request(new URL(`/api/clip-audio?ep=${encodeURIComponent(e)}&v=${encodeURIComponent(String(o.updatedAt || 0))}`, f.origin).toString(), { method: "GET" }), l = null;
-			if (s) try {
-				let e = await s.match(c);
-				e && e.ok && (l = new Uint8Array(await e.arrayBuffer()));
+			let t = J(u), [i, a] = await Promise.all([ev(!1), t.listEpisodeClips()]), o = i.episodes.find((t) => t.id === e), s = (a[e] ?? [])[r];
+			if (!o || !s || s.endSeconds <= s.startSeconds) return Y({ error: "Este audio aún no tiene ese extracto disponible." }, 404);
+			let c = globalThis.caches?.default, l = new Request(new URL(`/api/clip-audio?ep=${encodeURIComponent(e)}&clip=${r}&v=${encodeURIComponent(String(s.updatedAt || 0))}`, f.origin).toString(), { method: "GET" }), d = null;
+			if (c) try {
+				let e = await c.match(l);
+				e && e.ok && (d = new Uint8Array(await e.arrayBuffer()));
 			} catch {}
-			if (!l) {
+			if (!d) {
 				let e = null;
-				if (a.imageUrl && /^https?:\/\//i.test(a.imageUrl)) try {
-					let t = `https://wsrv.nl/?url=${encodeURIComponent(a.imageUrl)}&w=320&h=320&fit=cover&output=jpg&q=72`, n = await fetch(t, {
+				if (o.imageUrl && /^https?:\/\//i.test(o.imageUrl)) try {
+					let t = `https://wsrv.nl/?url=${encodeURIComponent(o.imageUrl)}&w=320&h=320&fit=cover&output=jpg&q=72`, n = await fetch(t, {
 						headers: { "User-Agent": "EnResumidoClipSlicer/1.0" },
 						signal: AbortSignal.timeout(2500)
 					});
@@ -9785,16 +9836,16 @@ async function tv(n, u, d) {
 						t.byteLength > 100 && t.byteLength <= 45e3 && (e = new Uint8Array(t));
 					}
 				} catch {}
-				if (l = (await ct({
-					audioUrl: a.audioUrl,
-					startSeconds: o.startSeconds,
-					endSeconds: o.endSeconds,
-					hookTitle: o.hookTitle,
-					episodeTitle: a.title,
+				if (d = (await ct({
+					audioUrl: o.audioUrl,
+					startSeconds: s.startSeconds,
+					endSeconds: s.endSeconds,
+					hookTitle: s.hookTitle,
+					episodeTitle: o.title,
 					coverJpegBytes: e
-				})).bytes, s) try {
-					let e = new ArrayBuffer(l.byteLength);
-					new Uint8Array(e).set(l), await s.put(c, new Response(e, {
+				})).bytes, c) try {
+					let e = new ArrayBuffer(d.byteLength);
+					new Uint8Array(e).set(d), await c.put(l, new Response(e, {
 						status: 200,
 						headers: new Headers({
 							"Content-Type": "audio/mp4",
@@ -9803,7 +9854,7 @@ async function tv(n, u, d) {
 					}));
 				} catch {}
 			}
-			let d = l.byteLength, p = n.headers.get("range"), m = i0({
+			let p = d.byteLength, m = n.headers.get("range"), h = i0({
 				"Content-Type": "audio/mp4",
 				"Content-Disposition": "inline",
 				"Accept-Ranges": "bytes",
@@ -9812,31 +9863,31 @@ async function tv(n, u, d) {
 				"X-Content-Type-Options": "nosniff",
 				Vary: "Range, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site"
 			});
-			if (p && g === "GET") {
-				let e = /^bytes=(\d*)-(\d*)$/i.exec(p.trim());
+			if (m && g === "GET") {
+				let e = /^bytes=(\d*)-(\d*)$/i.exec(m.trim());
 				if (e) {
-					let t = e[1] ? Number.parseInt(e[1], 10) : 0, n = e[2] ? Number.parseInt(e[2], 10) : d - 1, r = Math.min(d - 1, Number.isFinite(n) ? n : d - 1);
-					if (Number.isFinite(t) && t >= 0 && t <= r && t < d) {
-						let e = l.subarray(t, r + 1), n = new ArrayBuffer(e.byteLength);
-						return new Uint8Array(n).set(e), m.set("Content-Range", `bytes ${t}-${r}/${d}`), m.set("Content-Length", String(e.byteLength)), new Response(n, {
+					let t = e[1] ? Number.parseInt(e[1], 10) : 0, n = e[2] ? Number.parseInt(e[2], 10) : p - 1, r = Math.min(p - 1, Number.isFinite(n) ? n : p - 1);
+					if (Number.isFinite(t) && t >= 0 && t <= r && t < p) {
+						let e = d.subarray(t, r + 1), n = new ArrayBuffer(e.byteLength);
+						return new Uint8Array(n).set(e), h.set("Content-Range", `bytes ${t}-${r}/${p}`), h.set("Content-Length", String(e.byteLength)), new Response(n, {
 							status: 206,
-							headers: m
+							headers: h
 						});
 					}
-					return m.set("Content-Range", `bytes */${d}`), new Response(null, {
+					return h.set("Content-Range", `bytes */${p}`), new Response(null, {
 						status: 416,
-						headers: m
+						headers: h
 					});
 				}
 			}
-			if (m.set("Content-Length", String(d)), g === "HEAD") return new Response(null, {
+			if (h.set("Content-Length", String(p)), g === "HEAD") return new Response(null, {
 				status: 200,
-				headers: m
+				headers: h
 			});
-			let h = new ArrayBuffer(d);
-			return new Uint8Array(h).set(l), new Response(h, {
+			let _ = new ArrayBuffer(p);
+			return new Uint8Array(_).set(d), new Response(_, {
 				status: 200,
-				headers: m
+				headers: h
 			});
 		} catch {
 			return Y({ error: "No se pudo preparar el extracto de audio." }, 502);
@@ -10167,7 +10218,7 @@ async function tv(n, u, d) {
 		return Y({ error: "Ruta de guías no encontrada." }, 404);
 	}
 	if (h === "/api/bootstrap" && g === "GET") {
-		let e = J(u), t = f.searchParams.get("scope") === "public", r = globalThis.caches?.default, i = new Request(new URL("/api/bootstrap?scope=public&v=2", f.origin).toString(), { method: "GET" });
+		let e = J(u), t = f.searchParams.get("scope") === "public", r = globalThis.caches?.default, i = new Request(new URL("/api/bootstrap?scope=public&v=3", f.origin).toString(), { method: "GET" });
 		if (t && r) try {
 			let e = await r.match(i);
 			if (e) return e;
