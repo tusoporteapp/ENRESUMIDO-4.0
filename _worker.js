@@ -6589,6 +6589,26 @@ var lh = {
 			title: "Cómo ganar amigos e influir sobre las personas",
 			category: "Libros",
 			note: "Referente atemporal para mejorar tus relaciones y comunicación."
+		},
+		{
+			title: "Los cuatro acuerdos — Miguel Ruiz",
+			category: "Libros",
+			note: "Principios sencillos para vivir con más paz interior y claridad."
+		},
+		{
+			title: "El obstáculo es el camino — Ryan Holiday",
+			category: "Libros",
+			note: "Cómo convertir la dificultad en impulso real con calma y criterio."
+		},
+		{
+			title: "El monje que vendió su Ferrari — Robin Sharma",
+			category: "Libros",
+			note: "Una fábula inspiradora sobre propósito, hábitos y equilibrio."
+		},
+		{
+			title: "Invicto — Marcos Vázquez",
+			category: "Libros",
+			note: "Estrategias prácticas para fortalecer tu carácter frente a la adversidad."
 		}
 	],
 	Películas: [
@@ -6606,6 +6626,21 @@ var lh = {
 			title: "Soul",
 			category: "Películas",
 			note: "Una reflexión luminosa sobre disfrutar el propósito cotidiano."
+		},
+		{
+			title: "La vida es bella",
+			category: "Películas",
+			note: "Una obra conmovedora sobre amor, esperanza y fortaleza humana."
+		},
+		{
+			title: "Cadena de favores",
+			category: "Películas",
+			note: "Cómo un gesto pequeño puede transformar toda una comunidad."
+		},
+		{
+			title: "Whiplash",
+			category: "Películas",
+			note: "Un retrato intenso sobre disciplina, obsesión y excelencia."
 		}
 	],
 	Series: [
@@ -6623,6 +6658,21 @@ var lh = {
 			title: "Chernobyl",
 			category: "Series",
 			note: "Lecciones magistrales sobre la verdad, el error humano y la responsabilidad."
+		},
+		{
+			title: "The Crown",
+			category: "Series",
+			note: "Historia, deber y toma de decisiones bajo presión constante."
+		},
+		{
+			title: "Mad Men",
+			category: "Series",
+			note: "Un viaje brillante por la psicología de la persuasión y la creatividad."
+		},
+		{
+			title: "Better Call Saul",
+			category: "Series",
+			note: "Un estudio extraordinario sobre ambición, carácter y consecuencias."
 		}
 	],
 	Documentales: [
@@ -6640,6 +6690,21 @@ var lh = {
 			title: "Our Planet",
 			category: "Documentales",
 			note: "Un viaje asombroso para reconectar con la maravilla del mundo natural."
+		},
+		{
+			title: "Inside Job",
+			category: "Documentales",
+			note: "Análisis claro de cómo nacen y estallan las grandes crisis financieras."
+		},
+		{
+			title: "My Octopus Teacher",
+			category: "Documentales",
+			note: "Una historia serena sobre pausa, asombro y reconexión personal."
+		},
+		{
+			title: "Abstract: The Art of Design",
+			category: "Documentales",
+			note: "Cómo piensan y crean los diseñadores más influyentes del mundo."
 		}
 	],
 	Biografías: [
@@ -6657,6 +6722,21 @@ var lh = {
 			title: "Shoe Dog — Phil Knight",
 			category: "Biografías",
 			note: "La historia real, cruda y motivadora detrás de la creación de Nike."
+		},
+		{
+			title: "Leonardo da Vinci — Walter Isaacson",
+			category: "Biografías",
+			note: "El poder de la curiosidad sin límites aplicada a la ciencia y el arte."
+		},
+		{
+			title: "Einstein: su vida y su universo — Walter Isaacson",
+			category: "Biografías",
+			note: "Cómo la imaginación y el cuestionamiento cambiaron la física moderna."
+		},
+		{
+			title: "Open — Andre Agassi",
+			category: "Biografías",
+			note: "Una memoria honesta sobre presión, identidad y redención personal."
 		}
 	],
 	Historia: [
@@ -6674,6 +6754,21 @@ var lh = {
 			title: "Armas, gérmenes y acero — Jared Diamond",
 			category: "Historia",
 			note: "Por qué unas civilizaciones crecieron más rápido que otras."
+		},
+		{
+			title: "SPQR — Mary Beard",
+			category: "Historia",
+			note: "Una mirada vívida a cómo funcionaba realmente la antigua Roma."
+		},
+		{
+			title: "La caída de los gigantes — Ken Follett",
+			category: "Historia",
+			note: "Un retrato humano fascinante del inicio del siglo XX."
+		},
+		{
+			title: "Breve historia de casi todo — Bill Bryson",
+			category: "Historia",
+			note: "Ciencia e historia contadas con humor, claridad y asombro."
 		}
 	],
 	Espiritualidad: [
@@ -6691,6 +6786,21 @@ var lh = {
 			title: "Las moradas — Teresa de Ávila",
 			category: "Espiritualidad",
 			note: "Clásico de interioridad y paz espiritual en lengua española."
+		},
+		{
+			title: "Confesiones — San Agustín",
+			category: "Espiritualidad",
+			note: "Un clásico universal sobre búsqueda interior y transformación."
+		},
+		{
+			title: "La imitación de Cristo — Tomás de Kempis",
+			category: "Espiritualidad",
+			note: "Sabiduría serena para la humildad y la paz en lo cotidiano."
+		},
+		{
+			title: "Cartas del diablo a su sobrino — C. S. Lewis",
+			category: "Espiritualidad",
+			note: "Una sátira ingeniosa sobre las tentaciones y las decisiones diarias."
 		}
 	],
 	Estudio: [
@@ -6708,69 +6818,135 @@ var lh = {
 			title: "Make It Stick",
 			category: "Estudio",
 			note: "Lo que la ciencia real dice sobre cómo recordar lo que estudias."
+		},
+		{
+			title: "Mindset — Carol Dweck",
+			category: "Estudio",
+			note: "Cómo cambiar tu mentalidad para aprender y crecer con menos miedo al error."
+		},
+		{
+			title: "Aprendiendo a aprender — Barbara Oakley",
+			category: "Estudio",
+			note: "Técnicas comprobadas para dominar cualquier tema sin saturarte."
+		},
+		{
+			title: "El arte de pensar con claridad — Rolf Dobelli",
+			category: "Estudio",
+			note: "Sesgos cotidianos que afectan tus decisiones y cómo evitarlos."
 		}
 	]
 };
 function uh(e) {
-	if (e.mode === "open_chat") return null;
-	if (e.mode === "emotional_support") return fh(e.message, e.episodes, e.mode);
-	let t = lh[e.category] ?? lh.Libros, n = [
-		...t,
-		...lh.Libros,
-		...lh.Biografías,
-		...lh.Películas
-	], r = e.message.length % Math.max(1, t.length);
-	for (let i = 0; i < n.length; i += 1) {
-		let a = n[i < t.length ? (i + r) % t.length : i];
-		if (a && !dh(a.title, e.episodes)) return a;
-	}
-	return null;
+	return eh(e.split(/\s+[—–-]\s+|\s*:\s*/)[0] || e).replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
 }
 function dh(e, t) {
-	let n = eh(e.split(/\s+[—–-]\s+|\s*:\s*/)[0] || e).replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
-	if (n.length < 4) return null;
-	for (let e of t) {
-		let t = eh(e.title.split(/\s+[—–-]\s+|\s*:\s*/)[0] || e.title).replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
-		if (t && (t === n || t.includes(n) || t.length >= 6 && n.includes(t))) return e;
+	let n = uh(e), r = uh(t);
+	return n.length < 4 || r.length < 4 ? !1 : r === n || n.length >= 5 && r.includes(n) || r.length >= 5 && n.includes(r);
+}
+function fh(e, t) {
+	if (!t.length) return !1;
+	for (let n of t) if (n && dh(e, n)) return !0;
+	return !1;
+}
+function ph(e, t, n) {
+	return !!(hh(e, t) || fh(e, n));
+}
+function mh(e) {
+	if (e.mode === "open_chat") return null;
+	let t = e.excludedRequestTitles ?? [];
+	if (e.mode === "emotional_support") return gh(e.message, e.episodes, e.mode, t);
+	let n = lh[e.category] ?? lh.Libros, r = [
+		...n,
+		...lh.Libros,
+		...lh.Biografías,
+		...lh.Películas,
+		...lh.Estudio,
+		...lh.Documentales,
+		...lh.Series,
+		...lh.Historia,
+		...lh.Espiritualidad
+	], i = (e.message.length + t.length) % Math.max(1, n.length);
+	for (let a = 0; a < r.length; a += 1) {
+		let o = r[a < n.length ? (a + i) % n.length : a];
+		if (o && !ph(o.title, e.episodes, t)) return o;
 	}
 	return null;
 }
-function fh(e, t, n) {
+function hh(e, t) {
+	if (uh(e).length < 4) return null;
+	for (let n of t) if (dh(e, n.title)) return n;
+	return null;
+}
+function gh(e, t, n, r = []) {
 	if (n !== "emotional_support") return null;
-	let r = eh(e), i;
-	i = /\b(ansiedad|ansios[oa]|estres|estresad[oa]|angustia|preocupad[oa]|abrumad[oa]|insomnio)\b/.test(r) ? [{
-		title: "El poder del ahora — Eckhart Tolle",
-		category: "Libros",
-		note: "Para calmar la mente y volver al presente cuando todo abruma."
-	}, {
-		title: "Cómo suprimir las preocupaciones — Dale Carnegie",
-		category: "Libros",
-		note: "Herramientas prácticas para soltar la ansiedad del día a día."
-	}] : /\b(cansad[oa]|agotad[oa]|exhaust[oa]|sin fuerzas|fatigad[oa])\b/.test(r) ? [{
+	let i = eh(e), a;
+	a = /\b(ansiedad|ansios[oa]|estres|estresad[oa]|angustia|preocupad[oa]|abrumad[oa]|insomnio)\b/.test(i) ? [
+		{
+			title: "El poder del ahora — Eckhart Tolle",
+			category: "Libros",
+			note: "Para calmar la mente y volver al presente cuando todo abruma."
+		},
+		{
+			title: "Cómo suprimir las preocupaciones — Dale Carnegie",
+			category: "Libros",
+			note: "Herramientas prácticas para soltar la ansiedad del día a día."
+		},
+		{
+			title: "Meditaciones — Marco Aurelio",
+			category: "Libros",
+			note: "Reflexiones breves para recuperar serenidad y enfoque."
+		}
+	] : /\b(cansad[oa]|agotad[oa]|exhaust[oa]|sin fuerzas|fatigad[oa])\b/.test(i) ? [{
 		title: "Descansa — Alex Soojung-Kim Pang",
 		category: "Libros",
 		note: "Cómo recuperar la energía real sin culpa ni agotamiento."
-	}] : /\b(perdid[oa]|confundid[oa]|decision|proposito|no se que hacer)\b/.test(r) ? [{
+	}, {
+		title: "Esencialismo — Greg McKeown",
+		category: "Libros",
+		note: "Aprender a soltar lo accesorio para volver a respirar."
+	}] : /\b(perdid[oa]|confundid[oa]|decision|proposito|no se que hacer)\b/.test(i) ? [{
 		title: "Encuentra tu porqué — Simon Sinek",
 		category: "Libros",
 		note: "Una guía clara para recuperar dirección y propósito."
-	}] : /\b(miedo|temor|insegur[oa]|valentia|futuro)\b/.test(r) ? [{
+	}, {
+		title: "El obstáculo es el camino — Ryan Holiday",
+		category: "Libros",
+		note: "Cómo encontrar claridad y acción en medio de la duda."
+	}] : /\b(miedo|temor|insegur[oa]|valentia|futuro)\b/.test(i) ? [{
 		title: "En busca de la felicidad",
 		category: "Películas",
 		note: "Una historia real de resiliencia cuando el camino se pone difícil."
-	}] : [{
-		title: "El hombre en busca de sentido — Viktor Frankl",
-		category: "Libros",
-		note: "Una lectura profunda para encontrar consuelo y propósito en días difíciles."
 	}, {
-		title: "En busca de la felicidad",
-		category: "Películas",
-		note: "Una historia humana que recuerda que los momentos duros también pasan."
-	}];
-	for (let e of i) if (!dh(e.title, t)) return e;
+		title: "Invicto — Marcos Vázquez",
+		category: "Libros",
+		note: "Fortaleza mental práctica para avanzar incluso con dudas."
+	}] : [
+		{
+			title: "El hombre en busca de sentido — Viktor Frankl",
+			category: "Libros",
+			note: "Una lectura profunda para encontrar consuelo y propósito en días difíciles."
+		},
+		{
+			title: "En busca de la felicidad",
+			category: "Películas",
+			note: "Una historia humana que recuerda que los momentos duros también pasan."
+		},
+		{
+			title: "Los cuatro acuerdos — Miguel Ruiz",
+			category: "Libros",
+			note: "Acuerdos simples que alivian el peso emocional del día a día."
+		},
+		{
+			title: "My Octopus Teacher",
+			category: "Documentales",
+			note: "Una pausa luminosa para reconectar con la calma y el asombro."
+		}
+	];
+	for (let e of a) if (!ph(e.title, t, r)) return e;
+	for (let e of lh.Libros) if (!ph(e.title, t, r)) return e;
 	return null;
 }
-function ph(e, t) {
+function _h(e, t) {
 	let n = e.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim(), r = null, i = n.indexOf("{"), a = n.lastIndexOf("}");
 	if (i >= 0 && a > i) try {
 		let e = JSON.parse(n.slice(i, a + 1));
@@ -6840,16 +7016,16 @@ function ph(e, t) {
 		includeBibleVerse: !1
 	};
 }
-function mh(e) {
+function eg(e) {
 	let t = (Math.floor(Number.isFinite(e) ? e : 12) % 24 + 24) % 24;
 	return t >= 5 && t <= 11 ? "Buenos días" : t >= 12 && t <= 18 ? "Buenas tardes" : "Buenas noches";
 }
-function hh(e) {
-	let { message: t, userContext: n, matches: r, suggestedCategory: i, mode: a = "catalog_discovery", bibleVerse: o = null, allEpisodes: s = r } = e, c = mh(n.localHour), l = n.username ? `, ${n.username}` : "";
+function tg(e) {
+	let { message: t, userContext: n, matches: r, suggestedCategory: i, mode: a = "catalog_discovery", bibleVerse: o = null, allEpisodes: s = r, excludedRequestTitles: c = [] } = e, l = eg(n.localHour), u = n.username ? `, ${n.username}` : "";
 	if (a === "emotional_support") {
-		let e = o ? ` Te dejo ${o.reference} abajo.` : "", n = fh(t, s, a);
+		let e = o ? ` Te dejo ${o.reference} abajo.` : "", n = gh(t, s, a, c);
 		return {
-			reply: gm(`Siento mucho que estés pasando por esto${l}. Estoy aquí para escucharte sin prisa.${e}${n ? ` También puedes pedir «${n.title}» abajo.` : ""} ¿Pasó algo hoy o llevas días así?`),
+			reply: gm(`Siento mucho que estés pasando por esto${u}. Estoy aquí para escucharte sin prisa.${e}${n ? ` También puedes pedir «${n.title}» abajo.` : ""} ¿Pasó algo hoy o llevas días así?`),
 			recommendedEpisodeIds: [],
 			suggestRequestTopic: n,
 			bibleVerse: o,
@@ -6857,45 +7033,47 @@ function hh(e) {
 		};
 	}
 	if (a === "scripture_or_faith" && o) return {
-		reply: gm(`${c}${l}. Aquí tienes ${o.reference} (RVR1960) abajo. ¿Qué parte resuena más contigo hoy?`),
+		reply: gm(`${l}${u}. Aquí tienes ${o.reference} (RVR1960) abajo. ¿Qué parte resuena más contigo hoy?`),
 		recommendedEpisodeIds: [],
 		suggestRequestTopic: null,
 		bibleVerse: o,
 		usedLiveModel: !1
 	};
 	if (a === "open_chat") return {
-		reply: gm(`${c}${l}. Qué gusto saludarte. ¿Seguimos charlando o buscamos un audio para hoy?`),
+		reply: gm(`${l}${u}. Qué gusto saludarte. ¿Seguimos charlando o buscamos un audio para hoy?`),
 		recommendedEpisodeIds: [],
 		suggestRequestTopic: null,
 		bibleVerse: o,
 		usedLiveModel: !1
 	};
 	if (r.length > 0) {
-		let e = r.slice(0, 2).map((e) => `«${e.title}»`).join(" y "), n = uh({
+		let e = r.slice(0, 2).map((e) => `«${e.title}»`).join(" y "), n = mh({
 			message: t,
 			category: i,
 			episodes: s,
-			mode: a
+			mode: a,
+			excludedRequestTitles: c
 		});
 		return {
-			reply: gm(`${c}${l}. Te dejo ${e} justo abajo.${n ? ` Si quieres, pide también «${n.title}» abajo.` : ""}`),
+			reply: gm(`${l}${u}. Te dejo ${e} justo abajo.${n ? ` Si quieres, pide también «${n.title}» abajo.` : ""}`),
 			recommendedEpisodeIds: r.slice(0, 3).map((e) => e.id),
 			suggestRequestTopic: n,
 			bibleVerse: o,
 			usedLiveModel: !1
 		};
 	}
-	let u = t.trim().slice(0, 60), d = uh({
+	let d = t.trim().slice(0, 60), f = mh({
 		message: t,
 		category: i,
 		episodes: s,
-		mode: a
+		mode: a,
+		excludedRequestTitles: c
 	});
 	return {
-		reply: gm(`${c}${l}. Aún no tenemos «${u}» en EnResumido, pero puedes pedirlo con un clic abajo.`),
+		reply: gm(`${l}${u}. Aún no tenemos «${d}» en EnResumido, pero puedes pedirlo con un clic abajo.`),
 		recommendedEpisodeIds: [],
-		suggestRequestTopic: d ?? (u.length >= 3 ? {
-			title: u,
+		suggestRequestTopic: f ?? (d.length >= 3 ? {
+			title: d,
 			category: i,
 			note: "Sugerido en charla con El Curador"
 		} : null),
@@ -6903,14 +7081,14 @@ function hh(e) {
 		usedLiveModel: !1
 	};
 }
-async function gh(e) {
+async function ng(e) {
 	if (!om.has(e)) try {
 		await e.prepare("CREATE TABLE IF NOT EXISTS episode_embeddings (\n          episode_id TEXT PRIMARY KEY,\n          model TEXT NOT NULL,\n          vector_json TEXT NOT NULL,\n          source_hash TEXT NOT NULL,\n          updated_at INTEGER NOT NULL\n        )").run(), await e.prepare("CREATE TABLE IF NOT EXISTS curator_neuron_usage (\n          day_utc TEXT PRIMARY KEY,\n          neurons_used INTEGER NOT NULL DEFAULT 0,\n          updated_at INTEGER NOT NULL\n        )").run(), om.add(e);
 	} catch {}
 }
-async function _h(e, t) {
+async function rg(e, t) {
 	if (!e) return !0;
-	await gh(e);
+	await ng(e);
 	let n = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), r = Math.max(1, Math.floor(t));
 	try {
 		let t = await e.prepare("SELECT neurons_used FROM curator_neuron_usage WHERE day_utc = ?").bind(n).first();
@@ -6921,12 +7099,12 @@ async function _h(e, t) {
 		return !0;
 	}
 }
-async function eg(e) {
+async function ig(e) {
 	let t = Date.now();
 	if (sm && sm.expiresAt > t) return sm.entries;
 	let n = /* @__PURE__ */ new Map();
 	if (!e) return n;
-	await gh(e);
+	await ng(e);
 	try {
 		let r = await e.prepare("SELECT episode_id, vector_json, source_hash, updated_at FROM episode_embeddings WHERE model = ?").bind(nm).all();
 		for (let e of r.results ?? []) try {
@@ -6944,8 +7122,8 @@ async function eg(e) {
 	} catch {}
 	return n;
 }
-async function tg(e, t, n, r = 12) {
-	let i = await eg(e.DB);
+async function ag(e, t, n, r = 12) {
+	let i = await ig(e.DB);
 	if (!e.AI || !e.DB || t.length === 0 || r <= 0) return {
 		embedded: 0,
 		map: i
@@ -6959,7 +7137,7 @@ async function tg(e, t, n, r = 12) {
 			hash: o
 		}), a.length >= r)) break;
 	}
-	if (a.length === 0 || !await _h(e.DB, a.length * 4)) return {
+	if (a.length === 0 || !await rg(e.DB, a.length * 4)) return {
 		embedded: 0,
 		map: i
 	};
@@ -6992,7 +7170,7 @@ async function tg(e, t, n, r = 12) {
 		};
 	}
 }
-async function ng(e, t) {
+async function og(e, t) {
 	let n = t.category ?? "Todos", r = Math.max(1, Math.min(20, t.limit ?? 10)), i = t.query.trim(), a = np([...t.episodes], t.insightsByEpisode, i, n), o = /* @__PURE__ */ new Map();
 	if (a.exactMatches.forEach((e, t) => {
 		o.set(e.episode.id, Math.max(.45, .96 - t * .04));
@@ -7006,7 +7184,7 @@ async function ng(e, t) {
 		suggestedCategory: a.suggestedCategory
 	};
 	let s;
-	if (s = e.DB ? (await tg(e, t.episodes, t.insightsByEpisode, 12)).map : /* @__PURE__ */ new Map(), !e.DB && t.episodes.length <= 20) try {
+	if (s = e.DB ? (await ag(e, t.episodes, t.insightsByEpisode, 12)).map : /* @__PURE__ */ new Map(), !e.DB && t.episodes.length <= 20) try {
 		let n = fm(await e.AI.run(nm, { text: t.episodes.map((e) => cm(e, t.insightsByEpisode[e.id])) }));
 		t.episodes.forEach((e, t) => {
 			n[t] && s.set(e.id, {
@@ -7016,7 +7194,7 @@ async function ng(e, t) {
 			});
 		});
 	} catch {}
-	if (s.size === 0 || !await _h(e.DB, 4)) return {
+	if (s.size === 0 || !await rg(e.DB, 4)) return {
 		matches: a.exactMatches.slice(0, r).map((e) => ({
 			episodeId: e.episode.id,
 			score: Math.round((o.get(e.episode.id) ?? .5) * 1e3) / 1e3,
@@ -7055,8 +7233,8 @@ async function ng(e, t) {
 		};
 	}
 }
-async function rg(e, t) {
-	let n = Math.max(1, Math.min(8, t.limit ?? 6)), r = await eg(e.DB), i = r.get(t.episodeId), a = t.episodes.find((e) => e.id === t.episodeId);
+async function sg(e, t) {
+	let n = Math.max(1, Math.min(8, t.limit ?? 6)), r = await ig(e.DB), i = r.get(t.episodeId), a = t.episodes.find((e) => e.id === t.episodeId);
 	if (!i || !a) return a ? t.episodes.filter((e) => e.id !== t.episodeId && e.category === a.category).slice(0, n).map((e) => e.id) : [];
 	let o = [];
 	for (let e of t.episodes) {
@@ -7071,9 +7249,9 @@ async function rg(e, t) {
 	}
 	return o.length === 0 ? t.episodes.filter((e) => e.id !== t.episodeId && e.category === a.category).slice(0, n).map((e) => e.id) : (o.sort((e, t) => t.score - e.score), o.slice(0, n).map((e) => e.id));
 }
-async function ig(e, t) {
-	let n = /* @__PURE__ */ new Map();
-	for (let e of t.episodes) n.set(e.id, e);
+async function cg(e, t) {
+	let n = Array.from(new Set((t.excludedRequestTitles ?? []).map((e) => typeof e == "string" ? e.trim().slice(0, 90) : "").filter((e) => e.length >= 3))), r = /* @__PURE__ */ new Map();
+	for (let e of t.episodes) r.set(e.id, e);
 	if (ch(t.message, t.history)) return {
 		reply: gm(`Solo te ayudo con temas de EnResumido${t.userContext.username ? `, ${t.userContext.username}` : ""}: encontrar audios, charlar sobre lo que escuchas o sugerir títulos para pedir. ¿Qué tema exploramos hoy?`),
 		recommendedEpisodeIds: [],
@@ -7081,47 +7259,58 @@ async function ig(e, t) {
 		bibleVerse: null,
 		usedLiveModel: !1
 	};
-	let r = rh(t.message, t.history), i = nh(t.message, t.history), a = i ? hp(t.message) : null, o = null;
-	if (i && a) {
-		let n = await mp(e, a.ref, { fetchImpl: t.bibleFetchImpl });
-		n && (o = {
+	let i = rh(t.message, t.history), a = nh(t.message, t.history), o = a ? hp(t.message) : null, s = null;
+	if (a && o) {
+		let n = await mp(e, o.ref, { fetchImpl: t.bibleFetchImpl });
+		n && (s = {
 			reference: n.reference,
 			text: n.text,
 			version: n.version
 		});
 	}
-	let s = eh(t.message), c = /\b(recomiend|sugiere|sugiereme|sorprendeme|que hay nuevo|recien lanzad|que escucho|que me recom|motivacion|motivarme|inspiracion|impulso)\b/.test(s), l = [], u = i ? "Espiritualidad" : "Libros";
-	if (r === "catalog_discovery") {
-		let r = await ng(e, {
+	let c = eh(t.message), l = /\b(recomiend|sugiere|sugiereme|sorprendeme|que hay nuevo|recien lanzad|que escucho|que me recom|motivacion|motivarme|inspiracion|impulso)\b/.test(c), u = [], d = a ? "Espiritualidad" : "Libros";
+	if (i === "catalog_discovery") {
+		let n = await og(e, {
 			query: t.message,
 			episodes: t.episodes,
 			insightsByEpisode: t.insightsByEpisode,
 			limit: 6
 		});
-		u = r.suggestedCategory, (l = r.matches.filter((e) => e.score >= .48).map((e) => n.get(e.episodeId)).filter((e) => !!e)).length === 0 && c && (l = t.episodes.slice(0, 4));
-	} else (r === "emotional_support" || r === "scripture_or_faith") && (l = t.episodes.filter((e) => ih(e, t.insightsByEpisode[e.id], i)).slice(0, 4));
-	let d = new Set(l.map((e) => e.id));
-	if (!e.AI || !await _h(e.DB, 32)) return hh({
+		d = n.suggestedCategory, (u = n.matches.filter((e) => e.score >= .48).map((e) => r.get(e.episodeId)).filter((e) => !!e)).length === 0 && l && (u = t.episodes.slice(0, 4));
+	} else (i === "emotional_support" || i === "scripture_or_faith") && (u = t.episodes.filter((e) => ih(e, t.insightsByEpisode[e.id], a)).slice(0, 4));
+	let f = new Set(u.map((e) => e.id));
+	if (!e.AI || !await rg(e.DB, 32)) return tg({
 		message: t.message,
 		userContext: t.userContext,
-		matches: r === "catalog_discovery" ? l : [],
-		suggestedCategory: u,
-		mode: r,
-		bibleVerse: o,
-		allEpisodes: t.episodes
+		matches: i === "catalog_discovery" ? u : [],
+		suggestedCategory: d,
+		mode: i,
+		bibleVerse: s,
+		allEpisodes: t.episodes,
+		excludedRequestTitles: n
 	});
-	let f = l.map((e) => {
+	let p = u.map((e) => {
 		let n = t.insightsByEpisode[e.id], r = t.guideEpisodeIds.has(e.id) ? " [Extra VIP]" : "", i = n?.headline ? ` | Aprenderás: ${n.headline.slice(0, 70)}` : "", a = e.summary ? ` | Idea: ${e.summary.slice(0, 80)}` : "";
 		return `- id="${e.id}" | "${e.title}" (${e.category}, ${e.durationFormatted}, por ${e.author})${r}${i}${a}`;
-	}), p = t.userContext, m = mh(p.localHour), h = [
-		p.username ? `Nombre del oyente: ${p.username}` : "Oyente visitante (aún sin unirse al Club)",
-		`Saludo según su hora local: ${m}`,
-		p.streakDays > 0 ? `Racha actual: ${p.streakDays} días` : "",
-		p.completedCount > 0 ? `Audios completados: ${p.completedCount}` : "",
-		p.stars > 0 ? `Estrellas en el Club: ${p.stars}/5` : "",
-		p.inProgressTitle ? `Audio en progreso ahora: "${p.inProgressTitle}"` : "",
-		p.favoriteCategories.length > 0 ? `Categorías que más escucha: ${p.favoriteCategories.slice(0, 3).join(", ")}` : ""
-	].filter(Boolean).join("\n"), g = [
+	}), m = t.userContext, h = eg(m.localHour), g = [
+		m.username ? `Nombre del oyente: ${m.username}` : "Oyente visitante (aún sin unirse al Club)",
+		`Saludo según su hora local: ${h}`,
+		m.streakDays > 0 ? `Racha actual: ${m.streakDays} días` : "",
+		m.completedCount > 0 ? `Audios completados: ${m.completedCount}` : "",
+		m.stars > 0 ? `Estrellas en el Club: ${m.stars}/5` : "",
+		m.inProgressTitle ? `Audio en progreso ahora: "${m.inProgressTitle}"` : "",
+		m.favoriteCategories.length > 0 ? `Categorías que más escucha: ${m.favoriteCategories.slice(0, 3).join(", ")}` : ""
+	].filter(Boolean).join("\n"), _ = i === "emotional_support" ? "MODO ACTUAL: APOYO EMOCIONAL (SIN RELIGIÓN SALVO QUE EL OYENTE LA PIDA). Escucha PRIMERO con calidez humana (tono neutro y universal), valida cómo se siente y hazle una pregunta suave. Deja \"recommendedEpisodeIds\": [] salvo que exista un audio humano/inspirador en la lista (JAMÁS finanzas ni negocios). ADEMÁS llena SIEMPRE \"suggestRequestTopic\" con UNA obra universal reconocida (libro, película o biografía) que NO esté en EnResumido para que la pida con 1 clic." : i === "scripture_or_faith" ? "MODO ACTUAL: FE Y ESCRITURAS (EL OYENTE LO PIDIÓ EXPLÍCITAMENTE). Comparte una reflexión cercana y serena. Si hay un versículo real abajo, úsalo sin alterar su sentido y marca \"includeBibleVerse\": true. ADEMÁS incluye en \"suggestRequestTopic\" un libro o estudio bíblico complementario que NO esté aún en EnResumido." : i === "open_chat" ? "MODO ACTUAL: CONVERSACIÓN LIBRE SOBRE ENRESUMIDO. Sigue la charla con naturalidad y cercanía. Deja \"recommendedEpisodeIds\": [] y \"suggestRequestTopic\": null mientras no pida un audio." : "MODO ACTUAL: DESCUBRIMIENTO DE AUDIOS (PRIORIDAD #1). Recomienda 1 a 3 episodios reales de la lista que mejor encajen. ADEMÁS —incluso cuando SÍ recomiendes audios existentes— llena SIEMPRE \"suggestRequestTopic\" con UNA obra real complementaria que NO esté todavía en EnResumido para que el oyente también pueda pedirla con 1 clic.", v = s ? [
+		"",
+		"[VERSÍCULO REAL REINA-VALERA 1960 DISPONIBLE]",
+		`Referencia: ${s.reference} (${s.version})`,
+		`Texto exacto: "${s.text}"`,
+		"Si te sirve para acompañar al oyente, reflexiona brevemente sobre él y pon \"includeBibleVerse\": true (NO alteres ni inventes texto bíblico; la tarjeta oficial se mostrará debajo)."
+	].join("\n") : "", y = p.length > 0 ? [
+		"",
+		"[ARCHIVO REAL DE ENRESUMIDO PARA ESTE MOMENTO]",
+		...p
+	].join("\n") : "\n[ARCHIVO REAL DE ENRESUMIDO PARA ESTE MOMENTO]\n(No es necesario recomendar audios en este turno; conversa con el oyente.)", b = [
 		{
 			role: "system",
 			content: [
@@ -7133,25 +7322,16 @@ async function ig(e, t) {
 				"REGLA ABSOLUTA: NUNCA menciones IA, AI, inteligencia artificial, bot, modelo, API ni proveedores.",
 				"Usa los datos del oyente solo de paso y si aportan.",
 				"SOLO recomienda IDs que aparezcan literalmente en [ARCHIVO REAL DE ENRESUMIDO PARA ESTE MOMENTO].",
-				r === "emotional_support" ? "MODO ACTUAL: APOYO EMOCIONAL (SIN RELIGIÓN SALVO QUE EL OYENTE LA PIDA). Escucha PRIMERO con calidez humana (tono neutro y universal), valida cómo se siente y hazle una pregunta suave. Deja \"recommendedEpisodeIds\": [] salvo que exista un audio humano/inspirador en la lista (JAMÁS finanzas ni negocios). ADEMÁS llena SIEMPRE \"suggestRequestTopic\" con UNA obra universal reconocida (libro, película o biografía) que NO esté en EnResumido para que la pida con 1 clic." : r === "scripture_or_faith" ? "MODO ACTUAL: FE Y ESCRITURAS (EL OYENTE LO PIDIÓ EXPLÍCITAMENTE). Comparte una reflexión cercana y serena. Si hay un versículo real abajo, úsalo sin alterar su sentido y marca \"includeBibleVerse\": true. ADEMÁS incluye en \"suggestRequestTopic\" un libro o estudio bíblico complementario que NO esté aún en EnResumido." : r === "open_chat" ? "MODO ACTUAL: CONVERSACIÓN LIBRE SOBRE ENRESUMIDO. Sigue la charla con naturalidad y cercanía. Deja \"recommendedEpisodeIds\": [] y \"suggestRequestTopic\": null mientras no pida un audio." : "MODO ACTUAL: DESCUBRIMIENTO DE AUDIOS (PRIORIDAD #1). Recomienda 1 a 3 episodios reales de la lista que mejor encajen. ADEMÁS —incluso cuando SÍ recomiendes audios existentes— llena SIEMPRE \"suggestRequestTopic\" con UNA obra real complementaria que NO esté todavía en EnResumido para que el oyente también pueda pedirla con 1 clic.",
+				_,
+				n.length > 0 ? `NO sugieras en suggestRequestTopic ningún título ya existente ni estos ya pedidos/propuestos: ${n.slice(0, 18).map((e) => e.slice(0, 42)).join("; ")}.` : "",
 				"SALIDA ÚNICA: Empieza directamente con { y termina con }. NUNCA escribas texto fuera del JSON ni repitas tu respuesta:",
 				"{\"reply\":\"máximo 2 oraciones cortas (<240 car.)\",\"recommendedEpisodeIds\":[],\"suggestRequestTopic\":null,\"includeBibleVerse\":false}",
 				"suggestRequestTopic: null o {\"title\":\"Título real (máx 88 car.)\",\"category\":\"Libros|Películas|Series|Documentales|Biografías|Historia|Espiritualidad|Estudio\",\"note\":\"motivo breve\"}.",
 				"",
 				"[DATOS REALES DEL OYENTE]",
-				h,
-				o ? [
-					"",
-					"[VERSÍCULO REAL REINA-VALERA 1960 DISPONIBLE]",
-					`Referencia: ${o.reference} (${o.version})`,
-					`Texto exacto: "${o.text}"`,
-					"Si te sirve para acompañar al oyente, reflexiona brevemente sobre él y pon \"includeBibleVerse\": true (NO alteres ni inventes texto bíblico; la tarjeta oficial se mostrará debajo)."
-				].join("\n") : "",
-				f.length > 0 ? [
-					"",
-					"[ARCHIVO REAL DE ENRESUMIDO PARA ESTE MOMENTO]",
-					...f
-				].join("\n") : "\n[ARCHIVO REAL DE ENRESUMIDO PARA ESTE MOMENTO]\n(No es necesario recomendar audios en este turno; conversa con el oyente.)"
+				g,
+				v,
+				y
 			].filter((e) => e !== "").join("\n")
 		},
 		...t.history.slice(-8).map((e) => ({
@@ -7163,19 +7343,19 @@ async function ig(e, t) {
 			content: t.message.slice(0, 360)
 		}
 	];
-	for (let n of rm) {
-		let s = null;
+	for (let r of rm) {
+		let c = null;
 		try {
-			s = await e.AI.run(n, {
-				messages: g,
+			c = await e.AI.run(r, {
+				messages: b,
 				max_tokens: 220,
 				temperature: .6,
 				response_format: { type: "json_object" }
 			});
 		} catch {
 			try {
-				s = await e.AI.run(n, {
-					messages: g,
+				c = await e.AI.run(r, {
+					messages: b,
 					max_tokens: 220,
 					temperature: .6
 				});
@@ -7183,45 +7363,47 @@ async function ig(e, t) {
 				continue;
 			}
 		}
-		let c = ah(s);
-		if (!c) continue;
-		let l = ph(c, d), f = i && !!o && (l.includeBibleVerse || !!a?.explicit || r === "scripture_or_faith"), p = l.suggestRequestTopic;
-		return p && dh(p.title, t.episodes) && (p = null), !p && r !== "open_chat" && (p = uh({
+		let l = ah(c);
+		if (!l) continue;
+		let u = _h(l, f), p = a && !!s && (u.includeBibleVerse || !!o?.explicit || i === "scripture_or_faith"), m = u.suggestRequestTopic;
+		return m && ph(m.title, t.episodes, n) && (m = null), !m && i !== "open_chat" && (m = mh({
 			message: t.message,
-			category: u,
+			category: d,
 			episodes: t.episodes,
-			mode: r
+			mode: i,
+			excludedRequestTitles: n
 		})), {
-			reply: l.reply,
-			recommendedEpisodeIds: l.recommendedEpisodeIds,
-			suggestRequestTopic: p,
-			bibleVerse: f ? o : null,
+			reply: u.reply,
+			recommendedEpisodeIds: u.recommendedEpisodeIds,
+			suggestRequestTopic: m,
+			bibleVerse: p ? s : null,
 			usedLiveModel: !0
 		};
 	}
-	return hh({
+	return tg({
 		message: t.message,
 		userContext: t.userContext,
-		matches: r === "catalog_discovery" ? l : [],
-		suggestedCategory: u,
-		mode: r,
-		bibleVerse: o,
-		allEpisodes: t.episodes
+		matches: i === "catalog_discovery" ? u : [],
+		suggestedCategory: d,
+		mode: i,
+		bibleVerse: s,
+		allEpisodes: t.episodes,
+		excludedRequestTitles: n
 	});
 }
-var ag = "enresumido-guardian", og = "EnResumido", sg = /* @__PURE__ */ new WeakSet(), cg = {
+var lg = "enresumido-guardian", ug = "EnResumido", dg = /* @__PURE__ */ new WeakSet(), fg = {
 	comment: "comentario de audio",
 	club_post: "publicación del Club",
 	club_comment: "comentario del Club",
 	club_chat: "chat global",
 	room_note: "sala de escucha"
 };
-async function lg(e) {
-	if (!sg.has(e)) try {
-		await e.prepare("CREATE TABLE IF NOT EXISTS guardian_comment_replies (\n          comment_id TEXT PRIMARY KEY,\n          episode_id TEXT NOT NULL,\n          action TEXT NOT NULL,\n          reply_comment_id TEXT,\n          created_at INTEGER NOT NULL\n        )").run(), await e.prepare("CREATE TABLE IF NOT EXISTS guardian_moderation_log (\n          content_key TEXT PRIMARY KEY,\n          surface TEXT NOT NULL,\n          flagged INTEGER NOT NULL DEFAULT 0,\n          report_id TEXT,\n          created_at INTEGER NOT NULL\n        )").run(), await e.prepare("CREATE TABLE IF NOT EXISTS episode_comment_likes (\n          comment_id TEXT NOT NULL,\n          user_id TEXT NOT NULL,\n          username TEXT NOT NULL DEFAULT '',\n          created_at INTEGER NOT NULL,\n          PRIMARY KEY (comment_id, user_id)\n        )").run(), sg.add(e);
+async function pg(e) {
+	if (!dg.has(e)) try {
+		await e.prepare("CREATE TABLE IF NOT EXISTS guardian_comment_replies (\n          comment_id TEXT PRIMARY KEY,\n          episode_id TEXT NOT NULL,\n          action TEXT NOT NULL,\n          reply_comment_id TEXT,\n          created_at INTEGER NOT NULL\n        )").run(), await e.prepare("CREATE TABLE IF NOT EXISTS guardian_moderation_log (\n          content_key TEXT PRIMARY KEY,\n          surface TEXT NOT NULL,\n          flagged INTEGER NOT NULL DEFAULT 0,\n          report_id TEXT,\n          created_at INTEGER NOT NULL\n        )").run(), await e.prepare("CREATE TABLE IF NOT EXISTS episode_comment_likes (\n          comment_id TEXT NOT NULL,\n          user_id TEXT NOT NULL,\n          username TEXT NOT NULL DEFAULT '',\n          created_at INTEGER NOT NULL,\n          PRIMARY KEY (comment_id, user_id)\n        )").run(), dg.add(e);
 	} catch {}
 }
-function ug(e) {
+function mg(e) {
 	let t = e.trim();
 	if (!t) return {
 		hardFlag: !1,
@@ -7252,7 +7434,7 @@ function ug(e) {
 		summary: null
 	};
 }
-function dg(e) {
+function hg(e) {
 	if (typeof e == "string") return e;
 	if (!e || typeof e != "object") return "";
 	let t = e;
@@ -7265,7 +7447,7 @@ function dg(e) {
 	}
 	return "";
 }
-var fg = /* @__PURE__ */ new Set([
+var gg = /* @__PURE__ */ new Set([
 	"profanity",
 	"harassment",
 	"sexual",
@@ -7273,7 +7455,7 @@ var fg = /* @__PURE__ */ new Set([
 	"underage",
 	"other"
 ]);
-async function pg(e, t, n) {
+async function _g(e, t, n) {
 	let r = {
 		checked: !1,
 		flagged: !1,
@@ -7285,20 +7467,20 @@ async function pg(e, t, n) {
 	if (!n.contentId || !n.userId || !n.body.trim() || V(n.username) || n.userId === "bcb253a5-89a0-467c-a05f-0b8d89fe164c") return r;
 	let i = `${n.surface}:${n.contentId}`;
 	if (e.DB) {
-		await lg(e.DB);
+		await pg(e.DB);
 		try {
 			if ((await e.DB.prepare("SELECT content_key FROM guardian_moderation_log WHERE content_key = ? LIMIT 1").bind(i).first())?.content_key) return r;
 		} catch {}
 	}
-	let a = ug(n.body), o = a.hardFlag, s = a.reason, c = a.summary, l = !1;
-	if (!o && a.needsAiCheck && e.AI && await _h(e.DB, 30)) {
+	let a = mg(n.body), o = a.hardFlag, s = a.reason, c = a.summary, l = !1;
+	if (!o && a.needsAiCheck && e.AI && await rg(e.DB, 30)) {
 		let t = [{
 			role: "system",
 			content: "Eres un auditor silencioso de seguridad para una comunidad de resúmenes de audio llamada EnResumido. Evalúa si el mensaje contiene: (a) acoso/amenazas/odio/contenido sexual o menores, (b) estafa/spam/suplantación, o (c) información claramente falsa o engañosa sobre el audio o EnResumido (no opiniones subjetivas). Responde EXCLUSIVAMENTE JSON: {\"flagged\":false,\"confidence\":0.0,\"reason\":\"other\",\"summary\":\"breve motivo en español\"}."
 		}, {
 			role: "user",
 			content: [
-				`Espacio: ${cg[n.surface]}`,
+				`Espacio: ${fg[n.surface]}`,
 				n.episodeTitle ? `Audio: ${n.episodeTitle}` : "",
 				n.episodeSummary ? `Resumen real del audio: ${n.episodeSummary.slice(0, 400)}` : "",
 				`Mensaje de @${n.username}: "${n.body.slice(0, 420)}"`
@@ -7306,7 +7488,7 @@ async function pg(e, t, n) {
 		}];
 		for (let n of rm) try {
 			l = !0;
-			let r = dg(await e.AI.run(n, {
+			let r = hg(await e.AI.run(n, {
 				messages: t,
 				max_tokens: 140,
 				temperature: .1
@@ -7316,18 +7498,18 @@ async function pg(e, t, n) {
 			if (u.flagged === !0 && d >= .72) {
 				o = !0;
 				let e = String(u.reason || "other").trim();
-				s = fg.has(e) ? e : "other", c = typeof u.summary == "string" && u.summary.trim() ? u.summary.trim().slice(0, 180) : "Contenido marcado por revisión silenciosa de seguridad o veracidad.";
+				s = gg.has(e) ? e : "other", c = typeof u.summary == "string" && u.summary.trim() ? u.summary.trim().slice(0, 180) : "Contenido marcado por revisión silenciosa de seguridad o veracidad.";
 			}
 			break;
 		} catch {}
 	}
 	let u = null;
 	if (o) {
-		let e = n.body.replace(/\s+/g, " ").trim().slice(0, 180), r = `[Alerta silenciosa · ${cg[n.surface]}] ${c || "Posible infracción o dato falso."} Texto: "${e}"`;
+		let e = n.body.replace(/\s+/g, " ").trim().slice(0, 180), r = `[Alerta silenciosa · ${fg[n.surface]}] ${c || "Posible infracción o dato falso."} Texto: "${e}"`;
 		try {
 			u = (await t.createUserReport({
-				reporterId: ag,
-				reporterUsername: og,
+				reporterId: lg,
+				reporterUsername: ug,
 				reportedUserId: n.userId,
 				reportedUsername: n.username,
 				reason: s || "other",
@@ -7350,11 +7532,11 @@ async function pg(e, t, n) {
 	};
 }
 // server/apiRouter.ts
-var mg = /* @__PURE__ */ new Map(), hg = /* @__PURE__ */ new Map(), gg = /* @__PURE__ */ new Map(), _g = "https://enresumido-rooms.migueleheredia.workers.dev/club/broadcast";
+var e_ = /* @__PURE__ */ new Map(), t_ = /* @__PURE__ */ new Map(), n_ = /* @__PURE__ */ new Map(), r_ = "https://enresumido-rooms.migueleheredia.workers.dev/club/broadcast";
 async function G(e, t) {
 	let n = e.CLUB_LIVE_SECRET?.trim() || "";
 	if (n) try {
-		await fetch(_g, {
+		await fetch(r_, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -7364,11 +7546,11 @@ async function G(e, t) {
 		});
 	} catch {}
 }
-var e_ = 1e4, t_ = 15, n_ = 5, r_ = 6e5, i_ = 1e4, a_ = 2e4, o_ = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", s_ = "entry.385648377", c_ = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", l_ = {
+var i_ = 1e4, a_ = 15, o_ = 5, s_ = 6e5, c_ = 1e4, l_ = 2e4, u_ = "https://docs.google.com/forms/d/e/1FAIpQLSeymjR13PdynyX6hW0StVnKf50-16QG3Oa-oY_dC_EY5jaVug/formResponse", d_ = "entry.385648377", f_ = "https://docs.google.com/forms/d/e/1FAIpQLSf3TzxRcUJpiq05w6cjx1M29V9aOkTOdrA55vOR3QpednA4rw/formResponse", p_ = {
 	type: "entry.260124546",
 	title: "entry.400551896",
 	creator: "entry.1010226234"
-}, u_ = {
+}, m_ = {
 	Libros: "Libro",
 	Películas: "Pelicula",
 	Series: "Serie",
@@ -7378,14 +7560,14 @@ var e_ = 1e4, t_ = 15, n_ = 5, r_ = 6e5, i_ = 1e4, a_ = 2e4, o_ = "https://docs.
 	Espiritualidad: "Otro",
 	Estudio: "Otro"
 };
-function d_(e) {
-	let t = new URLSearchParams(), n = u_[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" || e.category === "Estudio" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
-	return t.set(l_.type, n), t.set(l_.title, i), t.set(l_.creator, s), t;
+function h_(e) {
+	let t = new URLSearchParams(), n = m_[e.category] ?? "Otro", r = e.title.trim(), i = e.category === "Historia" || e.category === "Espiritualidad" || e.category === "Estudio" ? `${r} [${e.category}]` : r, a = e.note.trim(), o = e.username.trim() || "Invitado", s = a ? `${a} | Usuario: @${o}` : `Usuario: @${o}`;
+	return t.set(p_.type, n), t.set(p_.title, i), t.set(p_.creator, s), t;
 }
-async function f_(e) {
+async function g_(e) {
 	try {
-		let t = d_(e);
-		return (await fetch(c_, {
+		let t = h_(e);
+		return (await fetch(f_, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -7398,11 +7580,11 @@ async function f_(e) {
 		return !1;
 	}
 }
-var p_ = 15, m_ = 3e5, h_ = 12e3, g_ = /bot\b|crawler|spider|slurp|ahrefs|semrush|mj12bot|dotbot|bingpreview|bytespider|petalbot|gptbot|claudebot|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|headlesschrome|lighthouse|pagespeed|phantomjs|puppeteer|playwright/i;
-function __(e) {
-	return !!e && g_.test(e);
+var __ = 15, e1 = 3e5, t1 = 12e3, n1 = /bot\b|crawler|spider|slurp|ahrefs|semrush|mj12bot|dotbot|bingpreview|bytespider|petalbot|gptbot|claudebot|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|headlesschrome|lighthouse|pagespeed|phantomjs|puppeteer|playwright/i;
+function r1(e) {
+	return !!e && n1.test(e);
 }
-var e1 = 8, t1 = 6e5, n1 = 20, r1 = 6e4, i1 = 500, a1 = 16384, o1 = null, s1 = 0, c1 = /* @__PURE__ */ new Map(), l1 = /* @__PURE__ */ new Map(), u1 = /* @__PURE__ */ new Map(), d1 = /* @__PURE__ */ new Map(), f1 = function() {
+var i1 = 8, a1 = 6e5, o1 = 20, s1 = 6e4, c1 = 500, l1 = 16384, u1 = null, d1 = 0, f1 = /* @__PURE__ */ new Map(), p1 = /* @__PURE__ */ new Map(), m1 = /* @__PURE__ */ new Map(), h1 = /* @__PURE__ */ new Map(), g1 = function() {
 	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = [], y = /* @__PURE__ */ new Map(), b = [], x = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), T = [], E = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), O = [], k = [], A = /* @__PURE__ */ new Map(), j = [], ee = /* @__PURE__ */ new Map(), te = [], M = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), ie = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), ae = /* @__PURE__ */ new Map(), oe = [], se = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), ce = [], le = /* @__PURE__ */ new Map(), ue = /* @__PURE__ */ new Map(), de = [];
 	function I(e, t) {
 		return _s(se.get(e) ?? null, le.get(e) ?? null, t);
@@ -8873,13 +9055,13 @@ var e1 = 8, t1 = 6e5, n1 = 20, r1 = 6e4, i1 = 500, a1 = 16384, o1 = null, s1 = 0
 		}
 	};
 }();
-function p1(e, t) {
+function _1(e, t) {
 	let n = Date.now();
-	if (d1.size > i1) for (let [e, t] of d1) t.resetAt <= n && d1.delete(e);
-	let r = d1.get(e);
-	return !r || r.resetAt <= n ? (d1.set(e, {
+	if (h1.size > c1) for (let [e, t] of h1) t.resetAt <= n && h1.delete(e);
+	let r = h1.get(e);
+	return !r || r.resetAt <= n ? (h1.set(e, {
 		count: 1,
-		resetAt: n + r_
+		resetAt: n + s_
 	}), !0) : r.count >= t ? !1 : (r.count += 1, !0);
 }
 function K(e) {
@@ -8890,7 +9072,7 @@ function K(e) {
 		subject: e.VAPID_SUBJECT?.trim() || "mailto:hola@enresumido.com"
 	};
 }
-async function m1(e, t, n = Date.now()) {
+async function e0(e, t, n = Date.now()) {
 	if (!t.DB || e.length === 0) return {
 		episodes: e,
 		d1ReadOk: !1
@@ -8920,7 +9102,7 @@ async function m1(e, t, n = Date.now()) {
 		d1ReadOk: !0
 	};
 }
-async function h1(e, t) {
+async function t0(e, t) {
 	let n = K(e);
 	if (!n) return {
 		checked: !1,
@@ -8928,7 +9110,7 @@ async function h1(e, t) {
 		sent: 0,
 		removed: 0
 	};
-	let r = J(e), { episodes: i } = await m1((t ?? await ev(!0)).episodes, e), a = i.map((e) => e.id);
+	let r = J(e), { episodes: i } = await e0((t ?? await iv(!0)).episodes, e), a = i.map((e) => e.id);
 	if (a.length === 0) return {
 		checked: !0,
 		added: 0,
@@ -8975,7 +9157,7 @@ async function h1(e, t) {
 		for (let n of c) for (let i of t) if (ol(n.title, i.title)) {
 			await r.markTopicRequestFulfilled(i.id, n.id);
 			let t = await r.listTopicRequestVoterIds(i.id);
-			t.length > 0 && await g1(e, t, {
+			t.length > 0 && await n0(e, t, {
 				title: "¡Tu pedido ya está disponible!",
 				body: `«${n.title}» ya fue publicado en EnResumido.`,
 				url: `/?ep=${encodeURIComponent(n.id)}`,
@@ -8991,7 +9173,7 @@ async function h1(e, t) {
 		removed: d
 	};
 }
-async function g1(e, t, n) {
+async function n0(e, t, n) {
 	let r = K(e);
 	if (!r || t.length === 0) return;
 	let i = J(e), a = (await i.listPushSubscriptionsByUserIds(t)).filter((e) => e.socialEnabled !== !1);
@@ -8999,7 +9181,7 @@ async function g1(e, t, n) {
 		(await ou(e, n, r)).gone && await i.deletePushSubscription(e.endpoint);
 	}));
 }
-async function _1(e, t, n, r) {
+async function r0(e, t, n, r) {
 	let i = await t.evaluateAndRecordViralEpisode({
 		episodeId: n,
 		episodeTitle: r
@@ -9032,7 +9214,7 @@ async function _1(e, t, n, r) {
 		sent: c
 	};
 }
-async function e0(e, t, n, r) {
+async function i0(e, t, n, r) {
 	let i = K(e);
 	if (!i) return 0;
 	let a = (await t.listPushSubscriptions(1e3)).filter((e) => e.socialEnabled !== !1), o = r ? `👑 ¡${n.donorDisplayName} donó $${n.amountUsd} en EnResumido!` : `👑 ¡Un oyente acaba de donar $${n.amountUsd}!`, s = `/?celebrate=${encodeURIComponent(n.id)}`, c = 0;
@@ -9050,7 +9232,7 @@ async function e0(e, t, n, r) {
 	}
 	return c;
 }
-async function t0(e, t, n, r) {
+async function a0(e, t, n, r) {
 	let { transitioned: i, donation: a } = await t.markDonationApproved(n.id), o = a ?? n;
 	if (!i) return {
 		donation: o,
@@ -9069,7 +9251,7 @@ async function t0(e, t, n, r) {
 		let n = {
 			type: "donation_celebration",
 			celebration: s
-		}, i = e0(e, t, s, o.showName).catch(() => 0), a = G(e, n).catch(() => void 0);
+		}, i = i0(e, t, s, o.showName).catch(() => 0), a = G(e, n).catch(() => void 0);
 		r?.waitUntil && (r.waitUntil(a), r.waitUntil(i));
 	}
 	return {
@@ -9080,16 +9262,16 @@ async function t0(e, t, n, r) {
 function q(e) {
 	return e.replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [REDACTED]").replace(/cfk_[A-Za-z0-9_-]{12,}/g, "[REDACTED_CF_KEY]").replace(/(__Host-)?enresumido_session=[^;\s"']+/gi, "$1enresumido_session=[REDACTED]").replace(/("pin"\s*:\s*)"[^"]*"/gi, "$1\"[REDACTED]\"").replace(/\b(pin=)[^&\s]+/gi, "$1[REDACTED]");
 }
-function n0(e) {
+function o0(e) {
 	let t = Date.now();
-	if (u1.size > i1) for (let [e, n] of u1) n.resetAt <= t && u1.delete(e);
-	let n = u1.get(e);
-	return !n || n.resetAt <= t ? (u1.set(e, {
+	if (m1.size > c1) for (let [e, n] of m1) n.resetAt <= t && m1.delete(e);
+	let n = m1.get(e);
+	return !n || n.resetAt <= t ? (m1.set(e, {
 		count: 1,
-		resetAt: t + m_
-	}), !0) : n.count >= p_ ? !1 : (n.count += 1, !0);
+		resetAt: t + e1
+	}), !0) : n.count >= __ ? !1 : (n.count += 1, !0);
 }
-function r0(e, t) {
+function s0(e, t) {
 	let n = (e, t = 2e3) => typeof e == "string" ? q(e).trim().slice(0, t) : "", r = t.cf ?? {}, i = String(r.country ?? t.headers.get("cf-ipcountry") ?? "desconocido"), a = String(r.city ?? "desconocida"), o = String(r.region ?? ""), s = String(r.colo ?? "desconocido"), c = String(r.asOrganization ?? "desconocida"), l = r.asn ? `AS${String(r.asn)}` : "", u = t.headers.get("cf-ray") ?? "n/a", d = n(e.type, 60) || "unknown", f = n(e.message, 2e3), p = n(e.stack, 3500), m = n(e.username, 60) || "Invitado", h = n(e.url, 500) || "n/a", g = n(e.clientTime, 80) || "n/a", _ = n(e.timezone, 80) || "n/a", v = n(e.userAgent ?? t.headers.get("user-agent"), 400) || "n/a", y = n(e.viewport, 60) || "n/a", b = typeof e.dpr == "number" ? String(e.dpr) : "n/a", x = e.pwaStandalone === !0 ? "Sí (App instalada)" : "No (Navegador)", S = e.online === !1 ? "Offline" : "Online", C = n(e.swState, 160) || "n/a", w = e.connection && typeof e.connection == "object" ? q(JSON.stringify(e.connection)).slice(0, 300) : "n/a", T = e.extra && typeof e.extra == "object" ? q(JSON.stringify(e.extra, null, 2)).slice(0, 1800) : "", E = Array.isArray(e.breadcrumbs) ? e.breadcrumbs.slice(-20).map((e) => q(String(e)).slice(0, 220)).join("\n") : "", D = [
 		"=== REPORTE DE BUG ENRESUMIDO ===",
 		`[TIPO DE BUG]: ${d}`,
@@ -9115,17 +9297,17 @@ function r0(e, t) {
 		`- Estado: ${S} | Red: ${w}`,
 		`- Service Worker: ${C}`
 	];
-	return p && D.push("", "[STACK TRACE]", p), T && D.push("", "[DETALLE TÉCNICO EXTRA]", T), E && D.push("", "[ÚLTIMOS EVENTOS (BREADCRUMBS)]", E), D.join("\n").slice(0, h_);
+	return p && D.push("", "[STACK TRACE]", p), T && D.push("", "[DETALLE TÉCNICO EXTRA]", T), E && D.push("", "[ÚLTIMOS EVENTOS (BREADCRUMBS)]", E), D.join("\n").slice(0, t1);
 }
 function J(e) {
-	return e.DB ? cl(e.DB) : f1;
+	return e.DB ? cl(e.DB) : g1;
 }
-function i0(e) {
+function c0(e) {
 	let t = new Headers(e);
 	return t.set("X-Content-Type-Options", "nosniff"), t.set("Referrer-Policy", "strict-origin-when-cross-origin"), t.set("Cross-Origin-Resource-Policy", "same-origin"), t.set("Vary", "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site"), t;
 }
 function Y(e, t = 200, n) {
-	let r = i0({
+	let r = c0({
 		"Content-Type": "application/json; charset=utf-8",
 		"Cache-Control": n?.cacheControl ?? "no-store"
 	});
@@ -9135,12 +9317,12 @@ function Y(e, t = 200, n) {
 		headers: r
 	});
 }
-function a0(e, t) {
+function l0(e, t) {
 	if (t.protocol === "https:") return !0;
 	let n = e.headers.get("x-forwarded-proto");
 	return !!(n && n.split(",")[0].trim().toLowerCase() === "https");
 }
-function o0(e, t, n, r) {
+function u0(e, t, n, r) {
 	if (!(r === "POST" || r === "DELETE" || n.startsWith("/api/account/") || n.startsWith("/api/guides/") || n.startsWith("/api/bible/") || n.startsWith("/api/curator/") || n.startsWith("/api/admin/") || n.startsWith("/api/safety/") || n === "/api/club/ws-token" || n === "/api/stream" || n === "/api/audio-proxy" || n === "/api/clip-audio")) return !1;
 	let i = e.headers.get("sec-fetch-site")?.trim().toLowerCase(), a = e.headers.get("sec-fetch-mode")?.trim().toLowerCase();
 	if (n === "/api/stream" || n === "/api/audio-proxy" || n === "/api/clip-audio") return !!(a === "navigate" || i && i !== "same-origin");
@@ -9157,50 +9339,50 @@ function X(e) {
 	let n = e.headers.get("x-forwarded-for");
 	return n ? n.split(",")[0].trim() : "local";
 }
-function s0(e) {
-	if (!(c1.size <= i1)) {
-		for (let [t, n] of c1) n.resetAt <= e && c1.delete(t);
-		if (c1.size > i1) {
-			let e = c1.size - i1, t = 0;
-			for (let n of c1.keys()) if (c1.delete(n), (t += 1) >= e) break;
+function d0(e) {
+	if (!(f1.size <= c1)) {
+		for (let [t, n] of f1) n.resetAt <= e && f1.delete(t);
+		if (f1.size > c1) {
+			let e = f1.size - c1, t = 0;
+			for (let n of f1.keys()) if (f1.delete(n), (t += 1) >= e) break;
 		}
 	}
 }
-function c0(e) {
-	let t = Date.now();
-	s0(t);
-	let n = c1.get(e);
-	return !n || n.resetAt <= t ? (c1.set(e, {
-		count: 1,
-		resetAt: t + t1
-	}), !0) : n.count >= e1 ? !1 : (n.count += 1, !0);
-}
-var l0 = 15, u0 = 6e5, d0 = /* @__PURE__ */ new Map();
 function f0(e) {
 	let t = Date.now();
-	if (d0.size > i1) for (let [e, n] of d0) n.resetAt <= t && d0.delete(e);
-	let n = d0.get(e);
-	return !n || n.resetAt <= t ? (d0.set(e, {
+	d0(t);
+	let n = f1.get(e);
+	return !n || n.resetAt <= t ? (f1.set(e, {
 		count: 1,
-		resetAt: t + u0
-	}), !0) : n.count >= l0 ? !1 : (n.count += 1, !0);
+		resetAt: t + a1
+	}), !0) : n.count >= i1 ? !1 : (n.count += 1, !0);
 }
-function p0(e) {
-	d0.delete(e);
+var p0 = 15, m0 = 6e5, h0 = /* @__PURE__ */ new Map();
+function g0(e) {
+	let t = Date.now();
+	if (h0.size > c1) for (let [e, n] of h0) n.resetAt <= t && h0.delete(e);
+	let n = h0.get(e);
+	return !n || n.resetAt <= t ? (h0.set(e, {
+		count: 1,
+		resetAt: t + m0
+	}), !0) : n.count >= p0 ? !1 : (n.count += 1, !0);
 }
-function m0(e) {
-	c1.delete(e);
+function _0(e) {
+	h0.delete(e);
+}
+function ev(e) {
+	f1.delete(e);
 }
 function Z(e) {
 	let t = Date.now();
-	if (l1.size > i1) for (let [e, n] of l1) n.resetAt <= t && l1.delete(e);
-	let n = l1.get(e);
-	return !n || n.resetAt <= t ? (l1.set(e, {
+	if (p1.size > c1) for (let [e, n] of p1) n.resetAt <= t && p1.delete(e);
+	let n = p1.get(e);
+	return !n || n.resetAt <= t ? (p1.set(e, {
 		count: 1,
-		resetAt: t + r1
-	}), !0) : n.count >= n1 ? !1 : (n.count += 1, !0);
+		resetAt: t + s1
+	}), !0) : n.count >= o1 ? !1 : (n.count += 1, !0);
 }
-async function h0(e, t, n) {
+async function tv(e, t, n) {
 	let r = t.LOYVERSE_API_TOKEN?.trim() || t.SESSION_SECRET?.trim() || "";
 	if (!r) return {
 		session: null,
@@ -9238,13 +9420,13 @@ async function h0(e, t, n) {
 	};
 }
 async function Q(e, t) {
-	let n = await h0(e, t);
+	let n = await tv(e, t);
 	return n.session ? {
 		userId: n.session.userId,
 		username: n.session.username
 	} : null;
 }
-function g0(e) {
+function nv(e) {
 	let t = _r(e.note), n = typeof e.total_points == "number" && Number.isFinite(e.total_points) ? Math.max(0, Math.round(e.total_points)) : t.listened.length, r = Math.max(n, t.listened.length);
 	return {
 		id: e.id,
@@ -9254,7 +9436,7 @@ function g0(e) {
 		history: t
 	};
 }
-function _0(e) {
+function rv(e) {
 	let t = e && typeof e == "object" ? e : {};
 	return {
 		listened: fr(t.listened),
@@ -9265,9 +9447,9 @@ function _0(e) {
 async function $(e) {
 	try {
 		let t = e.headers.get("content-length");
-		if (t && Number.parseInt(t, 10) > a1) return null;
+		if (t && Number.parseInt(t, 10) > l1) return null;
 		let n = await e.text();
-		if (n.length > a1) return null;
+		if (n.length > l1) return null;
 		if (!n.trim()) return {};
 		let r = JSON.parse(n);
 		return r && typeof r == "object" ? r : null;
@@ -9275,9 +9457,9 @@ async function $(e) {
 		return null;
 	}
 }
-async function ev(e = !1) {
+async function iv(e = !1) {
 	let t = Date.now();
-	if (!e && o1 && t - s1 < e_) return o1;
+	if (!e && u1 && t - d1 < i_) return u1;
 	try {
 		let n = {
 			Accept: "application/rss+xml, application/xml, text/xml",
@@ -9290,19 +9472,19 @@ async function ev(e = !1) {
 				cacheTtl: 0,
 				cacheEverything: !1
 			},
-			signal: AbortSignal.timeout(i_)
+			signal: AbortSignal.timeout(c_)
 		}, i = await fetch(D, r);
 		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
 		let a = oe(await i.text(), D);
 		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
-		return o1 = a, s1 = t, a;
+		return u1 = a, d1 = t, a;
 	} catch (e) {
-		if (o1) return o1;
+		if (u1) return u1;
 		throw e;
 	}
 }
-async function tv(n, u, d) {
-	let f = new URL(n.url), { pathname: h } = f, g = n.method.toUpperCase(), _ = u.LOYVERSE_API_TOKEN?.trim() || "", v = a0(n, f);
+async function av(n, u, d) {
+	let f = new URL(n.url), { pathname: h } = f, g = n.method.toUpperCase(), _ = u.LOYVERSE_API_TOKEN?.trim() || "", v = l0(n, f);
 	if (h === "/api/internal/guardian-alert" && g === "POST") {
 		let e = u.CLUB_LIVE_SECRET?.trim() || "", t = n.headers.get("X-Club-Secret")?.trim() || "";
 		if (!e || !t || !function(e, t) {
@@ -9312,7 +9494,7 @@ async function tv(n, u, d) {
 		if (!r) return Y({ error: "Payload inválido." }, 400);
 		let i = typeof r.userId == "string" ? r.userId.trim().slice(0, 120) : "", a = typeof r.username == "string" ? r.username.trim().slice(0, 60) : "", o = typeof r.body == "string" ? r.body.trim().slice(0, 420) : "", s = typeof r.contentId == "string" ? r.contentId.trim().slice(0, 120) : "", c = typeof r.roomId == "string" ? r.roomId.trim().slice(0, 80) : null, l = typeof r.episodeId == "string" ? r.episodeId.trim().slice(0, 120) : null, f = typeof r.episodeTitle == "string" ? r.episodeTitle.trim().slice(0, 140) : null;
 		if (!i || !a || !o || !s) return Y({ error: "Faltan campos." }, 400);
-		let p = pg(u, J(u), {
+		let p = _g(u, J(u), {
 			surface: "room_note",
 			contentId: s,
 			userId: i,
@@ -9346,7 +9528,7 @@ async function tv(n, u, d) {
 		let r = b(t);
 		if (r.isApproved) {
 			let e = J(u), t = r.paymentLinkId ? await e.getDonationByPaymentLinkId(r.paymentLinkId) : r.reference ? await e.getDonationByReference(r.reference) : null;
-			if (t) await t0(u, e, t, d);
+			if (t) await a0(u, e, t, d);
 			else {
 				let t = r.paymentLinkId ? await e.getGuideOrderByPaymentLinkId(r.paymentLinkId) : r.reference ? await e.getGuideOrderByReference(r.reference) : null;
 				t && await e.markGuideOrderApproved(t.id);
@@ -9408,7 +9590,7 @@ async function tv(n, u, d) {
 			}
 		});
 	}
-	if (o0(n, f, h, g)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
+	if (u0(n, f, h, g)) return Y({ error: "Solicitud bloqueada por política de origen." }, 403);
 	if (h === "/api/health" && g === "GET") return Y({
 		ok: !0,
 		services: {
@@ -9423,7 +9605,7 @@ async function tv(n, u, d) {
 		if (!e && !t || e.length > 200 || t.length > 200) return Y({ error: "Parámetro ep o saga requerido." }, 400);
 		let n = f.searchParams.get("format") === "square" ? "square" : "landscape", r = "";
 		try {
-			let n = await ev(!1);
+			let n = await iv(!1);
 			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : ld(n.episodes).find((e) => e.id === t)?.coverUrl || "";
 		} catch {
 			return Response.redirect(`${f.origin}/og-enresumido-v5.png`, 302);
@@ -9473,7 +9655,7 @@ async function tv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/subscribe" && g === "POST") {
-		if (!p1(`sub:${X(n)}`, t_)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
+		if (!_1(`sub:${X(n)}`, a_)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		if (!K(u)) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "", r = e?.keys && typeof e.keys == "object" ? e.keys : null, i = typeof r?.p256dh == "string" ? r.p256dh.trim() : "", a = typeof r?.auth == "string" ? r.auth.trim() : "";
 		if (!eu(t) || !tu(i, a)) return Y({ error: "Suscripción de notificaciones inválida." }, 400);
@@ -9490,7 +9672,7 @@ async function tv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/unsubscribe" && g === "POST") {
-		if (!p1(`unsub:${X(n)}`, t_)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
+		if (!_1(`unsub:${X(n)}`, a_)) return Y({ error: "Demasiados intentos. Espera unos minutos." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
 		return eu(t) ? (await J(u).deletePushSubscription(t), Y({
 			ok: !0,
@@ -9510,7 +9692,7 @@ async function tv(n, u, d) {
 		});
 	}
 	if (h === "/api/push/preferences" && g === "POST") {
-		if (!p1(`prefs:${X(n)}`, t_)) return Y({ error: "Demasiados cambios seguidos. Espera un momento." }, 429);
+		if (!_1(`prefs:${X(n)}`, a_)) return Y({ error: "Demasiados cambios seguidos. Espera un momento." }, 429);
 		let e = await $(n), t = typeof e?.endpoint == "string" ? e.endpoint.trim() : "";
 		if (!eu(t)) return Y({ error: "Dirección de suscripción inválida." }, 400);
 		let r = il(e?.categories), i = e?.socialEnabled !== !1;
@@ -9524,7 +9706,7 @@ async function tv(n, u, d) {
 		}) : Y({ error: "Dispositivo no suscrito." }, 404);
 	}
 	if (h === "/api/push/test" && g === "POST") {
-		if (!p1(`test:${X(n)}`, n_)) return Y({ error: "Espera unos minutos antes de enviar otra prueba." }, 429);
+		if (!_1(`test:${X(n)}`, o_)) return Y({ error: "Espera unos minutos antes de enviar otra prueba." }, 429);
 		let e = K(u);
 		if (!e) return Y({ error: "Notificaciones push no configuradas." }, 503);
 		let t = await $(n), r = typeof t?.endpoint == "string" ? t.endpoint.trim() : "";
@@ -9547,26 +9729,26 @@ async function tv(n, u, d) {
 		}, o.ok ? 200 : 502);
 	}
 	if (h === "/api/telemetry/bug" && g === "POST") {
-		if (__(n.headers.get("User-Agent") ?? "")) return Y({
+		if (r1(n.headers.get("User-Agent") ?? "")) return Y({
 			ok: !0,
 			ignored: !0,
 			forwarded: !1
 		}, 200);
-		if (!n0(`bug:${X(n)}`)) return Y({ error: "Límite de reportes alcanzado." }, 429);
+		if (!o0(`bug:${X(n)}`)) return Y({ error: "Límite de reportes alcanzado." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Reporte inválido." }, 400);
-		if (typeof e.userAgent == "string" && __(e.userAgent)) return Y({
+		if (typeof e.userAgent == "string" && r1(e.userAgent)) return Y({
 			ok: !0,
 			ignored: !0,
 			forwarded: !1
 		}, 200);
 		let t = typeof e.type == "string" ? e.type.trim() : "", r = typeof e.message == "string" ? e.message.trim() : "";
 		if (!t || t.length > 60 || !r || r.length > 2e3) return Y({ error: "Faltan campos obligatorios del reporte." }, 400);
-		let i = r0(e, n), a = !1;
+		let i = s0(e, n), a = !1;
 		if (u.DISABLE_BUG_FORWARDING) a = !0;
 		else try {
 			let e = new URLSearchParams();
-			e.set(s_, i), a = (await fetch(o_, {
+			e.set(d_, i), a = (await fetch(u_, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -9589,7 +9771,7 @@ async function tv(n, u, d) {
 		return Y(await J(u).getCommunityGrowthStats(e?.userId ?? null), 200, e ? { cacheControl: "no-store" } : { cacheControl: "public, max-age=30, s-maxage=30" });
 	}
 	if (h === "/api/donations/create-checkout" && g === "POST") {
-		if (!n0(`donation:${X(n)}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
+		if (!o0(`donation:${X(n)}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
 		let t = u.BOLD_IDENTITY_KEY?.trim() || "";
 		if (!t) return Y({ error: "La pasarela de pagos aún no está configurada en el servidor." }, 503);
 		let r = await $(n);
@@ -9639,7 +9821,7 @@ async function tv(n, u, d) {
 		let i = null;
 		if (r.status === "pending" && r.paymentLinkId && u.BOLD_IDENTITY_KEY?.trim()) {
 			if (await m(u.BOLD_IDENTITY_KEY.trim(), r.paymentLinkId) === "PAID") {
-				let e = await t0(u, t, r, d);
+				let e = await a0(u, t, r, d);
 				r = e.donation, i = e.celebration;
 			}
 		} else r.status === "approved" && r.amountUsd >= 50 && (i = await t.getLatestActiveCelebration());
@@ -9654,7 +9836,7 @@ async function tv(n, u, d) {
 		celebration: await J(u).getLatestActiveCelebration()
 	}, 200, { cacheControl: "no-store" });
 	if (h === "/api/donations/celebration/applaud" && g === "POST") {
-		if (!n0(`applaud:${X(n)}`)) return Y({ error: "Demasiados aplausos seguidos." }, 429);
+		if (!o0(`applaud:${X(n)}`)) return Y({ error: "Demasiados aplausos seguidos." }, 429);
 		let e = await $(n), t = typeof e?.celebrationId == "string" ? e.celebrationId.trim() : "";
 		if (!t) return Y({ error: "Falta el identificador de la celebración." }, 400);
 		let r = await J(u).incrementCelebrationApplause(t);
@@ -9670,7 +9852,7 @@ async function tv(n, u, d) {
 		});
 	}
 	if (h === "/api/sponsors/inquiry" && g === "POST") {
-		if (!n0(`sponsor:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
+		if (!o0(`sponsor:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Solicitud inválida." }, 400);
 		let f = typeof e.companyName == "string" ? e.companyName.replace(/\s+/g, " ").trim() : "", p = typeof e.contactName == "string" ? e.contactName.replace(/\s+/g, " ").trim() : "", m = (typeof e.contactEmail == "string" ? e.contactEmail : typeof e.contactChannel == "string" ? e.contactChannel : "").replace(/\s+/g, " ").trim(), h = typeof e.websiteOrSocial == "string" ? e.websiteOrSocial.replace(/\s+/g, " ").trim().slice(0, 200) : "", g = typeof e.sector == "string" ? e.sector.trim() : "", _ = typeof e.budgetRange == "string" ? e.budgetRange.trim() : "", v = typeof e.startDate == "string" ? e.startDate.trim() : "", y = typeof e.objective == "string" ? e.objective.trim() : "", b = (typeof e.comments == "string" ? e.comments : typeof e.message == "string" ? e.message : "").trim().slice(0, 2e3), x = new Set(r.map((e) => e.value)), S = new Set(i.map((e) => e.value)), C = new Set(a.map((e) => e.value)), w = new Set(o.map((e) => e.value)), T = new Set(s.map((e) => e.value)), E = [];
@@ -9747,7 +9929,7 @@ async function tv(n, u, d) {
 		}, 201);
 	}
 	if (h === "/api/legal/takedown" && g === "POST") {
-		if (!n0(`takedown:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
+		if (!o0(`takedown:${X(n)}`)) return Y({ error: "Límite de solicitudes alcanzado. Espera unos minutos." }, 429);
 		let e = await $(n);
 		if (!e) return Y({ error: "Solicitud inválida." }, 400);
 		let t = typeof e.claimantName == "string" ? e.claimantName.replace(/\s+/g, " ").trim() : "", r = typeof e.contactEmail == "string" ? e.contactEmail.trim().toLowerCase() : "", i = typeof e.episodeTitle == "string" ? e.episodeTitle.replace(/\s+/g, " ").trim() : "", a = typeof e.episodeId == "string" ? e.episodeId.trim().slice(0, 120) : "", o = typeof e.episodeUrl == "string" ? e.episodeUrl.trim().slice(0, 500) : "", s = typeof e.workReference == "string" ? e.workReference.replace(/\s+/g, " ").trim() : "", c = typeof e.reason == "string" ? e.reason.trim() : "", l = e.goodFaithAccepted === !0;
@@ -9781,9 +9963,9 @@ async function tv(n, u, d) {
 	if (h === "/api/feed" && g === "GET") {
 		let e = f.searchParams.get("refresh") === "1", t = f.searchParams.get("pushCheck") === "1";
 		try {
-			let n = await ev(e);
-			e && t && u.DB && K(u) && d?.waitUntil && d.waitUntil(h1(u, n).catch(() => void 0));
-			let { episodes: r } = await m1(n.episodes, u), i = {
+			let n = await iv(e);
+			e && t && u.DB && K(u) && d?.waitUntil && d.waitUntil(t0(u, n).catch(() => void 0));
+			let { episodes: r } = await e0(n.episodes, u), i = {
 				...n,
 				channel: {
 					...n.channel,
@@ -9817,7 +9999,7 @@ async function tv(n, u, d) {
 		let t = f.searchParams.get("clip")?.trim() || "0", r = /^\d+$/.test(t) ? Number.parseInt(t, 10) : -1;
 		if (r < 0 || r >= 5) return Y({ error: "Índice de extracto inválido." }, 404);
 		try {
-			let t = J(u), [i, a] = await Promise.all([ev(!1), t.listEpisodeClips()]), o = i.episodes.find((t) => t.id === e), s = (a[e] ?? [])[r];
+			let t = J(u), [i, a] = await Promise.all([iv(!1), t.listEpisodeClips()]), o = i.episodes.find((t) => t.id === e), s = (a[e] ?? [])[r];
 			if (!o || !s || s.endSeconds <= s.startSeconds) return Y({ error: "Este audio aún no tiene ese extracto disponible." }, 404);
 			let c = globalThis.caches?.default, l = new Request(new URL(`/api/clip-audio?ep=${encodeURIComponent(e)}&clip=${r}&v=${encodeURIComponent(String(s.updatedAt || 0))}`, f.origin).toString(), { method: "GET" }), d = null;
 			if (c) try {
@@ -9854,7 +10036,7 @@ async function tv(n, u, d) {
 					}));
 				} catch {}
 			}
-			let p = d.byteLength, m = n.headers.get("range"), h = i0({
+			let p = d.byteLength, m = n.headers.get("range"), h = c0({
 				"Content-Type": "audio/mp4",
 				"Content-Disposition": "inline",
 				"Accept-Ranges": "bytes",
@@ -9897,7 +10079,7 @@ async function tv(n, u, d) {
 		let e = f.searchParams.get("id")?.trim();
 		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
 		try {
-			let t = (await ev(!1)).episodes.find((t) => t.id === e);
+			let t = (await iv(!1)).episodes.find((t) => t.id === e);
 			if (!t) return Y({ error: "Episodio no encontrado en el catálogo." }, 404);
 			let r = n.headers.get("range"), i = { "User-Agent": "EnResumidoWebApp/1.0" };
 			r && (i.Range = r);
@@ -9909,7 +10091,7 @@ async function tv(n, u, d) {
 			if (!a.ok && a.status !== 206) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let o = (a.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (o && !o.startsWith("audio/") && o !== "application/octet-stream") return Y({ error: "Tipo de archivo de audio no permitido." }, 502);
-			let s = i0({
+			let s = c0({
 				"Content-Type": o || t.audioType || "audio/mp4",
 				"Content-Disposition": "inline",
 				"Accept-Ranges": "bytes",
@@ -9933,7 +10115,7 @@ async function tv(n, u, d) {
 	}
 	if (h === "/api/stream" && g === "GET") {
 		if (_) {
-			let e = await h0(n, u, { failClosed: !0 });
+			let e = await tv(n, u, { failClosed: !0 });
 			if (e.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí.",
 				sessionReplaced: !0,
@@ -9944,16 +10126,16 @@ async function tv(n, u, d) {
 		let e = f.searchParams.get("id")?.trim();
 		if (!e) return Y({ error: "Falta el identificador del episodio." }, 400);
 		try {
-			let t = (await ev(!1)).episodes.find((t) => t.id === e);
+			let t = (await iv(!1)).episodes.find((t) => t.id === e);
 			if (!t) return Y({ error: "Episodio no encontrado en el catálogo." }, 404);
 			let n = await fetch(t.audioUrl, {
 				headers: { "User-Agent": "EnResumidoWebApp/1.0" },
-				signal: AbortSignal.timeout(a_)
+				signal: AbortSignal.timeout(l_)
 			});
 			if (!n.ok || !n.body) return Y({ error: "No se pudo cargar el audio desde el origen." }, 502);
 			let r = (n.headers.get("content-type") || "").trim().toLowerCase().split(";")[0].trim();
 			if (r && !r.startsWith("audio/") && r !== "application/octet-stream") return Y({ error: "El origen devolvió un tipo de archivo no permitido." }, 502);
-			let i = i0({
+			let i = c0({
 				"Content-Type": r || t.audioType || "audio/mp4",
 				"Content-Disposition": "inline",
 				"Cache-Control": "private, no-store"
@@ -9994,10 +10176,10 @@ async function tv(n, u, d) {
 			ok: !0,
 			citations: []
 		}, 400);
-		let { episodes: t } = await m1((await ev(!1)).episodes, u), r = t.find((t) => t.id === e);
+		let { episodes: t } = await e0((await iv(!1)).episodes, u), r = t.find((t) => t.id === e);
 		return r ? Y({
 			ok: !0,
-			citations: await tm(u, r, { consumeBudget: (e) => _h(u.DB, e) })
+			citations: await tm(u, r, { consumeBudget: (e) => rg(u.DB, e) })
 		}, 200, { cacheControl: "public, max-age=3600, s-maxage=86400" }) : Y({
 			ok: !0,
 			citations: []
@@ -10023,8 +10205,8 @@ async function tv(n, u, d) {
 				"Historia",
 				"Espiritualidad",
 				"Estudio"
-			])).has(r) ? r : "Todos", { episodes: a } = await m1((await ev(!1)).episodes, u);
-			return Y(await ng(u, {
+			])).has(r) ? r : "Todos", { episodes: a } = await e0((await iv(!1)).episodes, u);
+			return Y(await og(u, {
 				query: n,
 				episodes: a,
 				insightsByEpisode: await e.listEpisodeInsights(),
@@ -10035,15 +10217,15 @@ async function tv(n, u, d) {
 		if (h === "/api/curator/related" && g === "GET") {
 			let e = U(f.searchParams.get("episodeId"));
 			if (!e) return Y({ episodeIds: [] }, 400);
-			let { episodes: t } = await m1((await ev(!1)).episodes, u);
-			return Y({ episodeIds: await rg(u, {
+			let { episodes: t } = await e0((await iv(!1)).episodes, u);
+			return Y({ episodeIds: await sg(u, {
 				episodeId: e,
 				episodes: t,
 				limit: 6
 			}) }, 200, { cacheControl: "public, max-age=300, s-maxage=600" });
 		}
 		if (h === "/api/curator/chat" && g === "POST") {
-			let r = await Q(n, u), i = Date.now(), a = r ? `curatorchat:u:${r.userId}:${t}` : `curatorchat:g:${t}`, o = r ? 30 : 6, s = 6e5, c = gg.get(a);
+			let r = await Q(n, u), i = Date.now(), a = r ? `curatorchat:u:${r.userId}:${t}` : `curatorchat:g:${t}`, o = r ? 30 : 6, s = 6e5, c = n_.get(a);
 			if (c && i - c.windowStart < s) {
 				if (c.count >= o) return Y({
 					error: r ? "El Curador está ordenando los estantes. Intenta de nuevo en unos minutos." : "Únete gratis al Club para seguir charlando con El Curador sin límite corto.",
@@ -10051,8 +10233,8 @@ async function tv(n, u, d) {
 				}, 429);
 				c.count += 1;
 			} else {
-				if (gg.size > 1500) for (let [e, t] of gg) i - t.windowStart >= s && gg.delete(e);
-				gg.set(a, {
+				if (n_.size > 1500) for (let [e, t] of n_) i - t.windowStart >= s && n_.delete(e);
+				n_.set(a, {
 					count: 1,
 					windowStart: i
 				});
@@ -10073,16 +10255,18 @@ async function tv(n, u, d) {
 					});
 				}
 			}
-			let h = l?.userContext && typeof l.userContext == "object" ? l.userContext : {}, g = Number.isFinite(Number(h.localHour)) ? Math.max(0, Math.min(23, Math.floor(Number(h.localHour)))) : 12, _ = Number.isFinite(Number(h.streakDays)) ? Math.max(0, Math.min(3650, Math.floor(Number(h.streakDays)))) : 0, v = Number.isFinite(Number(h.completedCount)) ? Math.max(0, Math.min(5e3, Math.floor(Number(h.completedCount)))) : 0, y = Number.isFinite(Number(h.stars)) ? Math.max(0, Math.min(5, Math.floor(Number(h.stars)))) : 0, b = typeof h.inProgressTitle == "string" && h.inProgressTitle.trim() ? h.inProgressTitle.trim().slice(0, 120) : null, x = Array.isArray(h.favoriteCategories) ? h.favoriteCategories.filter((e) => typeof e == "string" && e.trim().length > 0).map((e) => e.trim().slice(0, 40)).slice(0, 3) : [], [S, C, w] = await Promise.all([
-				ev(!1),
+			let h = l?.userContext && typeof l.userContext == "object" ? l.userContext : {}, g = Number.isFinite(Number(h.localHour)) ? Math.max(0, Math.min(23, Math.floor(Number(h.localHour)))) : 12, _ = Number.isFinite(Number(h.streakDays)) ? Math.max(0, Math.min(3650, Math.floor(Number(h.streakDays)))) : 0, v = Number.isFinite(Number(h.completedCount)) ? Math.max(0, Math.min(5e3, Math.floor(Number(h.completedCount)))) : 0, y = Number.isFinite(Number(h.stars)) ? Math.max(0, Math.min(5, Math.floor(Number(h.stars)))) : 0, b = typeof h.inProgressTitle == "string" && h.inProgressTitle.trim() ? h.inProgressTitle.trim().slice(0, 120) : null, x = Array.isArray(h.favoriteCategories) ? h.favoriteCategories.filter((e) => typeof e == "string" && e.trim().length > 0).map((e) => e.trim().slice(0, 40)).slice(0, 3) : [], S = Array.isArray(l?.alreadySuggestedTitles) ? l.alreadySuggestedTitles.filter((e) => typeof e == "string" && e.trim().length >= 3).map((e) => e.trim().slice(0, 90)).slice(0, 40) : [], [C, w, T, E] = await Promise.all([
+				iv(!1),
 				e.listEpisodeInsights(),
-				e.listEpisodeGuideSummaries()
-			]), { episodes: T } = await m1(S.episodes, u), E = new Set(Object.entries(w).filter(([, e]) => Array.isArray(e) && e.length > 0).map(([e]) => e)), D = [...T].sort((e, t) => t.pubTimestamp - e.pubTimestamp || t.editionNumber - e.editionNumber).slice(0, 3).map((e) => e.title), O = await ig(u, {
+				e.listEpisodeGuideSummaries(),
+				e.listTopicRequests(r?.userId ?? null, 150)
+			]), D = Array.from(/* @__PURE__ */ new Set([...E.map((e) => e.title), ...S])), { episodes: O } = await e0(C.episodes, u), k = new Set(Object.entries(T).filter(([, e]) => Array.isArray(e) && e.length > 0).map(([e]) => e)), A = [...O].sort((e, t) => t.pubTimestamp - e.pubTimestamp || t.editionNumber - e.editionNumber).slice(0, 3).map((e) => e.title), j = await cg(u, {
 				message: f.cleaned || d,
 				history: m,
-				episodes: T,
-				insightsByEpisode: C,
-				guideEpisodeIds: E,
+				episodes: O,
+				insightsByEpisode: w,
+				guideEpisodeIds: k,
+				excludedRequestTitles: D,
 				userContext: {
 					username: r?.username ?? null,
 					streakDays: _,
@@ -10091,15 +10275,15 @@ async function tv(n, u, d) {
 					inProgressTitle: b,
 					favoriteCategories: x,
 					localHour: g,
-					recentTitles: D
+					recentTitles: A
 				}
 			});
 			return Y({
 				ok: !0,
-				reply: O.reply,
-				recommendedEpisodeIds: O.recommendedEpisodeIds,
-				suggestRequestTopic: O.suggestRequestTopic,
-				bibleVerse: O.bibleVerse,
+				reply: j.reply,
+				recommendedEpisodeIds: j.recommendedEpisodeIds,
+				suggestRequestTopic: j.suggestRequestTopic,
+				bibleVerse: j.bibleVerse,
 				isGuest: !r
 			});
 		}
@@ -10108,7 +10292,7 @@ async function tv(n, u, d) {
 	if (h.startsWith("/api/guides/")) {
 		let e = J(u), t = X(n);
 		if (h === "/api/guides/catalog" && g === "GET") {
-			let t = f.searchParams.get("episodeId")?.trim() || "", r = await h0(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && ds(i.username));
+			let t = f.searchParams.get("episodeId")?.trim() || "", r = await tv(n, u), i = r.session, a = await e.listEpisodeGuideSummaries(), o = t ? a[t] ?? [] : Object.values(a).flat(), s = !!(i && ds(i.username));
 			return Y({
 				ok: !0,
 				guides: o,
@@ -10121,7 +10305,7 @@ async function tv(n, u, d) {
 		if (h === "/api/guides/read" && g === "GET") {
 			let t = f.searchParams.get("guideId")?.trim() || "";
 			if (!t) return Y({ error: "Falta el identificador de la guía." }, 400);
-			let r = await h0(n, u, { failClosed: !0 });
+			let r = await tv(n, u, { failClosed: !0 });
 			if (r.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí para continuar.",
 				sessionReplaced: !0,
@@ -10145,8 +10329,8 @@ async function tv(n, u, d) {
 			}, 200, { cacheControl: "private, no-store" }) : Y({ error: "Guía no encontrada." }, 404);
 		}
 		if (h === "/api/guides/create-checkout" && g === "POST") {
-			if (!n0(`guide-buy:${t}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
-			let r = await h0(n, u, { failClosed: !0 });
+			if (!o0(`guide-buy:${t}`)) return Y({ error: "Demasiados intentos. Espera un momento." }, 429);
+			let r = await tv(n, u, { failClosed: !0 });
 			if (r.replaced) return Y({
 				error: "Tu cuenta se abrió en otro dispositivo. Vuelve a iniciar sesión aquí.",
 				sessionReplaced: !0,
@@ -10200,7 +10384,7 @@ async function tv(n, u, d) {
 			if (!Z(`order-status:${t}`)) return Y({ error: "Demasiadas consultas seguidas. Espera unos segundos." }, 429);
 			let r = f.searchParams.get("ref")?.trim() || "";
 			if (!/^[A-Za-z0-9_-]{6,64}$/.test(r)) return Y({ error: "Referencia de pago inválida." }, 400);
-			let i = (await h0(n, u, { failClosed: !0 })).session;
+			let i = (await tv(n, u, { failClosed: !0 })).session;
 			if (!i) return Y({ error: "Inicia sesión para verificar tu compra." }, 401);
 			let a = await e.getGuideOrderByReference(r);
 			if (!a) return Y({ error: "Orden no encontrada." }, 404);
@@ -10400,7 +10584,7 @@ async function tv(n, u, d) {
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			let o = _c(i?.episodeTitle), s = await e.toggleEpisodeLike(a, r.userId, r.username, o);
 			if (s.liked) {
-				let t = _1(u, e, a, o).catch(() => ({
+				let t = r0(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
 					sent: 0
 				}));
@@ -10416,7 +10600,7 @@ async function tv(n, u, d) {
 			if (!a) return Y({ error: "Episodio inválido." }, 400);
 			let o = _c(i?.episodeTitle), s = await e.toggleEpisodeRecommendation(a, r.userId, r.username, o);
 			if (s.recommended) {
-				let t = _1(u, e, a, o).catch(() => ({
+				let t = r0(u, e, a, o).catch(() => ({
 					viralTriggered: !1,
 					sent: 0
 				}));
@@ -10424,7 +10608,7 @@ async function tv(n, u, d) {
 			}
 			return s.recommended && d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId);
-				t.length > 0 && await g1(u, t, {
+				t.length > 0 && await n0(u, t, {
 					title: `${r.username} recomendó un audio`,
 					body: o || "Descubre su nueva recomendación en EnResumido.",
 					url: `/?ep=${encodeURIComponent(a)}`,
@@ -10453,7 +10637,7 @@ async function tv(n, u, d) {
 			if (!a || a.length > 120) return Y({ error: "Usuario inválido." }, 400);
 			if (a === r.userId) return Y({ error: "No puedes seguirte a ti mismo." }, 400);
 			let o = await e.toggleUserFollow(r.userId, a);
-			return o.following && d?.waitUntil && K(u) && d.waitUntil(g1(u, [a], {
+			return o.following && d?.waitUntil && K(u) && d.waitUntil(n0(u, [a], {
 				title: "¡Nuevo seguidor en EnResumido!",
 				body: `${r.username} comenzó a seguirte.`,
 				url: "/?tab=community",
@@ -10565,7 +10749,7 @@ async function tv(n, u, d) {
 				body: o,
 				episodeTitle: c,
 				parentId: s
-			}), f = pg(u, e, {
+			}), f = _g(u, e, {
 				surface: "comment",
 				contentId: l.comment.id,
 				userId: r.userId,
@@ -10576,7 +10760,7 @@ async function tv(n, u, d) {
 			}).catch(() => void 0);
 			return d?.waitUntil && d.waitUntil(f), d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = o.length > 90 ? `${o.slice(0, 87)}...` : o, n = /* @__PURE__ */ new Set();
-				l.parentAuthorId && l.parentAuthorId !== r.userId && (n.add(l.parentAuthorId), await g1(u, [l.parentAuthorId], {
+				l.parentAuthorId && l.parentAuthorId !== r.userId && (n.add(l.parentAuthorId), await n0(u, [l.parentAuthorId], {
 					title: `${r.username} respondió a tu comentario`,
 					body: t,
 					url: `/?ep=${encodeURIComponent(a)}&section=comments`,
@@ -10585,7 +10769,7 @@ async function tv(n, u, d) {
 				}));
 				let i = (await e.listRecentEpisodeCommenterIds(a, r.userId, 5)).filter((e) => !n.has(e));
 				if (i.length > 0) {
-					await g1(u, i, {
+					await n0(u, i, {
 						title: c ? `Nuevo comentario en ${c}` : "Nuevo comentario en EnResumido",
 						body: `${r.username}: ${t}`,
 						url: `/?ep=${encodeURIComponent(a)}&section=comments`,
@@ -10595,7 +10779,7 @@ async function tv(n, u, d) {
 					for (let e of i) n.add(e);
 				}
 				let s = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId && !n.has(e));
-				s.length > 0 && await g1(u, s, {
+				s.length > 0 && await n0(u, s, {
 					title: `${r.username} comentó en EnResumido`,
 					body: t,
 					url: `/?ep=${encodeURIComponent(a)}&section=comments`,
@@ -10741,7 +10925,7 @@ async function tv(n, u, d) {
 			});
 			if (o.duplicate) return Y({ error: "Ese título ya fue pedido. Puedes votarlo en la lista." }, 409);
 			if (!u.DISABLE_BUG_FORWARDING) {
-				let e = f_({
+				let e = g_({
 					title: a.title,
 					category: a.category,
 					note: a.note,
@@ -10760,7 +10944,7 @@ async function tv(n, u, d) {
 			let o = await e.toggleTopicVote(a, r.userId);
 			return o ? (o.voted && d?.waitUntil && K(u) && d.waitUntil((async () => {
 				let t = await e.getTopicRequestById(a);
-				t && t.userId !== r.userId && await g1(u, [t.userId], {
+				t && t.userId !== r.userId && await n0(u, [t.userId], {
 					title: "¡Apoyaron tu pedido!",
 					body: `${r.username} votó por «${t.title}» (${o.voteCount} ${o.voteCount === 1 ? "voto" : "votos"})`,
 					url: "/?tab=requests",
@@ -10792,7 +10976,7 @@ async function tv(n, u, d) {
 	async function C(e) {
 		try {
 			let t = new URLSearchParams();
-			return t.set(s_, e), (await fetch(o_, {
+			return t.set(d_, e), (await fetch(u_, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
@@ -10865,7 +11049,7 @@ async function tv(n, u, d) {
 				post: _
 			};
 			if (d?.waitUntil ? d.waitUntil(G(u, v)) : G(u, v), c) {
-				let t = pg(u, e, {
+				let t = _g(u, e, {
 					surface: "club_post",
 					contentId: _.id,
 					userId: r.userId,
@@ -10923,7 +11107,7 @@ async function tv(n, u, d) {
 				comment: p.comment
 			};
 			if (d?.waitUntil ? d.waitUntil(G(u, m)) : G(u, m), l) {
-				let t = pg(u, e, {
+				let t = _g(u, e, {
 					surface: "club_comment",
 					contentId: p.comment.id,
 					userId: r.userId,
@@ -10933,7 +11117,7 @@ async function tv(n, u, d) {
 				d?.waitUntil && d.waitUntil(t);
 			}
 			if (p.postOwnerId && p.postOwnerId !== r.userId) {
-				let e = g1(u, [p.postOwnerId], {
+				let e = n0(u, [p.postOwnerId], {
 					title: `${r.username} comentó tu publicación`,
 					body: l || "Te envió un sticker en el Club.",
 					url: "/?tab=community",
@@ -11003,7 +11187,7 @@ async function tv(n, u, d) {
 				d?.waitUntil ? d.waitUntil(G(u, i)) : G(u, i);
 			}
 			if (g.length > 0) {
-				let e = g1(u, g, {
+				let e = n0(u, g, {
 					title: `${r.username} te compartió un audio`,
 					body: f ? `«${c}» — ${f}` : `Escucha «${c}» en EnResumido`,
 					url: `/?ep=${encodeURIComponent(s)}`,
@@ -11054,7 +11238,7 @@ async function tv(n, u, d) {
 			}, 403);
 			let a = await n.json().catch(() => null), o = typeof a?.body == "string" ? a.body.trim().slice(0, 320) : "", s = B(a?.stickerId) ? String(a?.stickerId).trim() : null, c = tn(a?.gifUrl) ? String(a?.gifUrl).trim() : null;
 			if (!o && !s && !c) return Y({ error: "Escribe un mensaje o elige un sticker/GIF." }, 400);
-			let l = Date.now(), f = hg.get(r.userId);
+			let l = Date.now(), f = t_.get(r.userId);
 			if (f && l - f.at < 1500) return Y({ error: "Espera un momento antes de enviar otro mensaje." }, 429);
 			if (f && o && f.body === o && l - f.at < 15e3) return Y({ error: "No repitas el mismo mensaje seguido." }, 429);
 			let p = "";
@@ -11076,7 +11260,7 @@ async function tv(n, u, d) {
 				episodeId: typeof a?.episodeId == "string" ? a.episodeId.trim() : null,
 				episodeTitle: typeof a?.episodeTitle == "string" ? a.episodeTitle.trim() : null
 			});
-			hg.set(r.userId, {
+			t_.set(r.userId, {
 				at: l,
 				body: o
 			});
@@ -11085,7 +11269,7 @@ async function tv(n, u, d) {
 				message: h
 			};
 			if (d?.waitUntil ? d.waitUntil(G(u, g)) : G(u, g), p) {
-				let t = pg(u, e, {
+				let t = _g(u, e, {
 					surface: "club_chat",
 					contentId: h.id,
 					userId: r.userId,
@@ -11138,7 +11322,7 @@ async function tv(n, u, d) {
 			items: [],
 			configured: !1
 		});
-		let t = f.searchParams.get("type") === "gifs" ? "gifs" : "stickers", r = (f.searchParams.get("q") || "").trim().slice(0, 50), i = `${t}:${r.toLowerCase()}`, a = mg.get(i);
+		let t = f.searchParams.get("type") === "gifs" ? "gifs" : "stickers", r = (f.searchParams.get("q") || "").trim().slice(0, 50), i = `${t}:${r.toLowerCase()}`, a = e_.get(i);
 		if (a && a.expiresAt > Date.now()) return Y({
 			items: a.items,
 			cached: !0
@@ -11158,12 +11342,12 @@ async function tv(n, u, d) {
 					height: Number(e.images?.fixed_width?.height || 200)
 				};
 			}).filter((e) => !!e);
-			if (mg.set(i, {
+			if (e_.set(i, {
 				items: t,
 				expiresAt: Date.now() + 6e4
-			}), mg.size > 120) {
-				let e = mg.keys().next().value;
-				e && mg.delete(e);
+			}), e_.size > 120) {
+				let e = e_.keys().next().value;
+				e && e_.delete(e);
 			}
 			return Y({ items: t });
 		} catch {
@@ -11265,7 +11449,7 @@ async function tv(n, u, d) {
 				toUserId: c
 			}), h = (await e.listPushSubscriptionsByUserIds([c])).filter((e) => e.socialEnabled !== !1).length > 0;
 			if (h && K(u)) {
-				let e = g1(u, [c], {
+				let e = n0(u, [c], {
 					title: "🎧 Te invitaron a escuchar juntos",
 					body: `${r.username} quiere escuchar «${s || "un resumen"}» contigo en vivo.`,
 					url: `/?ep=${encodeURIComponent(o)}&room=${encodeURIComponent(a)}&inv=${encodeURIComponent(m.id)}`,
@@ -11372,7 +11556,7 @@ async function tv(n, u, d) {
 			});
 			let g = (await Promise.all(m.map(async (t) => await e.isBlockedBetween(r.userId, t) ? null : t))).filter((e) => !!e);
 			if (g.length > 0 && K(u)) {
-				let e = s ? `/?ep=${encodeURIComponent(s)}&room=${encodeURIComponent(o)}` : `/?room=${encodeURIComponent(o)}`, t = g1(u, g, {
+				let e = s ? `/?ep=${encodeURIComponent(s)}&room=${encodeURIComponent(o)}` : `/?room=${encodeURIComponent(o)}`, t = n0(u, g, {
 					title: `💬 ${r.username} en Sala ${o}`,
 					body: `«${f}» · ${c}`,
 					url: e,
@@ -11507,7 +11691,7 @@ async function tv(n, u, d) {
 		return Y({ error: "Ruta de seguridad no encontrada." }, 404);
 	}
 	if (h.startsWith("/api/admin/")) {
-		let e = (await h0(n, u, { failClosed: !0 })).session;
+		let e = (await tv(n, u, { failClosed: !0 })).session;
 		if (!e) return Y({ error: "Autenticación requerida." }, 401);
 		if (!V(e.username)) return Y({ error: "Acceso exclusivo para administración." }, 403);
 		let t = J(u);
@@ -11547,11 +11731,11 @@ async function tv(n, u, d) {
 			if (!cr(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
 			if (!dr(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
 			let i = lr(t), a = `cont:${X(n)}:${i}`;
-			if (!c0(a) || !f0(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			if (!f0(a) || !g0(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
 			let o = ur(t), s = J(u), c = await ma(_, o), l = await s.getUsernameOwner(i);
 			if (c) {
 				if (!await hi(r, c.customer_code)) return Y({ error: `Ese nombre ya está en uso. Si es tu cuenta revisa tus 4 dígitos, o prueba con otro nombre (ej. ${t.replace(/\s+/g, "").slice(0, 18)}24).` }, 401);
-				m0(a), p0(i);
+				ev(a), _0(i);
 				let e = li();
 				await s.setActiveSession(c.id, e), await s.claimUsername(i, c.id, c.name);
 				let n = await ea({
@@ -11565,12 +11749,12 @@ async function tv(n, u, d) {
 					userId: c.id,
 					username: c.name
 				}).catch(() => void 0), Y({
-					user: g0(c),
+					user: nv(c),
 					created: !1
 				}, 200, { setCookie: ia(n, v) });
 			}
 			if (l) return Y({ error: "Ese nombre de usuario ya está registrado. Elige otro nombre único." }, 409);
-			let d = _0(e.initialHistory), f = await ga(_, {
+			let d = rv(e.initialHistory), f = await ga(_, {
 				name: t,
 				email: o,
 				customer_code: await mi(r),
@@ -11578,7 +11762,7 @@ async function tv(n, u, d) {
 				total_points: d.listened.length
 			});
 			if (!await s.claimUsername(i, f.id, f.name)) return Y({ error: "Ese nombre de usuario acaba de ser tomado. Elige otro nombre único." }, 409);
-			m0(a), p0(i);
+			ev(a), _0(i);
 			let p = li();
 			await s.setActiveSession(f.id, p);
 			let m = await ea({
@@ -11603,7 +11787,7 @@ async function tv(n, u, d) {
 				}).catch(() => void 0);
 			}
 			return Y({
-				user: g0(f),
+				user: nv(f),
 				created: !0
 			}, 201, { setCookie: ia(m, v) });
 		}
@@ -11614,10 +11798,10 @@ async function tv(n, u, d) {
 			if (!cr(t)) return Y({ error: "El nombre de usuario debe tener entre 3 y 24 caracteres." }, 400);
 			if (!dr(r)) return Y({ error: "La clave debe ser de exactamente 4 dígitos." }, 400);
 			let i = lr(t), a = `reg:${X(n)}:${i}`;
-			if (!c0(a)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			if (!f0(a)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
 			let o = ur(t), s = J(u), c = await s.getUsernameOwner(i);
 			if (await ma(_, o) || c) return Y({ error: "Ese nombre de usuario ya está registrado. Inicia sesión con tu clave o elige otro." }, 409);
-			let l = _0(e.initialHistory), d = await ga(_, {
+			let l = rv(e.initialHistory), d = await ga(_, {
 				name: t,
 				email: o,
 				customer_code: await mi(r),
@@ -11625,7 +11809,7 @@ async function tv(n, u, d) {
 				total_points: l.listened.length
 			});
 			if (!await s.claimUsername(i, d.id, d.name)) return Y({ error: "Ese nombre de usuario acaba de ser tomado. Elige otro nombre único." }, 409);
-			m0(a), p0(i);
+			ev(a), _0(i);
 			let f = li();
 			await s.setActiveSession(d.id, f);
 			let p = await ea({
@@ -11649,7 +11833,7 @@ async function tv(n, u, d) {
 					ipHash: e
 				}).catch(() => void 0);
 			}
-			return Y({ user: g0(d) }, 201, { setCookie: ia(p, v) });
+			return Y({ user: nv(d) }, 201, { setCookie: ia(p, v) });
 		}
 		if (h === "/api/auth/login" && g === "POST") {
 			let e = await $(n);
@@ -11657,10 +11841,10 @@ async function tv(n, u, d) {
 			let t = sr(String(e.username ?? "")), r = typeof e.pin == "string" ? e.pin.trim() : "";
 			if (!cr(t) || !dr(r)) return Y({ error: "Usuario o clave incorrectos." }, 401);
 			let i = lr(t), a = `login:${X(n)}:${i}`;
-			if (!c0(a) || !f0(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
+			if (!f0(a) || !g0(i)) return Y({ error: "Demasiados intentos. Espera unos minutos antes de reintentar." }, 429);
 			let o = await ma(_, ur(t)), s = o ? await hi(r, o.customer_code) : !1;
 			if (!o || !s) return Y({ error: "Usuario o clave incorrectos." }, 401);
-			m0(a), p0(i);
+			ev(a), _0(i);
 			let c = J(u), l = li();
 			await c.setActiveSession(o.id, l), await c.claimUsername(i, o.id, o.name);
 			let d = await ea({
@@ -11673,7 +11857,7 @@ async function tv(n, u, d) {
 			return await c.upsertCommunityProfile({
 				userId: o.id,
 				username: o.name
-			}).catch(() => void 0), Y({ user: g0(o) }, 200, { setCookie: ia(d, v) });
+			}).catch(() => void 0), Y({ user: nv(o) }, 200, { setCookie: ia(d, v) });
 		}
 		if (h === "/api/account/me" && g === "GET") {
 			let e = ra(n.headers.get("cookie"));
@@ -11703,7 +11887,7 @@ async function tv(n, u, d) {
 				markActive: !1
 			}).catch(() => void 0), Y({
 				authenticated: !0,
-				user: g0(r)
+				user: nv(r)
 			})) : Y({
 				authenticated: !1,
 				user: null
@@ -11739,7 +11923,7 @@ async function tv(n, u, d) {
 			return await J(u).upsertCommunityProfile({
 				userId: m.id,
 				username: m.name
-			}).catch(() => void 0), Y({ user: g0(m) });
+			}).catch(() => void 0), Y({ user: nv(m) });
 		}
 		return Y({ error: "Ruta API no encontrada." }, 404);
 	} catch (e) {
@@ -11747,14 +11931,14 @@ async function tv(n, u, d) {
 	}
 }
 // server/worker.ts
-var nv = { async fetch(e, t, n) {
+var ov = { async fetch(e, t, n) {
 	let r = new URL(e.url);
-	if (r.pathname.startsWith("/api/")) return tv(e, t, n);
+	if (r.pathname.startsWith("/api/")) return av(e, t, n);
 	let i = e.method === "GET" || e.method === "HEAD";
 	if (i && r.pathname === "/sitemap.xml") {
 		let t;
 		try {
-			let e = await ev(!1), n = ld(e.episodes);
+			let e = await iv(!1), n = ld(e.episodes);
 			t = hd(e.episodes, n, r.origin);
 		} catch {
 			t = hd([], [], r.origin);
@@ -11774,7 +11958,7 @@ var nv = { async fetch(e, t, n) {
 			headers: e.headers
 		}) : e, i = await t.ASSETS.fetch(n), s = (i.headers.get("content-type") || "").toLowerCase();
 		if (i.status === 200 && s.includes("text/html")) try {
-			let t = await ev(!1);
+			let t = await iv(!1);
 			if (a) {
 				let n = t.episodes.find((e) => e.id === a);
 				if (n) {
@@ -11802,4 +11986,4 @@ var nv = { async fetch(e, t, n) {
 	}
 	return t.ASSETS.fetch(e);
 } };
-export { nv as default };
+export { ov as default };
