@@ -3824,32 +3824,43 @@ function cl(e) {
 			let i = Date.now(), a = n.trim().slice(0, 40) || "Oyente";
 			return await e.prepare("INSERT INTO community_profiles (user_id, username, avatar_seed, last_active_at, created_at)\n           VALUES (?, ?, ?, ?, ?)\n           ON CONFLICT(user_id) DO UPDATE SET\n             username = excluded.username,\n             avatar_seed = excluded.avatar_seed,\n             last_active_at = excluded.last_active_at").bind(t, a, r, i, i).run(), r;
 		},
-		async listCommunityListeners(t = 50, n) {
-			let r = n ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(t))), a = r - oc;
+		async listCommunityListeners(t = 50, n, r) {
+			let i = n ?? Date.now(), a = Math.max(1, Math.min(200, Math.floor(t))), o = Math.max(0, Math.min(1e4, Math.floor(r?.offset ?? 0))), s = r?.sort === "newest" || r?.sort === "oldest" ? r.sort : "active", c = (r?.query ?? "").trim().toLowerCase().slice(0, 40).replace(/[\\%_]/g, (e) => `\\${e}`), l = c ? "WHERE LOWER(username) LIKE ? ESCAPE '\\'" : "", u = c ? [`%${c}%`] : [], d = s === "newest" ? "ORDER BY COALESCE(NULLIF(created_at, 0), last_active_at) DESC, last_active_at DESC" : s === "oldest" ? "ORDER BY COALESCE(NULLIF(created_at, 0), last_active_at) ASC, last_active_at ASC" : "ORDER BY last_active_at DESC", f = i - oc;
 			try {
-				let [t, n] = await Promise.all([e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first(), e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, bio, streak_days\n               FROM community_profiles\n               ORDER BY last_active_at DESC\n               LIMIT ?").bind(i).all().catch(() => e.prepare("SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at\n                   FROM community_profiles\n                   ORDER BY last_active_at DESC\n                   LIMIT ?").bind(i).all())]), r = (n.results ?? []).map((e) => {
-					let t = Number(e.last_active_at);
+				let [t, n] = await Promise.all([e.prepare("SELECT COUNT(*) AS cnt FROM community_profiles").first(), e.prepare(`SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at, created_at, bio, streak_days
+               FROM community_profiles
+               ${l}
+               ${d}
+               LIMIT ? OFFSET ?`).bind(...u, a + 1, o).all().catch(() => e.prepare(`SELECT user_id, username, avatar_seed, current_episode_id, current_episode_title, last_active_at
+                   FROM community_profiles
+                   ${l}
+                   ORDER BY last_active_at ${s === "oldest" ? "ASC" : "DESC"}
+                   LIMIT ? OFFSET ?`).bind(...u, a + 1, o).all())]), r = n.results ?? [], i = r.length > a, c = r.slice(0, a).map((e) => {
+					let t = Number(e.last_active_at || 0), n = Number(e.created_at || 0);
 					return {
 						userId: e.user_id,
 						username: e.username,
 						avatarSeed: e.avatar_seed || H(e.user_id),
 						currentEpisodeId: e.current_episode_id,
 						currentEpisodeTitle: e.current_episode_title,
-						isListeningNow: !!(e.current_episode_id && t >= a),
+						isListeningNow: !!(e.current_episode_id && t >= f),
 						lastActiveAt: t,
+						createdAt: n > 0 ? n : t,
 						streakDays: Number(e.streak_days ?? 0),
 						bio: e.bio ?? "",
 						isHost: V(e.username)
 					};
 				});
-				return r.sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt), {
-					totalRegistered: Number(t?.cnt ?? r.length),
-					listeners: r
+				return s === "active" && c.sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt), {
+					totalRegistered: Number(t?.cnt ?? c.length),
+					listeners: c,
+					hasMore: i
 				};
 			} catch {
 				return {
 					totalRegistered: 0,
-					listeners: []
+					listeners: [],
+					hasMore: !1
 				};
 			}
 		},
@@ -8060,22 +8071,26 @@ var l1 = 8, u1 = 6e5, d1 = 20, f1 = 6e4, p1 = 500, m1 = 16384, h1 = null, g1 = 0
 				lastListenDay: i?.lastListenDay ?? null
 			}), n;
 		},
-		async listCommunityListeners(e = 50, t) {
-			let n = (t ?? Date.now()) - oc, r = Array.from(P.values()).map((e) => ({
+		async listCommunityListeners(e = 50, t, n) {
+			let r = t ?? Date.now(), i = Math.max(1, Math.min(200, Math.floor(e))), a = Math.max(0, Math.min(1e4, Math.floor(n?.offset ?? 0))), o = n?.sort === "newest" || n?.sort === "oldest" ? n.sort : "active", s = (n?.query ?? "").trim().toLowerCase().slice(0, 40), c = r - oc, l = Array.from(P.values()).filter((e) => !s || e.username.toLowerCase().includes(s)).map((e) => ({
 				userId: e.userId,
 				username: e.username,
 				avatarSeed: e.avatarSeed,
 				currentEpisodeId: e.currentEpisodeId,
 				currentEpisodeTitle: e.currentEpisodeTitle,
-				isListeningNow: !!(e.currentEpisodeId && e.lastActiveAt >= n),
+				isListeningNow: !!(e.currentEpisodeId && e.lastActiveAt >= c),
 				lastActiveAt: e.lastActiveAt,
+				createdAt: e.createdAt || e.lastActiveAt,
 				streakDays: e.streakDays,
 				bio: e.bio,
 				isHost: V(e.username)
-			})).sort((e, t) => Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt).slice(0, Math.max(1, Math.min(200, Math.floor(e))));
+			}));
+			l.sort((e, t) => o === "newest" ? t.createdAt - e.createdAt || t.lastActiveAt - e.lastActiveAt : o === "oldest" ? e.createdAt - t.createdAt || e.lastActiveAt - t.lastActiveAt : Number(t.isListeningNow) - Number(e.isListeningNow) || t.lastActiveAt - e.lastActiveAt);
+			let u = l.slice(a, a + i), d = a + i < l.length;
 			return {
 				totalRegistered: P.size,
-				listeners: r
+				listeners: u,
+				hasMore: d
 			};
 		},
 		async getCommunityProfile({ userId: e, username: t }) {
@@ -10613,25 +10628,33 @@ async function uv(n, u, d) {
 			});
 		}
 		if (h === "/api/social/community" && g === "GET") {
-			let t = globalThis.caches?.default, n = new Request(new URL("/api/social/community?v=1", f.origin).toString(), { method: "GET" });
-			if (t) try {
-				let e = await t.match(n);
+			let t = f.searchParams.get("sort")?.trim() || "active", n = t === "newest" || t === "oldest" ? t : "active", r = f.searchParams.get("limit")?.trim(), i = f.searchParams.has("sort") || f.searchParams.has("offset") || f.searchParams.has("q"), a = r && /^\d+$/.test(r) ? Number.parseInt(r, 10) : i ? 40 : 60, o = Math.max(1, Math.min(100, a)), s = f.searchParams.get("offset")?.trim(), c = s && /^\d+$/.test(s) ? Math.max(0, Math.min(1e4, Number.parseInt(s, 10))) : 0, l = (f.searchParams.get("q") || "").trim().slice(0, 40), u = l ? void 0 : globalThis.caches?.default, d = new Request(new URL(`/api/social/community?v=2&sort=${n}&limit=${o}&offset=${c}`, f.origin).toString(), { method: "GET" });
+			if (u) try {
+				let e = await u.match(d);
 				if (e) return e;
 			} catch {}
-			let r = await e.listCommunityListeners(60), i = new Response(JSON.stringify(r), {
+			let p = {
+				...await e.listCommunityListeners(o, void 0, {
+					sort: n,
+					offset: c,
+					query: l || void 0
+				}),
+				sort: n,
+				offset: c
+			}, m = new Response(JSON.stringify(p), {
 				status: 200,
 				headers: new Headers({
 					"Content-Type": "application/json; charset=utf-8",
-					"Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
+					"Cache-Control": l ? "private, max-age=10" : "public, max-age=30, s-maxage=60, stale-while-revalidate=120",
 					"X-Content-Type-Options": "nosniff",
 					"Referrer-Policy": "strict-origin-when-cross-origin",
 					"Cross-Origin-Resource-Policy": "same-origin"
 				})
 			});
-			if (t) try {
-				await t.put(n, i.clone());
+			if (u) try {
+				await u.put(d, m.clone());
 			} catch {}
-			return i;
+			return m;
 		}
 		if (h === "/api/social/avatar" && g === "POST") {
 			let r = await Q(n, u);
