@@ -817,7 +817,7 @@ function ie(e, t = D) {
 	};
 }
 // server/mp4Slicer.ts
-var ae = 2097152, oe = 35e5, L = 524288, se = 614400, ce = new TextEncoder();
+var ae = 2097152, oe = 5e6, L = 524288, se = 614400, ce = new TextEncoder();
 function le(e, t) {
 	return String.fromCharCode(e[t], e[t + 1], e[t + 2], e[t + 3]);
 }
@@ -5042,18 +5042,27 @@ function cl(e) {
 			let t = await e.prepare("SELECT episode_id, start_seconds, end_seconds, clips_json, status, attempts, updated_at FROM episode_clips").all().catch(() => e.prepare("SELECT episode_id, start_seconds, end_seconds, status, attempts, updated_at FROM episode_clips").all().catch(() => ({ results: [] }))), n = {};
 			for (let e of t.results ?? []) {
 				if (!e.episode_id) continue;
-				let t = 0, r = "clips_json" in e && typeof e.clips_json == "string" ? e.clips_json.trim() : "";
-				if (r && r !== "[]") try {
-					let e = JSON.parse(r);
-					Array.isArray(e) && (t = e.length);
+				let t = 0, r = 0, i = "clips_json" in e && typeof e.clips_json == "string" ? e.clips_json.trim() : "";
+				if (i && i !== "[]") try {
+					let e = JSON.parse(i);
+					if (Array.isArray(e) && e.length > 0) {
+						t = e.length;
+						let n = 0, i = 0;
+						for (let t of e) if (t && typeof t == "object") {
+							let e = t, r = Math.max(0, Number(e.endSeconds ?? 0) - Number(e.startSeconds ?? 0));
+							Number.isFinite(r) && r > 0 && (n += r, i += 1);
+						}
+						r = i > 0 ? n / i : 0;
+					}
 				} catch {
-					t = 0;
+					t = 0, r = 0;
 				}
-				t === 0 && String(e.status || "") === "ready" && Number(e.end_seconds || 0) > Number(e.start_seconds || 0) && (t = 1), n[e.episode_id] = {
+				t === 0 && String(e.status || "") === "ready" && Number(e.end_seconds || 0) > Number(e.start_seconds || 0) && (t = 1, r = Math.max(0, Number(e.end_seconds || 0) - Number(e.start_seconds || 0))), n[e.episode_id] = {
 					status: String(e.status || "pending"),
 					attempts: Number(e.attempts || 0),
 					updatedAt: Number(e.updated_at || 0),
-					clipCount: t
+					clipCount: t,
+					avgDurationSeconds: r
 				};
 			}
 			return n;
@@ -8984,12 +8993,13 @@ var l1 = 8, u1 = 6e5, d1 = 20, f1 = 6e4, p1 = 500, m1 = 16384, h1 = null, g1 = 0
 			let n = t.slice(0, 5).map((t) => ({
 				...t,
 				episodeId: e
-			}));
+			})), r = n.length > 0 ? n.reduce((e, t) => e + Math.max(0, t.endSeconds - t.startSeconds), 0) / n.length : 0;
 			o.set(e, n), s.set(e, {
 				status: "ready",
 				attempts: 1,
 				updatedAt: Date.now(),
-				clipCount: n.length
+				clipCount: n.length,
+				avgDurationSeconds: r
 			});
 		},
 		async saveEpisodeClip(e, t) {
@@ -9001,7 +9011,8 @@ var l1 = 8, u1 = 6e5, d1 = 20, f1 = 6e4, p1 = 500, m1 = 16384, h1 = null, g1 = 0
 				status: "failed",
 				attempts: (t?.attempts ?? 0) + 1,
 				updatedAt: Date.now(),
-				clipCount: t?.clipCount ?? 0
+				clipCount: t?.clipCount ?? 0,
+				avgDurationSeconds: t?.avgDurationSeconds ?? 0
 			});
 		},
 		async getUserCompanionName(e) {
