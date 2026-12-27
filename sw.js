@@ -1,7 +1,8 @@
-const BUILD_VERSION = '205cfc65';
+const BUILD_VERSION = '09c89d63';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
+const FONT_CACHE = 'enresumido-fonts-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
 const MAX_CACHED_COVERS = 160;
 let coverWriteCounter = 0;
@@ -10,6 +11,7 @@ const PRESERVED_CACHES = new Set([
   SHELL_CACHE,
   FEED_CACHE,
   COVER_CACHE,
+  FONT_CACHE,
   OFFLINE_AUDIO_CACHE,
 ]);
 
@@ -28,43 +30,43 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-CGJdk18x.js",
-  "/assets/AdminModerationModal-DdDvKv-a.js",
-  "/assets/ClubFeedSection-pjjuVzZj.js",
-  "/assets/ClubSticker-DNKb1hOv.js",
-  "/assets/CommunityView-BthsP9Pw.js",
-  "/assets/CuratorModal-v4oEL1Q5.js",
-  "/assets/DonationCelebrationOverlay-B6z-DCx2.js",
-  "/assets/EpisodeInsightModal-DZrqB_Fu.js",
-  "/assets/EpisodeMinigameModal-ej7EGsD6.js",
-  "/assets/GuestPushGateModal-D4LK0dwE.js",
-  "/assets/LegalCenterModal-C-mfHJ4C.js",
-  "/assets/ListenTogetherBar-CX-gTR6w.js",
-  "/assets/MySpaceView-DDg9ZEe5.js",
-  "/assets/NotesView-CXv2Gn9-.js",
-  "/assets/PublicProfileModal-CB9ZVVz8.js",
-  "/assets/ReportUserModal-gchGwbVB.js",
-  "/assets/RequestsView-CWqpxj56.js",
-  "/assets/RoomCreateModal-CWCpKpHh.js",
-  "/assets/RoomInviteIncomingModal-CpRQaDa3.js",
-  "/assets/RoomInvitePickerModal-FKh3-PRF.js",
-  "/assets/SafetyAgeGateModal-BwbABUHh.js",
-  "/assets/SagaModal-DL4siefY.js",
-  "/assets/SearchModal-BCTTBw6B.js",
-  "/assets/ShareSheetModal-ZvBk9ubT.js",
-  "/assets/SupportDonateModal-CHAdZNZd.js",
-  "/assets/WelcomeModal-DFa4M_A1.js",
-  "/assets/ban-BA5fK2Sh.js",
-  "/assets/circle-check-CxpEkXxS.js",
-  "/assets/earth-CIIH_Fml.js",
-  "/assets/flag-gf8VnPCD.js",
-  "/assets/index-B3nZUr-l.js",
-  "/assets/index-B5vHqt3H.css",
+  "/assets/AccountModal-BRWyXLvl.js",
+  "/assets/AdminModerationModal-CKRlSjrf.js",
+  "/assets/ClubFeedSection-BKxkHnTA.js",
+  "/assets/ClubSticker-C6Ch-V55.js",
+  "/assets/CommunityView-kQsi2R5M.js",
+  "/assets/CuratorModal-D40DiQqK.js",
+  "/assets/DonationCelebrationOverlay-Bm0tEKah.js",
+  "/assets/EpisodeInsightModal-jLdSiCWr.js",
+  "/assets/EpisodeMinigameModal-DypIS2b8.js",
+  "/assets/GuestPushGateModal-BDmjKO6A.js",
+  "/assets/LegalCenterModal-DKxwdiWH.js",
+  "/assets/ListenTogetherBar-CiBnpgSd.js",
+  "/assets/MySpaceView-BJaj_i6o.js",
+  "/assets/NotesView-gIzt4hob.js",
+  "/assets/PublicProfileModal-D4k_xZI0.js",
+  "/assets/ReportUserModal-BBnendIa.js",
+  "/assets/RequestsView-Dxr3We-w.js",
+  "/assets/RoomCreateModal-C3637GV5.js",
+  "/assets/RoomInviteIncomingModal-CEUyr_p0.js",
+  "/assets/RoomInvitePickerModal-CDiF7X6O.js",
+  "/assets/SafetyAgeGateModal-qri1IdCJ.js",
+  "/assets/SagaModal-DB4pWtsV.js",
+  "/assets/SearchModal-BD24ZV1v.js",
+  "/assets/ShareSheetModal-Cjl5Hxj0.js",
+  "/assets/SupportDonateModal-3pke5jnd.js",
+  "/assets/WelcomeModal-DSREyiXa.js",
+  "/assets/ban-DR6_YpiE.js",
+  "/assets/circle-check-D5SoRKY7.js",
+  "/assets/earth-D0DHZx8d.js",
+  "/assets/flag-DPhLgBQj.js",
+  "/assets/index-Bg4wy6Yb.css",
+  "/assets/index-Ek3C6pc_.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/notebook-pen-Br5XS7jq.js",
-  "/assets/scale-B0u13L6l.js",
-  "/assets/shield-alert-CKCDJyY6.js",
-  "/assets/user-check-CxMYNsyY.js"
+  "/assets/notebook-pen-CBs5VPcN.js",
+  "/assets/scale-BVRDv10-.js",
+  "/assets/shield-alert-CX0zoSTU.js",
+  "/assets/user-check-CMkvTyVE.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -105,8 +107,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  } else if (event.data.type === 'GET_VERSION') {
+    event.ports?.[0]?.postMessage({ version: BUILD_VERSION });
   }
 });
 
@@ -370,6 +375,51 @@ self.addEventListener('fetch', (event) => {
   // Persist resized WebP covers from wsrv.nl locally on device (zero reload across tabs/sessions)
   if (url.origin === 'https://wsrv.nl') {
     event.respondWith(cacheFirstCover(request));
+    return;
+  }
+
+  // Immutable Google Fonts binaries: Cache-First so text never flickers on repeat visits
+  if (url.origin === 'https://fonts.gstatic.com') {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(FONT_CACHE);
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        try {
+          const response = await fetch(request);
+          if (response && (response.ok || response.type === 'opaque')) {
+            await cache.put(request, response.clone());
+          }
+          return response;
+        } catch {
+          return new Response('', { status: 504 });
+        }
+      })()
+    );
+    return;
+  }
+
+  // Google Fonts stylesheet: Stale-While-Revalidate to avoid FOUT on startup
+  if (url.origin === 'https://fonts.googleapis.com') {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(FONT_CACHE);
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((response) => {
+            if (response && (response.ok || response.type === 'opaque')) {
+              void cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        return (await networkPromise) || new Response('', { status: 504 });
+      })()
+    );
     return;
   }
 
