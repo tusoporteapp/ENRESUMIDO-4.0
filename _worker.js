@@ -8962,7 +8962,7 @@ var g1 = 8, _1 = 6e5, e0 = 20, t0 = 6e4, n0 = 500, r0 = 16384, i0 = null, a0 = 0
 				let t = F.get(e);
 				t && (f = o.filter((e) => e.createdAt <= t.createdAt).length);
 			}
-			let p = o.toSorted((e, t) => t.createdAt - e.createdAt).slice(0, 12).map((e) => {
+			let p = o.slice().sort((e, t) => t.createdAt - e.createdAt).slice(0, 12).map((e) => {
 				let t = P.get(e.userId);
 				return {
 					username: e.username,
