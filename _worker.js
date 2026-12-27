@@ -5735,21 +5735,21 @@ function _d(e, t, n, r) {
 function ef(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
 }
-function tf(e, t = "landscape") {
+function tf(e, t = "square") {
 	let n = e?.trim() || "";
-	return /^https?:\/\//i.test(n) ? t === "square" ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1080&h=1080&fit=cover&output=jpg&q=88` : `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1200&h=630&fit=contain&cbg=10100e&output=jpg&q=85` : null;
+	return /^https?:\/\//i.test(n) ? t === "landscape" ? `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=1200&h=630&fit=contain&cbg=10100e&output=jpg&q=85` : `https://wsrv.nl/?url=${encodeURIComponent(n)}&w=800&h=800&fit=cover&output=jpg&q=85` : null;
 }
 function nf(e) {
 	let t = e.origin.replace(/\/$/, ""), n = e.imageUrl?.trim() || "", r = /^https?:\/\//i.test(n);
 	return r && e.episodeId ? {
-		url: `${t}/api/og-image?ep=${encodeURIComponent(e.episodeId)}&v=2`,
-		width: 1200,
-		height: 630,
+		url: `${t}/api/og-image?ep=${encodeURIComponent(e.episodeId)}&v=3`,
+		width: 800,
+		height: 800,
 		mimeType: "image/jpeg"
 	} : r && e.sagaId ? {
-		url: `${t}/api/og-image?saga=${encodeURIComponent(e.sagaId)}&v=2`,
-		width: 1200,
-		height: 630,
+		url: `${t}/api/og-image?saga=${encodeURIComponent(e.sagaId)}&v=3`,
+		width: 800,
+		height: 800,
 		mimeType: "image/jpeg"
 	} : {
 		url: `${t}/og-enresumido-v5.png`,
@@ -9705,7 +9705,7 @@ async function dv(n, u, d) {
 	if (h === "/api/og-image" && (g === "GET" || g === "HEAD")) {
 		let e = f.searchParams.get("ep")?.trim() || "", t = f.searchParams.get("saga")?.trim() || "";
 		if (!e && !t || e.length > 200 || t.length > 200) return Y({ error: "Parámetro ep o saga requerido." }, 400);
-		let n = f.searchParams.get("format") === "square" ? "square" : "landscape", r = "";
+		let n = f.searchParams.get("format") === "landscape" ? "landscape" : "square", r = "";
 		try {
 			let n = await uv(!1);
 			r = e ? n.episodes.find((t) => t.id === e)?.imageUrl || "" : ud(n.episodes).find((e) => e.id === t)?.coverUrl || "";
