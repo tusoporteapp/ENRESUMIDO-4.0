@@ -11007,6 +11007,20 @@ async function uv(n, u, d) {
 			let i = await e.deleteEpisodeComment(r, t.userId);
 			return i.deleted ? Y(i) : Y({ error: "No se pudo eliminar el comentario." }, 404);
 		}
+		if (h === "/api/social/comments/like" && g === "POST") {
+			let r = await Q(n, u);
+			if (!r) return Y({ error: "Inicia sesión para reaccionar a comentarios." }, 401);
+			if (!Z(`comment-like:${r.userId}:${t}`)) return Y({ error: "Espera un momento antes de reaccionar otra vez." }, 429);
+			let i = await $(n), a = typeof i?.commentId == "string" ? i.commentId.trim() : "";
+			if (!a || a.length > 120) return Y({ error: "Comentario inválido." }, 400);
+			let o = await e.likeEpisodeComment(a, r.userId, r.username);
+			return Y({
+				ok: !0,
+				commentId: a,
+				likeCount: o.likeCount,
+				likedByApp: o.likedByApp
+			});
+		}
 		if (h === "/api/social/requests" && g === "GET") {
 			let t = await Q(n, u);
 			return Y({ requests: await e.listTopicRequests(t?.userId ?? null, 60) });
