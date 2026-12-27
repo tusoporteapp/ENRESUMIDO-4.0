@@ -10629,7 +10629,7 @@ async function dv(n, u, d) {
 			return Y(await e.getSocialSummary(t?.userId ?? null));
 		}
 		if (h === "/api/social/listening" && g === "GET") {
-			let t = globalThis.caches?.default, n = new Request(new URL("/api/social/listening?v=2", f.origin).toString(), { method: "GET" });
+			let t = globalThis.caches?.default, n = new Request(new URL("/api/social/listening?v=3", f.origin).toString(), { method: "GET" });
 			if (t) try {
 				let e = await t.match(n);
 				if (e) return e;
@@ -10658,35 +10658,38 @@ async function dv(n, u, d) {
 			if (!Z(`listen:${i.slice(0, 24)}:${t}`)) return Y({ error: "Demasiadas actualizaciones de escucha." }, 429);
 			let a = r?.active === !0, o = r?.episodeId, s = o == null || o === "" ? null : U(o);
 			if (a && !s) return Y({ error: "Episodio inválido." }, 400);
-			let c = await e.setLiveListener({
+			let c = await Q(n, u), l = c ? `u_${c.userId}` : i;
+			c && i !== l && await e.setLiveListener({
 				sessionKey: i,
+				episodeId: null,
+				active: !1
+			}).catch(() => void 0);
+			let d = await e.setLiveListener({
+				sessionKey: l,
 				episodeId: s,
 				active: a
 			});
-			if (r?.updateProfile !== !1) {
-				let t = await Q(n, u);
-				if (t) {
-					if (a && s) {
-						let n = el(r?.episodeTitle) || null;
-						await e.upsertCommunityProfile({
-							userId: t.userId,
-							username: t.username,
-							currentEpisodeId: s,
-							currentEpisodeTitle: n,
-							markActive: !0
-						}).catch(() => void 0);
-					} else a || await e.upsertCommunityProfile({
-						userId: t.userId,
-						username: t.username,
-						currentEpisodeId: null,
-						currentEpisodeTitle: null,
-						markActive: !1
+			if (c) {
+				if (a && s) {
+					let t = el(r?.episodeTitle) || null;
+					await e.upsertCommunityProfile({
+						userId: c.userId,
+						username: c.username,
+						currentEpisodeId: s,
+						currentEpisodeTitle: t,
+						markActive: !0
 					}).catch(() => void 0);
-				}
+				} else a || await e.upsertCommunityProfile({
+					userId: c.userId,
+					username: c.username,
+					currentEpisodeId: null,
+					currentEpisodeTitle: null,
+					markActive: !1
+				}).catch(() => void 0);
 			}
 			return Y({
 				ok: !0,
-				...c
+				...d
 			});
 		}
 		if (h === "/api/social/community" && g === "GET") {
