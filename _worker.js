@@ -1544,7 +1544,10 @@ async function di(e, t) {
 	}, n, 144);
 	return new Uint8Array(r);
 }
-var fi = "NOPIN";
+function fi() {
+	let e = /* @__PURE__ */ new Uint8Array(9);
+	return crypto.getRandomValues(e), `np:${ci(e)}`;
+}
 async function pi(e) {
 	let t = new Uint8Array(ni);
 	crypto.getRandomValues(t);
@@ -11930,7 +11933,7 @@ async function dv(n, u, d) {
 			let d = lv(e.initialHistory), f = await ga(_, {
 				name: t,
 				email: o,
-				customer_code: r ? await pi(r) : fi,
+				customer_code: r ? await pi(r) : fi(),
 				note: mr(d),
 				total_points: d.listened.length
 			});
@@ -11977,7 +11980,7 @@ async function dv(n, u, d) {
 			let l = lv(e.initialHistory), d = await ga(_, {
 				name: t,
 				email: o,
-				customer_code: r ? await pi(r) : fi,
+				customer_code: r ? await pi(r) : fi(),
 				note: mr(l),
 				total_points: l.listened.length
 			});
