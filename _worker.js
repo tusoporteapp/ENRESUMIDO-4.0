@@ -3339,6 +3339,7 @@ function ll(e) {
 				myRatingsByEpisode: x,
 				liveListenersByEpisode: S,
 				liveListenerProfilesByEpisode: await this.getLiveListenerProfilesByEpisode(Date.now()).catch(() => ({})),
+				globalChatCount: await this.countGlobalChatMessages().catch(() => 0),
 				avatarByUserId: C,
 				registeredCount: (l.results ?? []).length,
 				reactionsByEpisode: w,
@@ -4709,22 +4710,30 @@ function ll(e) {
 			}
 			return r;
 		},
+		async countGlobalChatMessages() {
+			try {
+				let t = await e.prepare("SELECT COUNT(*) AS cnt FROM club_global_chat").first();
+				return Number(t?.cnt ?? 0);
+			} catch {
+				return 0;
+			}
+		},
 		async listGlobalChatMessages(t) {
-			let n = Math.min(100, Math.max(1, Math.floor(t.limit ?? 80))), r = new Set(t.hiddenUserIds ?? []), i = t.viewerUserId ?? null, a = ((await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at\n           FROM club_global_chat\n           ORDER BY created_at DESC\n           LIMIT ?").bind(n).all()).results ?? []).filter((e) => !r.has(String(e.user_id || ""))).reverse();
-			if (a.length === 0) return [];
-			let o = a.map((e) => String(e.id)), s = o.map(() => "?").join(","), c = await e.prepare(`SELECT message_id, user_id, reaction
+			let n = Math.min(100, Math.max(1, Math.floor(t.limit ?? 10))), r = typeof t.before == "number" && Number.isFinite(t.before) && t.before > 0 ? Math.floor(t.before) : null, i = new Set(t.hiddenUserIds ?? []), a = t.viewerUserId ?? null, o = ((r ? await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at\n               FROM club_global_chat\n               WHERE created_at < ?\n               ORDER BY created_at DESC\n               LIMIT ?").bind(r, n).all() : await e.prepare("SELECT id, user_id, username, avatar_seed, body, sticker_id, gif_url, reply_to_id, reply_to_username, reply_to_body, episode_id, episode_title, created_at\n               FROM club_global_chat\n               ORDER BY created_at DESC\n               LIMIT ?").bind(n).all()).results ?? []).filter((e) => !i.has(String(e.user_id || ""))).reverse();
+			if (o.length === 0) return [];
+			let s = o.map((e) => String(e.id)), c = s.map(() => "?").join(","), l = await e.prepare(`SELECT message_id, user_id, reaction
            FROM club_global_chat_reactions
-           WHERE message_id IN (${s})`).bind(...o).all(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map();
-			for (let e of c.results ?? []) {
+           WHERE message_id IN (${c})`).bind(...s).all(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map();
+			for (let e of l.results ?? []) {
 				let t = String(e.message_id), n = String(e.reaction);
 				if (!no(n)) continue;
-				let r = l.get(t) ?? {};
-				if (r[n] = (r[n] ?? 0) + 1, l.set(t, r), i && String(e.user_id) === i) {
-					let e = u.get(t) ?? [];
-					e.includes(n) || e.push(n), u.set(t, e);
+				let r = u.get(t) ?? {};
+				if (r[n] = (r[n] ?? 0) + 1, u.set(t, r), a && String(e.user_id) === a) {
+					let e = d.get(t) ?? [];
+					e.includes(n) || e.push(n), d.set(t, e);
 				}
 			}
-			return a.map((e) => {
+			return o.map((e) => {
 				let t = String(e.id), n = String(e.user_id || ""), r = String(e.username || "Oyente");
 				return {
 					id: t,
@@ -4741,8 +4750,8 @@ function ll(e) {
 					episodeId: e.episode_id ? String(e.episode_id) : null,
 					episodeTitle: e.episode_title ? String(e.episode_title) : null,
 					createdAt: Number(e.created_at || 0),
-					reactions: l.get(t) ?? {},
-					myReactions: u.get(t) ?? []
+					reactions: u.get(t) ?? {},
+					myReactions: d.get(t) ?? []
 				};
 			});
 		},
@@ -7731,6 +7740,7 @@ var u1 = 8, d1 = 6e5, f1 = 20, p1 = 6e4, m1 = 500, h1 = 16384, g1 = null, _1 = 0
 				myRatingsByEpisode: o,
 				liveListenersByEpisode: fe(Date.now()),
 				liveListenerProfilesByEpisode: await this.getLiveListenerProfilesByEpisode(Date.now()),
+				globalChatCount: j.length,
 				avatarByUserId: l,
 				registeredCount: P.size,
 				reactionsByEpisode: u,
@@ -8770,15 +8780,18 @@ var u1 = 8, d1 = 6e5, f1 = 20, p1 = 6e4, m1 = 500, h1 = 16384, g1 = null, _1 = 0
 			}
 			return t;
 		},
+		async countGlobalChatMessages() {
+			return j.length;
+		},
 		async listGlobalChatMessages(e) {
-			let t = Math.min(100, Math.max(1, Math.floor(e.limit ?? 80))), n = new Set(e.hiddenUserIds ?? []), r = e.viewerUserId ?? null;
-			return j.filter((e) => !n.has(e.userId)).slice(-t).map((e) => {
-				let t = te.get(e.id), n = {}, i = [];
-				if (t) for (let [e, a] of t.entries()) a.size > 0 && (n[e] = a.size, r && a.has(r) && i.push(e));
+			let t = Math.min(100, Math.max(1, Math.floor(e.limit ?? 10))), n = typeof e.before == "number" && Number.isFinite(e.before) && e.before > 0 ? Math.floor(e.before) : null, r = new Set(e.hiddenUserIds ?? []), i = e.viewerUserId ?? null;
+			return j.filter((e) => !r.has(e.userId) && (n === null || e.createdAt < n)).slice(-t).map((e) => {
+				let t = te.get(e.id), n = {}, r = [];
+				if (t) for (let [e, a] of t.entries()) a.size > 0 && (n[e] = a.size, i && a.has(i) && r.push(e));
 				return {
 					...e,
 					reactions: n,
-					myReactions: i
+					myReactions: r
 				};
 			});
 		},
@@ -11383,20 +11396,25 @@ async function dv(n, u, d) {
 		if (h === "/api/club/chat" && g === "GET") {
 			let t = await Q(n, u);
 			if (!t) return Y({ error: "Únete al Club para entrar al Chat Global." }, 401);
-			let [r, i, a] = await Promise.all([
+			let r = f.searchParams.get("limit")?.trim() || "", i = /^\d+$/.test(r) ? Math.max(1, Math.min(50, Number.parseInt(r, 10))) : 10, a = f.searchParams.get("before")?.trim() || "", o = /^\d+$/.test(a) && Number.parseInt(a, 10) > 0 ? Number.parseInt(a, 10) : null, [s, c, l, d] = await Promise.all([
 				e.listHiddenUserIds(t.userId),
 				e.getUserSafetyStatus(t.userId),
-				e.getLiveListenersByEpisode()
-			]);
+				e.getLiveListenersByEpisode(),
+				e.countGlobalChatMessages()
+			]), p = await e.listGlobalChatMessages({
+				viewerUserId: t.userId,
+				hiddenUserIds: s,
+				limit: i + 1,
+				before: o
+			}), m = p.length > i, h = m ? p.slice(p.length - i) : p;
 			return Y({
-				messages: await e.listGlobalChatMessages({
-					viewerUserId: t.userId,
-					hiddenUserIds: r,
-					limit: 80
-				}),
-				onlineCount: Object.values(a).reduce((e, t) => e + Number(t || 0), 0),
-				canChat: i.canUseVoice,
-				blockedReason: i.blockedReason
+				messages: h,
+				hasMore: m,
+				nextCursor: m && h.length > 0 ? h[0].createdAt : null,
+				totalCount: d,
+				onlineCount: Object.values(l).reduce((e, t) => e + Number(t || 0), 0),
+				canChat: c.canUseVoice,
+				blockedReason: c.blockedReason
 			});
 		}
 		if (h === "/api/club/chat" && g === "POST") {
