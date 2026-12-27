@@ -10959,7 +10959,7 @@ async function oy(n, u, d) {
 				e.listEpisodeInsights(),
 				e.listEpisodeClips(),
 				e.listReadyTranscriptEpisodeIds(),
-				e.listCommunityReadings(null, 24)
+				e.listCommunityReadings(null, 60)
 			]);
 			return {
 				scope: "public",
@@ -11009,7 +11009,7 @@ async function oy(n, u, d) {
 			e.listEpisodeInsights(),
 			e.listEpisodeClips(),
 			e.listReadyTranscriptEpisodeIds(),
-			e.listCommunityReadings(o.userId, 24),
+			e.listCommunityReadings(o.userId, 60),
 			e.listUserUnlockedGuideIds(o.userId),
 			e.getUserCompanionName(o.userId)
 		]), C = s.safety?.blockedReason === "underage" ? [] : l, w = null;
