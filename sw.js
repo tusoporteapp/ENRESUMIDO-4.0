@@ -1,4 +1,4 @@
-const BUILD_VERSION = '74297eed';
+const BUILD_VERSION = 'c6c62725';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -27,46 +27,48 @@ const PRECACHE_URLS = [
   '/icon-192-v5.png',
   '/icon-512-v5.png',
   '/icon-maskable-512-v5.png',
+  '/audio/clip-intro.m4a',
+  '/audio/clip-outro.m4a',
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-C6V1Dl5n.js",
-  "/assets/AdminModerationModal-CImyQeDS.js",
-  "/assets/ClubFeedSection-BUX8XdTG.js",
-  "/assets/ClubSticker-reZipm0X.js",
-  "/assets/CommunityView-CbmjqpLd.js",
-  "/assets/CuratorModal-BqoFWHGW.js",
-  "/assets/DonationCelebrationOverlay-C1QBF2sB.js",
-  "/assets/EpisodeInsightModal-BwjC9sFZ.js",
-  "/assets/EpisodeMinigameModal-BM6dJEpA.js",
-  "/assets/GuestPushGateModal-3t0E45QD.js",
-  "/assets/LegalCenterModal-DoHV1c3Z.js",
-  "/assets/ListenTogetherBar-DP3EE73o.js",
-  "/assets/MySpaceView-Dp6wAJfM.js",
-  "/assets/NotesView-BFPL_h4V.js",
-  "/assets/PublicProfileModal-C-yicpFN.js",
-  "/assets/ReportUserModal-n3MPvFZQ.js",
-  "/assets/RequestsView-DIqAdhuA.js",
-  "/assets/RoomCreateModal-UMUqq1wi.js",
-  "/assets/RoomInviteIncomingModal-QRJ-oD2H.js",
-  "/assets/RoomInvitePickerModal-BSUBqyhP.js",
-  "/assets/SafetyAgeGateModal-TQCMdEsX.js",
-  "/assets/SagaModal-CMlTxz7W.js",
-  "/assets/SearchModal-CXDYc_cM.js",
-  "/assets/ShareSheetModal-C31c7r5u.js",
-  "/assets/SupportDonateModal-RHiWU3DU.js",
-  "/assets/WelcomeModal-iaMz9b25.js",
-  "/assets/ban-BqGfLswE.js",
-  "/assets/circle-check-DkPn7P8X.js",
-  "/assets/earth-B0_gs6HB.js",
-  "/assets/flag-CLlkJ8lG.js",
-  "/assets/index-Ct967Q77.js",
+  "/assets/AccountModal-DETrRLgE.js",
+  "/assets/AdminModerationModal-CiA5wHbh.js",
+  "/assets/ClubFeedSection-B_ukqAyf.js",
+  "/assets/ClubSticker-CxaxReSs.js",
+  "/assets/CommunityView-BD6myBDM.js",
+  "/assets/CuratorModal-CCO_T2Q8.js",
+  "/assets/DonationCelebrationOverlay-Csl3sFsn.js",
+  "/assets/EpisodeInsightModal-CEYvGHcS.js",
+  "/assets/EpisodeMinigameModal-DM1rvBg9.js",
+  "/assets/GuestPushGateModal-XyAyBuQB.js",
+  "/assets/LegalCenterModal-imDtUF60.js",
+  "/assets/ListenTogetherBar-Tpf7d6EV.js",
+  "/assets/MySpaceView-B2aNEUjZ.js",
+  "/assets/NotesView-qsyJX91i.js",
+  "/assets/PublicProfileModal-Dw08pN3h.js",
+  "/assets/ReportUserModal-bCr4hhsx.js",
+  "/assets/RequestsView-BC8KvuXy.js",
+  "/assets/RoomCreateModal-BENHbvRQ.js",
+  "/assets/RoomInviteIncomingModal-R9oJdj2y.js",
+  "/assets/RoomInvitePickerModal-CGsszT-G.js",
+  "/assets/SafetyAgeGateModal-dOpVNCGr.js",
+  "/assets/SagaModal-DUz8SnHf.js",
+  "/assets/SearchModal-DkCM5Age.js",
+  "/assets/ShareSheetModal-ChF21wUG.js",
+  "/assets/SupportDonateModal-BD3eReD9.js",
+  "/assets/WelcomeModal-BJi9f496.js",
+  "/assets/ban-Bc4a2SlY.js",
+  "/assets/circle-check-DQlAH_Jn.js",
+  "/assets/earth-BDzLqbaK.js",
+  "/assets/flag-D9V3_Sun.js",
+  "/assets/index-CtRUN5oj.js",
   "/assets/index-DKnUu0ym.css",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/notebook-pen-B939yATC.js",
-  "/assets/scale-CAbqcMw-.js",
-  "/assets/shield-alert-CSb1Zssm.js",
-  "/assets/user-check-CRyGBjkr.js"
+  "/assets/notebook-pen-vdab3IG0.js",
+  "/assets/scale-D8KkcN34.js",
+  "/assets/shield-alert-B3X0YWWK.js",
+  "/assets/user-check-CpXA66Lb.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -482,9 +484,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin boot script, icons, SVGs
+  // Same-origin boot script, audio bumpers, icons, SVGs
   if (
     pathname === '/theme-init.js' ||
+    pathname.startsWith('/audio/') ||
     /\.(?:svg|png|ico|webp|woff2?)$/i.test(pathname)
   ) {
     event.respondWith(cacheFirstAsset(request));
