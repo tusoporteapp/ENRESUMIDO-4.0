@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'cbb86d4f';
+const BUILD_VERSION = '3ae53bd8';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -32,49 +32,49 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-RIcC37fu.js",
-  "/assets/AdminModerationModal--4wOqN-z.js",
-  "/assets/ClubFeedSection-BeVPZ_jZ.js",
-  "/assets/CommunityReadingModal-D4T-_RWf.js",
-  "/assets/CommunityReadingsCatalogView-BXtwTsgk.js",
-  "/assets/CommunityView-ZfZxtBai.js",
-  "/assets/CuratorModal-Dkyu6HQK.js",
-  "/assets/DailyNewsPrefsModal-D7M05tQQ.js",
-  "/assets/DailyNewsReaderModal-Ck2y4Jwu.js",
-  "/assets/DailyNewsTabView-DQHNjire.js",
-  "/assets/DonationCelebrationOverlay-DB3rYFg0.js",
-  "/assets/EpisodeInsightModal-D8Pp9P7j.js",
-  "/assets/EpisodeMinigameModal-CV6_7YSo.js",
-  "/assets/GuestPushGateModal-ZSwM4g83.js",
-  "/assets/LegalCenterModal-BE5hJRHL.js",
-  "/assets/ListenTogetherBar-DHnbiU7B.js",
-  "/assets/MySpaceView-D_-yCbKH.js",
-  "/assets/NotesView-BkObH8n1.js",
-  "/assets/PublicProfileModal-L-2UwBM0.js",
-  "/assets/ReportUserModal-Bz8KO3Mv.js",
-  "/assets/RoomCreateModal-CARiRxQI.js",
-  "/assets/RoomInviteIncomingModal-4VTplodS.js",
-  "/assets/RoomInvitePickerModal-BjTL-wqB.js",
-  "/assets/SafetyAgeGateModal-BPu--fph.js",
-  "/assets/SagaModal-CLhSsVOd.js",
-  "/assets/SearchModal-CJw3wwzp.js",
-  "/assets/ShareSheetModal-BeCuOJnv.js",
-  "/assets/SupportDonateModal-CmgN698o.js",
-  "/assets/WelcomeModal-Cq64BTgq.js",
-  "/assets/circle-check-QZA0mo0s.js",
-  "/assets/circle-x-DOoKYOP5.js",
-  "/assets/clock-CFQg81-V.js",
+  "/assets/AccountModal-BEJm6zOw.js",
+  "/assets/AdminModerationModal-7320Nvjx.js",
+  "/assets/ClubFeedSection-Cv6lkEu0.js",
+  "/assets/CommunityReadingModal-B7-FXCjr.js",
+  "/assets/CommunityReadingsCatalogView-9ZdwXG1R.js",
+  "/assets/CommunityView-C1giDdeT.js",
+  "/assets/CuratorModal-K4MxxDtp.js",
+  "/assets/DailyNewsPrefsModal-DlVSq7hF.js",
+  "/assets/DailyNewsReaderModal-BO_ZWdwI.js",
+  "/assets/DailyNewsTabView-xzQ3X46L.js",
+  "/assets/DonationCelebrationOverlay-BxYApZKg.js",
+  "/assets/EpisodeInsightModal-BShN10OD.js",
+  "/assets/EpisodeMinigameModal-C0iidnDT.js",
+  "/assets/GuestPushGateModal-CgRyL6Ch.js",
+  "/assets/LegalCenterModal-DvvGeIFY.js",
+  "/assets/ListenTogetherBar-CEloG60R.js",
+  "/assets/MySpaceView-CaneFI09.js",
+  "/assets/NotesView-BW7y7lS8.js",
+  "/assets/PublicProfileModal-DCZHapBp.js",
+  "/assets/ReportUserModal-B_tIH3S7.js",
+  "/assets/RoomCreateModal-6ljIsha7.js",
+  "/assets/RoomInviteIncomingModal-BBTz5b1f.js",
+  "/assets/RoomInvitePickerModal-BcnNPsxb.js",
+  "/assets/SafetyAgeGateModal-B6w7-9Mi.js",
+  "/assets/SagaModal-D17KiYyZ.js",
+  "/assets/SearchModal-BNfcrELz.js",
+  "/assets/ShareSheetModal-DSSyEzOc.js",
+  "/assets/SupportDonateModal-DdpDGJ3V.js",
+  "/assets/WelcomeModal-_iJbkkg5.js",
+  "/assets/circle-check-BuyAzNKU.js",
+  "/assets/circle-x-CwFfaz0l.js",
+  "/assets/clock-F2UyVz9V.js",
   "/assets/communityReadings-DlVzi56C.js",
   "/assets/contentFormats-BsmaDmQF.js",
-  "/assets/earth-CaQercPB.js",
-  "/assets/inbox-jxFjYEBL.js",
-  "/assets/index-Dh-yIZsj.js",
-  "/assets/index-Dy6NZy1N.css",
+  "/assets/earth-DPy0WszE.js",
+  "/assets/inbox-CyD1leJb.js",
+  "/assets/index-BzR7ogBp.js",
+  "/assets/index-GC3Mxl2g.css",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/newspaper-DvbgvA82.js",
-  "/assets/notebook-pen-DIDfjH7r.js",
-  "/assets/scale-BZAkaMAq.js",
-  "/assets/user-check-CbRxhxqK.js"
+  "/assets/newspaper-3JMRaQPW.js",
+  "/assets/notebook-pen-BF2CMtpN.js",
+  "/assets/scale-D8BT8hl3.js",
+  "/assets/user-check-BdQ5Yn17.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -138,15 +138,36 @@ function isValidAssetResponse(pathname, response) {
   const ct = (response.headers.get('content-type') || '').toLowerCase();
   if (pathname.endsWith('.css')) return ct.includes('text/css');
   if (pathname.endsWith('.js') || pathname.endsWith('.mjs')) return ct.includes('javascript');
+  if (
+    !pathname.endsWith('.html') &&
+    pathname !== '/' &&
+    ct.includes('text/html')
+  ) {
+    return false;
+  }
   return true;
 }
 
 async function networkFirstShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetchWithTimeout(new Request(request, { cache: 'no-store' }), 5000);
+    const response = await fetchWithTimeout(
+      new Request(request.url, { cache: 'no-store', credentials: 'same-origin' }),
+      5000
+    );
     const ct = (response.headers.get('content-type') || '').toLowerCase();
-    if (response && response.ok && response.type === 'basic' && ct.includes('text/html')) {
+    let canCacheShell = false;
+    try {
+      const reqUrl = new URL(request.url);
+      canCacheShell =
+        (reqUrl.pathname === '/' || reqUrl.pathname === '/index.html') &&
+        !reqUrl.searchParams.has('ep') &&
+        !reqUrl.searchParams.has('saga') &&
+        !reqUrl.searchParams.has('reading');
+    } catch {
+      canCacheShell = false;
+    }
+    if (canCacheShell && response && response.ok && response.type === 'basic' && ct.includes('text/html')) {
       await cache.put('/index.html', response.clone());
     }
     return response;
@@ -206,8 +227,10 @@ async function networkFirstFeed(request) {
       const okToStore = await shouldReplaceCachedFeed(cache, response, forceRefresh);
       if (okToStore) {
         await cache.put('/api/feed', response.clone());
+        return response;
       }
-      return response;
+      const cached = await cache.match('/api/feed');
+      return cached || response;
     }
     const cached = await cache.match('/api/feed');
     if (cached) return cached;
@@ -561,10 +584,14 @@ self.addEventListener('push', (event) => {
     (typeof payload.url === 'string' && payload.url.includes('room=')) ||
     (typeof payload.tag === 'string' && payload.tag.startsWith('er-room-'));
 
+  const isNewEpisodePush =
+    typeof payload.tag === 'string' && payload.tag.startsWith('er-new-');
+
   const refreshAndNotifyClients = async () => {
-    if (!isRoomInvite) {
+    if (isNewEpisodePush) {
       try {
-        const res = await fetch(`/api/feed?refresh=1&t=${Date.now()}`, { cache: 'no-store' });
+        // Use Edge-cached /api/feed (no ?refresh=1 query) to prevent thundering herd on broadcasts
+        const res = await fetch('/api/feed');
         if (res && res.ok) {
           const cache = await caches.open(FEED_CACHE);
           await cache.put('/api/feed', res.clone());
