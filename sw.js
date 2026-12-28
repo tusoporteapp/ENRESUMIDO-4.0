@@ -1,4 +1,4 @@
-const BUILD_VERSION = 'c01d9843';
+const BUILD_VERSION = '1eda2ad6';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -32,59 +32,59 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-_-sNBbrn.js",
-  "/assets/AdminModerationModal-ClT0Xg0L.js",
-  "/assets/ClubFeedSection-y3AL6qM6.js",
-  "/assets/CommunityReadingModal-oOdV_iFW.js",
-  "/assets/CommunityReadingsCatalogView-FzXSJuYT.js",
-  "/assets/CommunityView-B7kpnxcd.js",
-  "/assets/CuratorModal-DmtSmzS-.js",
-  "/assets/DailyNewsPrefsModal-BAmMByvX.js",
-  "/assets/DailyNewsReaderModal-DCDbkuih.js",
-  "/assets/DailyNewsTabView-DWN8UGvo.js",
-  "/assets/DonationCelebrationOverlay-iBBeUwNN.js",
-  "/assets/EpisodeInsightModal-vjiO8fYa.js",
-  "/assets/EpisodeMinigameModal-Db1rLhWu.js",
-  "/assets/GuestPushGateModal-CtnBR4zC.js",
-  "/assets/LegalCenterModal-CSqDzxQJ.js",
-  "/assets/ListenTogetherBar-CHRmcr2x.js",
-  "/assets/MySpaceView-DWunSOUq.js",
-  "/assets/NotesView-fSFUl27-.js",
-  "/assets/PublicProfileModal-CbQS1AaI.js",
-  "/assets/ReportUserModal-GA4XRwS5.js",
-  "/assets/RoomCreateModal-BtBHBFBR.js",
-  "/assets/RoomInviteIncomingModal-7Y8p3agV.js",
-  "/assets/RoomInvitePickerModal-kmVFCggl.js",
-  "/assets/SafetyAgeGateModal-BmqXV5yu.js",
-  "/assets/SagaModal-D8aPxWzi.js",
-  "/assets/SearchModal-WO1D-9cP.js",
-  "/assets/ShareSheetModal-Sas6sFKM.js",
-  "/assets/SupportDonateModal-cvHUBKuq.js",
-  "/assets/WelcomeModal-NScqIEVk.js",
-  "/assets/circle-check-CaNt6qzo.js",
-  "/assets/circle-x-BvcrM35L.js",
-  "/assets/clock-S79OIEIU.js",
+  "/assets/AccountModal-C1YNF5UU.js",
+  "/assets/AdminModerationModal-CvqXCs43.js",
+  "/assets/ClubFeedSection-DKCduQqc.js",
+  "/assets/CommunityReadingModal-Dbo5IVmd.js",
+  "/assets/CommunityReadingsCatalogView-DoW0GFzJ.js",
+  "/assets/CommunityView-D-6je8gn.js",
+  "/assets/CuratorModal-BIWEub0w.js",
+  "/assets/DailyNewsPrefsModal-V7BNuHFQ.js",
+  "/assets/DailyNewsReaderModal-7S_cK0Gh.js",
+  "/assets/DailyNewsTabView-Bda3Xj8T.js",
+  "/assets/DonationCelebrationOverlay-BC8d230l.js",
+  "/assets/EpisodeInsightModal-DIvfmXrV.js",
+  "/assets/EpisodeMinigameModal-mevJoUPQ.js",
+  "/assets/GuestPushGateModal-CnB51w1V.js",
+  "/assets/LegalCenterModal-CHPFtJce.js",
+  "/assets/ListenTogetherBar-DclzltuJ.js",
+  "/assets/MySpaceView-BpQnCIfa.js",
+  "/assets/NotesView-BTLd7apj.js",
+  "/assets/PublicProfileModal-Cx2ZIPIo.js",
+  "/assets/ReportUserModal-LB8Bklxc.js",
+  "/assets/RoomCreateModal-D7bMUHdN.js",
+  "/assets/RoomInviteIncomingModal-4k9GpYQP.js",
+  "/assets/RoomInvitePickerModal-Dz9xJn9I.js",
+  "/assets/SafetyAgeGateModal-CCCZ_cNT.js",
+  "/assets/SagaModal-C7wAbcds.js",
+  "/assets/SearchModal-BeZdCpjh.js",
+  "/assets/ShareSheetModal-CrfPO-U6.js",
+  "/assets/SupportDonateModal-DOxWj-eH.js",
+  "/assets/WelcomeModal-C_JS6CFy.js",
+  "/assets/circle-check-lymWw0FQ.js",
+  "/assets/circle-x-gsqdrR01.js",
+  "/assets/clock-CZdi14IP.js",
   "/assets/communityReadings-DlVzi56C.js",
   "/assets/contentFormats-BsmaDmQF.js",
   "/assets/de-DQjy8Q1g.js",
   "/assets/de-Kfg5yTlQ.js",
-  "/assets/earth-ObLNPeWB.js",
+  "/assets/earth-B-nKlEp1.js",
   "/assets/en-DFlwon6n.js",
   "/assets/en-DQwjMlFV.js",
   "/assets/fr-Bkw7C4Zi.js",
   "/assets/fr-CupfFQbd.js",
-  "/assets/inbox-IfGvCAha.js",
-  "/assets/index-6dfVIFWp.js",
-  "/assets/index-CJRxk6Yu.css",
+  "/assets/inbox-CB_LZglS.js",
+  "/assets/index-CgQul77i.css",
+  "/assets/index-jWZPvbKN.js",
   "/assets/it-9Luf1sPH.js",
   "/assets/it-CLZhVg5X.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/newspaper-I4N925kO.js",
-  "/assets/notebook-pen-B0UajoQk.js",
+  "/assets/newspaper-DA9cW8cY.js",
+  "/assets/notebook-pen-CLV5IfTe.js",
   "/assets/pt-D9QHvWlf.js",
   "/assets/pt-ObxiPqX4.js",
-  "/assets/scale-OCumUBHY.js",
-  "/assets/user-check-Cqfv7ZOa.js"
+  "/assets/scale-DwYWTm6_.js",
+  "/assets/user-check-D2Af7Icd.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -94,14 +94,22 @@ self.addEventListener('install', (event) => {
       .then((cache) => {
         const urls = [...PRECACHE_URLS, ...PRECACHE_ASSETS];
         return Promise.allSettled(
-          urls.map((url) =>
-            fetch(new Request(url, { cache: 'reload' })).then((res) => {
+          urls.map((url) => {
+            if (url.startsWith('/assets/')) {
+              return fetchValidAssetWithBust(url, url).then((res) => {
+                if (res) {
+                  return cache.put(url, res);
+                }
+                return undefined;
+              });
+            }
+            return fetch(new Request(url, { cache: 'reload' })).then((res) => {
               if (res && res.ok && res.type === 'basic') {
                 return cache.put(url, res);
               }
               return undefined;
-            })
-          )
+            });
+          })
         );
       })
       .catch(() => undefined)
@@ -156,6 +164,27 @@ function isValidAssetResponse(pathname, response) {
     return false;
   }
   return true;
+}
+
+async function fetchValidAssetWithBust(url, pathname) {
+  try {
+    const res = await fetch(new Request(url, { cache: 'reload' }));
+    if (isValidAssetResponse(pathname, res)) {
+      return res;
+    }
+  } catch {
+    // Retry once with a cache-busting query string
+  }
+  try {
+    const bustedUrl = `${pathname}?swcb=${Date.now()}`;
+    const retryRes = await fetch(new Request(bustedUrl, { cache: 'no-store' }));
+    if (isValidAssetResponse(pathname, retryRes)) {
+      return retryRes;
+    }
+  } catch {
+    // Ignore retry failure
+  }
+  return null;
 }
 
 async function networkFirstShell(request) {
@@ -275,6 +304,13 @@ async function cacheFirstAsset(request) {
       await cache.put(request, response.clone());
       return response;
     }
+    if (pathname.startsWith('/assets/')) {
+      const busted = await fetchValidAssetWithBust(request.url, pathname);
+      if (busted) {
+        await cache.put(request, busted.clone());
+        return busted;
+      }
+    }
   } catch {
     // Fall through to CSS safety net or 504
   }
@@ -288,14 +324,10 @@ async function cacheFirstAsset(request) {
       if (cachedCss && isValidAssetResponse(currentCss, cachedCss)) {
         return cachedCss;
       }
-      try {
-        const freshCss = await fetch(new Request(currentCss, { cache: 'reload' }));
-        if (isValidAssetResponse(currentCss, freshCss)) {
-          await cache.put(currentCss, freshCss.clone());
-          return freshCss;
-        }
-      } catch {
-        // Ignore network failure
+      const freshCss = await fetchValidAssetWithBust(currentCss, currentCss);
+      if (freshCss) {
+        await cache.put(currentCss, freshCss.clone());
+        return freshCss;
       }
     }
   }
