@@ -4424,7 +4424,7 @@ function rp(e) {
 			};
 		},
 		async deleteTopicRequest(t, n) {
-			return await e.prepare("SELECT id FROM topic_requests WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ?").bind(t).run(), await e.prepare("DELETE FROM topic_requests WHERE id = ? AND user_id = ?").bind(t, n).run(), { deleted: !0 }) : { deleted: !1 };
+			return await e.prepare("SELECT id FROM topic_requests WHERE id = ? AND user_id = ? LIMIT 1").bind(t, n).first() ? (await e.prepare("DELETE FROM topic_votes WHERE request_id = ?").bind(t).run(), await e.prepare("DELETE FROM request_readings WHERE request_id = ?").bind(t).run().catch(() => void 0), await e.prepare("DELETE FROM topic_requests WHERE id = ? AND user_id = ?").bind(t, n).run(), { deleted: !0 }) : { deleted: !1 };
 		},
 		async upsertPushSubscription({ endpoint: t, p256dh: n, auth: r, userId: i, username: a }) {
 			let o = Date.now();
@@ -6710,7 +6710,7 @@ function rp(e) {
 		async toggleDailyNewsLike(t, n) {
 			await e.prepare("CREATE TABLE IF NOT EXISTS daily_news_likes (\n            edition_id TEXT NOT NULL,\n            user_id TEXT NOT NULL,\n            created_at INTEGER NOT NULL,\n            PRIMARY KEY (edition_id, user_id)\n          )").run().catch(() => void 0);
 			let r = await e.prepare("SELECT 1 AS ok FROM daily_news_likes WHERE edition_id = ? AND user_id = ? LIMIT 1").bind(t, n).first().catch(() => null), i = !1;
-			r ? (await e.prepare("DELETE FROM daily_news_likes WHERE edition_id = ? AND user_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT INTO daily_news_likes (edition_id, user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
+			r ? (await e.prepare("DELETE FROM daily_news_likes WHERE edition_id = ? AND user_id = ?").bind(t, n).run(), i = !1) : (await e.prepare("INSERT OR IGNORE INTO daily_news_likes (edition_id, user_id, created_at) VALUES (?, ?, ?)").bind(t, n, Date.now()).run(), i = !0);
 			let a = await e.prepare("SELECT COUNT(*) AS cnt FROM daily_news_likes WHERE edition_id = ?").bind(t).first().catch(() => ({ cnt: 0 }));
 			return {
 				liked: i,
@@ -6996,24 +6996,24 @@ async function sm(e, t, n, r) {
 	return o;
 }
 async function cm(e, t, n, r) {
-	let i = [`intitle:${e.trim()}`];
-	t.trim() && i.push(`inauthor:${t.trim()}`);
-	let a = (await am(`https://www.googleapis.com/books/v1/volumes?${new URLSearchParams({
-		q: i.join(" "),
+	let i = e.replace(/"/g, "").trim(), a = t.replace(/"/g, "").trim(), o = [`intitle:"${i}"`];
+	a && o.push(`inauthor:"${a}"`);
+	let s = (await am(`https://www.googleapis.com/books/v1/volumes?${new URLSearchParams({
+		q: o.join(" "),
 		maxResults: "6",
 		printType: "books"
 	}).toString()}`, r))?.items;
-	if (!Array.isArray(a)) return [];
-	let o = [];
-	for (let e of a) {
+	if (!Array.isArray(s)) return [];
+	let c = [];
+	for (let e of s) {
 		if (!e || typeof e != "object") continue;
 		let t = e, r = t.volumeInfo;
 		if (!r) continue;
 		let i = om(r.title, 80);
 		if (!i) continue;
-		let a = om((Array.isArray(r.authors) ? r.authors.filter((e) => typeof e == "string" && e.trim().length > 0) : [])[0] || "", 50), s = typeof r.publishedDate == "string" ? r.publishedDate : "", c = /\b(\d{4})\b/.exec(s), l = c ? c[1] : void 0, u = r.imageLinks, d = rm(u?.thumbnail || u?.smallThumbnail), f = om(r.description, 200) || (a ? `Libro de ${a}${l ? ` (${l})` : ""} verificado en Google Books.` : "Libro verificado en Google Books.");
-		o.push({
-			id: `gb:${String(t.id || `${o.length}-${i}`)}`,
+		let a = om((Array.isArray(r.authors) ? r.authors.filter((e) => typeof e == "string" && e.trim().length > 0) : [])[0] || "", 50), o = typeof r.publishedDate == "string" ? r.publishedDate : "", s = /\b(\d{4})\b/.exec(o), l = s ? s[1] : void 0, u = r.imageLinks, d = rm(u?.thumbnail || u?.smallThumbnail), f = om(r.description, 200) || (a ? `Libro de ${a}${l ? ` (${l})` : ""} verificado en Google Books.` : "Libro verificado en Google Books.");
+		c.push({
+			id: `gb:${String(t.id || `${c.length}-${i}`)}`,
 			title: i,
 			creator: a || "Autor registrado",
 			year: l,
@@ -7024,7 +7024,7 @@ async function cm(e, t, n, r) {
 			category: n
 		});
 	}
-	return o;
+	return c;
 }
 async function lm(e, t, n, r) {
 	let i = [e.trim(), t.trim()].filter(Boolean).join(" "), a = (await am(`https://itunes.apple.com/search?${new URLSearchParams({
@@ -7089,6 +7089,8 @@ async function dm(e, t, n, r = 6) {
 		exintro: "1",
 		explaintext: "1",
 		exsentences: "2",
+		exlimit: String(r),
+		pilimit: String(r),
 		pithumbsize: "200",
 		format: "json"
 	}).toString()}`, n, { "User-Agent": em }))?.query?.pages;
@@ -7127,7 +7129,7 @@ function fm(e) {
 		canonicalTitle: `${e.canonicalRef} (RVR1960)`,
 		category: "Espiritualidad"
 	});
-	let a = /^([1-3]?\s*[a-záéíóúñ]+)\s+(\d{1,3})$/i.exec(t);
+	let a = /^([1-3I]{0,3}\s*[a-záéíóúüñ]+(?:\s+(?:de|los|las|del|la)\s+[a-záéíóúüñ]+)*)\s+(\d{1,3})$/i.exec(t);
 	if (a) {
 		let e = tm(a[1]), t = Number.parseInt(a[2], 10), n = fl.find((t) => tm(t.name) === e || t.aliases.some((t) => tm(t) === e));
 		if (n && t >= 1 && t <= n.maxChapter) {
@@ -7143,13 +7145,14 @@ function fm(e) {
 			});
 		}
 	}
+	let o = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 	for (let e of fl) {
 		if (r.length >= 4) break;
-		let t = tm(e.name), i = t === n || t.includes(n) || n.includes(t), a = e.aliases.some((e) => {
+		let t = tm(e.name), i = RegExp(`(?:^|\\s)${o(t)}(?:$|\\s)`), a = t === n || n.length >= 4 && t.includes(n) || i.test(n), s = e.aliases.some((e) => {
 			let t = tm(e);
 			return t === n || n.length >= 4 && t.includes(n);
 		});
-		(i || a) && (r.some((t) => t.title === e.name || t.title.startsWith(`${e.name} `)) || r.push({
+		(a || s) && (r.some((t) => t.title === e.name || t.title.startsWith(`${e.name} `)) || r.push({
 			id: `bible-book:${e.id}`,
 			title: `Libro de ${e.name}`,
 			creator: "Biblia Reina-Valera 1960",
@@ -10953,7 +10956,7 @@ var gb = 8, _b = 6e5, e8 = 20, t8 = 6e4, n8 = 500, r8 = 16384, i8 = null, a8 = 0
 		},
 		async deleteTopicRequest(e, t) {
 			let n = I.get(e);
-			return !n || n.userId !== t ? { deleted: !1 } : (I.delete(e), oe.delete(e), { deleted: !0 });
+			return !n || n.userId !== t ? { deleted: !1 } : (I.delete(e), oe.delete(e), d.delete(e), { deleted: !0 });
 		},
 		async upsertPushSubscription({ endpoint: e, p256dh: t, auth: n, userId: r, username: i }) {
 			let a = Date.now(), o = L.get(e);
@@ -13893,6 +13896,7 @@ async function e5(n, u, d) {
 				"Biografías",
 				"Historia",
 				"Espiritualidad",
+				"Blogs",
 				"Estudio"
 			])).has(r) ? r : "Todos", { episodes: a } = await p8((await _x(!1)).episodes, u);
 			return Y(await h3(u, {
@@ -13938,7 +13942,7 @@ async function e5(n, u, d) {
 		if (h === "/api/curator/chat" && g === "POST") {
 			let r = await Q(n, u);
 			if (!r) return Y({
-				error: "Suscríbete gratis y crea tu clave de 4 dígitos para usar El Bibliotecario.",
+				error: "Suscríbete gratis y crea tu clave de 4 dígitos para usar Crear tu EnResumido.",
 				needsAuth: !0
 			}, 401);
 			let i = u.LOYVERSE_API_TOKEN?.trim() || "";
@@ -13950,7 +13954,7 @@ async function e5(n, u, d) {
 					try {
 						let t = await eo(i, r.userId);
 						if (!t) return Y({
-							error: "Crea tu clave de 4 dígitos para activar El Bibliotecario y guardar tus creaciones.",
+							error: "Crea tu clave de 4 dígitos para activar Crear tu EnResumido y guardar tus creaciones.",
 							needsPin: !0
 						}, 403);
 						n = hi(t.customer_code), p6.set(r.userId, {
@@ -13962,7 +13966,7 @@ async function e5(n, u, d) {
 					}
 				}
 				if (!n) return Y({
-					error: "Crea tu clave de 4 dígitos para activar El Bibliotecario y guardar tus creaciones.",
+					error: "Crea tu clave de 4 dígitos para activar Crear tu EnResumido y guardar tus creaciones.",
 					needsPin: !0
 				}, 403);
 			}
@@ -14047,7 +14051,7 @@ async function e5(n, u, d) {
 				isGuest: !r
 			});
 		}
-		return Y({ error: "Ruta de El Bibliotecario no encontrada." }, 404);
+		return Y({ error: "Ruta de Crear tu EnResumido no encontrada." }, 404);
 	}
 	if (h === "/api/episodes/transcript" && g === "GET") {
 		let e = f.searchParams.get("episodeId")?.trim() || "";
@@ -14746,7 +14750,7 @@ async function e5(n, u, d) {
 				d?.waitUntil ? d.waitUntil(t) : await t;
 			}
 			return s.recommended && d?.waitUntil && f8(u) && d.waitUntil((async () => {
-				let t = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId);
+				let t = (await e.listFollowerIdsExcludingBlocked(r.userId, 50)).filter((e) => e !== r.userId);
 				t.length > 0 && await h8(u, t, {
 					title: `${r.username} recomendó un audio`,
 					body: o || "Descubre su nueva recomendación en EnResumido.",
@@ -14917,7 +14921,7 @@ async function e5(n, u, d) {
 					});
 					for (let e of i) n.add(e);
 				}
-				let s = (await e.listFollowerIds(r.userId, 10)).filter((e) => e !== r.userId && !n.has(e));
+				let s = (await e.listFollowerIdsExcludingBlocked(r.userId, 50)).filter((e) => e !== r.userId && !n.has(e));
 				s.length > 0 && await h8(u, s, {
 					title: `${r.username} comentó en EnResumido`,
 					body: t,
