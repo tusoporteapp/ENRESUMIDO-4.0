@@ -475,18 +475,18 @@ function A(e) {
 function ee(e) {
 	return e ? k(k(e).replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "").replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/\s*(p|div|li|h[1-6]|blockquote)\s*>/gi, "\n\n").replace(/<[^>]*>/g, "")).replace(/\r\n/g, "\n").split(/\n{2,}/).map((e) => e.replace(/\s+/g, " ").trim()).filter((e) => e.length > 0) : [];
 }
-function j(e) {
+function te(e) {
 	if (!e) return 0;
 	let t = e.trim();
 	if (/^\d+$/.test(t)) return Number.parseInt(t, 10);
 	let n = t.split(":").map((e) => Number.parseInt(e, 10));
 	return n.some((e) => Number.isNaN(e) || e < 0) ? 0 : n.length === 3 ? n[0] * 3600 + n[1] * 60 + n[2] : n.length === 2 ? n[0] * 60 + n[1] : 0;
 }
-function M(e) {
+function j(e) {
 	return e.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
-function N(e) {
-	switch (M(e)) {
+function M(e) {
+	switch (j(e)) {
 		case "pelicula":
 		case "peliculas":
 		case "cine":
@@ -517,7 +517,7 @@ function N(e) {
 		default: return null;
 	}
 }
-function P(e) {
+function N(e) {
 	let t = e.trim();
 	if (!t) return {
 		category: null,
@@ -525,7 +525,7 @@ function P(e) {
 	};
 	let n = t.match(/^\s*\[([^\]]{3,20})\]\s*(?:[-–—:|]\s*)?(.+)$/u);
 	if (n) {
-		let e = N(n[1]), t = n[2].trim();
+		let e = M(n[1]), t = n[2].trim();
 		if (e && t) return {
 			category: e,
 			cleanTitle: t
@@ -533,7 +533,7 @@ function P(e) {
 	}
 	let r = t.match(/^\s*([\p{L}]{3,20})\s*[-–—|:]\s*(.+)$/u);
 	if (r) {
-		let e = N(r[1]), t = r[2].trim();
+		let e = M(r[1]), t = r[2].trim();
 		if (e && t) return {
 			category: e,
 			cleanTitle: t
@@ -544,15 +544,15 @@ function P(e) {
 		cleanTitle: t
 	};
 }
-function F(e) {
+function P(e) {
 	let t = null, n = [];
 	for (let r of e) {
 		let e = r;
 		e = e.replace(/Categor[ií]a\s*:\s*([\p{L}]{3,20})(?=$|[\s.,;:!?()[\]])/giu, (e, n) => {
-			let r = N(n);
+			let r = M(n);
 			return r ? (t ||= r, " ") : e;
 		}), e = e.replace(/(^|\s)#([\p{L}]{3,20})(?=$|[\s.,;:!?()[\]])/gu, (e, n, r) => {
-			let i = N(r);
+			let i = M(r);
 			return i ? (t ||= i, n) : e;
 		});
 		let i = e.replace(/\s{2,}/g, " ").trim();
@@ -563,7 +563,7 @@ function F(e) {
 		cleanParagraphs: n
 	};
 }
-function te(e) {
+function ne(e) {
 	let t, n = [];
 	for (let r of e) {
 		let e = r;
@@ -582,12 +582,12 @@ function te(e) {
 		cleanedParagraphs: n
 	};
 }
-function ne(e, t) {
-	let n = P(e).category;
+function re(e, t) {
+	let n = N(e).category;
 	if (n) return n;
-	let r = F([t]).category;
+	let r = P([t]).category;
 	if (r) return r;
-	let i = (e) => ` ${M(e)} `, a = i(e), o = i(`${e} ${t}`), s = [
+	let i = (e) => ` ${j(e)} `, a = i(e), o = i(`${e} ${t}`), s = [
 		"avengers",
 		"doomsday",
 		"battleworld",
@@ -753,32 +753,32 @@ function ne(e, t) {
 	];
 	return s.some((e) => a.includes(e)) ? "Películas" : c.some((e) => a.includes(e)) ? "Series" : p.some((e) => a.includes(e)) ? "Espiritualidad" : m.some((e) => a.includes(e)) ? "Estudio" : l.some((e) => a.includes(e)) ? "Libros" : u.some((e) => a.includes(e)) ? "Biografías" : d.some((e) => a.includes(e)) ? "Documentales" : f.some((e) => a.includes(e)) ? "Historia" : s.some((e) => o.includes(e)) ? "Películas" : c.some((e) => o.includes(e)) ? "Series" : p.some((e) => o.includes(e)) ? "Espiritualidad" : m.some((e) => o.includes(e)) ? "Estudio" : l.some((e) => o.includes(e)) ? "Libros" : u.some((e) => o.includes(e)) ? "Biografías" : d.some((e) => o.includes(e)) ? "Documentales" : f.some((e) => o.includes(e)) ? "Historia" : "Libros";
 }
-function I(e, t) {
+function F(e, t) {
 	let n = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), r = RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${n}>`, "i"), i = e.match(r);
 	return i ? function(e) {
 		let t = e.trim(), n = t.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
 		return n ? n[1] : t;
 	}(i[1]).trim() : "";
 }
-function re(e, t, n) {
+function ie(e, t, n) {
 	let r = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), i = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), a = RegExp(`<${r}[^>]*\\b${i}=["']([^"']+)["'][^>]*\\/?>`, "i"), o = e.match(a);
 	return o ? o[1].trim() : "";
 }
-function ie(e, t = D) {
-	let n = e.match(/<channel>([\s\S]*?)<\/channel>/i), r = n ? n[1] : e, i = r.search(/<item[\s>]/i), a = i >= 0 ? r.slice(0, i) : r, o = k(I(a, "title") || "EnResumido"), s = ee(I(a, "description") || I(a, "itunes:summary")).join(" ").replace(/🎙️\s*/g, "").replace(/📌\s*/g, " · ").trim() || "Resúmenes en audio de libros, historia, ciencia, tecnología y cultura en minutos.", c = A(re(a, "itunes:image", "href")) || A(I(a, "url")), l = {
+function ae(e, t = D) {
+	let n = e.match(/<channel>([\s\S]*?)<\/channel>/i), r = n ? n[1] : e, i = r.search(/<item[\s>]/i), a = i >= 0 ? r.slice(0, i) : r, o = k(F(a, "title") || "EnResumido"), s = ee(F(a, "description") || F(a, "itunes:summary")).join(" ").replace(/🎙️\s*/g, "").replace(/📌\s*/g, " · ").trim() || "Resúmenes en audio de libros, historia, ciencia, tecnología y cultura en minutos.", c = A(ie(a, "itunes:image", "href")) || A(F(a, "url")), l = {
 		title: o,
 		description: s,
-		author: k(I(a, "itunes:author") || I(a, "author") || "EnResumido"),
-		language: I(a, "language") || "es",
-		link: A(I(a, "link")),
+		author: k(F(a, "itunes:author") || F(a, "author") || "EnResumido"),
+		language: F(a, "language") || "es",
+		link: A(F(a, "link")),
 		imageUrl: c,
 		feedUrl: t,
-		lastUpdated: I(a, "lastBuildDate") || (/* @__PURE__ */ new Date()).toUTCString()
+		lastUpdated: F(a, "lastBuildDate") || (/* @__PURE__ */ new Date()).toUTCString()
 	}, u = [...r.matchAll(/<item[\s>]([\s\S]*?)<\/item>/gi)], d = u.length, f = [];
 	return u.forEach((e, t) => {
-		let n = e[1], r = k(I(n, "title")), i = A(re(n, "enclosure", "url"));
+		let n = e[1], r = k(F(n, "title")), i = A(ie(n, "enclosure", "url"));
 		if (!r || !i) return;
-		let a = re(n, "enclosure", "type") || "audio/mp4", o = Number.parseInt(re(n, "enclosure", "length") || "0", 10), s = ee(I(n, "description") || I(n, "itunes:summary")), { category: u, cleanTitle: p } = P(r), { category: m, cleanParagraphs: h } = F(s), { sagaTitle: g, cleanedParagraphs: _ } = te(h), v = j(I(n, "itunes:duration")), y = [];
+		let a = ie(n, "enclosure", "type") || "audio/mp4", o = Number.parseInt(ie(n, "enclosure", "length") || "0", 10), s = ee(F(n, "description") || F(n, "itunes:summary")), { category: u, cleanTitle: p } = N(r), { category: m, cleanParagraphs: h } = P(s), { sagaTitle: g, cleanedParagraphs: _ } = ne(h), v = te(F(n, "itunes:duration")), y = [];
 		for (let e of n.matchAll(/<psc:chapter\b([^>]*)\/?>(?:<\/psc:chapter>)?/gi)) {
 			let t = e[1], n = t.match(/\bstart=["']([^"']+)["']/i)?.[1] ?? "", r = t.match(/\btitle=["']([^"']+)["']/i)?.[1] ?? "", i = S(n), a = k(r).trim();
 			i !== null && a.length >= 3 && y.push({
@@ -786,9 +786,9 @@ function ie(e, t = D) {
 				title: a
 			});
 		}
-		let b = w(y, v), { chapters: x, cleanedParagraphs: C } = T(_, v), E = b.length >= 2 ? b : x, D = C.join(" "), O = u ?? m ?? ne(p, D), M = k(I(n, "guid")) || `ep-${t + 1}`, N = I(n, "pubDate"), ie = N ? Date.parse(N) : NaN, ae = Number.isNaN(ie) ? 0 : ie, oe = A(re(n, "itunes:image", "href")) || c, se = A(I(n, "link")), ce = k(I(n, "dc:creator") || l.author || "EnResumido");
+		let b = w(y, v), { chapters: x, cleanedParagraphs: C } = T(_, v), E = b.length >= 2 ? b : x, D = C.join(" "), O = u ?? m ?? re(p, D), j = k(F(n, "guid")) || `ep-${t + 1}`, M = F(n, "pubDate"), ae = M ? Date.parse(M) : NaN, oe = Number.isNaN(ae) ? 0 : ae, se = A(ie(n, "itunes:image", "href")) || c, ce = A(F(n, "link")), le = k(F(n, "dc:creator") || l.author || "EnResumido");
 		f.push({
-			id: M,
+			id: j,
 			editionNumber: d - t,
 			title: p,
 			summary: D,
@@ -796,16 +796,16 @@ function ie(e, t = D) {
 			audioUrl: i,
 			audioType: a,
 			audioBytes: Number.isFinite(o) ? o : 0,
-			imageUrl: oe,
-			episodeUrl: se,
-			pubDate: N,
-			pubTimestamp: ae,
+			imageUrl: se,
+			episodeUrl: ce,
+			pubDate: M,
+			pubTimestamp: oe,
 			durationSeconds: v,
 			durationFormatted: function(e) {
 				let t = Math.max(0, Math.floor(e)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60;
 				return n > 0 ? `${n} h ${r} min` : r === 0 ? `${i} s` : `${r} min`;
 			}(v),
-			author: ce,
+			author: le,
 			category: O,
 			...g ? { sagaTitle: g } : {},
 			...E.length >= 2 ? { chapters: E } : {}
@@ -817,20 +817,20 @@ function ie(e, t = D) {
 	};
 }
 // server/mp4Slicer.ts
-var ae = 2097152, oe = 5e6, se = 524288, ce = 614400, le = new TextEncoder();
-function ue(e, t) {
+var oe = 2097152, se = 5e6, ce = 524288, le = 614400, ue = new TextEncoder();
+function de(e, t) {
 	return String.fromCharCode(e[t], e[t + 1], e[t + 2], e[t + 3]);
 }
-function de(e, t, n) {
+function fe(e, t, n) {
 	for (let r = 0; r < 4; r += 1) e[t + r] = n.charCodeAt(r) & 255;
 }
-function L(e, t) {
+function I(e, t) {
 	let n = new Uint8Array(8 + t.length);
-	return new DataView(n.buffer, n.byteOffset, n.byteLength).setUint32(0, n.length, !1), de(n, 4, e), n.set(t, 8), n;
+	return new DataView(n.buffer, n.byteOffset, n.byteLength).setUint32(0, n.length, !1), fe(n, 4, e), n.set(t, 8), n;
 }
-function fe(e, t, n, r) {
+function L(e, t, n, r) {
 	let i = new Uint8Array(4 + r.length);
-	return i[0] = t & 255, i[1] = n >>> 16 & 255, i[2] = n >>> 8 & 255, i[3] = n & 255, i.set(r, 4), L(e, i);
+	return i[0] = t & 255, i[1] = n >>> 16 & 255, i[2] = n >>> 8 & 255, i[3] = n & 255, i.set(r, 4), I(e, i);
 }
 function R(e) {
 	let t = 0;
@@ -842,7 +842,7 @@ function R(e) {
 function pe(e, t = 0, n = e.length) {
 	let r = [], i = new DataView(e.buffer, e.byteOffset, e.byteLength), a = t;
 	for (; a + 8 <= n;) {
-		let t = i.getUint32(a, !1), o = ue(e, a + 4), s = 8;
+		let t = i.getUint32(a, !1), o = de(e, a + 4), s = 8;
 		if (t === 1) {
 			if (a + 16 > n) break;
 			let e = i.getBigUint64(a + 8, !1);
@@ -884,7 +884,7 @@ function me(e) {
 		let n = z(e, t.dataOffset, t.endOffset, "tkhd"), i = z(e, t.dataOffset, t.endOffset, "mdia");
 		if (!n || !i) continue;
 		let o = z(e, i.dataOffset, i.endOffset, "hdlr");
-		if (!o || o.dataOffset + 12 > o.endOffset || ue(e, o.dataOffset + 8) !== "soun") continue;
+		if (!o || o.dataOffset + 12 > o.endOffset || de(e, o.dataOffset + 8) !== "soun") continue;
 		let s = z(e, i.dataOffset, i.endOffset, "mdhd"), c = z(e, i.dataOffset, i.endOffset, "minf");
 		if (!s || !c) continue;
 		let l = z(e, c.dataOffset, c.endOffset, "dinf"), u = z(e, c.dataOffset, c.endOffset, "smhd"), d = z(e, c.dataOffset, c.endOffset, "stbl");
@@ -935,10 +935,10 @@ function me(e) {
 			if (t + 4 > h.endOffset) throw Error("Truncated stsz sample table");
 			k[e] = v.getUint32(t, !1);
 		}
-		let A = l ? e.slice(l.offset, l.endOffset) : L("dinf", fe("dref", 0, 0, (() => {
+		let A = l ? e.slice(l.offset, l.endOffset) : I("dinf", L("dref", 0, 0, (() => {
 			let e = /* @__PURE__ */ new Uint8Array(16);
-			return new DataView(e.buffer).setUint32(0, 1, !1), e.set(fe("url ", 0, 1, /* @__PURE__ */ new Uint8Array()), 4), e;
-		})())), ee = u ? e.slice(u.offset, u.endOffset) : fe("smhd", 0, 0, /* @__PURE__ */ new Uint8Array(4));
+			return new DataView(e.buffer).setUint32(0, 1, !1), e.set(L("url ", 0, 1, /* @__PURE__ */ new Uint8Array()), 4), e;
+		})())), ee = u ? e.slice(u.offset, u.endOffset) : L("smhd", 0, 0, /* @__PURE__ */ new Uint8Array(4));
 		return {
 			mvhdRaw: e.slice(a.offset, a.endOffset),
 			tkhdRaw: e.slice(n.offset, n.endOffset),
@@ -958,7 +958,7 @@ function me(e) {
 	}
 	throw Error("No audio track (hdlr=soun) found in MP4 moov");
 }
-function he(e, t, n, r = oe) {
+function he(e, t, n, r = se) {
 	if (e.sampleCount <= 0 || e.chunkOffsets.length <= 0 || e.stsc.length <= 0) throw Error("Audio track has no samples to slice");
 	let i = Math.max(0, t), a = Math.max(i + 1, n), o = Math.floor(i * e.timescale), s = Math.ceil(a * e.timescale), c = 0, l = 0, u = -1, d = -1, f = 0, p = [];
 	for (let t of e.stts) {
@@ -1031,30 +1031,30 @@ function _e(e) {
 	let n = new Uint8Array(4 + t.length * 8), r = new DataView(n.buffer, n.byteOffset, n.byteLength);
 	r.setUint32(0, t.length, !1);
 	for (let e = 0; e < t.length; e += 1) r.setUint32(4 + e * 8, t[e].count, !1), r.setUint32(8 + e * 8, t[e].delta, !1);
-	return fe("stts", 0, 0, n);
+	return L("stts", 0, 0, n);
 }
 function et(e) {
 	let t = /* @__PURE__ */ new Uint8Array(16), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
-	return n.setUint32(0, 1, !1), n.setUint32(4, 1, !1), n.setUint32(8, e, !1), n.setUint32(12, 1, !1), fe("stsc", 0, 0, t);
+	return n.setUint32(0, 1, !1), n.setUint32(4, 1, !1), n.setUint32(8, e, !1), n.setUint32(12, 1, !1), L("stsc", 0, 0, t);
 }
 function tt(e) {
 	let t = new Uint8Array(8 + e.length * 4), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
 	n.setUint32(0, 0, !1), n.setUint32(4, e.length, !1);
 	for (let t = 0; t < e.length; t += 1) n.setUint32(8 + t * 4, e[t].size, !1);
-	return fe("stsz", 0, 0, t);
+	return L("stsz", 0, 0, t);
 }
 function nt(e, t) {
-	let n = le.encode(t.trim()), r = new Uint8Array(8 + n.length), i = new DataView(r.buffer, r.byteOffset, r.byteLength);
-	return i.setUint32(0, 1, !1), i.setUint32(4, 0, !1), r.set(n, 8), L(e, L("data", r));
+	let n = ue.encode(t.trim()), r = new Uint8Array(8 + n.length), i = new DataView(r.buffer, r.byteOffset, r.byteLength);
+	return i.setUint32(0, 1, !1), i.setUint32(4, 0, !1), r.set(n, 8), I(e, I("data", r));
 }
 function rt(e) {
 	let t = [];
 	e.hookTitle && e.hookTitle.trim() && t.push(nt("©nam", e.hookTitle)), t.push(nt("©ART", "EnResumido")), e.episodeTitle && e.episodeTitle.trim() && t.push(nt("©alb", e.episodeTitle)), e.coverJpegBytes && e.coverJpegBytes.length > 4 && t.push(function(e) {
 		let t = new Uint8Array(8 + e.length), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
-		return n.setUint32(0, 13, !1), n.setUint32(4, 0, !1), t.set(e, 8), L("covr", L("data", t));
+		return n.setUint32(0, 13, !1), n.setUint32(4, 0, !1), t.set(e, 8), I("covr", I("data", t));
 	}(e.coverJpegBytes));
 	let n = /* @__PURE__ */ new Uint8Array(25);
-	return de(n, 4, "mdir"), de(n, 8, "appl"), L("udta", fe("meta", 0, 0, R([fe("hdlr", 0, 0, n), L("ilst", R(t))])));
+	return fe(n, 4, "mdir"), fe(n, 8, "appl"), I("udta", L("meta", 0, 0, R([L("hdlr", 0, 0, n), I("ilst", R(t))])));
 }
 function it(e) {
 	let { layout: t, plan: n, downloadedBytes: r, downloadedBaseOffset: i } = e, a = new Uint8Array(n.totalPayloadBytes), o = 0;
@@ -1065,7 +1065,7 @@ function it(e) {
 	}
 	let s = n.durationTicks / t.timescale, c = new DataView(t.mvhdRaw.buffer, t.mvhdRaw.byteOffset, t.mvhdRaw.byteLength), l = t.mvhdRaw[8] === 1 ? c.getUint32(28, !1) : c.getUint32(20, !1), u = function() {
 		let e = /* @__PURE__ */ new Uint8Array(20);
-		return de(e, 0, "M4A "), de(e, 8, "M4A "), de(e, 12, "mp42"), de(e, 16, "isom"), L("ftyp", e);
+		return fe(e, 0, "M4A "), fe(e, 8, "M4A "), fe(e, 12, "mp42"), fe(e, 16, "isom"), I("ftyp", e);
 	}(), d = ge(t.mvhdRaw, s), f = function(e, t, n) {
 		let r = e.slice(), i = new DataView(r.buffer, r.byteOffset, r.byteLength), a = r[8], o = Math.max(1, Math.round(n * (t || 1e3)));
 		return a === 1 ? i.setBigUint64(36, BigInt(o), !1) : i.setUint32(28, o >>> 0, !1), r;
@@ -1079,23 +1079,23 @@ function it(e) {
 	}), v = (e) => {
 		let n = function(e) {
 			let t = /* @__PURE__ */ new Uint8Array(8), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
-			return n.setUint32(0, 1, !1), n.setUint32(4, e >>> 0, !1), fe("stco", 0, 0, t);
-		}(e), r = L("stbl", R([
+			return n.setUint32(0, 1, !1), n.setUint32(4, e >>> 0, !1), L("stco", 0, 0, t);
+		}(e), r = I("stbl", R([
 			t.stsdRaw,
 			m,
 			h,
 			g,
 			n
-		])), i = L("minf", R([
+		])), i = I("minf", R([
 			t.smhdRaw,
 			t.dinfRaw,
 			r
-		])), a = L("mdia", R([
+		])), a = I("mdia", R([
 			p,
 			t.hdlrRaw,
 			i
-		])), o = L("trak", R([f, a]));
-		return L("moov", R([
+		])), o = I("trak", R([f, a]));
+		return I("moov", R([
 			d,
 			o,
 			_
@@ -1104,7 +1104,7 @@ function it(e) {
 	return R([
 		u,
 		v(u.length + y.length + 8),
-		L("mdat", a)
+		I("mdat", a)
 	]);
 }
 async function at(e, t, n, r) {
@@ -1120,7 +1120,7 @@ async function at(e, t, n, r) {
 	let a = await i.arrayBuffer();
 	return new Uint8Array(a);
 }
-async function ot(e, t = fetch, n = ae) {
+async function ot(e, t = fetch, n = oe) {
 	let r = await at(e, 0, 524287, t), i = pe(r, 0, r.length).find((e) => e.type === "moov");
 	if (i) {
 		if (i.size > n) throw Error(`MP4 moov box too large (${i.size} bytes)`);
@@ -1131,13 +1131,13 @@ async function ot(e, t = fetch, n = ae) {
 		headers: { "User-Agent": "EnResumidoClipSlicer/1.0" },
 		redirect: "follow"
 	}), o = Number.parseInt(a.headers.get("content-length") || "", 10);
-	if (!Number.isFinite(o) || o <= se) throw Error("Could not locate MP4 moov atom");
-	let s = await at(e, Math.max(0, o - ce), o - 1, t), c = pe(s, 0, s.length).find((e) => e.type === "moov");
+	if (!Number.isFinite(o) || o <= ce) throw Error("Could not locate MP4 moov atom");
+	let s = await at(e, Math.max(0, o - le), o - 1, t), c = pe(s, 0, s.length).find((e) => e.type === "moov");
 	if (!c || c.endOffset > s.length) throw Error("Could not locate moov atom at end of MP4");
 	return s.slice(c.offset, c.endOffset);
 }
 async function st(e) {
-	let t = e.fetchImpl ?? fetch, n = me(await ot(e.audioUrl, t, e.maxMoovBytes ?? ae)), r = he(n, e.startSeconds, e.endSeconds, e.maxClipBytes ?? oe);
+	let t = e.fetchImpl ?? fetch, n = me(await ot(e.audioUrl, t, e.maxMoovBytes ?? oe)), r = he(n, e.startSeconds, e.endSeconds, e.maxClipBytes ?? se);
 	return {
 		bytes: it({
 			layout: n,
@@ -3475,15 +3475,15 @@ function du(e) {
 				]);
 				O = (r.results ?? []).map((e) => e.blocked_id).filter(Boolean), k = (i.results ?? []).map((e) => e.other_id).filter(Boolean), A = a;
 			}
-			let ee = await this.listRecentViralEpisodeIds(Date.now()).catch(() => []), j = await this.getLiveListenerProfilesByEpisode(Date.now()).catch(() => ({})), M = await this.countGlobalChatMessages().catch(() => 0), N = await e.prepare("SELECT episode_id, share_count FROM episode_share_counts WHERE share_count > 0").all().catch(() => ({ results: [] })), P = {};
-			for (let e of N.results ?? []) {
+			let ee = await this.listRecentViralEpisodeIds(Date.now()).catch(() => []), te = await this.getLiveListenerProfilesByEpisode(Date.now()).catch(() => ({})), j = await this.countGlobalChatMessages().catch(() => 0), M = await e.prepare("SELECT episode_id, share_count FROM episode_share_counts WHERE share_count > 0").all().catch(() => ({ results: [] })), N = {};
+			for (let e of M.results ?? []) {
 				let t = Number(e.share_count || 0);
-				e.episode_id && t > 0 && (P[e.episode_id] = t);
+				e.episode_id && t > 0 && (N[e.episode_id] = t);
 			}
 			return {
 				likesByEpisode: m,
 				commentsByEpisode: h,
-				sharesByEpisode: P,
+				sharesByEpisode: N,
 				lastCommentByEpisode: g,
 				recommendationsByEpisode: _,
 				ratingsByEpisode: v,
@@ -3491,8 +3491,8 @@ function du(e) {
 				recommendedEpisodeIds: b,
 				myRatingsByEpisode: x,
 				liveListenersByEpisode: S,
-				liveListenerProfilesByEpisode: j,
-				globalChatCount: M,
+				liveListenerProfilesByEpisode: te,
+				globalChatCount: j,
 				avatarByUserId: C,
 				registeredCount: (l.results ?? []).length,
 				reactionsByEpisode: w,
@@ -4225,7 +4225,7 @@ function du(e) {
 				isHost: B(e.username),
 				body: e.body,
 				createdAt: Number(e.created_at)
-			})), j = (l.results ?? []).filter((e) => A(e.user_id)).slice(0, 12).map((e) => ({
+			})), te = (l.results ?? []).filter((e) => A(e.user_id)).slice(0, 12).map((e) => ({
 				id: e.id,
 				episodeId: e.episode_id,
 				userId: e.user_id,
@@ -4235,7 +4235,7 @@ function du(e) {
 				timestampSeconds: Number(e.timestamp_seconds),
 				body: e.body,
 				createdAt: Number(e.created_at)
-			})), M = (s.results ?? []).map((e) => ({
+			})), j = (s.results ?? []).map((e) => ({
 				id: e.id,
 				topicId: e.topic_id,
 				userId: e.user_id,
@@ -4248,11 +4248,11 @@ function du(e) {
 			return {
 				debate: {
 					...a,
-					replies: M
+					replies: j
 				},
 				podium: D.slice(0, 5),
 				recentComments: ee,
-				recentNotes: j,
+				recentNotes: te,
 				followingIds: O,
 				filter: n
 			};
@@ -5521,6 +5521,83 @@ function du(e) {
 				deleted: !0,
 				requestId: i.request_id
 			});
+		},
+		async getUserCommunityReadingProgress(t, n) {
+			if (!t || !n) return null;
+			await e.prepare("CREATE TABLE IF NOT EXISTS user_reading_progress (\n            user_id TEXT NOT NULL,\n            request_id TEXT NOT NULL,\n            scroll_pct INTEGER NOT NULL DEFAULT 0,\n            solved_json TEXT NOT NULL DEFAULT '{}',\n            solved_count INTEGER NOT NULL DEFAULT 0,\n            total_practice_count INTEGER NOT NULL DEFAULT 0,\n            last_opened_at INTEGER NOT NULL,\n            updated_at INTEGER NOT NULL,\n            PRIMARY KEY (user_id, request_id)\n          )").run().catch(() => void 0);
+			let r = await e.prepare("SELECT scroll_pct, solved_json, solved_count, total_practice_count, last_opened_at\n           FROM user_reading_progress\n           WHERE user_id = ? AND request_id = ? LIMIT 1").bind(t, n).first().catch(() => null);
+			if (!r) return null;
+			let i = {};
+			try {
+				let e = JSON.parse(String(r.solved_json || "{}"));
+				if (e && typeof e == "object" && !Array.isArray(e)) for (let [t, n] of Object.entries(e)) n === !0 && t.length <= 24 && (i[t] = !0);
+			} catch {
+				i = {};
+			}
+			return {
+				scrollPct: Math.max(0, Math.min(100, Number(r.scroll_pct) || 0)),
+				solvedMap: i,
+				solvedCount: Math.max(0, Number(r.solved_count) || Object.keys(i).length),
+				totalPracticeCount: Math.max(0, Number(r.total_practice_count) || 0),
+				lastOpenedAt: Number(r.last_opened_at) || 0
+			};
+		},
+		async upsertUserCommunityReadingProgress({ userId: t, requestId: n, scrollPct: r, solvedMap: i, totalPracticeCount: a }) {
+			if (!t || !n) return;
+			await e.prepare("CREATE TABLE IF NOT EXISTS user_reading_progress (\n            user_id TEXT NOT NULL,\n            request_id TEXT NOT NULL,\n            scroll_pct INTEGER NOT NULL DEFAULT 0,\n            solved_json TEXT NOT NULL DEFAULT '{}',\n            solved_count INTEGER NOT NULL DEFAULT 0,\n            total_practice_count INTEGER NOT NULL DEFAULT 0,\n            last_opened_at INTEGER NOT NULL,\n            updated_at INTEGER NOT NULL,\n            PRIMARY KEY (user_id, request_id)\n          )").run().catch(() => void 0);
+			let o = Math.max(0, Math.min(100, Math.round(r))), s = {};
+			for (let [e, t] of Object.entries(i || {}).slice(0, 48)) t === !0 && /^[0-9]+-[0-9]+$/.test(e) && (s[e] = !0);
+			let c = Object.keys(s).length, l = Math.max(0, Math.min(60, Math.round(a || 0))), u = Date.now();
+			await e.prepare("INSERT INTO user_reading_progress\n             (user_id, request_id, scroll_pct, solved_json, solved_count, total_practice_count, last_opened_at, updated_at)\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?)\n           ON CONFLICT(user_id, request_id) DO UPDATE SET\n             scroll_pct = MAX(user_reading_progress.scroll_pct, excluded.scroll_pct),\n             solved_json = excluded.solved_json,\n             solved_count = excluded.solved_count,\n             total_practice_count = MAX(user_reading_progress.total_practice_count, excluded.total_practice_count),\n             last_opened_at = excluded.last_opened_at,\n             updated_at = excluded.updated_at").bind(t, n, o, JSON.stringify(s), c, l, u, u).run();
+		},
+		async listUserCommunityReadingLibrary(t, n = 40) {
+			if (!t) return {
+				history: [],
+				notes: []
+			};
+			let r = Math.max(1, Math.min(80, Math.floor(n)));
+			await e.prepare("CREATE TABLE IF NOT EXISTS user_reading_progress (\n            user_id TEXT NOT NULL,\n            request_id TEXT NOT NULL,\n            scroll_pct INTEGER NOT NULL DEFAULT 0,\n            solved_json TEXT NOT NULL DEFAULT '{}',\n            solved_count INTEGER NOT NULL DEFAULT 0,\n            total_practice_count INTEGER NOT NULL DEFAULT 0,\n            last_opened_at INTEGER NOT NULL,\n            updated_at INTEGER NOT NULL,\n            PRIMARY KEY (user_id, request_id)\n          )").run().catch(() => void 0);
+			let [i, a] = await Promise.all([e.prepare("SELECT\n               p.request_id, p.scroll_pct, p.solved_json, p.solved_count, p.total_practice_count, p.last_opened_at, p.updated_at,\n               rr.title, rr.subtitle, rr.category, rr.reading_minutes, rr.cover_palette\n             FROM user_reading_progress p\n             INNER JOIN request_readings rr ON rr.request_id = p.request_id AND rr.status = 'ready'\n             WHERE p.user_id = ?\n             ORDER BY p.last_opened_at DESC\n             LIMIT ?").bind(t, r).all().catch(() => ({ results: [] })), e.prepare("SELECT\n               n.id, n.request_id, n.section_index, n.paragraph_index, n.selected_quote, n.note_body, n.is_public,\n               n.user_id, n.username, n.created_at,\n               rr.title AS reading_title, rr.category AS reading_category,\n               cp.avatar_seed AS avatar_seed\n             FROM request_reading_notes n\n             INNER JOIN request_readings rr ON rr.request_id = n.request_id AND rr.status = 'ready'\n             LEFT JOIN community_profiles cp ON cp.user_id = n.user_id\n             WHERE n.user_id = ?\n             ORDER BY n.created_at DESC\n             LIMIT ?").bind(t, r).all().catch(() => ({ results: [] }))]);
+			return {
+				history: (i.results ?? []).map((e) => {
+					let t = {};
+					try {
+						let n = JSON.parse(String(e.solved_json || "{}"));
+						if (n && typeof n == "object" && !Array.isArray(n)) for (let [e, r] of Object.entries(n)) r === !0 && e.length <= 24 && (t[e] = !0);
+					} catch {
+						t = {};
+					}
+					return {
+						requestId: String(e.request_id),
+						title: String(e.title || ""),
+						subtitle: String(e.subtitle || ""),
+						category: String(e.category || "Libros"),
+						readingMinutes: Number(e.reading_minutes) || 1,
+						coverPalette: String(e.cover_palette || "terracotta"),
+						scrollPct: Math.max(0, Math.min(100, Number(e.scroll_pct) || 0)),
+						solvedMap: t,
+						solvedCount: Math.max(0, Number(e.solved_count) || Object.keys(t).length),
+						totalPracticeCount: Math.max(0, Number(e.total_practice_count) || 0),
+						lastOpenedAt: Number(e.last_opened_at) || 0,
+						updatedAt: Number(e.updated_at) || 0
+					};
+				}),
+				notes: (a.results ?? []).map((e) => ({
+					id: String(e.id),
+					requestId: String(e.request_id),
+					sectionIndex: Number(e.section_index) || 0,
+					paragraphIndex: Number(e.paragraph_index) || 0,
+					selectedQuote: String(e.selected_quote || ""),
+					noteBody: String(e.note_body || ""),
+					isPublic: Number(e.is_public) === 1,
+					userId: String(e.user_id || ""),
+					username: String(e.username || ""),
+					avatarSeed: String(e.avatar_seed || e.user_id || ""),
+					createdAt: Number(e.created_at) || 0,
+					readingTitle: String(e.reading_title || ""),
+					readingCategory: String(e.reading_category || "Libros")
+				}))
+			};
 		},
 		async getUserCompanionName(t) {
 			return t && (await e.prepare("SELECT companion_name FROM user_companion_prefs WHERE user_id = ? LIMIT 1").bind(t).first().catch(() => null))?.companion_name?.trim() || null;
@@ -8386,37 +8463,37 @@ function lv(e) {
 	return !!e && cv.test(e);
 }
 var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0, ey = /* @__PURE__ */ new Map(), ty = /* @__PURE__ */ new Map(), ny = /* @__PURE__ */ new Map(), ry = /* @__PURE__ */ new Map(), iy = function() {
-	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), T = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map(), A = [], ee = /* @__PURE__ */ new Map(), j = [], M = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), F = /* @__PURE__ */ new Map(), te = [], ne = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), re = [], ie = [], ae = /* @__PURE__ */ new Map(), oe = [], se = /* @__PURE__ */ new Map(), ce = [], le = /* @__PURE__ */ new Map(), ue = /* @__PURE__ */ new Map(), de = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), fe = /* @__PURE__ */ new Map(), R = /* @__PURE__ */ new Map(), pe = /* @__PURE__ */ new Map(), z = [], me = /* @__PURE__ */ new Map(), he = /* @__PURE__ */ new Map(), ge = [], _e = /* @__PURE__ */ new Map(), et = /* @__PURE__ */ new Map(), tt = [];
-	function nt(e, t) {
-		return nl(me.get(e) ?? null, _e.get(e) ?? null, t);
+	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Map(), p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Map(), g = /* @__PURE__ */ new Map(), _ = /* @__PURE__ */ new Map(), v = /* @__PURE__ */ new Map(), y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), x = /* @__PURE__ */ new Map(), S = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), w = /* @__PURE__ */ new Map(), T = /* @__PURE__ */ new Map(), E = /* @__PURE__ */ new Map(), D = /* @__PURE__ */ new Map(), O = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), ee = [], te = /* @__PURE__ */ new Map(), j = [], M = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), P = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = [], F = /* @__PURE__ */ new Map(), ie = /* @__PURE__ */ new Map(), ae = [], oe = [], se = /* @__PURE__ */ new Map(), ce = [], le = /* @__PURE__ */ new Map(), ue = [], de = /* @__PURE__ */ new Map(), fe = /* @__PURE__ */ new Map(), I = /* @__PURE__ */ new Map(), L = /* @__PURE__ */ new Map(), R = /* @__PURE__ */ new Map(), pe = /* @__PURE__ */ new Map(), z = /* @__PURE__ */ new Map(), me = [], he = /* @__PURE__ */ new Map(), ge = /* @__PURE__ */ new Map(), _e = [], et = /* @__PURE__ */ new Map(), tt = /* @__PURE__ */ new Map(), nt = [];
+	function rt(e, t) {
+		return nl(he.get(e) ?? null, et.get(e) ?? null, t);
 	}
-	function rt(e) {
-		let t = /* @__PURE__ */ new Set(), n = he.get(e);
+	function it(e) {
+		let t = /* @__PURE__ */ new Set(), n = ge.get(e);
 		if (n) for (let e of n) t.add(e);
-		for (let [n, r] of he) r.has(e) && t.add(n);
+		for (let [n, r] of ge) r.has(e) && t.add(n);
 		return t;
 	}
-	let it = null;
-	function at(e) {
+	let at = null;
+	function ot(e) {
 		let t = e - ll, n = {};
-		for (let [e, r] of ne) r.updatedAt < t ? ne.delete(e) : n[r.episodeId] = (n[r.episodeId] ?? 0) + 1;
+		for (let [e, r] of F) r.updatedAt < t ? F.delete(e) : n[r.episodeId] = (n[r.episodeId] ?? 0) + 1;
 		return n;
 	}
-	function ot(e) {
-		A.unshift({
+	function st(e) {
+		ee.unshift({
 			...e,
 			id: U(),
 			createdAt: Date.now()
-		}), A.length > sl && (A.length = sl);
+		}), ee.length > sl && (ee.length = sl);
 	}
 	return {
 		async getSocialSummary(e) {
 			let t = {}, n = [];
-			for (let [r, i] of w) i.size > 0 && (t[r] = i.size), e && i.has(e) && n.push(r);
+			for (let [r, i] of T) i.size > 0 && (t[r] = i.size), e && i.has(e) && n.push(r);
 			let r = {}, i = [];
-			for (let [t, n] of E) n.size > 0 && (r[t] = n.size), e && n.has(e) && i.push(t);
+			for (let [t, n] of D) n.size > 0 && (r[t] = n.size), e && n.has(e) && i.push(t);
 			let a = {}, o = {};
-			for (let [t, n] of k) {
+			for (let [t, n] of A) {
 				if (n.size === 0) continue;
 				let r = 0;
 				for (let [i, a] of n) r += a, e && i === e && (o[t] = a);
@@ -8437,7 +8514,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			let l = {};
 			for (let [e, t] of L) l[e] = t.avatarSeed;
 			let u = {}, d = {};
-			for (let [t, n] of fe) {
+			for (let [t, n] of R) {
 				let r = {};
 				for (let [i, a] of n) if (a.size > 0 && (r[i] = a.size), e && a.has(e)) {
 					let e = d[t] ?? [];
@@ -8445,7 +8522,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				}
 				Object.keys(r).length > 0 && (u[t] = r);
 			}
-			let f = e ? Array.from(R.get(e) ?? []) : [], p = e ? Array.from(pe.get(e) ?? []) : [], m = e ? Array.from(he.get(e) ?? []) : [], g = e ? Array.from(rt(e)) : [], _ = e ? nt(e, Date.now()) : null, v = Date.now() - fl, y = Array.from(O.entries()).filter(([, e]) => e >= v).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e), b = {};
+			let f = e ? Array.from(pe.get(e) ?? []) : [], p = e ? Array.from(z.get(e) ?? []) : [], m = e ? Array.from(ge.get(e) ?? []) : [], g = e ? Array.from(it(e)) : [], _ = e ? rt(e, Date.now()) : null, v = Date.now() - fl, y = Array.from(k.entries()).filter(([, e]) => e >= v).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e), b = {};
 			for (let [e, t] of h) t > 0 && (b[e] = t);
 			return {
 				likesByEpisode: t,
@@ -8457,9 +8534,9 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				likedEpisodeIds: n,
 				recommendedEpisodeIds: i,
 				myRatingsByEpisode: o,
-				liveListenersByEpisode: at(Date.now()),
+				liveListenersByEpisode: ot(Date.now()),
 				liveListenerProfilesByEpisode: await this.getLiveListenerProfilesByEpisode(Date.now()),
-				globalChatCount: oe.length,
+				globalChatCount: ce.length,
 				avatarByUserId: l,
 				registeredCount: L.size,
 				reactionsByEpisode: u,
@@ -8473,10 +8550,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async toggleEpisodeLike(e, t, n, r) {
-			let i = w.get(e);
-			i || (i = /* @__PURE__ */ new Set(), w.set(e, i));
-			let a = T.get(e), o;
-			return a || (a = /* @__PURE__ */ new Map(), T.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, n && ot({
+			let i = T.get(e);
+			i || (i = /* @__PURE__ */ new Set(), T.set(e, i));
+			let a = E.get(e), o;
+			return a || (a = /* @__PURE__ */ new Map(), E.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, n && st({
 				eventType: "like",
 				episodeId: e,
 				episodeTitle: r ?? "",
@@ -8489,10 +8566,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async toggleEpisodeRecommendation(e, t, n, r) {
-			let i = E.get(e);
-			i || (i = /* @__PURE__ */ new Set(), E.set(e, i));
-			let a = D.get(e), o;
-			return a || (a = /* @__PURE__ */ new Map(), D.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, ot({
+			let i = D.get(e);
+			i || (i = /* @__PURE__ */ new Set(), D.set(e, i));
+			let a = O.get(e), o;
+			return a || (a = /* @__PURE__ */ new Map(), O.set(e, a)), i.has(t) ? (i.delete(t), a.delete(t), o = !1) : (i.add(t), a.set(t, Date.now()), o = !0, st({
 				eventType: "recommend",
 				episodeId: e,
 				episodeTitle: r,
@@ -8505,11 +8582,11 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async rateEpisode(e, t, n, r, i) {
-			let a = k.get(e);
-			a || (a = /* @__PURE__ */ new Map(), k.set(e, a)), a.set(t, r);
+			let a = A.get(e);
+			a || (a = /* @__PURE__ */ new Map(), A.set(e, a)), a.set(t, r);
 			let o = 0;
 			for (let e of a.values()) o += e;
-			return r >= 4 && ot({
+			return r >= 4 && st({
 				eventType: "rating",
 				episodeId: e,
 				episodeTitle: i,
@@ -8522,13 +8599,13 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async listRecentActivity(e = 20) {
-			return A.slice(0, Math.max(1, Math.min(40, Math.floor(e))));
+			return ee.slice(0, Math.max(1, Math.min(40, Math.floor(e))));
 		},
 		async getUserTasteProfile(e) {
-			return ee.get(e) ?? null;
+			return te.get(e) ?? null;
 		},
 		async saveUserTasteProfile(e, t) {
-			ee.set(e, t);
+			te.set(e, t);
 		},
 		async listEpisodeComments(e, t = 50) {
 			return j.filter((t) => t.episodeId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t)))).map((e) => {
@@ -8572,7 +8649,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				parentId: o,
 				createdAt: Date.now()
 			};
-			return j.push(c), ot({
+			return j.push(c), st({
 				eventType: "comment",
 				episodeId: e,
 				episodeTitle: i ?? "",
@@ -8647,8 +8724,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			return !n || n.userId !== t ? { deleted: !1 } : (N.delete(e), P.delete(e), { deleted: !0 });
 		},
 		async upsertPushSubscription({ endpoint: e, p256dh: t, auth: n, userId: r, username: i }) {
-			let a = Date.now(), o = F.get(e);
-			F.set(e, {
+			let a = Date.now(), o = ne.get(e);
+			ne.set(e, {
 				endpoint: e,
 				p256dh: t,
 				auth: n,
@@ -8662,24 +8739,24 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async markPushReengageSent(e, t) {
-			let n = F.get(e);
-			n && F.set(e, {
+			let n = ne.get(e);
+			n && ne.set(e, {
 				...n,
 				lastReengageAt: t
 			});
 		},
 		async deletePushSubscription(e) {
-			return { deleted: F.delete(e) };
+			return { deleted: ne.delete(e) };
 		},
 		async getPushSubscriptionByEndpoint(e) {
-			return F.get(e) ?? null;
+			return ne.get(e) ?? null;
 		},
 		async listPushSubscriptions(e = 500) {
-			return Array.from(F.values()).sort((e, t) => t.updatedAt - e.updatedAt).slice(0, Math.max(1, Math.min(2e3, Math.floor(e))));
+			return Array.from(ne.values()).sort((e, t) => t.updatedAt - e.updatedAt).slice(0, Math.max(1, Math.min(2e3, Math.floor(e))));
 		},
 		async listPushSubscriptionsByUserIds(e) {
 			let t = new Set(e.filter(Boolean));
-			return t.size === 0 ? [] : Array.from(F.values()).filter((e) => e.userId && t.has(e.userId));
+			return t.size === 0 ? [] : Array.from(ne.values()).filter((e) => e.userId && t.has(e.userId));
 		},
 		async getTopicRequestById(e) {
 			let t = N.get(e);
@@ -8700,17 +8777,17 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			return i;
 		},
 		async getKnownPushEpisodeIds() {
-			return it ? [...it] : null;
+			return at ? [...at] : null;
 		},
 		async setKnownPushEpisodeIds(e) {
-			it = Array.from(new Set(e)).slice(0, 500);
+			at = Array.from(new Set(e)).slice(0, 500);
 		},
 		async updatePushPreferences(e, { categories: t, socialEnabled: n }) {
-			let r = F.get(e);
+			let r = ne.get(e);
 			return r ? (r.categories = [...t], r.socialEnabled = n, r.updatedAt = Date.now(), !0) : !1;
 		},
 		async listPublicEpisodeNotes(e, t = 50) {
-			return te.filter((t) => t.episodeId === e).sort((e, t) => e.timestampSeconds - t.timestampSeconds || t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+			return re.filter((t) => t.episodeId === e).sort((e, t) => e.timestampSeconds - t.timestampSeconds || t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async addPublicEpisodeNote({ episodeId: e, userId: t, username: n, timestampSeconds: r, body: i }) {
 			let a = {
@@ -8722,15 +8799,15 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				body: i,
 				createdAt: Date.now()
 			};
-			return te.push(a), a;
+			return re.push(a), a;
 		},
 		async deletePublicEpisodeNote(e, t) {
-			let n = te.findIndex((n) => n.id === e && n.userId === t);
+			let n = re.findIndex((n) => n.id === e && n.userId === t);
 			if (n === -1) return {
 				deleted: !1,
 				episodeId: null
 			};
-			let [r] = te.splice(n, 1);
+			let [r] = re.splice(n, 1);
 			return {
 				deleted: !0,
 				episodeId: r.episodeId
@@ -8739,7 +8816,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		async getPublicUserStats({ userId: e, username: t }) {
 			let n = e?.trim() || null, r = t?.trim() || "";
 			if (!n && r) {
-				let e = r.toLowerCase(), t = j.find((t) => t.username.toLowerCase() === e), i = Array.from(N.values()).find((t) => t.username.toLowerCase() === e), a = te.find((t) => t.username.toLowerCase() === e), o = t ?? i ?? a;
+				let e = r.toLowerCase(), t = j.find((t) => t.username.toLowerCase() === e), i = Array.from(N.values()).find((t) => t.username.toLowerCase() === e), a = re.find((t) => t.username.toLowerCase() === e), o = t ?? i ?? a;
 				o && (n = o.userId, r = o.username);
 			}
 			if (!n && !r) return null;
@@ -8754,9 +8831,9 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 			r ||= j.find((e) => e.userId === n)?.username || "Oyente";
 			let i = [];
-			for (let [e, t] of E) t.has(n) && i.push(e);
+			for (let [e, t] of D) t.has(n) && i.push(e);
 			let a = 0;
-			for (let e of w.values()) e.has(n) && (a += 1);
+			for (let e of T.values()) e.has(n) && (a += 1);
 			return {
 				userId: n,
 				username: r,
@@ -8764,7 +8841,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				commentsCount: j.filter((e) => e.userId === n).length,
 				likesCount: a,
 				requestsCount: Array.from(N.values()).filter((e) => e.userId === n).length,
-				notesCount: te.filter((e) => e.userId === n).length
+				notesCount: re.filter((e) => e.userId === n).length
 			};
 		},
 		async listOpenTopicRequests() {
@@ -8783,11 +8860,11 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async setLiveListener({ sessionKey: e, episodeId: t, active: n, nowMs: r }) {
 			let i = r ?? Date.now();
-			n && t ? ne.set(e, {
+			n && t ? F.set(e, {
 				episodeId: t,
 				updatedAt: i
-			}) : ne.delete(e);
-			let a = at(i);
+			}) : F.delete(e);
+			let a = ot(i);
 			return t ? {
 				episodeId: t,
 				liveCount: a[t] ?? 0
@@ -8797,7 +8874,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async getLiveListenersByEpisode(e) {
-			return at(e ?? Date.now());
+			return ot(e ?? Date.now());
 		},
 		async getLiveListenerProfilesByEpisode(e) {
 			let t = (e ?? Date.now()) - ll, n = Array.from(L.values()).filter((e) => !!e.currentEpisodeId && e.lastActiveAt >= t).sort((e, t) => t.lastActiveAt - e.lastActiveAt), r = {};
@@ -8881,10 +8958,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			return null;
 		},
 		async toggleEpisodeReaction(e, t, n, r, i) {
-			let a = fe.get(e);
-			a || (a = /* @__PURE__ */ new Map(), fe.set(e, a));
+			let a = R.get(e);
+			a || (a = /* @__PURE__ */ new Map(), R.set(e, a));
 			let o = a.get(r), s;
-			o || (o = /* @__PURE__ */ new Set(), a.set(r, o)), o.has(t) ? (o.delete(t), s = !1) : (o.add(t), s = !0, n && i && ot({
+			o || (o = /* @__PURE__ */ new Set(), a.set(r, o)), o.has(t) ? (o.delete(t), s = !1) : (o.add(t), s = !0, n && i && st({
 				eventType: "like",
 				episodeId: e,
 				episodeTitle: i,
@@ -8901,10 +8978,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async toggleUserFollow(e, t) {
-			let n = R.get(e), r;
-			n || (n = /* @__PURE__ */ new Set(), R.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0);
+			let n = pe.get(e), r;
+			n || (n = /* @__PURE__ */ new Set(), pe.set(e, n)), n.has(t) ? (n.delete(t), r = !1) : (n.add(t), r = !0);
 			let i = 0;
-			for (let e of R.values()) e.has(t) && (i += 1);
+			for (let e of pe.values()) e.has(t) && (i += 1);
 			return {
 				targetUserId: t,
 				following: r,
@@ -8913,8 +8990,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async getFollowCounts(e, t) {
 			let n = 0;
-			for (let t of R.values()) t.has(e) && (n += 1);
-			let r = R.get(e)?.size ?? 0, i = !!(t && t !== e && R.get(t)?.has(e));
+			for (let t of pe.values()) t.has(e) && (n += 1);
+			let r = pe.get(e)?.size ?? 0, i = !!(t && t !== e && pe.get(t)?.has(e));
 			return {
 				followersCount: n,
 				followingCount: r,
@@ -8923,7 +9000,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async listFollowerIds(e, t = 15) {
 			let n = [];
-			for (let [r, i] of R) if (i.has(e) && (n.push(r), n.length >= t)) break;
+			for (let [r, i] of pe) if (i.has(e) && (n.push(r), n.length >= t)) break;
 			return n;
 		},
 		async updateProfileMeta(e, t, { bio: n, favoriteEpisodeId: r }) {
@@ -8946,7 +9023,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async listClubDebateReplies(e, t = 40) {
-			return tt.filter((t) => t.topicId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
+			return nt.filter((t) => t.topicId === e).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.max(1, Math.min(100, Math.floor(t))));
 		},
 		async addClubDebateReply({ topicId: e, userId: t, username: n, body: r }) {
 			let i = L.get(t), a = {
@@ -8959,24 +9036,24 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				body: r,
 				createdAt: Date.now()
 			};
-			return tt.unshift(a), a;
+			return nt.unshift(a), a;
 		},
 		async deleteClubDebateReply(e, t) {
-			let n = tt.findIndex((n) => n.id === e && n.userId === t);
-			return n === -1 ? { deleted: !1 } : (tt.splice(n, 1), { deleted: !0 });
+			let n = nt.findIndex((n) => n.id === e && n.userId === t);
+			return n === -1 ? { deleted: !1 } : (nt.splice(n, 1), { deleted: !0 });
 		},
 		async getCommunityHubData(e, t, n) {
-			let r = n ?? Date.now(), i = _c(r), a = r - ll, o = e ? Array.from(R.get(e) ?? []) : [], s = new Set(o);
+			let r = n ?? Date.now(), i = _c(r), a = r - ll, o = e ? Array.from(pe.get(e) ?? []) : [], s = new Set(o);
 			e && s.add(e);
 			let c = (n) => t !== "following" || !!e && s.has(n), l = (e, t) => L.get(e)?.avatarSeed || V(e || t), u = [];
 			for (let e of L.values()) {
 				let t = j.filter((t) => t.userId === e.userId).length, n = 0;
-				for (let t of E.values()) t.has(e.userId) && (n += 1);
-				let r = te.filter((t) => t.userId === e.userId).length, i = 0;
-				for (let t of fe.values()) for (let n of t.values()) n.has(e.userId) && (i += 1);
+				for (let t of D.values()) t.has(e.userId) && (n += 1);
+				let r = re.filter((t) => t.userId === e.userId).length, i = 0;
+				for (let t of R.values()) for (let n of t.values()) n.has(e.userId) && (i += 1);
 				let o = 0;
-				for (let t of w.values()) t.has(e.userId) && (o += 1);
-				let s = tt.filter((t) => t.userId === e.userId).length, c = t * 3 + n * 3 + r * 2 + i + o + s * 2 + e.streakDays * 2;
+				for (let t of T.values()) t.has(e.userId) && (o += 1);
+				let s = nt.filter((t) => t.userId === e.userId).length, c = t * 3 + n * 3 + r * 2 + i + o + s * 2 + e.streakDays * 2;
 				u.push({
 					userId: e.userId,
 					username: e.username,
@@ -9004,7 +9081,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				isHost: B(e.username),
 				body: e.body,
 				createdAt: e.createdAt
-			})), f = te.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 12).map((e) => ({
+			})), f = re.slice().sort((e, t) => t.createdAt - e.createdAt).filter((e) => c(e.userId)).slice(0, 12).map((e) => ({
 				id: e.id,
 				episodeId: e.episodeId,
 				userId: e.userId,
@@ -9014,7 +9091,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				timestampSeconds: e.timestampSeconds,
 				body: e.body,
 				createdAt: e.createdAt
-			})), p = tt.filter((e) => e.topicId === i.topicId).sort((e, t) => t.createdAt - e.createdAt).slice(0, 30).map((e) => ({
+			})), p = nt.filter((e) => e.topicId === i.topicId).sort((e, t) => t.createdAt - e.createdAt).slice(0, 30).map((e) => ({
 				...e,
 				avatarSeed: l(e.userId, e.username),
 				isHost: B(e.username)
@@ -9032,8 +9109,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async toggleFavoriteUser(e, t) {
-			let n = pe.get(e);
-			return n || (n = /* @__PURE__ */ new Set(), pe.set(e, n)), n.has(t) ? (n.delete(t), {
+			let n = z.get(e);
+			return n || (n = /* @__PURE__ */ new Set(), z.set(e, n)), n.has(t) ? (n.delete(t), {
 				targetUserId: t,
 				favorited: !1
 			}) : (n.add(t), {
@@ -9042,10 +9119,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async isFavoriteUser(e, t) {
-			return !!pe.get(e)?.has(t);
+			return !!z.get(e)?.has(t);
 		},
 		async createRoomInvite(e) {
-			let t = e.nowMs ?? Date.now(), n = z.find((t) => t.roomId === e.roomId && t.fromUserId === e.fromUserId && t.toUserId === e.toUserId && t.status === "pending");
+			let t = e.nowMs ?? Date.now(), n = me.find((t) => t.roomId === e.roomId && t.fromUserId === e.fromUserId && t.toUserId === e.toUserId && t.status === "pending");
 			if (n) return n.episodeId = e.episodeId, n.episodeTitle = e.episodeTitle, n.fromUsername = e.fromUsername, n.fromAvatarSeed = e.fromAvatarSeed, n.createdAt = t, { ...n };
 			let r = {
 				id: U(),
@@ -9060,25 +9137,25 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				createdAt: t,
 				respondedAt: null
 			};
-			return z.unshift(r), { ...r };
+			return me.unshift(r), { ...r };
 		},
 		async listPendingRoomInvites(e, t) {
 			let n = (t ?? Date.now()) - ul;
-			return z.filter((t) => t.toUserId === e && t.status === "pending" && t.createdAt >= n).sort((e, t) => t.createdAt - e.createdAt).slice(0, 10).map((e) => ({ ...e }));
+			return me.filter((t) => t.toUserId === e && t.status === "pending" && t.createdAt >= n).sort((e, t) => t.createdAt - e.createdAt).slice(0, 10).map((e) => ({ ...e }));
 		},
 		async respondRoomInvite(e, t, n, r) {
-			let i = r ?? Date.now(), a = z.find((n) => n.id === e && n.toUserId === t);
+			let i = r ?? Date.now(), a = me.find((n) => n.id === e && n.toUserId === t);
 			return a ? (a.status = n, a.respondedAt = i, { ...a }) : null;
 		},
 		async getUserSafetyStatus(e, t) {
-			return nt(e, t ?? Date.now());
+			return rt(e, t ?? Date.now());
 		},
 		async saveSafetyConsent(e) {
-			let t = e.nowMs ?? Date.now(), n = me.get(e.userId);
+			let t = e.nowMs ?? Date.now(), n = he.get(e.userId);
 			return n && !n.isAdult ? {
 				ok: !1,
 				error: "Esta cuenta quedó registrada como menor de 18 años y no puede acceder a salas ni al chat en vivo."
-			} : (me.set(e.userId, {
+			} : (he.set(e.userId, {
 				isAdult: n ? n.isAdult : e.isAdult,
 				birthYear: n ? n.birthYear : e.birthYear,
 				birthMonth: n ? n.birthMonth : e.birthMonth,
@@ -9089,19 +9166,19 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				userAgent: e.userAgent
 			}), {
 				ok: !0,
-				safety: nt(e.userId, t)
+				safety: rt(e.userId, t)
 			});
 		},
 		async blockUser(e, t) {
 			if (!e || !t || e === t) return;
-			let n = he.get(e);
-			n || (n = /* @__PURE__ */ new Set(), he.set(e, n)), n.add(t);
+			let n = ge.get(e);
+			n || (n = /* @__PURE__ */ new Set(), ge.set(e, n)), n.add(t);
 		},
 		async unblockUser(e, t) {
-			he.get(e)?.delete(t);
+			ge.get(e)?.delete(t);
 		},
 		async listBlockedUsers(e) {
-			return Array.from(he.get(e) ?? []).map((e) => {
+			return Array.from(ge.get(e) ?? []).map((e) => {
 				let t = L.get(e);
 				return {
 					userId: e,
@@ -9112,14 +9189,14 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async listHiddenUserIds(e) {
-			return Array.from(rt(e));
+			return Array.from(it(e));
 		},
 		async isBlockedBetween(e, t) {
-			return !!(he.get(e)?.has(t) || he.get(t)?.has(e));
+			return !!(ge.get(e)?.has(t) || ge.get(t)?.has(e));
 		},
 		async createUserReport(e) {
 			let t = e.nowMs ?? Date.now(), n = U();
-			ge.unshift({
+			_e.unshift({
 				id: n,
 				reporterId: e.reporterId,
 				reporterUsername: e.reporterUsername,
@@ -9131,16 +9208,16 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				episodeId: e.episodeId,
 				createdAt: t
 			});
-			let r = he.get(e.reporterId);
-			r || (r = /* @__PURE__ */ new Set(), he.set(e.reporterId, r)), r.add(e.reportedUserId);
-			let i = _e.get(e.reportedUserId), a = i?.lastSanctionAt ?? 0, o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set();
-			for (let t of ge) t.reportedUserId === e.reportedUserId && (s.add(t.reporterId), t.createdAt > a && o.add(t.reporterId));
+			let r = ge.get(e.reporterId);
+			r || (r = /* @__PURE__ */ new Set(), ge.set(e.reporterId, r)), r.add(e.reportedUserId);
+			let i = et.get(e.reportedUserId), a = i?.lastSanctionAt ?? 0, o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set();
+			for (let t of _e) t.reportedUserId === e.reportedUserId && (s.add(t.reporterId), t.createdAt > a && o.add(t.reporterId));
 			let c = gn({
 				prevStrikeCount: i?.strikeCount ?? 0,
 				uniqueReportersInWindow: o.size,
 				nowMs: t
 			});
-			return c.triggered && _e.set(e.reportedUserId, {
+			return c.triggered && et.set(e.reportedUserId, {
 				strikeCount: c.strikeCount,
 				voiceBannedUntil: c.voiceBannedUntil,
 				permanent: c.permanent,
@@ -9154,12 +9231,12 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				totalUniqueReporters: s.size,
 				sanctionTriggered: c.triggered,
 				sanctionDurationLabel: c.durationLabel,
-				safety: nt(e.reportedUserId, t)
+				safety: rt(e.reportedUserId, t)
 			};
 		},
 		async listRecentReportsForAdmin(e = 50) {
-			return ge.slice(0, Math.max(1, Math.min(100, e))).map((e) => {
-				let t = new Set(ge.filter((t) => t.reportedUserId === e.reportedUserId).map((e) => e.reporterId)).size, n = _e.get(e.reportedUserId) ?? null;
+			return _e.slice(0, Math.max(1, Math.min(100, e))).map((e) => {
+				let t = new Set(_e.filter((t) => t.reportedUserId === e.reportedUserId).map((e) => e.reporterId)).size, n = et.get(e.reportedUserId) ?? null;
 				return {
 					...e,
 					uniqueReportsCount: t,
@@ -9174,17 +9251,17 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async applyAdminSanction(e, t, n, r) {
 			let i = r ?? Date.now();
-			return t === "clear" ? (_e.delete(e), nt(e, i)) : (_e.set(e, {
+			return t === "clear" ? (et.delete(e), rt(e, i)) : (et.set(e, {
 				strikeCount: t === "solo-30d" ? 1 : t === "solo-60d" ? 2 : 3,
 				voiceBannedUntil: t === "solo-30d" ? i + un : t === "solo-60d" ? i + dn : null,
 				permanent: t === "permanent",
 				lastSanctionAt: i,
 				reason: n.slice(0, 180),
 				updatedAt: i
-			}), nt(e, i));
+			}), rt(e, i));
 		},
 		async upsertPublicRoom(e) {
-			let t = e.nowMs ?? Date.now(), n = et.get(e.roomId), r = {
+			let t = e.nowMs ?? Date.now(), n = tt.get(e.roomId), r = {
 				roomId: e.roomId,
 				hostUserId: e.hostUserId,
 				hostUsername: e.hostUsername,
@@ -9198,21 +9275,21 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				createdAt: n?.createdAt ?? t,
 				updatedAt: t
 			};
-			return et.set(e.roomId, r), { ...r };
+			return tt.set(e.roomId, r), { ...r };
 		},
 		async closePublicRoom(e, t) {
-			let n = et.get(e);
-			n && n.hostUserId === t && et.delete(e);
+			let n = tt.get(e);
+			n && n.hostUserId === t && tt.delete(e);
 		},
 		async listActivePublicRooms(e, t) {
-			let n = (t ?? Date.now()) - fn, r = e ? rt(e) : /* @__PURE__ */ new Set(), i = [];
-			for (let [e, t] of et) t.updatedAt < n ? et.delete(e) : t.isLocked || t.peerCount >= t.maxPeers || r.has(t.hostUserId) || i.push({ ...t });
+			let n = (t ?? Date.now()) - fn, r = e ? it(e) : /* @__PURE__ */ new Set(), i = [];
+			for (let [e, t] of tt) t.updatedAt < n ? tt.delete(e) : t.isLocked || t.peerCount >= t.maxPeers || r.has(t.hostUserId) || i.push({ ...t });
 			return i.sort((e, t) => t.updatedAt - e.updatedAt), i.slice(0, 30);
 		},
 		async evaluateAndRecordViralEpisode({ episodeId: e, episodeTitle: t, nowMs: n }) {
-			let r = n ?? Date.now(), i = r - dl, a = /* @__PURE__ */ new Set(), o = T.get(e);
+			let r = n ?? Date.now(), i = r - dl, a = /* @__PURE__ */ new Set(), o = E.get(e);
 			if (o) for (let [e, t] of o) t >= i && a.add(e);
-			let s = D.get(e);
+			let s = O.get(e);
 			if (s) for (let [e, t] of s) t >= i && a.add(e);
 			let c = a.size;
 			if (c < 5) return {
@@ -9220,13 +9297,13 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				recentUniqueCount: c,
 				excludeUserIds: []
 			};
-			let l = O.get(e) ?? 0;
+			let l = k.get(e) ?? 0;
 			if (l > 0 && r - l < 6048e5) return {
 				triggered: !1,
 				recentUniqueCount: c,
 				excludeUserIds: []
 			};
-			O.set(e, r), ot({
+			k.set(e, r), st({
 				eventType: "viral",
 				episodeId: e,
 				episodeTitle: t || "",
@@ -9234,8 +9311,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				rating: c
 			});
 			let u = /* @__PURE__ */ new Set();
-			for (let t of w.get(e) ?? []) u.add(t);
-			for (let t of E.get(e) ?? []) u.add(t);
+			for (let t of T.get(e) ?? []) u.add(t);
+			for (let t of D.get(e) ?? []) u.add(t);
 			return {
 				triggered: !0,
 				recentUniqueCount: c,
@@ -9244,7 +9321,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async listRecentViralEpisodeIds(e) {
 			let t = (e ?? Date.now()) - fl;
-			return Array.from(O.entries()).filter(([, e]) => e >= t).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
+			return Array.from(k.entries()).filter(([, e]) => e >= t).sort((e, t) => t[1] - e[1]).slice(0, 20).map(([e]) => e);
 		},
 		async getListenerRankings(e, t = 10, n) {
 			let r = Math.max(1, Math.min(50, Math.floor(t))), i = (await this.getCommunityHubData(e, "all", n)).podium, a = i.slice(0, r), o = null;
@@ -9276,20 +9353,20 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async getAllEpisodeChapters() {
 			let e = {};
-			for (let [t, n] of I.entries()) n.status === "ready" && n.chapters.length >= 2 && (e[t] = n.chapters);
+			for (let [t, n] of ie.entries()) n.status === "ready" && n.chapters.length >= 2 && (e[t] = n.chapters);
 			return e;
 		},
 		async listEpisodeChapterRecords() {
 			let e = {};
-			for (let [t, n] of I.entries()) e[t] = {
+			for (let [t, n] of ie.entries()) e[t] = {
 				...n,
 				chapters: [...n.chapters]
 			};
 			return e;
 		},
 		async saveEpisodeChapters(e, t, n = "ai") {
-			let r = I.get(e);
-			I.set(e, {
+			let r = ie.get(e);
+			ie.set(e, {
 				episodeId: e,
 				chapters: [...t],
 				source: n,
@@ -9299,8 +9376,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async markEpisodeChaptersFailed(e) {
-			let t = I.get(e);
-			I.set(e, {
+			let t = ie.get(e);
+			ie.set(e, {
 				episodeId: e,
 				chapters: t?.chapters ?? [],
 				source: t?.source ?? "ai",
@@ -9311,10 +9388,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async listClubPosts(e) {
 			let t = Math.min(50, Math.max(1, Math.floor(e.limit ?? 25))), n = new Set(e.hiddenUserIds ?? []), r = e.viewerUserId ?? null, i = e.targetUserId ?? null, a = new Set(e.followingIds ?? []);
-			return re.filter((t) => n.has(t.userId) ? !1 : i ? t.userId === i : e.filter !== "following" || t.userId === r || a.has(t.userId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, t).map((e) => {
-				let t = ae.get(e.id), i = {}, a = [];
+			return ae.filter((t) => n.has(t.userId) ? !1 : i ? t.userId === i : e.filter !== "following" || t.userId === r || a.has(t.userId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, t).map((e) => {
+				let t = se.get(e.id), i = {}, a = [];
 				if (t) for (let [e, n] of t.entries()) n.size > 0 && (i[e] = n.size, r && n.has(r) && a.push(e));
-				let o = ie.filter((t) => t.postId === e.id && !n.has(t.userId)).sort((e, t) => e.createdAt - t.createdAt);
+				let o = oe.filter((t) => t.postId === e.id && !n.has(t.userId)).sort((e, t) => e.createdAt - t.createdAt);
 				return {
 					...e,
 					isHost: B(e.username),
@@ -9339,7 +9416,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				meta: e.meta ?? null,
 				createdAt: Date.now()
 			};
-			return re.unshift(t), {
+			return ae.unshift(t), {
 				...t,
 				isHost: B(t.username),
 				reactions: {},
@@ -9348,14 +9425,14 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async deleteClubPost(e, t) {
-			let n = re.findIndex((n) => n.id === e && n.userId === t);
+			let n = ae.findIndex((n) => n.id === e && n.userId === t);
 			if (n === -1) return !1;
-			re.splice(n, 1), ae.delete(e);
-			for (let t = ie.length - 1; t >= 0; --t) ie[t].postId === e && ie.splice(t, 1);
+			ae.splice(n, 1), se.delete(e);
+			for (let t = oe.length - 1; t >= 0; --t) oe[t].postId === e && oe.splice(t, 1);
 			return !0;
 		},
 		async createClubPostComment(e) {
-			let t = re.find((t) => t.id === e.postId);
+			let t = ae.find((t) => t.id === e.postId);
 			if (!t) return null;
 			let n = {
 				id: U(),
@@ -9368,18 +9445,18 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				gifUrl: en(e.gifUrl) ? e.gifUrl.trim() : null,
 				createdAt: Date.now()
 			};
-			return ie.push(n), {
+			return oe.push(n), {
 				comment: n,
 				postOwnerId: t.userId
 			};
 		},
 		async deleteClubPostComment(e, t) {
-			let n = ie.findIndex((n) => n.id === e && n.userId === t);
-			return n !== -1 && (ie.splice(n, 1), !0);
+			let n = oe.findIndex((n) => n.id === e && n.userId === t);
+			return n !== -1 && (oe.splice(n, 1), !0);
 		},
 		async toggleClubPostReaction(e, t, n) {
-			let r = ae.get(e);
-			r || (r = /* @__PURE__ */ new Map(), ae.set(e, r));
+			let r = se.get(e);
+			r || (r = /* @__PURE__ */ new Map(), se.set(e, r));
 			let i = r.get(n);
 			i || (i = /* @__PURE__ */ new Set(), r.set(n, i));
 			let a = !1;
@@ -9408,10 +9485,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				readAt: null,
 				createdAt: Date.now()
 			};
-			return ce.unshift(t), t;
+			return ue.unshift(t), t;
 		},
 		async listDirectAudioShares(e, t = [], n = 40) {
-			let r = new Set(t), i = ce.filter((t) => t.toUserId === e && !r.has(t.fromUserId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.min(80, Math.max(1, n)));
+			let r = new Set(t), i = ue.filter((t) => t.toUserId === e && !r.has(t.fromUserId)).sort((e, t) => t.createdAt - e.createdAt).slice(0, Math.min(80, Math.max(1, n)));
 			return {
 				shares: i,
 				unreadCount: i.filter((e) => !e.readAt).length
@@ -9419,15 +9496,15 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async markDirectAudioSharesRead(e, t) {
 			let n = Date.now(), r = t && t.length > 0 ? new Set(t) : null;
-			for (let t of ce) t.toUserId !== e || t.readAt || r && !r.has(t.id) || (t.readAt = n);
+			for (let t of ue) t.toUserId !== e || t.readAt || r && !r.has(t.id) || (t.readAt = n);
 		},
 		async getEpisodeMinigame(e) {
-			let t = le.get(e);
+			let t = de.get(e);
 			return t && t.status === "ready" ? t.payload : null;
 		},
 		async listEpisodeMinigameRecords() {
 			let e = {};
-			for (let [t, n] of le.entries()) e[t] = {
+			for (let [t, n] of de.entries()) e[t] = {
 				episodeId: t,
 				kind: n.kind,
 				status: n.status,
@@ -9437,8 +9514,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			return e;
 		},
 		async saveEpisodeMinigame(e, t) {
-			let n = le.get(e);
-			le.set(e, {
+			let n = de.get(e);
+			de.set(e, {
 				episodeId: e,
 				kind: t.kind,
 				payload: t,
@@ -9448,8 +9525,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async markEpisodeMinigameFailed(e, t = "quiz") {
-			let n = le.get(e);
-			le.set(e, {
+			let n = de.get(e);
+			de.set(e, {
 				episodeId: e,
 				kind: n?.kind ?? t,
 				payload: n?.payload ?? null,
@@ -9459,8 +9536,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			});
 		},
 		async saveEpisodeMinigameScore(e) {
-			let t = Math.max(1, Math.floor(e.maxScore)), n = Math.max(0, Math.min(t, Math.floor(e.score))), r = Math.max(0, Math.floor(e.bestStreak)), i = ue.get(e.episodeId);
-			i || (i = /* @__PURE__ */ new Map(), ue.set(e.episodeId, i));
+			let t = Math.max(1, Math.floor(e.maxScore)), n = Math.max(0, Math.min(t, Math.floor(e.score))), r = Math.max(0, Math.floor(e.bestStreak)), i = fe.get(e.episodeId);
+			i || (i = /* @__PURE__ */ new Map(), fe.set(e.episodeId, i));
 			let a = i.get(e.userId), o = !a || n > a.score, s = {
 				userId: e.userId,
 				username: e.username,
@@ -9476,16 +9553,16 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			};
 		},
 		async getEpisodeMinigameLeaderboard(e, t = 10) {
-			let n = ue.get(e);
+			let n = fe.get(e);
 			return n ? Array.from(n.values()).sort((e, t) => t.score - e.score || t.bestStreak - e.bestStreak || e.playedAt - t.playedAt).slice(0, Math.min(25, Math.max(1, t))) : [];
 		},
 		async getUserMinigameStats(e) {
 			let t = 0, n = 0;
-			for (let r of ue.values()) {
+			for (let r of fe.values()) {
 				let i = r.get(e);
 				i && (t += 1, i.score >= i.maxScore && i.maxScore > 0 && (n += 1));
 			}
-			let r = re.filter((t) => t.userId === e).length, i = ce.filter((t) => t.fromUserId === e).length;
+			let r = ae.filter((t) => t.userId === e).length, i = ue.filter((t) => t.fromUserId === e).length;
 			return {
 				minigamesPlayed: t,
 				perfectScores: n,
@@ -9495,19 +9572,19 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async listUserMinigameScores(e) {
 			let t = {};
-			for (let [n, r] of ue.entries()) {
+			for (let [n, r] of fe.entries()) {
 				let i = r.get(e);
 				i && (t[n] = { ...i });
 			}
 			return t;
 		},
 		async countGlobalChatMessages() {
-			return oe.length;
+			return ce.length;
 		},
 		async listGlobalChatMessages(e) {
 			let t = Math.min(100, Math.max(1, Math.floor(e.limit ?? 10))), n = typeof e.before == "number" && Number.isFinite(e.before) && e.before > 0 ? Math.floor(e.before) : null, r = new Set(e.hiddenUserIds ?? []), i = e.viewerUserId ?? null;
-			return oe.filter((e) => !r.has(e.userId) && (n === null || e.createdAt < n)).slice(-t).map((e) => {
-				let t = se.get(e.id), n = {}, r = [];
+			return ce.filter((e) => !r.has(e.userId) && (n === null || e.createdAt < n)).slice(-t).map((e) => {
+				let t = le.get(e.id), n = {}, r = [];
 				if (t) for (let [e, a] of t.entries()) a.size > 0 && (n[e] = a.size, i && a.has(i) && r.push(e));
 				return {
 					...e,
@@ -9535,15 +9612,15 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				reactions: {},
 				myReactions: []
 			};
-			return oe.push(t), oe.length > 200 && oe.splice(0, oe.length - 200), t;
+			return ce.push(t), ce.length > 200 && ce.splice(0, ce.length - 200), t;
 		},
 		async deleteGlobalChatMessage(e, t, n = !1) {
-			let r = oe.findIndex((t) => t.id === e);
-			return r === -1 || !n && oe[r].userId !== t ? !1 : (oe.splice(r, 1), se.delete(e), !0);
+			let r = ce.findIndex((t) => t.id === e);
+			return r === -1 || !n && ce[r].userId !== t ? !1 : (ce.splice(r, 1), le.delete(e), !0);
 		},
 		async toggleGlobalChatReaction(e, t, n) {
-			let r = se.get(e);
-			r || (r = /* @__PURE__ */ new Map(), se.set(e, r));
+			let r = le.get(e);
+			r || (r = /* @__PURE__ */ new Map(), le.set(e, r));
 			let i = r.get(n);
 			i || (i = /* @__PURE__ */ new Set(), r.set(n, i));
 			let a = !1;
@@ -9559,7 +9636,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async recordReferral(e) {
 			let t = e.referrerCode.replace(/\s+/g, " ").trim();
-			if (!t || t.length < 2 || de.has(e.invitedUserId)) return { recorded: !1 };
+			if (!t || t.length < 2 || I.has(e.invitedUserId)) return { recorded: !1 };
 			let n = e.nowMs ?? Date.now(), r = t.toLowerCase().replace(/[^a-z0-9]/g, ""), i = null;
 			for (let e of L.values()) if (e.username.trim().toLowerCase() === t.toLowerCase()) {
 				i = e;
@@ -9574,10 +9651,10 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			if (!i || i.userId === e.invitedUserId) return { recorded: !1 };
 			if (e.ipHash) {
 				let t = n - 864e5, r = 0;
-				for (let n of de.values()) n.ipHash === e.ipHash && n.createdAt >= t && (r += 1);
+				for (let n of I.values()) n.ipHash === e.ipHash && n.createdAt >= t && (r += 1);
 				if (r >= 3) return { recorded: !1 };
 			}
-			return de.set(e.invitedUserId, {
+			return I.set(e.invitedUserId, {
 				invitedUserId: e.invitedUserId,
 				referrerUserId: i.userId,
 				referrerUsername: i.username,
@@ -9592,7 +9669,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 		},
 		async getCommunityGrowthStats(e = null, t) {
 			let n = t ?? Date.now(), r = 18e6, i = /* @__PURE__ */ new Date(n - r), a = Date.UTC(i.getUTCFullYear(), i.getUTCMonth(), i.getUTCDate()) + r, o = Array.from(L.values()), s = o.length, c = o.filter((e) => e.createdAt >= a).length, l = /* @__PURE__ */ new Map(), u = 0;
-			for (let t of de.values()) {
+			for (let t of I.values()) {
 				let n = L.get(t.referrerUserId), r = l.get(t.referrerUserId) ?? {
 					username: n?.username ?? t.referrerUsername,
 					avatarSeed: n?.avatarSeed ?? V(t.referrerUserId),
@@ -9611,7 +9688,7 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				t && (f = o.filter((e) => e.createdAt <= t.createdAt).length);
 			}
 			let p = o.slice().sort((e, t) => t.createdAt - e.createdAt).slice(0, 12).map((e) => {
-				let t = de.get(e.userId);
+				let t = I.get(e.userId);
 				return {
 					username: e.username,
 					invitedBy: t?.referrerUsername ?? null,
@@ -10001,37 +10078,97 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			}
 			return { deleted: !1 };
 		},
+		async getUserCommunityReadingProgress(e, t) {
+			let n = y.get(`${e}:${t}`);
+			return n ? {
+				scrollPct: n.scrollPct,
+				solvedMap: { ...n.solvedMap },
+				solvedCount: n.solvedCount,
+				totalPracticeCount: n.totalPracticeCount,
+				lastOpenedAt: n.lastOpenedAt
+			} : null;
+		},
+		async upsertUserCommunityReadingProgress({ userId: e, requestId: t, scrollPct: n, solvedMap: r, totalPracticeCount: i }) {
+			let a = `${e}:${t}`, o = y.get(a), s = {};
+			for (let [e, t] of Object.entries(r || {}).slice(0, 48)) t === !0 && /^[0-9]+-[0-9]+$/.test(e) && (s[e] = !0);
+			let c = Date.now();
+			y.set(a, {
+				userId: e,
+				requestId: t,
+				scrollPct: Math.max(o?.scrollPct ?? 0, Math.max(0, Math.min(100, Math.round(n)))),
+				solvedMap: s,
+				solvedCount: Object.keys(s).length,
+				totalPracticeCount: Math.max(o?.totalPracticeCount ?? 0, Math.max(0, Math.round(i || 0))),
+				lastOpenedAt: c,
+				updatedAt: c
+			});
+		},
+		async listUserCommunityReadingLibrary(e, t = 40) {
+			let n = [];
+			for (let t of y.values()) {
+				if (t.userId !== e) continue;
+				let r = u.get(t.requestId);
+				r && n.push({
+					requestId: t.requestId,
+					title: r.title,
+					subtitle: r.subtitle,
+					category: r.category,
+					readingMinutes: r.readingMinutes,
+					coverPalette: r.coverPalette,
+					scrollPct: t.scrollPct,
+					solvedMap: { ...t.solvedMap },
+					solvedCount: t.solvedCount,
+					totalPracticeCount: t.totalPracticeCount,
+					lastOpenedAt: t.lastOpenedAt,
+					updatedAt: t.updatedAt
+				});
+			}
+			n.sort((e, t) => t.lastOpenedAt - e.lastOpenedAt);
+			let r = [];
+			for (let [t, n] of v.entries()) {
+				let i = u.get(t);
+				if (i) for (let t of n) t.userId === e && r.push({
+					...t,
+					readingTitle: i.title,
+					readingCategory: i.category
+				});
+			}
+			return r.sort((e, t) => t.createdAt - e.createdAt), {
+				history: n.slice(0, t),
+				notes: r.slice(0, t)
+			};
+		},
 		async getUserCompanionName(e) {
-			return y.get(e) ?? null;
+			return b.get(e) ?? null;
 		},
 		async setUserCompanionName(e, t) {
 			let n = t ? t.trim() : "";
-			n ? y.set(e, n) : y.delete(e);
+			n ? b.set(e, n) : b.delete(e);
 		},
 		async listEpisodeGuideSummaries() {
 			let e = {};
-			for (let t of b.values()) {
+			for (let t of x.values()) {
 				let n = e[t.episodeId] ?? [];
 				n.push(ac(t)), n.sort((e, t) => e.guideIndex - t.guideIndex), e[t.episodeId] = n;
 			}
 			return e;
 		},
 		async getEpisodeGuideFull(e) {
-			let t = b.get(e);
+			let t = x.get(e);
 			return t ? {
 				...t,
 				pages: t.pages.map((e) => ({ ...e }))
 			} : null;
 		},
 		async saveEpisodeGuide(e) {
-			b.set(e.id, {
+			x.set(e.id, {
 				...e,
 				pages: e.pages.map((e) => ({ ...e }))
 			});
 		},
 		async countEpisodeGuides(e) {
 			let t = 0;
-			for (let n of b.values()) n.episodeId === e && (t += 1);
+			for (let n of x.values()) n.episodeId === e && (t += 1);
 			return t;
 		},
 		async createGuideOrder(e) {
@@ -10049,44 +10186,44 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 				createdAt: e.nowMs ?? Date.now(),
 				approvedAt: null
 			};
-			return x.set(t.id, t), { ...t };
+			return S.set(t.id, t), { ...t };
 		},
 		async getGuideOrderByReference(e) {
-			for (let t of x.values()) if (t.reference === e) return { ...t };
+			for (let t of S.values()) if (t.reference === e) return { ...t };
 			return null;
 		},
 		async getGuideOrderByPaymentLinkId(e) {
-			for (let t of x.values()) if (t.paymentLinkId === e) return { ...t };
+			for (let t of S.values()) if (t.paymentLinkId === e) return { ...t };
 			return null;
 		},
 		async markGuideOrderApproved(e, t) {
-			let n = x.get(e);
+			let n = S.get(e);
 			if (!n) return {
 				transitioned: !1,
 				order: null
 			};
 			let r = n.status !== "approved";
 			n.status = "approved", n.approvedAt = t ?? Date.now();
-			let i = S.get(n.userId);
-			return i || (i = /* @__PURE__ */ new Set(), S.set(n.userId, i)), i.add(n.guideId), {
+			let i = C.get(n.userId);
+			return i || (i = /* @__PURE__ */ new Set(), C.set(n.userId, i)), i.add(n.guideId), {
 				transitioned: r,
 				order: { ...n }
 			};
 		},
 		async listUserUnlockedGuideIds(e) {
-			return Array.from(S.get(e) ?? []);
+			return Array.from(C.get(e) ?? []);
 		},
 		async hasUserUnlockedGuide(e, t) {
-			return !!S.get(e)?.has(t);
+			return !!C.get(e)?.has(t);
 		},
 		async listEngagedPositiveUserIdsForEpisode(e, t = 200) {
-			let n = Math.max(1, Math.min(500, Math.floor(t))), r = /* @__PURE__ */ new Set(), i = w.get(e);
+			let n = Math.max(1, Math.min(500, Math.floor(t))), r = /* @__PURE__ */ new Set(), i = T.get(e);
 			if (i) for (let e of i) r.add(e);
-			let a = E.get(e);
+			let a = D.get(e);
 			if (a) for (let e of a) r.add(e);
-			let o = k.get(e);
+			let o = A.get(e);
 			if (o) for (let [e, t] of o.entries()) t >= 4 && r.add(e);
-			let s = fe.get(e);
+			let s = R.get(e);
 			if (s) {
 				let e = /* @__PURE__ */ new Set([
 					"mindblown",
@@ -10100,8 +10237,8 @@ var uv = 8, dv = 6e5, fv = 20, pv = 6e4, mv = 500, hv = 16384, gv = null, _v = 0
 			return Array.from(r).slice(0, n);
 		},
 		async claimValueContentPushSlot(e, t = oc, n = Date.now()) {
-			let r = C.get(e) ?? 0;
-			return r > 0 && n - r < t ? !1 : (C.set(e, n), !0);
+			let r = w.get(e) ?? 0;
+			return r > 0 && n - r < t ? !1 : (w.set(e, n), !0);
 		}
 	};
 }();
@@ -10527,7 +10664,7 @@ async function u2(e = !1) {
 			signal: AbortSignal.timeout(m0)
 		}, i = await fetch(D, r);
 		if (!i.ok) throw Error(`RSS upstream returned HTTP ${i.status}`);
-		let a = ie(await i.text(), D);
+		let a = ae(await i.text(), D);
 		if (a.episodes.length === 0) throw Error("Parsed RSS feed contained zero episodes");
 		return gv = a, _v = t, a;
 	} catch (e) {
@@ -10922,9 +11059,9 @@ async function d2(n, u, d) {
 		if (_ && !C.has(_)) return Y({ error: "Selecciona un presupuesto estimado válido." }, 400);
 		if (y && !w.has(y)) return Y({ error: "Selecciona un objetivo de campaña válido." }, 400);
 		if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return Y({ error: "Selecciona una fecha estimada válida." }, 400);
-		let O = g || "Otro", k = _ || "", A = y || "", ee = v || "", j = `PUB-${Date.now().toString(36).toUpperCase()}`, M = n.cf ?? {}, N = typeof M.country == "string" ? M.country : "N/A", P = typeof M.city == "string" ? M.city : "N/A", F = [
+		let O = g || "Otro", k = _ || "", A = y || "", ee = v || "", te = `PUB-${Date.now().toString(36).toUpperCase()}`, j = n.cf ?? {}, M = typeof j.country == "string" ? j.country : "N/A", N = typeof j.city == "string" ? j.city : "N/A", P = [
 			"=== [EMPRESAS · SOLICITUD DE PUBLICIDAD] ===",
-			`Referencia: ${j}`,
+			`Referencia: ${te}`,
 			`Fecha (UTC): ${(/* @__PURE__ */ new Date()).toISOString()}`,
 			`Empresa / Marca: ${q(f)}`,
 			`Contacto: ${q(p)}`,
@@ -10937,8 +11074,8 @@ async function d2(n, u, d) {
 			`Objetivo: ${A || "No indicado"}`,
 			`Público objetivo: ${D.length > 0 ? D.join(", ") : "No indicado"}`,
 			`Comentarios: ${b ? q(b) : "Sin comentarios"}`,
-			`País/Ciudad CF: ${N} / ${P}`
-		].join("\n"), te = [b ? q(b) : "", `[Ref: ${j} | ${N}/${P}]`].filter(Boolean).join("\n\n"), ne = l({
+			`País/Ciudad CF: ${M} / ${N}`
+		].join("\n"), ne = [b ? q(b) : "", `[Ref: ${te} | ${M}/${N}]`].filter(Boolean).join("\n\n"), re = l({
 			companyName: q(f),
 			contactName: q(p),
 			contactEmail: q(m),
@@ -10947,11 +11084,11 @@ async function d2(n, u, d) {
 			adFormats: E,
 			budgetRange: k || void 0,
 			startDate: ee || void 0,
-			comments: te,
+			comments: ne,
 			objective: A || void 0,
 			targetAudiences: D
-		}), I = !1;
-		if (u.DISABLE_BUG_FORWARDING) I = !0;
+		}), F = !1;
+		if (u.DISABLE_BUG_FORWARDING) F = !0;
 		else {
 			let e = async () => {
 				try {
@@ -10961,22 +11098,22 @@ async function d2(n, u, d) {
 							"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
 							"User-Agent": "EnResumidoSponsors/1.0"
 						},
-						body: ne.toString(),
+						body: re.toString(),
 						signal: AbortSignal.timeout(8e3)
 					})).ok;
 				} catch {
 					return !1;
 				}
 			};
-			d?.waitUntil ? (d.waitUntil(e().then(() => void 0)), I = !0) : I = await e();
+			d?.waitUntil ? (d.waitUntil(e().then(() => void 0)), F = !0) : F = await e();
 		}
 		return Y({
 			ok: !0,
-			referenceId: j,
-			forwarded: I,
+			referenceId: te,
+			forwarded: F,
 			...u.DISABLE_BUG_FORWARDING ? {
-				preview: F,
-				formBody: ne.toString()
+				preview: P,
+				formBody: re.toString()
 			} : {}
 		}, 201);
 	}
@@ -11335,13 +11472,13 @@ async function d2(n, u, d) {
 				e.listTopicRequests(r?.userId ?? null, 150),
 				e.listCommunityReadings(r?.userId ?? null, 24),
 				r ? e.getUserCompanionName(r.userId) : Promise.resolve(null)
-			]), A = mm(h.companionName) || k || "El Bibliotecario", ee = r ? D.filter((e) => e.userId === r.userId).map((e) => `${e.title} (${e.category})`).slice(0, 8) : [], j = Array.from(/* @__PURE__ */ new Set([...D.map((e) => e.title), ...C])), { episodes: M } = await oy(w.episodes, u), N = new Set(Object.entries(E).filter(([, e]) => Array.isArray(e) && e.length > 0).map(([e]) => e)), P = [...M].sort((e, t) => t.pubTimestamp - e.pubTimestamp || t.editionNumber - e.editionNumber).slice(0, 3).map((e) => e.title), F = await m1(u, {
+			]), A = mm(h.companionName) || k || "El Bibliotecario", ee = r ? D.filter((e) => e.userId === r.userId).map((e) => `${e.title} (${e.category})`).slice(0, 8) : [], te = Array.from(/* @__PURE__ */ new Set([...D.map((e) => e.title), ...C])), { episodes: j } = await oy(w.episodes, u), M = new Set(Object.entries(E).filter(([, e]) => Array.isArray(e) && e.length > 0).map(([e]) => e)), N = [...j].sort((e, t) => t.pubTimestamp - e.pubTimestamp || t.editionNumber - e.editionNumber).slice(0, 3).map((e) => e.title), P = await m1(u, {
 				message: f.cleaned || d,
 				history: m,
-				episodes: M,
+				episodes: j,
 				insightsByEpisode: T,
-				guideEpisodeIds: N,
-				excludedRequestTitles: j,
+				guideEpisodeIds: M,
+				excludedRequestTitles: te,
 				communityReadings: O,
 				userContext: {
 					username: r?.username ?? null,
@@ -11354,17 +11491,17 @@ async function d2(n, u, d) {
 					inProgressTitle: b,
 					favoriteCategories: x,
 					localHour: g,
-					recentTitles: P
+					recentTitles: N
 				}
 			});
 			return Y({
 				ok: !0,
-				reply: F.reply,
-				recommendedEpisodeIds: F.recommendedEpisodeIds,
-				recommendedReadingIds: F.recommendedReadingIds ?? [],
-				suggestRequestTopic: F.suggestRequestTopic,
-				bibleVerse: F.bibleVerse,
-				showAppGuide: !!F.showAppGuide,
+				reply: P.reply,
+				recommendedEpisodeIds: P.recommendedEpisodeIds,
+				recommendedReadingIds: P.recommendedReadingIds ?? [],
+				suggestRequestTopic: P.suggestRequestTopic,
+				bibleVerse: P.bibleVerse,
+				showAppGuide: !!P.showAppGuide,
 				companionName: A,
 				isGuest: !r
 			});
@@ -11524,6 +11661,39 @@ async function d2(n, u, d) {
 			ok: !0,
 			...r
 		}) : Y({ error: "No puedes eliminar esta nota." }, 404);
+	}
+	if (h === "/api/readings/progress" && g === "GET") {
+		let e = await Q(n, u);
+		if (!e) return Y({ error: "Inicia sesión para ver tu progreso." }, 401);
+		let t = f.searchParams.get("requestId")?.trim() || "";
+		return t ? Y({
+			ok: !0,
+			progress: await J(u).getUserCommunityReadingProgress(e.userId, t)
+		}) : Y({ error: "Falta el identificador de la lectura." }, 400);
+	}
+	if (h === "/api/readings/progress" && g === "POST") {
+		let e = await Q(n, u);
+		if (!e) return Y({ error: "Inicia sesión para guardar tu progreso." }, 401);
+		let t = X(n);
+		if (!Z(`read-prog:${e.userId}:${t}`)) return Y({ error: "Demasiadas actualizaciones. Espera un momento." }, 429);
+		let r = await $(n), i = typeof r?.requestId == "string" ? r.requestId.trim().slice(0, 80) : "";
+		if (!i) return Y({ error: "Falta el identificador de la lectura." }, 400);
+		let a = Number.isFinite(Number(r?.scrollPct)) ? Math.max(0, Math.min(100, Math.round(Number(r?.scrollPct)))) : 0, o = Number.isFinite(Number(r?.totalPracticeCount)) ? Math.max(0, Math.min(60, Math.round(Number(r?.totalPracticeCount)))) : 0, s = {};
+		if (r?.solvedMap && typeof r.solvedMap == "object" && !Array.isArray(r.solvedMap)) for (let [e, t] of Object.entries(r.solvedMap).slice(0, 48)) t === !0 && /^[0-9]+-[0-9]+$/.test(e) && (s[e] = !0);
+		return await J(u).upsertUserCommunityReadingProgress({
+			userId: e.userId,
+			requestId: i,
+			scrollPct: a,
+			solvedMap: s,
+			totalPracticeCount: o
+		}), Y({ ok: !0 });
+	}
+	if (h === "/api/readings/my-library" && g === "GET") {
+		let e = await Q(n, u);
+		return e ? Y({
+			ok: !0,
+			...await J(u).listUserCommunityReadingLibrary(e.userId, 50)
+		}) : Y({ error: "Inicia sesión para ver tu historial." }, 401);
 	}
 	if (h.startsWith("/api/guides/")) {
 		let e = J(u), t = X(n);
