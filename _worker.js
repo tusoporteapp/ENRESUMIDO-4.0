@@ -3470,7 +3470,7 @@ for (let e of fl) {
 	}
 }
 _l.sort((e, t) => t.length - e.length);
-var eu = _l.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|"), tu = RegExp(`(?<![a-z0-9])(${eu})\\.?\\s+(\\d{1,3})\\s*[:.,]\\s*(\\d{1,3})(?:\\s*[-–—]\\s*(\\d{1,3}))?(?![a-z0-9:])`, "gi");
+var eu = _l.map((e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|"), tu = RegExp(`(^|[^a-z0-9])(${eu})\\.?\\s+(\\d{1,3})\\s*[:.,]\\s*(\\d{1,3})(?:\\s*[-–—]\\s*(\\d{1,3}))?(?![a-z0-9:])`, "gi");
 function nu(e) {
 	let t = "", n = [], r = [];
 	for (let i = 0; i < e.length;) {
@@ -3491,29 +3491,29 @@ function iu(e) {
 	if (!e || e.length < 5) return [];
 	let { folded: t, origStart: n, origEnd: r } = nu(e), i = [], a = new RegExp(tu.source, "gi"), o;
 	for (; (o = a.exec(t)) !== null;) {
-		let a = o[1].replace(/\s+/g, " ").trim().toLowerCase(), s = gl.get(a);
-		if (!s) continue;
-		let c = t.slice(o.index, o.index + o[0].length).match(/^\S+(?:\s+\S+)?\.?\s+\d{1,3}\s*([:.,])\s*\d{1,3}/)?.[1] ?? ":";
-		if (a.length <= 2 && c !== ":") continue;
-		if (a === "am" || a === "is" || a === "he" || a === "la") {
-			let e = t.slice(Math.max(0, o.index - 2), o.index);
-			if (/\d\s*$/.test(e) || c !== ":") continue;
+		let a = o[1]?.length ?? 0, s = o.index + a, c = o[0].length - a, l = o[2].replace(/\s+/g, " ").trim().toLowerCase(), u = gl.get(l);
+		if (!u) continue;
+		let d = t.slice(s, s + c).match(/^\S+(?:\s+\S+)?\.?\s+\d{1,3}\s*([:.,])\s*\d{1,3}/)?.[1] ?? ":";
+		if (l.length <= 2 && d !== ":") continue;
+		if (l === "am" || l === "is" || l === "he" || l === "la") {
+			let e = t.slice(Math.max(0, s - 2), s);
+			if (/\d\s*$/.test(e) || d !== ":") continue;
 		}
-		let l = Number(o[2]), u = Number(o[3]), d = o[4] ? Number(o[4]) : u;
-		if (!Number.isInteger(l) || l < 1 || l > s.maxChapter || !Number.isInteger(u) || u < 1 || u > ml) continue;
-		let f = u;
-		Number.isInteger(d) && d >= u && d <= ml && (f = Math.min(d, u + pl));
-		let p = n[o.index] ?? o.index, m = r[o.index + o[0].length - 1] ?? p + o[0].length, h = e.slice(p, m);
+		let f = Number(o[3]), p = Number(o[4]), m = o[5] ? Number(o[5]) : p;
+		if (!Number.isInteger(f) || f < 1 || f > u.maxChapter || !Number.isInteger(p) || p < 1 || p > ml) continue;
+		let h = p;
+		Number.isInteger(m) && m >= p && m <= ml && (h = Math.min(m, p + pl));
+		let g = n[s] ?? s, _ = r[s + c - 1] ?? g + c, v = e.slice(g, _);
 		i.push({
-			rawMatch: h,
-			canonicalRef: ru(s.name, l, u, f),
-			bookId: s.id,
-			bookName: s.name,
-			chapter: l,
-			verseStart: u,
-			verseEnd: f,
-			startIndex: p,
-			endIndex: m
+			rawMatch: v,
+			canonicalRef: ru(u.name, f, p, h),
+			bookId: u.id,
+			bookName: u.name,
+			chapter: f,
+			verseStart: p,
+			verseEnd: h,
+			startIndex: g,
+			endIndex: _
 		});
 	}
 	return i;
@@ -3674,7 +3674,7 @@ var su = [
 		pattern: /\b(la creacion|principio creo dios)\b/,
 		refs: ["Génesis 1:1-5", "Génesis 1:26-31"]
 	}
-], cu = RegExp(`(?<![a-z0-9])(${eu})\\.?\\s+(\\d{1,3})(?![\\s]*[:.,]\\s*\\d|[a-z0-9])`, "gi"), lu = /* @__PURE__ */ new Set(/* @__PURE__ */ "am.is.he.la.ex.pr.os.mr.ga.ef.mt.mc.lc.jn.ro.rm.gn.lv.nm.dt.jc.rt.sl.ec.ct.jr.lm.ez.dn.jl.mi.na.ap.col.est.job".split("."));
+], cu = RegExp(`(^|[^a-z0-9])(${eu})\\.?\\s+(\\d{1,3})(?![\\s]*[:.,]\\s*\\d|[a-z0-9])`, "gi"), lu = /* @__PURE__ */ new Set(/* @__PURE__ */ "am.is.he.la.ex.pr.os.mr.ga.ef.mt.mc.lc.jn.ro.rm.gn.lv.nm.dt.jc.rt.sl.ec.ct.jr.lm.ez.dn.jl.mi.na.ap.col.est.job".split("."));
 function uu(e) {
 	let t = [
 		e.title ?? "",
@@ -3693,11 +3693,11 @@ function uu(e) {
 	if (r.length < 6) {
 		let e = new RegExp(cu.source, "gi"), t;
 		for (; (t = e.exec(a)) !== null && r.length < 6;) {
-			let e = t[1].replace(/\s+/g, " ").trim().toLowerCase();
+			let e = t[2].replace(/\s+/g, " ").trim().toLowerCase();
 			if (e.length <= 2 || lu.has(e)) continue;
 			let n = gl.get(e);
 			if (!n) continue;
-			let r = Number(t[2]);
+			let r = Number(t[3]);
 			!Number.isInteger(r) || r < 1 || r > n.maxChapter || i(au(`${n.name} ${r}:1-6`));
 		}
 	}
@@ -6696,7 +6696,7 @@ function rp(e) {
 		async saveDailyNewsEdition(t) {
 			let n = t.editorialTier === "blog" ? "blog" : "rss";
 			await e.prepare("CREATE TABLE IF NOT EXISTS daily_news_editions (\n            edition_id TEXT PRIMARY KEY,\n            country_code TEXT NOT NULL,\n            edition_date TEXT NOT NULL,\n            headline TEXT NOT NULL,\n            editorial_intro TEXT NOT NULL DEFAULT '',\n            editorial_tier TEXT NOT NULL DEFAULT 'blog',\n            items_json TEXT NOT NULL,\n            source_count INTEGER NOT NULL DEFAULT 0,\n            status TEXT NOT NULL DEFAULT 'ready',\n            attempts INTEGER NOT NULL DEFAULT 0,\n            created_at INTEGER NOT NULL,\n            updated_at INTEGER NOT NULL\n          )").run().catch(() => void 0);
-			let r = () => e.prepare("INSERT INTO daily_news_editions (\n              edition_id, country_code, edition_date, headline, editorial_intro, editorial_tier, items_json, source_count, status, attempts, created_at, updated_at\n            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ready', 1, ?, ?)\n            ON CONFLICT(edition_id) DO UPDATE SET\n              headline = excluded.headline,\n              editorial_intro = excluded.editorial_intro,\n              editorial_tier = excluded.editorial_tier,\n              items_json = excluded.items_json,\n              source_count = excluded.source_count,\n              status = 'ready',\n              updated_at = excluded.updated_at").bind(t.id, t.countryCode, t.editionDate, t.headline, t.editorialIntro, n, JSON.stringify(t.items), t.sourceCount, t.createdAt, t.updatedAt).run();
+			let r = () => e.prepare("INSERT INTO daily_news_editions (\n              edition_id, country_code, edition_date, headline, editorial_intro, editorial_tier, items_json, source_count, status, attempts, created_at, updated_at\n            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ready', 1, ?, ?)\n            ON CONFLICT(edition_id) DO UPDATE SET\n              headline = excluded.headline,\n              editorial_intro = excluded.editorial_intro,\n              editorial_tier = excluded.editorial_tier,\n              items_json = excluded.items_json,\n              source_count = excluded.source_count,\n              status = 'ready',\n              attempts = daily_news_editions.attempts + 1,\n              updated_at = excluded.updated_at").bind(t.id, t.countryCode, t.editionDate, t.headline, t.editorialIntro, n, JSON.stringify(t.items), t.sourceCount, t.createdAt, t.updatedAt).run();
 			try {
 				await r();
 			} catch {
@@ -6705,7 +6705,7 @@ function rp(e) {
 		},
 		async markDailyNewsEditionFailed(t, n, r = Date.now()) {
 			let i = el(t, n), a = String(t || "CO").toUpperCase();
-			await e.prepare("INSERT INTO daily_news_editions (\n            edition_id, country_code, edition_date, headline, editorial_intro, items_json, source_count, status, attempts, created_at, updated_at\n          ) VALUES (?, ?, ?, '', '', '[]', 0, 'failed', 1, ?, ?)\n          ON CONFLICT(edition_id) DO UPDATE SET\n            status = 'failed',\n            attempts = daily_news_editions.attempts + 1,\n            updated_at = excluded.updated_at").bind(i, a, n, r, r).run().catch(() => void 0);
+			await e.prepare("INSERT INTO daily_news_editions (\n            edition_id, country_code, edition_date, headline, editorial_intro, items_json, source_count, status, attempts, created_at, updated_at\n          ) VALUES (?, ?, ?, '', '', '[]', 0, 'failed', 1, ?, ?)\n          ON CONFLICT(edition_id) DO UPDATE SET\n            status = CASE WHEN daily_news_editions.status = 'ready' THEN 'ready' ELSE 'failed' END,\n            attempts = daily_news_editions.attempts + 1,\n            updated_at = excluded.updated_at").bind(i, a, n, r, r).run().catch(() => void 0);
 		},
 		async toggleDailyNewsLike(t, n) {
 			await e.prepare("CREATE TABLE IF NOT EXISTS daily_news_likes (\n            edition_id TEXT NOT NULL,\n            user_id TEXT NOT NULL,\n            created_at INTEGER NOT NULL,\n            PRIMARY KEY (edition_id, user_id)\n          )").run().catch(() => void 0);
@@ -12635,20 +12635,21 @@ var gb = 8, _b = 6e5, e8 = 20, t8 = 6e4, n8 = 500, r8 = 16384, i8 = null, a8 = 0
 			return v.get(el(e, t)) ?? null;
 		},
 		async saveDailyNewsEdition(e) {
+			let t = v.get(e.id);
 			_.set(e.id, {
 				...e,
 				editorialTier: e.editorialTier === "blog" ? "blog" : "rss",
 				items: e.items.map((e) => ({ ...e }))
 			}), v.set(e.id, {
 				status: "ready",
-				attempts: 1,
+				attempts: (t?.attempts ?? 0) + 1,
 				updatedAt: e.updatedAt
 			});
 		},
 		async markDailyNewsEditionFailed(e, t, n = Date.now()) {
 			let r = el(e, t), i = v.get(r);
 			v.set(r, {
-				status: "failed",
+				status: i?.status === "ready" ? "ready" : "failed",
 				attempts: (i?.attempts ?? 0) + 1,
 				updatedAt: n
 			});
@@ -13972,7 +13973,7 @@ async function e5(n, u, d) {
 			}
 			let a = Date.now(), o = `curatorchat:u:${r.userId}:${t}`, s = 6e5, c = f6.get(o);
 			if (c && a - c.windowStart < s) {
-				if (c.count >= 30) return Y({ error: "El Bibliotecario está ordenando los estantes. Intenta de nuevo en unos minutos." }, 429);
+				if (c.count >= 30) return Y({ error: "Crear tu EnResumido está muy ocupado en este momento. Intenta de nuevo en unos minutos." }, 429);
 				c.count += 1;
 			} else {
 				if (f6.size > 1500) for (let [e, t] of f6) a - t.windowStart >= s && f6.delete(e);
@@ -15662,7 +15663,12 @@ async function e5(n, u, d) {
 			if (!t) return Y({ error: "Inicia sesión para unirte a la sala." }, 401);
 			let r = u.CLUB_LIVE_SECRET?.trim() || "";
 			if (!r) return Y({ error: "Salas en tiempo real no configuradas." }, 503);
-			let i = await e.getUserSafetyStatus(t.userId), a = 3e5, o = Date.now();
+			let i = await e.getUserSafetyStatus(t.userId);
+			if (!i.canUseVoice) return Y({
+				error: S(i),
+				blockedReason: i.blockedReason
+			}, 403);
+			let a = 3e5, o = Date.now();
 			return Y({
 				token: await e0(r, {
 					uid: t.userId,
