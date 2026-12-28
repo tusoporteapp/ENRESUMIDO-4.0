@@ -2287,17 +2287,17 @@ function oc(e, t) {
 				};
 			}
 		}
-		let u = r.baseFolded.length >= 4 && n.baseFolded.length >= 4 && (r.baseFolded === n.baseFolded || r.baseFolded.length >= 5 && n.baseFolded.includes(r.baseFolded) || n.baseFolded.length >= 5 && r.baseFolded.includes(n.baseFolded)), d = i.length > 0 ? i : r.coreTokens, f = !1;
-		if (d.length > 0) {
-			let e = d.filter((e) => ac(e, l, n.folded)).length;
-			f = d.length <= 2 ? e === d.length : e / d.length >= .65;
+		let u = r.baseFolded.length <= n.baseFolded.length ? r.baseFolded : n.baseFolded, d = r.baseFolded.length <= n.baseFolded.length ? n.baseFolded : r.baseFolded, f = u.split(/\s+/).filter(Boolean).length, p = d.split(/\s+/).filter(Boolean).length, m = u.length >= 4 && (u === d || f >= 2 && d.startsWith(`${u} `) || u.length >= 5 && u.length / Math.max(1, d.length) >= .65 && !(f === 1 && p >= 3) && d.includes(u)), h = i.length > 0 ? i : r.coreTokens, g = !1;
+		if (h.length > 0) {
+			let e = h.filter((e) => ac(e, l, n.folded)).length;
+			g = h.length <= 2 ? e === h.length : e / h.length >= .65;
 		}
-		if (!u && !f) continue;
-		let p = r.specificAngleTokens.filter((e) => !ac(e, c, s)), m = r.isAdvancedOrContinuation && !n.isAdvancedOrContinuation;
-		if (p.length > 0 || m) o ||= {
+		if (!m && !g) continue;
+		let _ = r.specificAngleTokens.filter((e) => !ac(e, c, s)), v = r.isAdvancedOrContinuation && !n.isAdvancedOrContinuation;
+		if (_.length > 0 || v) o ||= {
 			title: e.title,
 			id: e.id,
-			label: m ? "Nivel avanzado / continuación" : "Enfoque específico"
+			label: v ? "Nivel avanzado / continuación" : "Enfoque específico"
 		};
 		else return {
 			redundant: !0,
@@ -14939,56 +14939,76 @@ async function hx(n, u, d) {
 			let a = tp(i);
 			if ("error" in a) return Y({ error: a.error }, 400);
 			if (!_m(`${a.title} ${a.note}`).allowed) return Y({ error: mm }, 400);
-			let o = a.category === "Blogs";
+			let o = a.category === "Blogs", s = rp.includes(a.category), c = s && /\[Formato:\s*Libro\]/i.test(a.note);
 			if (o) {
 				if (a.title.trim().length < 3 || /^([a-z])\1{4,}$/i.test(a.title.trim())) return Y({ error: "Escribe un tema claro de al menos 3 caracteres para tu blog." }, 400);
-			} else {
+			} else if (!c) {
 				let e = fv(`${a.title} ${a.note}`);
 				if (e.status === "typo_clarification" || e.status === "gibberish") return Y({
 					error: e.clarificationReply || "Revisa la escritura del título antes de enviarlo.",
 					needsClarification: !0
 				}, 400);
 			}
-			let [s, c, l] = await Promise.all([
+			let [l, f, p] = await Promise.all([
 				e.listTopicRequests(r.userId, 150),
 				e.listCommunityReadings(r.userId, 60),
 				e.listCommunityReadingHeadings(60)
-			]), f = o ? [...c.filter((e) => e.category === "Blogs").map((e) => ({
-				id: e.requestId,
-				title: e.title,
-				subtitle: e.subtitle,
-				category: e.category
-			})), ...s.filter((e) => e.category === "Blogs").map((e) => ({
-				id: e.id,
-				title: e.title,
-				subtitle: e.note,
-				category: e.category
-			}))] : [
-				...(t8?.episodes ?? []).map((e) => ({
-					id: e.id,
-					title: e.title,
-					subtitle: e.summary?.slice(0, 140),
-					category: e.category
-				})),
-				...c.map((e) => ({
+			]);
+			if (s || o) {
+				let e = o ? [...f.filter((e) => e.category === "Blogs").map((e) => ({
 					id: e.requestId,
 					title: e.title,
-					subtitle: e.subtitle,
-					category: e.category,
-					sectionHeadings: l[e.requestId] ?? []
-				})),
-				...s.map((e) => ({
+					category: e.category
+				})), ...l.filter((e) => e.category === "Blogs").map((e) => ({
 					id: e.id,
 					title: e.title,
-					subtitle: e.note,
 					category: e.category
-				}))
-			], p = oc(`${a.title} ${a.note}`, f);
-			if (p.redundant) return Y({
-				error: `Ya existe «${p.matchedTitle}» sobre este tema. Ábrelo desde Inicio o especifica un enfoque o nivel más avanzado (por ejemplo: para negocios, entrevistas o nivel C1).`,
-				duplicate: !0,
-				existingTitle: p.matchedTitle
-			}, 409);
+				}))] : [
+					...t8?.episodes ?? [],
+					...f.map((e) => ({
+						id: e.requestId,
+						title: e.title,
+						category: e.category
+					})),
+					...l.map((e) => ({
+						id: e.id,
+						title: e.title,
+						category: e.category
+					}))
+				], t = us(a.title, e, a.category);
+				if (t) return Y({
+					error: `Ya existe «${t.title}» en EnResumido.`,
+					duplicate: !0,
+					existingTitle: t.title
+				}, 409);
+			} else {
+				let e = [
+					...(t8?.episodes ?? []).map((e) => ({
+						id: e.id,
+						title: e.title,
+						subtitle: e.summary?.slice(0, 140),
+						category: e.category
+					})),
+					...f.map((e) => ({
+						id: e.requestId,
+						title: e.title,
+						subtitle: e.subtitle,
+						category: e.category,
+						sectionHeadings: p[e.requestId] ?? []
+					})),
+					...l.map((e) => ({
+						id: e.id,
+						title: e.title,
+						subtitle: e.note,
+						category: e.category
+					}))
+				], t = oc(`${a.title} ${a.note}`, e);
+				if (t.redundant) return Y({
+					error: `Ya existe «${t.matchedTitle}» sobre este tema. Ábrelo desde Inicio o especifica un enfoque o nivel más avanzado (por ejemplo: para negocios, entrevistas o nivel C1).`,
+					duplicate: !0,
+					existingTitle: t.matchedTitle
+				}, 409);
+			}
 			let m = await e.createTopicRequest({
 				...a,
 				userId: r.userId,
