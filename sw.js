@@ -1,8 +1,9 @@
-const BUILD_VERSION = '9a71ee5e';
+const BUILD_VERSION = 'ee5d66c8';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
 const FONT_CACHE = 'enresumido-fonts-v1';
+const BIBLE_CACHE = 'enresumido-bible-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
 const MAX_CACHED_COVERS = 160;
 let coverWriteCounter = 0;
@@ -12,6 +13,7 @@ const PRESERVED_CACHES = new Set([
   FEED_CACHE,
   COVER_CACHE,
   FONT_CACHE,
+  BIBLE_CACHE,
   OFFLINE_AUDIO_CACHE,
 ]);
 
@@ -32,59 +34,58 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-BNDUbBzg.js",
-  "/assets/AdminModerationModal-DiXiaQmA.js",
-  "/assets/ClubFeedSection-B7P3LDgC.js",
-  "/assets/CommunityReadingModal-DzWDf0Ro.js",
-  "/assets/CommunityReadingsCatalogView-CL4Als02.js",
-  "/assets/CommunityView-DG0BD1Zg.js",
-  "/assets/CuratorModal-KiDcfEHC.js",
-  "/assets/DailyNewsPrefsModal-DVNB0L1B.js",
-  "/assets/DailyNewsReaderModal-Bh4WMf5h.js",
-  "/assets/DailyNewsTabView-UlY7lhLt.js",
-  "/assets/DonationCelebrationOverlay-Dz0xH8Lg.js",
-  "/assets/EpisodeInsightModal-B3uBGEbT.js",
-  "/assets/EpisodeMinigameModal-DFSFScg8.js",
-  "/assets/GuestPushGateModal-IhCF6Whe.js",
-  "/assets/LegalCenterModal-B-yBvP9C.js",
-  "/assets/ListenTogetherBar-DmvKaDJl.js",
-  "/assets/MySpaceView-CoqisRWg.js",
-  "/assets/NotesView-Xuep_T1s.js",
-  "/assets/PublicProfileModal-zNxf3kGN.js",
-  "/assets/ReportUserModal-iUN8q30B.js",
-  "/assets/RoomCreateModal-0ID4MLCN.js",
-  "/assets/RoomInviteIncomingModal-CoGAJUKQ.js",
-  "/assets/RoomInvitePickerModal-DZxC9cud.js",
-  "/assets/SafetyAgeGateModal-CMYo1Wcc.js",
-  "/assets/SagaModal-CytvJwrB.js",
-  "/assets/SearchModal-BO1XHrXz.js",
-  "/assets/ShareSheetModal-qXVhlpWD.js",
-  "/assets/SupportDonateModal-CTZre0gd.js",
-  "/assets/WelcomeModal-D18OV7nu.js",
-  "/assets/circle-check-BgnAC9Ux.js",
-  "/assets/circle-x-QJf-pLnd.js",
-  "/assets/clock-BilMK72D.js",
-  "/assets/communityReadings-DlVzi56C.js",
+  "/assets/AccountModal-D8emHw0E.js",
+  "/assets/AdminModerationModal-CvE9BRfL.js",
+  "/assets/ClubFeedSection-CRauFbME.js",
+  "/assets/CommunityReadingModal-DAczRHAT.js",
+  "/assets/CommunityReadingsCatalogView-CLye54WM.js",
+  "/assets/CommunityView-DyJQ0WOG.js",
+  "/assets/CuratorModal-DaOlIux0.js",
+  "/assets/DailyNewsPrefsModal-fd2k-hJj.js",
+  "/assets/DailyNewsReaderModal-CA56FSbo.js",
+  "/assets/DailyNewsTabView-C-WAuKVz.js",
+  "/assets/DonationCelebrationOverlay-5MGyTsUk.js",
+  "/assets/EpisodeInsightModal-kEVWYOan.js",
+  "/assets/EpisodeMinigameModal-BB_eFJa8.js",
+  "/assets/GuestPushGateModal-DuIFKlDu.js",
+  "/assets/LegalCenterModal-OJq5-DXi.js",
+  "/assets/ListenTogetherBar-D5exflHM.js",
+  "/assets/MySpaceView-F5xOfZEc.js",
+  "/assets/NotesView-Dh-Th6cM.js",
+  "/assets/PublicProfileModal-CKy_qdrv.js",
+  "/assets/ReportUserModal-CkVXSJ6F.js",
+  "/assets/RoomCreateModal-CgiucwgI.js",
+  "/assets/RoomInviteIncomingModal-DMnXoPJf.js",
+  "/assets/RoomInvitePickerModal-Ba9UaBTS.js",
+  "/assets/SafetyAgeGateModal-lx_gHq2L.js",
+  "/assets/SagaModal-DoWD4WhP.js",
+  "/assets/SearchModal-D2FoJg4P.js",
+  "/assets/ShareSheetModal-RCONsYCd.js",
+  "/assets/SupportDonateModal-CCc0VpJ5.js",
+  "/assets/WelcomeModal-BEFSOQY-.js",
+  "/assets/circle-check-k4a0EEqC.js",
+  "/assets/circle-x-Czd4s_eL.js",
+  "/assets/clock-BlNKq0Tn.js",
   "/assets/contentFormats-BsmaDmQF.js",
   "/assets/de-Cm98Cr3A.js",
   "/assets/de-Kfg5yTlQ.js",
-  "/assets/earth-DvxPKUg4.js",
+  "/assets/earth-CkHpFdB-.js",
   "/assets/en-DOG8LIsu.js",
   "/assets/en-DQwjMlFV.js",
   "/assets/fr-CupfFQbd.js",
   "/assets/fr-Dv5erizg.js",
-  "/assets/inbox-HvCXju5Z.js",
-  "/assets/index-C4PQeQsG.js",
-  "/assets/index-DafYGZfX.css",
+  "/assets/inbox-DKU90SbQ.js",
+  "/assets/index-Dfq8qBOy.css",
+  "/assets/index-Drhv6DRj.js",
   "/assets/it-CLZhVg5X.js",
   "/assets/it-DlDlwz-X.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/newspaper-Do5xv31_.js",
-  "/assets/notebook-pen-D6mUkunX.js",
+  "/assets/newspaper-BLYSHPy4.js",
+  "/assets/notebook-pen-BoFnrqji.js",
   "/assets/pt-D9QHvWlf.js",
   "/assets/pt-DFb1TsnS.js",
-  "/assets/scale-BerTSe-N.js",
-  "/assets/user-check-BC7SOZ68.js"
+  "/assets/scale-PdJkXr3q.js",
+  "/assets/user-check-BAdJ4NC7.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -525,6 +526,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Local offline Bible JSON books (pure Cache-First, immutable public-domain RV1909)
+  if (pathname.startsWith('/bible/')) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(BIBLE_CACHE);
+        const cached = await cache.match(request);
+        if (cached && cached.ok) {
+          const ct = (cached.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('json')) return cached;
+        }
+        try {
+          const res = await fetch(request);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && res.type === 'basic' && ct.includes('json')) {
+            await cache.put(request, res.clone());
+            return res;
+          }
+          return res;
+        } catch {
+          return cached || new Response(JSON.stringify({ error: 'Offline' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          });
+        }
+      })()
+    );
+    return;
+  }
+
   // Hashed Vite assets (pure Cache-First, zero background refetch)
   if (pathname.startsWith('/assets/')) {
     event.respondWith(cacheFirstAsset(request));
@@ -630,10 +660,11 @@ self.addEventListener('push', (event) => {
     typeof payload.tag === 'string' && payload.tag.startsWith('er-new-');
 
   const refreshAndNotifyClients = async () => {
+    const isReadingPush =
+      typeof payload.url === 'string' && payload.url.includes('reading=');
     if (isNewEpisodePush) {
       try {
-        // Use Edge-cached /api/feed (no ?refresh=1 query) to prevent thundering herd on broadcasts
-        const res = await fetch('/api/feed');
+        const res = await fetch(new Request('/api/feed?refresh=1', { cache: 'no-store' }));
         if (res && res.ok) {
           const cache = await caches.open(FEED_CACHE);
           await cache.put('/api/feed', res.clone());
@@ -651,11 +682,14 @@ self.addEventListener('push', (event) => {
                 type: 'ROOM_INVITE_PUSH',
                 episodeId: payload.episodeId,
                 url: payload.url,
+                tag: payload.tag,
               }
             : {
                 type: 'NEW_AUDIO_PUSH',
                 episodeId: payload.episodeId,
                 url: payload.url,
+                tag: payload.tag,
+                isReading: isReadingPush,
               }
         );
       }
