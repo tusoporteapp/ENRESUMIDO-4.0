@@ -2021,7 +2021,7 @@ var mo = /* @__PURE__ */ new Set([
 	"javascript",
 	"html",
 	"sql"
-]), ho = 10, go = 24, _o = 4, es = 3, ts = 4, ns = 20, rs = 200;
+]), ho = 18, go = 24, _o = 4, es = 3, ts = 4, ns = 20, rs = 200;
 function is(e) {
 	switch (e) {
 		case "Películas":
