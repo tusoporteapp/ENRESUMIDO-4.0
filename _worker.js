@@ -9445,7 +9445,7 @@ function p2(e, t, n) {
 function m2(e) {
 	let t = function(e, t) {
 		return f2[e && f2[e] ? e : is(t)] || "#334155";
-	}(e.coverPalette, e.category), n = h2((e.category || "LECTURA").toUpperCase()), r = h2(`${e.readingMinutes} MIN`), i = (e.requestedByUsername || "EnResumido").trim(), a = h2(i.charAt(0).toUpperCase() || "E"), o = h2(`@${i.length > 26 ? `${i.slice(0, 25).trimEnd()}…` : i}`), s = p2((e.title || "").toUpperCase(), 20, 4), c = 34 + s.length * 66, l = Math.round(128 + Math.max(0, (512 - c) / 2)), u = s.map((e, t) => `<text x="96" y="${l + 34 + t * 66 + 42}" font-family='Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' font-size="54" font-weight="700" fill="#18181A" letter-spacing="0.8">${h2(e)}</text>`).join("\n  ");
+	}(e.coverPalette, e.category), n = h2((e.category || "LECTURA").toUpperCase()), r = h2(`${e.readingMinutes} MIN`), i = (e.requestedByUsername || "EnResumido").trim(), a = h2(i.charAt(0).toUpperCase() || "E"), o = h2(`@${i.length > 26 ? `${i.slice(0, 25).trimEnd()}…` : i}`), s = (e.title || "").trim(), c = s.length, l = c <= 18 ? 84 : c <= 34 ? 70 : c <= 54 ? 58 : 48, u = c <= 18 ? 92 : c <= 34 ? 77 : c <= 54 ? 65 : 55, d = c <= 18 ? 12 : c <= 34 ? 15 : c <= 54 ? 18 : 22, f = c <= 18 ? 4 : c <= 54 ? 5 : 6, p = Math.round(l * .8), m = p2(s.toUpperCase(), d, f), h = 32 + m.length * u, g = Math.round(112 + Math.max(0, (536 - h) / 2)), _ = m.map((e, t) => `<text x="96" y="${g + 32 + t * u + p}" font-family='Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' font-size="${l}" font-weight="800" fill="#18181A" letter-spacing="-0.5">${h2(e)}</text>`).join("\n  ");
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="${h2(e.title || "EnResumido")}">
   <defs>
     <pattern id="paperGrain" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -9465,8 +9465,8 @@ function m2(e) {
   <rect x="2" y="2" width="796" height="796" fill="none" stroke="#D8CEBE" stroke-width="4" />
   <text x="96" y="78" font-family='Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' font-size="22" font-weight="700" fill="${t}" letter-spacing="2.4">${n}</text>
   <text x="738" y="78" text-anchor="end" font-family='Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' font-size="22" font-weight="700" fill="#6B645A" letter-spacing="1.8">${r}</text>
-  <rect x="96" y="${l}" width="64" height="6" rx="3" fill="${t}" />
-  ${u}
+  <rect x="96" y="${g}" width="64" height="6" rx="3" fill="${t}" />
+  ${_}
   <line x1="96" y1="674" x2="738" y2="674" stroke="#D8CEBE" stroke-width="2" />
   <circle cx="114" cy="722" r="18" fill="${t}" />
   <text x="114" y="729" text-anchor="middle" font-family='Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' font-size="18" font-weight="700" fill="#FFFFFF">${a}</text>
@@ -9484,7 +9484,7 @@ function g2(e, t = "square") {
 function _2(e) {
 	let t = e.origin.replace(/\/$/, ""), n = e.imageUrl?.trim() || "", r = /^https?:\/\//i.test(n);
 	return e.readingId ? {
-		url: `${t}/api/og-image?reading=${encodeURIComponent(e.readingId)}&v=3`,
+		url: `${t}/api/og-image?reading=${encodeURIComponent(e.readingId)}&v=4`,
 		width: 800,
 		height: 800,
 		mimeType: "image/jpeg"
