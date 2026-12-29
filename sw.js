@@ -1,9 +1,10 @@
-const BUILD_VERSION = 'ac42f3a6';
+const BUILD_VERSION = '25ce607f';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
 const FONT_CACHE = 'enresumido-fonts-v1';
 const BIBLE_CACHE = 'enresumido-bible-v1';
+const DICT_CACHE = 'enresumido-dict-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
 const MAX_CACHED_COVERS = 160;
 let coverWriteCounter = 0;
@@ -14,6 +15,7 @@ const PRESERVED_CACHES = new Set([
   COVER_CACHE,
   FONT_CACHE,
   BIBLE_CACHE,
+  DICT_CACHE,
   OFFLINE_AUDIO_CACHE,
 ]);
 
@@ -34,58 +36,58 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-BPFptvI9.js",
-  "/assets/AdminModerationModal-DFpFfGip.js",
-  "/assets/ClubFeedSection-Z3I8WQr1.js",
-  "/assets/CommunityReadingModal-T9uvD0VH.js",
-  "/assets/CommunityReadingsCatalogView-BbqpO0xh.js",
-  "/assets/CommunityView-CsTOALUY.js",
-  "/assets/CuratorModal-BIX_UqAe.js",
-  "/assets/DailyNewsPrefsModal-51RoCvxm.js",
-  "/assets/DailyNewsReaderModal-DCzilf_n.js",
-  "/assets/DailyNewsTabView-BmjUQu84.js",
-  "/assets/DonationCelebrationOverlay-CuUV6uDI.js",
-  "/assets/EpisodeInsightModal-BOxawdK3.js",
-  "/assets/EpisodeMinigameModal-CBKEtBEE.js",
-  "/assets/GuestPushGateModal-Jaj2kZA9.js",
-  "/assets/LegalCenterModal-BetsF8_Z.js",
-  "/assets/ListenTogetherBar-CbxZg29q.js",
-  "/assets/MySpaceView-C_d3thJy.js",
-  "/assets/NotesView-8U7reBKL.js",
-  "/assets/PublicProfileModal-DMGXaYk_.js",
-  "/assets/ReportUserModal-IjsNBSpR.js",
-  "/assets/RoomCreateModal-C43rlLOP.js",
-  "/assets/RoomInviteIncomingModal-D0qTzhjR.js",
-  "/assets/RoomInvitePickerModal-D2wKlSsd.js",
-  "/assets/SafetyAgeGateModal-ChE0okia.js",
-  "/assets/SagaModal-K6jY-t3H.js",
-  "/assets/SearchModal-D9Gr4sXT.js",
-  "/assets/ShareSheetModal-8xAVEu4D.js",
-  "/assets/SupportDonateModal-D6C7jXms.js",
-  "/assets/WelcomeModal-C1LBXKS6.js",
-  "/assets/circle-check-B1mVcTFL.js",
-  "/assets/circle-x-CrrtQ6Rc.js",
-  "/assets/clock-CDuSdCZ-.js",
+  "/assets/AccountModal-B0nlayuW.js",
+  "/assets/AdminModerationModal-Badavtxm.js",
+  "/assets/ClubFeedSection-YOX2vI3d.js",
+  "/assets/CommunityReadingModal-CTrStb3S.js",
+  "/assets/CommunityReadingsCatalogView-BLFGmLLv.js",
+  "/assets/CommunityView-CWGU6_lX.js",
+  "/assets/CuratorModal-2u0f-0n7.js",
+  "/assets/DailyNewsPrefsModal-DKXF2BLQ.js",
+  "/assets/DailyNewsReaderModal-D7Lc3UD3.js",
+  "/assets/DailyNewsTabView-Blmm6sI_.js",
+  "/assets/DonationCelebrationOverlay-1-1V1K_6.js",
+  "/assets/EpisodeInsightModal-BOM8FmGy.js",
+  "/assets/EpisodeMinigameModal-C6SuMbgg.js",
+  "/assets/GuestPushGateModal-BTW4fOaT.js",
+  "/assets/LegalCenterModal-CqS2WseO.js",
+  "/assets/ListenTogetherBar-BmbcnDHU.js",
+  "/assets/MySpaceView-BMjRf12N.js",
+  "/assets/NotesView-CirGXpz2.js",
+  "/assets/PublicProfileModal-DzwtmPDS.js",
+  "/assets/ReportUserModal-D8Smjib4.js",
+  "/assets/RoomCreateModal-Dw-r2hsx.js",
+  "/assets/RoomInviteIncomingModal-CHTP_hQD.js",
+  "/assets/RoomInvitePickerModal-BmVLBSE3.js",
+  "/assets/SafetyAgeGateModal-BbxMW9ST.js",
+  "/assets/SagaModal-Dq2uENEu.js",
+  "/assets/SearchModal-DYTtG6zt.js",
+  "/assets/ShareSheetModal-J2kjz0BQ.js",
+  "/assets/SupportDonateModal-87EWQprX.js",
+  "/assets/WelcomeModal-D1GkmHWI.js",
+  "/assets/circle-check-D3rat25_.js",
+  "/assets/circle-x-Cg2hIeiD.js",
+  "/assets/clock-gYO1Jh5c.js",
   "/assets/contentFormats-BsmaDmQF.js",
-  "/assets/de-Cm98Cr3A.js",
+  "/assets/de-CYDnlzJq.js",
   "/assets/de-Kfg5yTlQ.js",
-  "/assets/earth-CqtPkYdV.js",
-  "/assets/en-DOG8LIsu.js",
+  "/assets/earth-gxnQWL8z.js",
+  "/assets/en-CV1FplPz.js",
   "/assets/en-DQwjMlFV.js",
   "/assets/fr-CupfFQbd.js",
-  "/assets/fr-Dv5erizg.js",
-  "/assets/inbox-DJTv_eHu.js",
-  "/assets/index-Df_PoERt.js",
-  "/assets/index-nVImnRAW.css",
+  "/assets/fr-DoQVqBf2.js",
+  "/assets/inbox-DXLY12r1.js",
+  "/assets/index-19nCi44g.js",
+  "/assets/index-affaZao5.css",
+  "/assets/it-5l3i3oyB.js",
   "/assets/it-CLZhVg5X.js",
-  "/assets/it-DlDlwz-X.js",
   "/assets/minigames-KsJ7E686.js",
-  "/assets/newspaper-Cn_3ZlzV.js",
-  "/assets/notebook-pen-BLxrCCte.js",
+  "/assets/newspaper-D9rXCFrK.js",
+  "/assets/notebook-pen-CS-xT8OC.js",
   "/assets/pt-D9QHvWlf.js",
-  "/assets/pt-DFb1TsnS.js",
-  "/assets/scale-BDqT93t4.js",
-  "/assets/user-check-CwmElSeQ.js"
+  "/assets/pt-DKNMbtwG.js",
+  "/assets/scale-n78ffusW.js",
+  "/assets/user-check-BOoRjIXR.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -531,6 +533,35 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(BIBLE_CACHE);
+        const cached = await cache.match(request);
+        if (cached && cached.ok) {
+          const ct = (cached.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('json')) return cached;
+        }
+        try {
+          const res = await fetch(request);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && res.type === 'basic' && ct.includes('json')) {
+            await cache.put(request, res.clone());
+            return res;
+          }
+          return res;
+        } catch {
+          return cached || new Response(JSON.stringify({ error: 'Offline' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          });
+        }
+      })()
+    );
+    return;
+  }
+
+  // Local offline Spanish dictionary JSON shards (pure Cache-First, immutable Wikcionario CC BY-SA 4.0)
+  if (pathname.startsWith('/dict/')) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(DICT_CACHE);
         const cached = await cache.match(request);
         if (cached && cached.ok) {
           const ct = (cached.headers.get('content-type') || '').toLowerCase();
