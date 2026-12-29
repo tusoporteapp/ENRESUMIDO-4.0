@@ -7863,12 +7863,13 @@ function l_(e, t) {
 	if (!t || typeof t != "string") return null;
 	let n = /^==\s*Espa[ñn]ol\s*==\s*$/im.exec(t);
 	if (!n) return null;
-	let r = t.slice(n.index + n[0].length), i = /\n==[^=].*?==\s*(?:\n|$)/.exec(r), a = (i ? r.slice(0, i.index) : r).split(/\r?\n/), o = "", s = [], c = /* @__PURE__ */ new Set(), l = !1;
+	let r = t.slice(n.index + n[0].length), i = /\n==[^=].*?==\s*(?:\n|$)/.exec(r), a = (i ? r.slice(0, i.index) : r).split(/\r?\n/), o = "", s = [], c = /* @__PURE__ */ new Set(), l = !1, u = !1;
 	for (let t of a) {
 		let n = t.trim();
 		if (!n) continue;
 		let r = /^={3,}\s*(.+?)\s*={3,}$/.exec(n);
 		if (r) {
+			u = !1;
 			let e = r[1].toLowerCase();
 			if (/(etimolog|pronunciaci|véase|vease|referencia|traducciones|informaci|conjugaci|forma\s+verbal)/i.test(e)) {
 				l = !0;
@@ -7880,10 +7881,25 @@ function l_(e, t) {
 		if (l) continue;
 		let i = /^Sin[oó]nimos?:\s*(.+)$/i.exec(n);
 		if (i) {
+			u = !1;
 			for (let t of i[1].split(/[;,]/)) {
 				let n = i_(t);
 				n && n.toLowerCase() !== e.toLowerCase() && c.size < 4 && c.add(n.toLowerCase());
 			}
+			continue;
+		}
+		if (/^(Uso|Ejemplo|Ejemplos|Ant[oó]nimos?|Hiper[oó]nimos?|Hip[oó]nimos?|Relacionad[oa]s?|Ámbito|Ambito):/i.test(n)) {
+			u = !1;
+			continue;
+		}
+		if (/^\d+[.)]?$/.test(n)) {
+			u = s.length < 3;
+			continue;
+		}
+		if (u && s.length < 3) {
+			u = !1;
+			let e = a_(n.replace(/\s*Ejemplo:.*$/i, "").replace(/\s*Sin[oó]nimos?:.*$/i, "").trim());
+			e && e.length >= 8 && !r_.test(e) && (s.some((t) => t.toLowerCase() === e.toLowerCase()) || s.push(e));
 			continue;
 		}
 		let a = /^\d+[.)]?\s+(.+)$/.exec(n);
