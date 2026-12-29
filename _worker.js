@@ -7134,7 +7134,7 @@ function dm(e, t = 90) {
 }
 function fm(e) {
 	if (typeof e != "string") return;
-	let t = tm(e.trim().replace(/^http:\/\//i, "https://"));
+	let t = tm(e.trim().replace(/^\/\//, "https://").replace(/^http:\/\//i, "https://"));
 	return t ? t.toString() : void 0;
 }
 function pm(e) {
@@ -7155,69 +7155,7 @@ async function mm(e, t, n = lm, r) {
 		return null;
 	}
 }
-function hm(e, t) {
-	let n = t.trim(), r = `https://api.themoviedb.org/3${e}`;
-	return n.length > 60 ? {
-		url: r,
-		headers: { Authorization: `Bearer ${n}` }
-	} : {
-		url: `${r}${r.includes("?") ? "&" : "?"}api_key=${encodeURIComponent(n)}`,
-		headers: {}
-	};
-}
-async function gm(e) {
-	let t = e.apiKey?.trim();
-	if (!t) return [];
-	let n = e.fetchImpl ?? fetch, r = dm(e.title || e.creator || "", 80);
-	if (r.length < 2) return [];
-	let i = e.category === "Series", a = hm(`${i ? "/search/tv" : "/search/movie"}?query=${encodeURIComponent(r)}&language=es-ES&include_adult=false`, t), o = await mm(a.url, n, lm, a.headers), s = Array.isArray(o?.results) ? o.results.slice(0, 6) : [], c = [];
-	for (let t of s) {
-		if (!t?.id) continue;
-		let n = (t.title || t.name || t.original_title || t.original_name || "").trim();
-		if (!n) continue;
-		let r = t.release_date || t.first_air_date || "", a = /^\d{4}/.test(r) ? r.slice(0, 4) : void 0, o = (t.overview || "").trim(), s = t.poster_path ? fm(`https://image.tmdb.org/t/p/w342${t.poster_path}`) : void 0, l = e.creator?.trim() || (i ? "Serie TMDB" : "Cine TMDB"), u = `${n}${a ? ` (${a})` : ""}${e.creator?.trim() ? `: ${e.creator.trim()}` : ""}`;
-		c.push({
-			id: `tmdb:${i ? "tv" : "movie"}:${t.id}`,
-			title: n,
-			creator: l,
-			year: a,
-			summary: o.slice(0, 260) || (t.vote_average ? `Valoración TMDB: ${t.vote_average.toFixed(1)}/10.` : "Ficha verificada en TMDB."),
-			imageUrl: s,
-			source: "TMDB",
-			canonicalTitle: u,
-			category: e.category
-		});
-	}
-	return c;
-}
-async function _m(e) {
-	let t = e.apiKey?.trim();
-	if (!t || e.category !== "Películas" && e.category !== "Series" && e.category !== "Documentales") return null;
-	let n = e.fetchImpl ?? fetch, r = dm(e.title, 80);
-	if (r.length < 2) return null;
-	let i = (e.country || "CO").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2) || "CO", a = e.category === "Series" ? "tv" : "movie", o = hm(`/search/${a}?query=${encodeURIComponent(r)}&language=es-ES&include_adult=false`, t), s = (await mm(o.url, n, lm, o.headers))?.results?.[0];
-	if (!s?.id) return null;
-	let c = hm(`/${a}/${s.id}?language=es-ES&append_to_response=credits,watch/providers`, t), l = await mm(c.url, n, lm, c.headers);
-	if (!l?.id) return null;
-	let u = l["watch/providers"]?.results ?? {}, d = u[i] ? i : u.US ? "US" : u.ES ? "ES" : i, f = u[d], p = (e) => Array.from(new Set((e ?? []).map((e) => (e.provider_name || "").trim()).filter(Boolean))).slice(0, 6), m = l.credits?.crew?.find((e) => e.job === "Director")?.name?.trim(), h = (l.credits?.cast ?? []).map((e) => (e.name || "").trim()).filter(Boolean).slice(0, 5), g = l.release_date || l.first_air_date || s.release_date || s.first_air_date || "", _ = fm(f?.link) || `https://www.themoviedb.org/${a}/${l.id}`;
-	return {
-		tmdbId: l.id,
-		mediaType: a,
-		title: (l.title || l.name || s.title || s.name || r).trim(),
-		year: /^\d{4}/.test(g) ? g.slice(0, 4) : void 0,
-		rating: typeof l.vote_average == "number" && l.vote_average > 0 ? Math.round(l.vote_average * 10) / 10 : void 0,
-		director: m,
-		cast: h,
-		overview: (l.overview || s.overview || "").trim().slice(0, 320) || void 0,
-		posterUrl: l.poster_path ? fm(`https://image.tmdb.org/t/p/w342${l.poster_path}`) : void 0,
-		country: d,
-		watchUrl: _,
-		flatrate: p(f?.flatrate),
-		rent: p(f?.rent),
-		buy: p(f?.buy)
-	};
-}
-async function eh(e, t = fetch, n = 3) {
+async function hm(e, t = fetch, n = 3) {
 	let r = dm(e, 85);
 	if (r.length < 3) return [];
 	let i = await mm(`https://api.openalex.org/works?search=${encodeURIComponent(r)}&per-page=5&sort=cited_by_count:desc&mailto=hola@enresumido.com`, t, lm), a = [], o = /* @__PURE__ */ new Set();
@@ -7254,7 +7192,7 @@ async function eh(e, t = fetch, n = 3) {
 	}
 	return a;
 }
-function th(e) {
+function gm(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e.time;
 	if (typeof t != "string") return null;
@@ -7265,7 +7203,7 @@ function th(e) {
 	let i = n[1] === "-" ? " a. C." : "";
 	return n[3] !== "00" && n[4] !== "00" ? `${n[4]}/${n[3]}/${r}${i}` : `${r}${i}`;
 }
-async function nh(e) {
+async function _m(e) {
 	let t = e.fetchImpl ?? fetch, n = dm([e.title, e.creator].filter(Boolean).join(" "), 80);
 	if (n.length < 2) return [];
 	let r = await mm(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(n)}&language=es&uselang=es&format=json&limit=5`, t, lm), i = [];
@@ -7287,7 +7225,7 @@ async function nh(e) {
 	}
 	return i;
 }
-async function rh(e, t = fetch) {
+async function eh(e, t = fetch) {
 	let n = dm(e, 80);
 	if (n.length < 2) return null;
 	let r = ((await mm(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(n)}&language=es&uselang=es&format=json&limit=3`, t, lm))?.search ?? []).find((e) => e?.id && !/desambiguaci[oó]n|wikimedia/i.test(e.description || ""));
@@ -7302,7 +7240,7 @@ async function rh(e, t = fetch) {
 		["P571", "Fundación"]
 	], s = [];
 	for (let [e, t] of o) {
-		let n = th(a[e]?.[0]?.mainsnak?.datavalue?.value);
+		let n = gm(a[e]?.[0]?.mainsnak?.datavalue?.value);
 		n && s.push(`${t}: ${n}`);
 	}
 	let c = i.labels?.es?.value || i.labels?.en?.value || r.label || n, l = i.descriptions?.es?.value || i.descriptions?.en?.value || r.description || "", u = i.sitelinks?.eswiki?.title, d = u ? `https://es.wikipedia.org/wiki/${encodeURIComponent(u.replace(/\s+/g, "_"))}` : void 0;
@@ -7315,7 +7253,7 @@ async function rh(e, t = fetch) {
 		wikidataUrl: `https://www.wikidata.org/wiki/${encodeURIComponent(r.id)}`
 	};
 }
-function ih(e) {
+function th(e) {
 	switch ((e || "").trim().toLowerCase().slice(0, 2)) {
 		case "en": return "eng";
 		case "fr": return "fra";
@@ -7330,8 +7268,8 @@ function ih(e) {
 		default: return "eng";
 	}
 }
-async function ah(e) {
-	let t = e.fetchImpl ?? fetch, n = Math.max(1, Math.min(8, e.limit ?? 4)), r = ih(e.targetLang), i = dm(e.query, 60);
+async function nh(e) {
+	let t = e.fetchImpl ?? fetch, n = Math.max(1, Math.min(8, e.limit ?? 4)), r = th(e.targetLang), i = dm(e.query, 60);
 	if (!i) return [];
 	let a = async (e) => {
 		let n = e ? "&has_audio=yes" : "", a = await mm(`https://tatoeba.org/en/api_v0/search?from=${r}&to=spa&query=${encodeURIComponent(i)}${n}&sort=relevance`, t, lm);
@@ -7360,75 +7298,118 @@ async function ah(e) {
 	}
 	return s;
 }
+var rh = {
+	meditaciones: "Meditations",
+	"el arte de la guerra": "The Art of War",
+	"el principe": "The Prince",
+	"don quijote": "Don Quixote",
+	"don quijote de la mancha": "Don Quixote",
+	"crimen y castigo": "Crime and Punishment",
+	"orgullo y prejuicio": "Pride and Prejudice",
+	"asi hablo zaratustra": "Thus Spake Zarathustra",
+	"la republica": "The Republic",
+	"etica a nicomaco": "Nicomachean Ethics",
+	"la metamorfosis": "Metamorphosis",
+	frankenstein: "Frankenstein",
+	dracula: "Dracula",
+	"el retrato de dorian gray": "The Picture of Dorian Gray",
+	"guerra y paz": "War and Peace",
+	"la iliada": "The Iliad",
+	"la odisea": "The Odyssey",
+	"la divina comedia": "Divine Comedy",
+	"el contrato social": "The Social Contract",
+	"la riqueza de las naciones": "Wealth of Nations",
+	"los miserables": "Les Miserables",
+	"el conde de montecristo": "The Count of Monte Cristo",
+	"alicia en el pais de las maravillas": "Alice in Wonderland",
+	"el origen de las especies": "On the Origin of Species",
+	"moby dick": "Moby Dick",
+	hamlet: "Hamlet",
+	"romeo y julieta": "Romeo and Juliet",
+	"cumbres borrascosas": "Wuthering Heights"
+}, ih = /* @__PURE__ */ new Set([
+	"el",
+	"la",
+	"los",
+	"las",
+	"un",
+	"una",
+	"de",
+	"del",
+	"y",
+	"en",
+	"the",
+	"of",
+	"and",
+	"a",
+	"to",
+	"in"
+]);
+function ah(e) {
+	return um(e).split(" ").filter((e) => e.length >= 3 && !ih.has(e));
+}
 async function oh(e) {
 	let t = e.fetchImpl ?? fetch, n = dm(e.title, 80);
 	if (n.length < 3) return null;
-	let r = await mm(`https://gutendex.com/books/?search=${encodeURIComponent(n)}&languages=es,en`, t, lm), i = Array.isArray(r?.results) ? r.results : [];
-	if (i.length === 0) return null;
-	let a = /* @__PURE__ */ new Set([
-		"el",
-		"la",
-		"los",
-		"las",
-		"un",
-		"una",
-		"de",
-		"del",
-		"y",
-		"en",
-		"the",
-		"of",
-		"and",
-		"a",
-		"to",
-		"in"
-	]), o = um(n).split(" ").filter((e) => e.length >= 3 && !a.has(e));
-	if (o.length === 0) return null;
-	let s = um(e.creator || "");
-	for (let e of i) {
+	let r = rh[um(n)], i = r || n, a = ah(n), o = r ? ah(r) : [];
+	if (a.length === 0 && o.length === 0) return null;
+	let s = await mm(`https://gutendex.com/books/?search=${encodeURIComponent(i)}`, t, 6500), c = Array.isArray(s?.results) ? s.results : [];
+	if (c.length === 0) return null;
+	let l = um(e.creator || ""), u = [];
+	for (let e of c) {
 		if (!e?.id || !e.title) continue;
-		let t = um(e.title);
-		if (o.filter((e) => t.includes(e)).length / o.length < .75) continue;
-		let n = (e.authors ?? []).map((e) => (e.name || "").trim()).filter(Boolean);
-		if (s.length >= 4 && n.length > 0) {
-			let e = um(n.join(" "));
-			if (!s.split(" ").filter((e) => e.length >= 3).some((t) => e.includes(t))) continue;
+		let t = (e.languages ?? []).map((e) => e.toLowerCase()), n = t.includes("es"), r = t.includes("en");
+		if (!n && !r) continue;
+		let i = um(e.title), s = a.length > 0 ? a.filter((e) => i.includes(e)).length / a.length : 0, c = o.length > 0 ? o.filter((e) => i.includes(e)).length / o.length : 0;
+		if (Math.max(s, c) < .7) continue;
+		let d = (e.authors ?? []).map((e) => (e.name || "").trim()).filter(Boolean);
+		if (l.length >= 4 && d.length > 0) {
+			let e = um(d.join(" "));
+			if (!l.split(" ").filter((e) => e.length >= 3).some((t) => e.includes(t))) continue;
 		}
-		let r = e.formats ?? {}, i = fm(r["text/html; charset=utf-8"]) || fm(r["text/html"]) || `https://www.gutenberg.org/ebooks/${e.id}`, a = fm(r["application/epub+zip"]);
-		return {
-			id: e.id,
-			title: e.title.trim(),
-			authors: n,
-			language: (e.languages?.[0] || "es").toLowerCase(),
-			readUrl: i,
-			epubUrl: a,
-			downloadCount: typeof e.download_count == "number" ? e.download_count : 0
-		};
+		u.push({
+			book: e,
+			langRank: +!n
+		});
 	}
-	return null;
+	if (u.length === 0) return null;
+	u.sort((e, t) => e.langRank - t.langRank || (t.book.download_count ?? 0) - (e.book.download_count ?? 0));
+	let d = u[0].book, f = d.formats ?? {}, p = fm(f["text/html; charset=utf-8"]) || fm(f["text/html"]) || `https://www.gutenberg.org/ebooks/${d.id}`, m = fm(f["application/epub+zip"]);
+	return {
+		id: d.id,
+		title: d.title.trim(),
+		authors: (d.authors ?? []).map((e) => (e.name || "").trim()).filter(Boolean),
+		language: u[0].langRank === 0 ? "es" : (d.languages?.[0] || "en").toLowerCase(),
+		readUrl: p,
+		epubUrl: m,
+		downloadCount: typeof d.download_count == "number" ? d.download_count : 0
+	};
 }
 async function sh(e, t = fetch, n = 3) {
 	let r = dm(e, 75);
 	if (r.length < 3) return [];
-	let i = await mm(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(r)}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=480&format=json`, t, lm), a = Object.values(i?.query?.pages ?? {}).sort((e, t) => (e.index ?? 99) - (t.index ?? 99)), o = [];
-	for (let e of a) {
-		if (o.length >= n) break;
-		let t = e.imageinfo?.[0];
-		if (!t) continue;
-		let r = (t.mime || "").toLowerCase();
-		if (r !== "image/jpeg" && r !== "image/png") continue;
-		let i = (e.title || "").replace(/^File:/i, "").replace(/\.[a-z0-9]+$/i, "").trim();
-		if (/icon|logo|flag_of|coat_of_arms|map_of_the_world|blank|stub|commons-logo/i.test(i)) continue;
-		let a = fm(t.thumburl), s = fm(t.descriptionurl);
-		a && s && a.includes("upload.wikimedia.org") && o.push({
-			title: i.replace(/_/g, " ").slice(0, 90),
-			thumbUrl: a,
-			pageUrl: s,
-			artist: pm(t.extmetadata?.Artist?.value || "").slice(0, 60) || void 0,
-			license: pm(t.extmetadata?.LicenseShortName?.value || "").slice(0, 35) || void 0
+	let i = async (e) => mm(`https://es.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(e.replace(/\s+/g, "_"))}`, t, lm), a = await i(r);
+	if (!a?.items || a.items.length === 0) {
+		let e = await mm(`https://es.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(r)}&limit=1&namespace=0&format=json`, t, lm), n = Array.isArray(e?.[1]) ? String(e[1][0] || "").trim() : "";
+		n && (a = await i(n));
+	}
+	let o = /(?:\.svg$|firma_|flag_of_|coat_of_arms|icon|logo|commons-logo|symbol_|disambig|stub|map_of_the_world)/i, s = [];
+	for (let e of a?.items ?? []) {
+		if (s.length >= n) break;
+		if (e?.type !== "image" || !e.title) continue;
+		let t = e.title.replace(/^(?:Archivo|File):/i, "").trim();
+		if (!t || o.test(t)) continue;
+		let r = fm(e.srcset?.[0]?.src);
+		if (!r || !r.includes("upload.wikimedia.org") && !r.includes("thumb.wikimedia.org")) continue;
+		let i = pm(e.caption?.text || "").slice(0, 90) || t.replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " ").slice(0, 90), a = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.replace(/\s+/g, "_"))}`;
+		s.push({
+			title: i,
+			thumbUrl: r,
+			pageUrl: a,
+			license: "Wikimedia Commons"
 		});
 	}
-	return o;
+	return s;
 }
 async function ch(e = fetch, t = 8) {
 	let n = Date.now(), r = /^(Wikipedia|Especial|Anexo|Portal|Ayuda|Archivo|Categoría|Plantilla|Módulo|Main_Page|Cookie|Cleopatra_disambig)/i, i = /\b(porno|xxx|sex|hentai|desnud|erotic|prostitut|onlyfans|xnxx|xvideos)\b/i;
@@ -7718,7 +7699,7 @@ function hh(e) {
 	return /\b(github|open source|codigo abierto|linux|python|javascript|typescript|react|rust|golang|docker|kubernetes|api|software|app|framework|emulacion|emulador|algoritmo|servidor|database|base de datos|postgres|sqlite|cloudflare|windows|macos|android|ios|herramienta|wsm|git\b)\b/.test(t);
 }
 async function gh(e) {
-	let t = e.fetchImpl ?? fetch, n = e.text || "", r = /https?:\/\/(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i.exec(n), i = "";
+	let t = e.fetchImpl ?? fetch, n = e.text || "", r = /(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i.exec(n), i = "";
 	if (r) i = `${r[1]}/${r[2].replace(/\.git$/i, "").replace(/\/$/, "")}`;
 	else if (hh(n)) {
 		let e = dm(n, 60);
@@ -7754,45 +7735,37 @@ async function _h(e, t = fetch, n = 3) {
 	return a;
 }
 async function eg(e) {
-	let t = e.fetchImpl ?? fetch, { title: n, category: r, creator: i, country: a, targetLang: o, tmdbApiKey: s } = e, c = dm(n, 90), l = r === "Películas" || r === "Series" || r === "Documentales", u = r === "Libros", d = r === "Historia" || r === "Biografías", f = r === "Blogs" || r === "Estudio", p = r === "Estudio" && !!o, [m, h, g, _, v, y, b, x, S] = await Promise.allSettled([
-		l && s ? _m({
-			title: c,
-			category: r,
-			country: a,
-			apiKey: s,
-			fetchImpl: t
-		}) : Promise.resolve(null),
-		u ? oh({
-			title: c,
+	let t = e.fetchImpl ?? fetch, { title: n, category: r, creator: i, country: a, targetLang: o } = e, s = dm(n, 90), c = /(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i.exec(n), l = c ? c[2].replace(/\.git$/i, "") : s, u = r === "Películas" || r === "Series" || r === "Documentales", d = r === "Libros", f = r === "Historia" || r === "Biografías", p = r === "Blogs" || r === "Estudio", m = r === "Estudio" && !!o, h = p && (!!c || hh(n)), [g, _, v, y, b, x, S, C] = await Promise.allSettled([
+		d ? oh({
+			title: s,
 			creator: i,
 			fetchImpl: t
 		}) : Promise.resolve(null),
-		u || r === "Documentales" || f ? eh(c, t, 3) : Promise.resolve([]),
-		d || u || l ? rh(c, t) : Promise.resolve(null),
-		d || r === "Documentales" ? sh(c, t, 3) : Promise.resolve([]),
-		p && o ? ah({
+		d || r === "Documentales" || p ? hm(s, t, 3) : Promise.resolve([]),
+		f || d || u ? eh(s, t) : Promise.resolve(null),
+		f || r === "Documentales" ? sh(s, t, 3) : Promise.resolve([]),
+		m && o ? nh({
 			query: "good",
 			targetLang: o,
 			fetchImpl: t,
 			limit: 4
 		}) : Promise.resolve([]),
-		(r === "Blogs" || r === "Documentales" || u) && dh(c) ? fh(c, a, t) : Promise.resolve(null),
-		f && hh(c) ? gh({
-			text: c,
+		(r === "Blogs" || r === "Documentales" || d) && dh(s) ? fh(s, a, t) : Promise.resolve(null),
+		h ? gh({
+			text: n,
 			fetchImpl: t
 		}) : Promise.resolve(null),
-		f && hh(c) ? _h(c, t, 3) : Promise.resolve([])
+		h ? _h(l, t, 3) : Promise.resolve([])
 	]);
 	return {
-		tmdbWatch: m.status === "fulfilled" ? m.value : null,
-		gutenberg: h.status === "fulfilled" ? h.value : null,
-		studies: g.status === "fulfilled" ? g.value : [],
-		wikidata: _.status === "fulfilled" ? _.value : null,
-		commonsImages: v.status === "fulfilled" ? v.value : [],
-		tatoeba: y.status === "fulfilled" ? y.value : [],
-		worldBank: b.status === "fulfilled" ? b.value : null,
-		githubRepo: x.status === "fulfilled" ? x.value : null,
-		hackerNews: S.status === "fulfilled" ? S.value : []
+		gutenberg: g.status === "fulfilled" ? g.value : null,
+		studies: _.status === "fulfilled" ? _.value : [],
+		wikidata: v.status === "fulfilled" ? v.value : null,
+		commonsImages: y.status === "fulfilled" ? y.value : [],
+		tatoeba: b.status === "fulfilled" ? b.value : [],
+		worldBank: x.status === "fulfilled" ? x.value : null,
+		githubRepo: S.status === "fulfilled" ? S.value : null,
+		hackerNews: C.status === "fulfilled" ? C.value : []
 	};
 }
 // server/workLookup.ts
@@ -8089,7 +8062,7 @@ function e_(e, t, n = "") {
 				let e = s.filter((e) => n.includes(e)).length;
 				r += e * 14;
 			}
-			return e.imageUrl && (r += 10), e.source === "TMDB" && (r += 18), e.source === "Biblia RVR1960" && (r += 20), r;
+			return e.imageUrl && (r += 10), e.source === "Biblia RVR1960" && (r += 20), r;
 		};
 		return n(t) - n(e);
 	}), l.slice(0, c);
@@ -8100,7 +8073,7 @@ async function t_(e) {
 	let r = e.fetchImpl ?? fetch, i = [], a = [t, n].filter(Boolean).join(" ");
 	switch (e.category) {
 		case "Libros":
-			i.push(fg(t, n, "Libros", r)), i.push(pg(t, n, "Libros", r)), i.push(nh({
+			i.push(fg(t, n, "Libros", r)), i.push(pg(t, n, "Libros", r)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Libros",
@@ -8108,13 +8081,7 @@ async function t_(e) {
 			}));
 			break;
 		case "Películas":
-			e.tmdbApiKey && i.push(gm({
-				title: t,
-				creator: n,
-				category: "Películas",
-				apiKey: e.tmdbApiKey,
-				fetchImpl: r
-			})), i.push(mg(t, n, "Películas", r)), i.push(gg(`${a} película`, "Películas", r, 4)), i.push(nh({
+			i.push(mg(t, n, "Películas", r)), i.push(gg(`${a} película`, "Películas", r, 4)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Películas",
@@ -8122,13 +8089,7 @@ async function t_(e) {
 			}));
 			break;
 		case "Series":
-			e.tmdbApiKey && i.push(gm({
-				title: t,
-				creator: n,
-				category: "Series",
-				apiKey: e.tmdbApiKey,
-				fetchImpl: r
-			})), i.push(hg(t || n, "Series", r)), i.push(gg(`${a} serie de televisión`, "Series", r, 4)), i.push(nh({
+			i.push(hg(t || n, "Series", r)), i.push(gg(`${a} serie de televisión`, "Series", r, 4)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Series",
@@ -8136,13 +8097,7 @@ async function t_(e) {
 			}));
 			break;
 		case "Documentales":
-			e.tmdbApiKey && i.push(gm({
-				title: t,
-				creator: n,
-				category: "Documentales",
-				apiKey: e.tmdbApiKey,
-				fetchImpl: r
-			})), i.push(mg(t, n, "Documentales", r)), i.push(gg(`${a} documental`, "Documentales", r, 5)), i.push(nh({
+			i.push(mg(t, n, "Documentales", r)), i.push(gg(`${a} documental`, "Documentales", r, 5)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Documentales",
@@ -8150,7 +8105,7 @@ async function t_(e) {
 			}));
 			break;
 		case "Historia":
-			i.push(gg(a, "Historia", r, 6)), i.push(nh({
+			i.push(gg(a, "Historia", r, 6)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Historia",
@@ -8158,7 +8113,7 @@ async function t_(e) {
 			}));
 			break;
 		case "Biografías":
-			i.push(gg(a, "Biografías", r, 6)), i.push(nh({
+			i.push(gg(a, "Biografías", r, 6)), i.push(_m({
 				title: t,
 				creator: n,
 				category: "Biografías",
@@ -15492,8 +15447,7 @@ async function fC(n, u, d) {
 				category: t,
 				creator: r,
 				country: a,
-				targetLang: i,
-				tmdbApiKey: u.TMDB_API_KEY
+				targetLang: i
 			})
 		}, 200, { cacheControl: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" });
 	}
@@ -15506,7 +15460,7 @@ async function fC(n, u, d) {
 		let e = (f.searchParams.get("lang") || "en").trim().toLowerCase().slice(0, 8), t = (f.searchParams.get("q") || "").trim().slice(0, 80);
 		return t ? Y({
 			ok: !0,
-			examples: await ah({
+			examples: await nh({
 				query: t,
 				targetLang: e,
 				limit: 4
@@ -17635,8 +17589,7 @@ async function fC(n, u, d) {
 				candidates: c === "book" && !p ? await t_({
 					category: d,
 					title: a,
-					creator: o,
-					tmdbApiKey: u.TMDB_API_KEY
+					creator: o
 				}) : [],
 				exactExisting: _,
 				formatMismatch: p
