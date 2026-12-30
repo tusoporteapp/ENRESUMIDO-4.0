@@ -1,4 +1,4 @@
-const BUILD_VERSION = '81431b46';
+const BUILD_VERSION = 'c2fd419e';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -6,8 +6,11 @@ const FONT_CACHE = 'enresumido-fonts-v1';
 const BIBLE_CACHE = 'enresumido-bible-v1';
 const DICT_CACHE = 'enresumido-dict-v1';
 const OFFLINE_AUDIO_CACHE = 'enresumido-offline-audio-v1';
-const MAX_CACHED_COVERS = 160;
+const MAX_CACHED_COVERS = 360;
 let coverWriteCounter = 0;
+
+const EXTERNAL_COVER_HOST_RE =
+  /(?:^|\.)(?:upload\.wikimedia\.org|covers\.openlibrary\.org|books\.google\.com|mzstatic\.com|static\.tvmaze\.com|api\.openverse\.org|images\.openverse\.org)$/i;
 
 const PRESERVED_CACHES = new Set([
   SHELL_CACHE,
@@ -36,56 +39,44 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-mHTHa9Ah.js",
-  "/assets/AdminModerationModal-DulNftrq.js",
-  "/assets/ClubFeedSection-BlaSZdrV.js",
-  "/assets/CommunityReadingModal-Dc95H2yy.js",
-  "/assets/CommunityReadingsCatalogView-D21dpbSD.js",
-  "/assets/CommunityView-Dete9cPI.js",
-  "/assets/CuratorModal-Bxf2QRCD.js",
-  "/assets/DailyNewsPrefsModal-DgnCk9gf.js",
-  "/assets/DailyNewsReaderModal-BbdqanuW.js",
-  "/assets/DailyNewsTabView-DCK-027Y.js",
-  "/assets/DonationCelebrationOverlay-DeLyorwD.js",
-  "/assets/EpisodeInsightModal-anGWg6L2.js",
-  "/assets/EpisodeMinigameModal-Dh1rYdfZ.js",
-  "/assets/GuestPushGateModal-GY3OOPKx.js",
-  "/assets/LegalCenterModal-DZK5Add8.js",
-  "/assets/ListenTogetherBar-CGiLafS2.js",
-  "/assets/MySpaceView-mvSOLfSt.js",
-  "/assets/NotesView-CzwHEMMM.js",
-  "/assets/PublicProfileModal-CLgWhvkd.js",
-  "/assets/ReportUserModal-DIzT8_eG.js",
-  "/assets/RoomCreateModal-CZZKlUgU.js",
-  "/assets/RoomInviteIncomingModal-Dfm8rjXo.js",
-  "/assets/RoomInvitePickerModal-Dea95GcF.js",
-  "/assets/SafetyAgeGateModal-DLAqmVzz.js",
-  "/assets/SagaModal-DsiqQNq3.js",
-  "/assets/SearchModal-BSSJJwTg.js",
-  "/assets/ShareSheetModal-0L4l2zFd.js",
-  "/assets/SupportDonateModal-BEPpn7ID.js",
-  "/assets/WelcomeModal-DgiCEbqS.js",
-  "/assets/circle-check-Xtr0qeNz.js",
-  "/assets/circle-x-c-QFZogY.js",
-  "/assets/clock-C6fNAZn_.js",
-  "/assets/contentFormats-CgmwTq4K.js",
+  "/assets/AccountModal-BrZLvFlM.js",
+  "/assets/AdminModerationModal-CSTwSV-p.js",
+  "/assets/CommunityReadingModal-WbdjraW1.js",
+  "/assets/DailyNewsPrefsModal-CUul9jLI.js",
+  "/assets/DailyNewsReaderModal-2_0-5wfL.js",
+  "/assets/DailyNewsTabView-C-YIRwTZ.js",
+  "/assets/DonationCelebrationOverlay-BYYi7cqk.js",
+  "/assets/EpisodeInsightModal-0qWPRq5U.js",
+  "/assets/EpisodeMinigameModal-4ka0BzCp.js",
+  "/assets/GuestPushGateModal-D5ZlHlwo.js",
+  "/assets/LegalCenterModal-DvDyZiDY.js",
+  "/assets/ListenTogetherBar-DYtfWwuy.js",
+  "/assets/NotesView-C0G7fp23.js",
+  "/assets/PublicProfileModal-Cog5U_eg.js",
+  "/assets/ReportUserModal-Cnk74rAu.js",
+  "/assets/RoomCreateModal-8coefs_u.js",
+  "/assets/RoomInviteIncomingModal-DW-fXiE-.js",
+  "/assets/RoomInvitePickerModal-C9Hl-pQf.js",
+  "/assets/SafetyAgeGateModal-xtjcuGAP.js",
+  "/assets/SagaModal-CPxC01Mh.js",
+  "/assets/ShareSheetModal-Czw1MFdV.js",
+  "/assets/SupportDonateModal-CZjnOqM5.js",
+  "/assets/WelcomeModal-CZmBSBXj.js",
+  "/assets/circle-x-DWhWWDpn.js",
   "/assets/de-BPkXByIh.js",
   "/assets/de-Kfg5yTlQ.js",
   "/assets/en-C3xVsyFY.js",
   "/assets/en-DQwjMlFV.js",
   "/assets/fr-4LnVeDXL.js",
   "/assets/fr-CupfFQbd.js",
-  "/assets/inbox-_nZOUncr.js",
-  "/assets/index-BrY0Dvrs.js",
-  "/assets/index-CQXknIJ-.css",
+  "/assets/index-C4P3NLaM.css",
+  "/assets/index-DzWjjwDD.js",
   "/assets/it-CLZhVg5X.js",
   "/assets/it-cQrkpGkS.js",
-  "/assets/minigames-KsJ7E686.js",
-  "/assets/notebook-pen-Cr2GutOY.js",
   "/assets/pt-CHGuo6ua.js",
   "/assets/pt-D9QHvWlf.js",
-  "/assets/scale-D5_qM-Hz.js",
-  "/assets/user-check-BDdqKBqZ.js"
+  "/assets/scale-RWDSZ4c3.js",
+  "/assets/user-check-DqCfEQAF.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -449,6 +440,39 @@ self.addEventListener('fetch', (event) => {
   // Persist resized WebP covers from wsrv.nl locally on device (zero reload across tabs/sessions)
   if (url.origin === 'https://wsrv.nl') {
     event.respondWith(cacheFirstCover(request));
+    return;
+  }
+
+  // Persist external community cover thumbnails (stale-while-revalidate) for instant repeat views
+  if (url.protocol === 'https:' && EXTERNAL_COVER_HOST_RE.test(url.hostname)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(COVER_CACHE);
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then(async (res) => {
+            if (res && res.ok && res.type !== 'opaque') {
+              await cache.put(request, res.clone());
+              coverWriteCounter += 1;
+              if (coverWriteCounter % 15 === 0) {
+                const keys = await cache.keys();
+                if (keys.length > MAX_CACHED_COVERS) {
+                  const overflow = keys.length - MAX_CACHED_COVERS;
+                  await Promise.all(keys.slice(0, overflow).map((k) => cache.delete(k)));
+                }
+              }
+            }
+            return res;
+          })
+          .catch(() => null);
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        const net = await networkPromise;
+        return net || new Response('', { status: 504 });
+      })()
+    );
     return;
   }
 
