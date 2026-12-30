@@ -1,4 +1,4 @@
-const BUILD_VERSION = '440f4393';
+const BUILD_VERSION = '525d83c5';
 const SHELL_CACHE = 'enresumido-shell-' + BUILD_VERSION;
 const FEED_CACHE = 'enresumido-feed-v3';
 const COVER_CACHE = 'enresumido-covers-v2';
@@ -39,43 +39,43 @@ const PRECACHE_URLS = [
 ];
 
 const PRECACHE_ASSETS = [
-  "/assets/AccountModal-D-EVHozk.js",
-  "/assets/AdminModerationModal-BSLF62RQ.js",
-  "/assets/DailyNewsPrefsModal-DoSFXtAR.js",
-  "/assets/DailyNewsReaderModal-CJ-8a6fM.js",
-  "/assets/DailyNewsTabView-BSwKFnvU.js",
-  "/assets/DonationCelebrationOverlay-I0jI3Mft.js",
-  "/assets/EpisodeInsightModal-CTT2ds9J.js",
-  "/assets/EpisodeMinigameModal-CX8aB1hM.js",
-  "/assets/GuestPushGateModal-eUwuBwBB.js",
-  "/assets/LegalCenterModal-DYrtybBJ.js",
-  "/assets/ListenTogetherBar-Cv8EdGWR.js",
-  "/assets/NotesView-UgzUYiyT.js",
-  "/assets/PublicProfileModal-C8aQy_lc.js",
-  "/assets/ReadingClipShareModal-4AvPlf_j.js",
-  "/assets/ReportUserModal-B2OSvMYC.js",
-  "/assets/RoomCreateModal-Uhnd76Ab.js",
-  "/assets/RoomInviteIncomingModal-BJ9nbPfE.js",
-  "/assets/RoomInvitePickerModal-B187odP2.js",
-  "/assets/SafetyAgeGateModal-TR4uBHnX.js",
-  "/assets/SagaModal-BcwwYdcZ.js",
-  "/assets/ShareSheetModal-C2PzEM7G.js",
-  "/assets/SupportDonateModal-CDeFl_Ha.js",
-  "/assets/WelcomeModal-CsU2touM.js",
+  "/assets/AccountModal-B16AA_Df.js",
+  "/assets/AdminModerationModal-DI69i4IY.js",
+  "/assets/DailyNewsPrefsModal-Cw_74AbD.js",
+  "/assets/DailyNewsReaderModal-DRkL9F9Y.js",
+  "/assets/DailyNewsTabView-ha05UzEw.js",
+  "/assets/DonationCelebrationOverlay-DKyXm7QL.js",
+  "/assets/EpisodeInsightModal-tK8xAtKi.js",
+  "/assets/EpisodeMinigameModal-DkZvyNDF.js",
+  "/assets/GuestPushGateModal-tFeJR8dh.js",
+  "/assets/LegalCenterModal-BGACC4aM.js",
+  "/assets/ListenTogetherBar-IQRPt6Lk.js",
+  "/assets/NotesView-DVENRmL2.js",
+  "/assets/PublicProfileModal-DTgMoHUy.js",
+  "/assets/ReadingClipShareModal-CruhVfx8.js",
+  "/assets/ReportUserModal-CrUURbXm.js",
+  "/assets/RoomCreateModal-DQr4WalY.js",
+  "/assets/RoomInviteIncomingModal-v63PMh-s.js",
+  "/assets/RoomInvitePickerModal-C0-awsC3.js",
+  "/assets/SafetyAgeGateModal-ZA6G1H6l.js",
+  "/assets/SagaModal-d_bAbagE.js",
+  "/assets/ShareSheetModal-DA2wSnLX.js",
+  "/assets/SupportDonateModal-EJKC_5A7.js",
+  "/assets/WelcomeModal-Btfoz27a.js",
   "/assets/de-BPkXByIh.js",
   "/assets/de-Kfg5yTlQ.js",
   "/assets/en-C3xVsyFY.js",
   "/assets/en-DQwjMlFV.js",
   "/assets/fr-4LnVeDXL.js",
   "/assets/fr-CupfFQbd.js",
-  "/assets/index-Bj7EZ2nr.js",
+  "/assets/index-Bf1R95MB.js",
   "/assets/index-Dzrdjluh.css",
   "/assets/it-CLZhVg5X.js",
   "/assets/it-cQrkpGkS.js",
   "/assets/pt-CHGuo6ua.js",
   "/assets/pt-D9QHvWlf.js",
-  "/assets/scale-DUjRKsdi.js",
-  "/assets/user-check-uQOPc-3k.js"
+  "/assets/scale-WPMrxdkL.js",
+  "/assets/user-check-B2PtO76W.js"
 ];
 
 self.addEventListener('install', (event) => {
