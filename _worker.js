@@ -7920,7 +7920,7 @@ function _d(e, t) {
 }
 async function vd(e) {
 	if (!ud(e.auth)) return [];
-	let t = e.fetchImpl ?? fetch, n = md(e.query), r = n.query, i = e.year || n.year;
+	let t = e.fetchImpl ?? fetch, n = md(e.query), r = n.query, i = e.category === "Series" && n.season ? void 0 : e.year || n.year;
 	if (r.length < 2) return [];
 	let a = async (n, a) => {
 		let o = i && n === "movie" ? `&year=${encodeURIComponent(i)}` : i && n === "tv" ? `&first_air_date_year=${encodeURIComponent(i)}` : "", s = await hd(`/search/${n}?query=${encodeURIComponent(r)}&language=${a}&include_adult=false${o}`, e.auth, t), c = Array.isArray(s?.results) ? s.results : [];
