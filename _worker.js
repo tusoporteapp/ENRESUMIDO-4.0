@@ -17116,6 +17116,10 @@ async function x3(n, u, d) {
 			transcripts: await J(u).getEpisodeTranscriptsPack(e)
 		}, 200, { cacheControl: "private, max-age=300" }) : Y({ error: "Suscríbete GRATIS para sincronizar lecturas." }, 401);
 	}
+	if (h === "/api/readings/list" && g === "GET") {
+		let e = await Q(n, u);
+		return Y({ readings: await J(u).listCommunityReadings(e?.userId ?? null, 500) }, 200, { cacheControl: "no-store" });
+	}
 	if (h === "/api/readings/read" && g === "GET") {
 		let e = f.searchParams.get("requestId")?.trim() || "";
 		if (!e) return Y({ error: "Falta el identificador de la lectura." }, 400);
@@ -18155,7 +18159,7 @@ async function x3(n, u, d) {
 		}
 		if (h === "/api/social/requests" && g === "GET") {
 			let t = await Q(n, u);
-			return Y({ requests: await e.listTopicRequests(t?.userId ?? null, 60) });
+			return Y(t ? { requests: (await e.listTopicRequests(t.userId, 60)).filter((e) => e.userId === t.userId) } : { requests: [] }, 200, { cacheControl: "no-store" });
 		}
 		if (h === "/api/social/requests" && g === "POST") {
 			let r = await Q(n, u);
