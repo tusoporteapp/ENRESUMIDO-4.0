@@ -8820,7 +8820,7 @@ async function ep(e, t, n, r) {
 			creator: l || "Autor registrado",
 			year: u,
 			summary: p || (l ? `Obra de ${l}${u ? ` (${u})` : ""} verificada en Open Library.` : "Obra verificada en Open Library."),
-			imageUrl: d ? `https://covers.openlibrary.org/b/id/${d}-M.jpg` : void 0,
+			imageUrl: d ? `https://covers.openlibrary.org/b/id/${d}-L.jpg` : void 0,
 			source: "Open Library",
 			canonicalTitle: wf(r, l, u, n),
 			category: n
