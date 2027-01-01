@@ -6355,7 +6355,7 @@ function dl(e) {
 		},
 		async listCommunityReadings(t, n = 500) {
 			await uc(e);
-			let r = Math.max(1, Math.min(2e3, Math.floor(n))), i = await e.prepare("SELECT\n             rr.request_id,\n             rr.title,\n             rr.subtitle,\n             rr.category,\n             rr.requested_by_user_id,\n             rr.requested_by_username,\n             rr.reading_minutes,\n             rr.word_count,\n             rr.cover_palette,\n             rr.cover_emblem,\n             rr.cover_image_url,\n             rr.created_at,\n             rr.updated_at,\n             p.avatar_seed AS avatar_seed,\n             (SELECT COUNT(*) FROM request_reading_likes rl WHERE rl.request_id = rr.request_id) AS like_count,\n             (SELECT COUNT(*) FROM request_reading_comments rc WHERE rc.request_id = rr.request_id) AS comment_count,\n             (SELECT COUNT(*) FROM request_reading_views rv WHERE rv.request_id = rr.request_id) AS read_count,\n             (SELECT COUNT(*) FROM request_reading_audio_votes ra WHERE ra.request_id = rr.request_id) AS audio_vote_count,\n             COALESCE((SELECT rs.share_count FROM request_reading_share_counts rs WHERE rs.request_id = rr.request_id), 0) AS share_count\n           FROM request_readings rr\n           LEFT JOIN topic_requests tr ON tr.id = rr.request_id\n           LEFT JOIN community_profiles p ON p.user_id = rr.requested_by_user_id\n           WHERE rr.status = 'ready' AND (tr.fulfilled_episode_id IS NULL OR tr.id IS NULL)\n           ORDER BY rr.created_at DESC\n           LIMIT ?").bind(r).all().catch(() => ({ results: [] })), a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Set();
+			let r = Math.max(1, Math.min(2e3, Math.floor(n))), i = await e.prepare("SELECT\n             rr.request_id,\n             rr.title,\n             rr.subtitle,\n             rr.category,\n             rr.requested_by_user_id,\n             rr.requested_by_username,\n             rr.reading_minutes,\n             rr.word_count,\n             rr.cover_palette,\n             rr.cover_emblem,\n             rr.cover_image_url,\n             rr.created_at,\n             rr.updated_at,\n             tr.fulfilled_episode_id AS fulfilled_episode_id,\n             p.avatar_seed AS avatar_seed,\n             (SELECT COUNT(*) FROM request_reading_likes rl WHERE rl.request_id = rr.request_id) AS like_count,\n             (SELECT COUNT(*) FROM request_reading_comments rc WHERE rc.request_id = rr.request_id) AS comment_count,\n             (SELECT COUNT(*) FROM request_reading_views rv WHERE rv.request_id = rr.request_id) AS read_count,\n             (SELECT COUNT(*) FROM request_reading_audio_votes ra WHERE ra.request_id = rr.request_id) AS audio_vote_count,\n             COALESCE((SELECT rs.share_count FROM request_reading_share_counts rs WHERE rs.request_id = rr.request_id), 0) AS share_count\n           FROM request_readings rr\n           LEFT JOIN topic_requests tr ON tr.id = rr.request_id\n           LEFT JOIN community_profiles p ON p.user_id = rr.requested_by_user_id\n           WHERE rr.status = 'ready'\n           ORDER BY rr.created_at DESC\n           LIMIT ?").bind(r).all().catch(() => ({ results: [] })), a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Set();
 			if (t) {
 				let [n, r] = await Promise.all([e.prepare("SELECT request_id FROM request_reading_likes WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] })), e.prepare("SELECT request_id FROM request_reading_audio_votes WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] }))]);
 				for (let e of n.results ?? []) e.request_id && a.add(e.request_id);
@@ -6384,6 +6384,7 @@ function dl(e) {
 					readCount: Number(e.read_count || 0),
 					wantAudioCount: Number(e.audio_vote_count || 0),
 					wantAudioByMe: o.has(t),
+					fulfilledEpisodeId: e.fulfilled_episode_id ? String(e.fulfilled_episode_id) : null,
 					createdAt: Number(e.created_at || 0),
 					updatedAt: Number(e.updated_at || 0)
 				};
@@ -14858,8 +14859,8 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 			let n = [];
 			for (let t of p.values()) {
 				let r = m.get(t.requestId);
-				if (r && r.status !== "ready" || I.get(t.requestId)?.fulfilledEpisodeId) continue;
-				let i = h.get(t.requestId), a = g.get(t.requestId), o = _.get(t.requestId), s = E.get(t.requestId);
+				if (r && r.status !== "ready") continue;
+				let i = I.get(t.requestId), a = h.get(t.requestId), o = g.get(t.requestId), s = _.get(t.requestId), c = E.get(t.requestId);
 				n.push({
 					id: t.id,
 					requestId: t.requestId,
@@ -14874,13 +14875,14 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 					coverPalette: t.coverPalette,
 					coverEmblem: t.coverEmblem,
 					...t.coverImageUrl ? { coverImageUrl: t.coverImageUrl } : {},
-					likeCount: i ? i.size : 0,
-					likedByMe: !!(e && i?.has(e)),
+					likeCount: a ? a.size : 0,
+					likedByMe: !!(e && a?.has(e)),
 					shareCount: T.get(t.requestId) ?? 0,
-					commentCount: s ? s.length : 0,
-					readCount: a ? a.size : 0,
-					wantAudioCount: o ? o.size : 0,
-					wantAudioByMe: !!(e && o?.has(e)),
+					commentCount: c ? c.length : 0,
+					readCount: o ? o.size : 0,
+					wantAudioCount: s ? s.size : 0,
+					wantAudioByMe: !!(e && s?.has(e)),
+					fulfilledEpisodeId: i?.fulfilledEpisodeId ?? null,
 					createdAt: t.createdAt,
 					updatedAt: t.updatedAt
 				});
