@@ -4213,6 +4213,9 @@ async function uc(e) {
 		try {
 			await e.prepare("ALTER TABLE request_readings ADD COLUMN cover_image_url TEXT").run();
 		} catch {}
+		try {
+			await e.prepare("ALTER TABLE request_readings ADD COLUMN publish_at INTEGER").run();
+		} catch {}
 		lc = !0;
 	}
 }
@@ -4664,22 +4667,31 @@ function dl(e) {
 				let n = await e.prepare("SELECT request_id FROM topic_votes WHERE user_id = ?").bind(t).all();
 				for (let e of n.results ?? []) e.request_id && a.add(e.request_id);
 			}
-			let o = /* @__PURE__ */ new Map(), s = await e.prepare("SELECT request_id, reading_minutes FROM request_readings WHERE status = 'ready'").all().catch(() => ({ results: [] }));
-			for (let e of s.results ?? []) e.request_id && o.set(e.request_id, Math.max(1, Number(e.reading_minutes || 1)));
-			return (i.results ?? []).map((e) => ({
-				id: e.id,
-				title: e.title,
-				category: dc.has(e.category) ? e.category : "Libros",
-				note: e.note || "",
-				userId: e.user_id,
-				username: e.username,
-				createdAt: Number(e.created_at),
-				voteCount: Number(e.vote_count ?? 0),
-				votedByMe: a.has(e.id),
-				fulfilledEpisodeId: e.fulfilled_episode_id ?? null,
-				readingId: o.has(e.id) ? e.id : null,
-				readingMinutes: o.get(e.id) ?? null
-			}));
+			await uc(e);
+			let o = /* @__PURE__ */ new Map(), s = await e.prepare("SELECT request_id, status, reading_minutes, publish_at FROM request_readings WHERE status IN ('ready', 'scheduled')").all().catch(() => ({ results: [] }));
+			for (let e of s.results ?? []) e.request_id && o.set(e.request_id, {
+				status: String(e.status || "ready"),
+				readingMinutes: Math.max(1, Number(e.reading_minutes || 1)),
+				publishAt: e.publish_at ? Number(e.publish_at) : null
+			});
+			return (i.results ?? []).map((e) => {
+				let t = o.get(e.id), n = t?.status === "ready", r = t?.status === "scheduled";
+				return {
+					id: e.id,
+					title: e.title,
+					category: dc.has(e.category) ? e.category : "Libros",
+					note: e.note || "",
+					userId: e.user_id,
+					username: e.username,
+					createdAt: Number(e.created_at),
+					voteCount: Number(e.vote_count ?? 0),
+					votedByMe: a.has(e.id),
+					fulfilledEpisodeId: e.fulfilled_episode_id ?? null,
+					readingId: n ? e.id : null,
+					readingMinutes: t?.readingMinutes ?? null,
+					scheduledPublishAt: r ? t?.publishAt ?? null : null
+				};
+			});
 		},
 		async createTopicRequest({ title: t, category: n, note: r, userId: i, username: a }) {
 			let o = await e.prepare("SELECT title, category FROM topic_requests").all(), s = fc(t), c = n === "Blogs", l = n === "Estudio", u = [], d = [];
@@ -4904,7 +4916,7 @@ function dl(e) {
 			};
 		},
 		async listPendingReadingTopicRequests(t = 120) {
-			let n = Math.max(1, Math.min(250, Math.floor(t))), r = await e.prepare("SELECT\n             r.id,\n             r.title,\n             r.category,\n             r.note,\n             r.user_id,\n             r.username,\n             r.created_at,\n             r.fulfilled_episode_id,\n             COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           WHERE r.fulfilled_episode_id IS NULL\n             AND NOT EXISTS (\n               SELECT 1 FROM request_readings rr\n               WHERE rr.request_id = r.id AND rr.status = 'ready' AND rr.word_count >= 750\n             )\n           GROUP BY r.id\n           ORDER BY vote_count DESC, r.created_at ASC\n           LIMIT ?").bind(n).all().catch(() => ({ results: null }));
+			let n = Math.max(1, Math.min(250, Math.floor(t))), r = await e.prepare("SELECT\n             r.id,\n             r.title,\n             r.category,\n             r.note,\n             r.user_id,\n             r.username,\n             r.created_at,\n             r.fulfilled_episode_id,\n             COUNT(v.user_id) AS vote_count\n           FROM topic_requests r\n           LEFT JOIN topic_votes v ON v.request_id = r.id\n           WHERE r.fulfilled_episode_id IS NULL\n             AND NOT EXISTS (\n               SELECT 1 FROM request_readings rr\n               WHERE rr.request_id = r.id AND rr.status IN ('ready', 'scheduled') AND rr.word_count >= 750\n             )\n           GROUP BY r.id\n           ORDER BY vote_count DESC, r.created_at ASC\n           LIMIT ?").bind(n).all().catch(() => ({ results: null }));
 			return r.results ? r.results.map((e) => ({
 				id: e.id,
 				title: e.title,
@@ -6611,18 +6623,57 @@ function dl(e) {
 		},
 		async countUserReadingsSince(t, n) {
 			if (!t) return 0;
-			let r = await e.prepare("SELECT COUNT(*) AS cnt FROM request_readings WHERE requested_by_user_id = ? AND status = 'ready' AND created_at >= ?").bind(t, n).first().catch(() => null);
+			let r = await e.prepare("SELECT COUNT(*) AS cnt FROM request_readings WHERE requested_by_user_id = ? AND status IN ('ready', 'scheduled') AND created_at >= ?").bind(t, n).first().catch(() => null);
 			return Number(r?.cnt || 0);
 		},
-		async saveCommunityReading(t) {
+		async saveCommunityReading(t, n) {
 			await uc(e);
-			let n = t.updatedAt || Date.now(), r = t.createdAt || n, i = typeof t.coverImageUrl == "string" && t.coverImageUrl.trim().startsWith("https://") ? t.coverImageUrl.trim().slice(0, 500) : null;
-			if (await e.prepare("INSERT INTO request_readings (\n             request_id, title, subtitle, category, requested_by_user_id, requested_by_username,\n             reading_minutes, word_count, cover_palette, cover_emblem, cover_image_url, sections_json,\n             status, attempts, created_at, updated_at\n           )\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ready', 1, ?, ?)\n           ON CONFLICT(request_id) DO UPDATE SET\n             title = excluded.title,\n             subtitle = excluded.subtitle,\n             category = excluded.category,\n             reading_minutes = excluded.reading_minutes,\n             word_count = excluded.word_count,\n             cover_palette = excluded.cover_palette,\n             cover_emblem = excluded.cover_emblem,\n             cover_image_url = COALESCE(excluded.cover_image_url, request_readings.cover_image_url),\n             sections_json = excluded.sections_json,\n             status = 'ready',\n             attempts = request_readings.attempts + 1,\n             updated_at = excluded.updated_at").bind(t.requestId, t.title, t.subtitle, t.category, t.requestedByUserId, t.requestedByUsername, t.readingMinutes, t.wordCount, t.coverPalette, t.coverEmblem, i, JSON.stringify(t.sections), r, n).run(), Array.isArray(t.wikiRefs) && t.wikiRefs.length > 0) try {
-				await e.prepare("CREATE TABLE IF NOT EXISTS content_wiki_refs (\n               content_kind TEXT NOT NULL,\n               content_id TEXT NOT NULL,\n               refs_json TEXT NOT NULL,\n               updated_at INTEGER NOT NULL,\n               PRIMARY KEY (content_kind, content_id)\n             )").run(), await e.prepare("INSERT INTO content_wiki_refs (content_kind, content_id, refs_json, updated_at)\n               VALUES ('reading', ?, ?, ?)\n               ON CONFLICT(content_kind, content_id) DO UPDATE SET\n                 refs_json = excluded.refs_json,\n                 updated_at = excluded.updated_at").bind(t.requestId, JSON.stringify(t.wikiRefs.slice(0, 8)), n).run();
+			let r = t.updatedAt || Date.now(), i = t.createdAt || r, a = typeof n?.publishAt == "number" && Number.isFinite(n.publishAt) && n.publishAt > r ? Math.floor(n.publishAt) : null, o = a ? "scheduled" : "ready", s = typeof t.coverImageUrl == "string" && t.coverImageUrl.trim().startsWith("https://") ? t.coverImageUrl.trim().slice(0, 500) : null;
+			if (await e.prepare("INSERT INTO request_readings (\n             request_id, title, subtitle, category, requested_by_user_id, requested_by_username,\n             reading_minutes, word_count, cover_palette, cover_emblem, cover_image_url, sections_json,\n             status, attempts, publish_at, created_at, updated_at\n           )\n           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)\n           ON CONFLICT(request_id) DO UPDATE SET\n             title = excluded.title,\n             subtitle = excluded.subtitle,\n             category = excluded.category,\n             reading_minutes = excluded.reading_minutes,\n             word_count = excluded.word_count,\n             cover_palette = excluded.cover_palette,\n             cover_emblem = excluded.cover_emblem,\n             cover_image_url = COALESCE(excluded.cover_image_url, request_readings.cover_image_url),\n             sections_json = excluded.sections_json,\n             status = excluded.status,\n             publish_at = excluded.publish_at,\n             attempts = request_readings.attempts + 1,\n             updated_at = excluded.updated_at").bind(t.requestId, t.title, t.subtitle, t.category, t.requestedByUserId, t.requestedByUsername, t.readingMinutes, t.wordCount, t.coverPalette, t.coverEmblem, s, JSON.stringify(t.sections), o, a, i, r).run(), Array.isArray(t.wikiRefs) && t.wikiRefs.length > 0) try {
+				await e.prepare("CREATE TABLE IF NOT EXISTS content_wiki_refs (\n               content_kind TEXT NOT NULL,\n               content_id TEXT NOT NULL,\n               refs_json TEXT NOT NULL,\n               updated_at INTEGER NOT NULL,\n               PRIMARY KEY (content_kind, content_id)\n             )").run(), await e.prepare("INSERT INTO content_wiki_refs (content_kind, content_id, refs_json, updated_at)\n               VALUES ('reading', ?, ?, ?)\n               ON CONFLICT(content_kind, content_id) DO UPDATE SET\n                 refs_json = excluded.refs_json,\n                 updated_at = excluded.updated_at").bind(t.requestId, JSON.stringify(t.wikiRefs.slice(0, 8)), r).run();
 			} catch {}
 			if (Array.isArray(t.sources) && t.sources.length > 0) try {
-				await e.prepare("CREATE TABLE IF NOT EXISTS content_sources (\n               content_kind TEXT NOT NULL,\n               content_id TEXT NOT NULL,\n               sources_json TEXT NOT NULL,\n               updated_at INTEGER NOT NULL,\n               PRIMARY KEY (content_kind, content_id)\n             )").run(), await e.prepare("INSERT INTO content_sources (content_kind, content_id, sources_json, updated_at)\n               VALUES ('reading', ?, ?, ?)\n               ON CONFLICT(content_kind, content_id) DO UPDATE SET\n                 sources_json = excluded.sources_json,\n                 updated_at = excluded.updated_at").bind(t.requestId, JSON.stringify(t.sources.slice(0, 12)), n).run();
+				await e.prepare("CREATE TABLE IF NOT EXISTS content_sources (\n               content_kind TEXT NOT NULL,\n               content_id TEXT NOT NULL,\n               sources_json TEXT NOT NULL,\n               updated_at INTEGER NOT NULL,\n               PRIMARY KEY (content_kind, content_id)\n             )").run(), await e.prepare("INSERT INTO content_sources (content_kind, content_id, sources_json, updated_at)\n               VALUES ('reading', ?, ?, ?)\n               ON CONFLICT(content_kind, content_id) DO UPDATE SET\n                 sources_json = excluded.sources_json,\n                 updated_at = excluded.updated_at").bind(t.requestId, JSON.stringify(t.sources.slice(0, 12)), r).run();
 			} catch {}
+		},
+		async publishDueScheduledReadings(t = Date.now()) {
+			await uc(e);
+			let n = (await e.prepare("SELECT\n             rr.request_id,\n             rr.title,\n             rr.subtitle,\n             rr.category,\n             rr.requested_by_user_id,\n             rr.requested_by_username,\n             rr.reading_minutes,\n             rr.word_count,\n             rr.cover_palette,\n             rr.cover_emblem,\n             rr.cover_image_url,\n             p.avatar_seed AS avatar_seed\n           FROM request_readings rr\n           LEFT JOIN community_profiles p ON p.user_id = rr.requested_by_user_id\n           WHERE rr.status = 'scheduled' AND COALESCE(rr.publish_at, 0) <= ?\n           ORDER BY rr.created_at ASC").bind(t).all().catch(() => ({ results: [] }))).results ?? [];
+			if (n.length === 0) return [];
+			let r = [];
+			for (let i of n) {
+				let n = String(i.request_id || "");
+				if (!n) continue;
+				await e.prepare("UPDATE request_readings SET status = 'ready', publish_at = NULL, created_at = ?, updated_at = ? WHERE request_id = ? AND status = 'scheduled'").bind(t, t, n).run();
+				let a = await e.prepare("SELECT user_id FROM topic_votes WHERE request_id = ?").bind(n).all().catch(() => ({ results: [] })), o = String(i.requested_by_user_id || ""), s = String(i.requested_by_username || "Oyente"), c = dc.has(String(i.category)) ? String(i.category) : "Libros", l = /* @__PURE__ */ new Set([o]);
+				for (let e of a.results ?? []) e.user_id && l.add(String(e.user_id));
+				r.push({
+					reading: {
+						id: n,
+						requestId: n,
+						title: String(i.title || ""),
+						subtitle: String(i.subtitle || ""),
+						category: c,
+						requestedByUserId: o,
+						requestedByUsername: s,
+						requestedByAvatarSeed: String(i.avatar_seed || o || s),
+						readingMinutes: Math.max(1, Number(i.reading_minutes || 1)),
+						wordCount: Math.max(0, Number(i.word_count || 0)),
+						coverPalette: String(i.cover_palette || "") || Ci(c),
+						coverEmblem: String(i.cover_emblem || "") || wi(c),
+						...typeof i.cover_image_url == "string" && i.cover_image_url.trim().startsWith("https://") ? { coverImageUrl: i.cover_image_url.trim() } : {},
+						likeCount: 0,
+						shareCount: 0,
+						commentCount: 0,
+						readCount: 0,
+						wantAudioCount: 0,
+						createdAt: t,
+						updatedAt: t
+					},
+					voterUserIds: Array.from(l).filter(Boolean)
+				});
+			}
+			return r;
 		},
 		async markCommunityReadingFailed({ requestId: t, title: n, category: r, userId: i, username: a, updatedAtMs: o }) {
 			let s = typeof o == "number" && Number.isFinite(o) ? o : Date.now();
@@ -10333,19 +10384,22 @@ async function e_(e, t, n) {
 		status: 400,
 		gone: !0
 	};
-	let r = await Eg(JSON.stringify(t), e.p256dh, e.auth), i = await wg(e.endpoint, n), a = new AbortController(), o = setTimeout(() => a.abort(), fg);
+	let r = {
+		...t,
+		silent: t.silent !== !1
+	}, i = await Eg(JSON.stringify(r), e.p256dh, e.auth), a = await wg(e.endpoint, n), o = new AbortController(), s = setTimeout(() => o.abort(), fg);
 	try {
 		let t = await fetch(e.endpoint, {
 			method: "POST",
 			headers: {
-				Authorization: i,
+				Authorization: a,
 				"Content-Encoding": "aes128gcm",
 				"Content-Type": "application/octet-stream",
 				TTL: "86400",
 				Urgency: "high"
 			},
-			body: yg(r),
-			signal: a.signal
+			body: yg(i),
+			signal: o.signal
 		}), n = t.status;
 		return {
 			ok: t.ok,
@@ -10359,7 +10413,7 @@ async function e_(e, t, n) {
 			gone: !1
 		};
 	} finally {
-		clearTimeout(o);
+		clearTimeout(s);
 	}
 }
 // src/utils/sagaGrouping.ts
@@ -13541,13 +13595,14 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 		async listTopicRequests(e, t = 60) {
 			let n = [];
 			for (let t of I.values()) {
-				let r = ce.get(t.id), i = p.get(t.id);
+				let r = ce.get(t.id), i = p.get(t.id), a = m.get(t.id), o = a?.status === "scheduled", s = !!i && (!a || a.status === "ready");
 				n.push({
 					...t,
 					voteCount: r ? r.size : 0,
 					votedByMe: !!(e && r?.has(e)),
-					readingId: i ? i.id : null,
-					readingMinutes: i ? i.readingMinutes : null
+					readingId: s && i ? i.id : null,
+					readingMinutes: i ? i.readingMinutes : null,
+					scheduledPublishAt: o ? a?.publishAt ?? null : null
 				});
 			}
 			return n.sort((e, t) => t.voteCount - e.voteCount || t.createdAt - e.createdAt), n.slice(0, Math.max(1, Math.min(100, Math.floor(t))));
@@ -13732,15 +13787,16 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 			let t = Math.max(1, Math.min(250, Math.floor(e))), n = [];
 			for (let e of I.values()) {
 				if (e.fulfilledEpisodeId) continue;
-				let t = p.get(e.id);
-				if (t && t.wordCount >= 750) continue;
-				let r = ce.get(e.id);
+				let t = p.get(e.id), r = m.get(e.id);
+				if (t && t.wordCount >= 750 && (!r || r.status === "ready" || r.status === "scheduled")) continue;
+				let i = ce.get(e.id);
 				n.push({
 					...e,
-					voteCount: r ? r.size : 0,
+					voteCount: i ? i.size : 0,
 					votedByMe: !1,
-					readingId: t ? t.id : null,
-					readingMinutes: t ? t.readingMinutes : null
+					readingId: t && (!r || r.status === "ready") ? t.id : null,
+					readingMinutes: t ? t.readingMinutes : null,
+					scheduledPublishAt: r?.status === "scheduled" ? r.publishAt ?? null : null
 				});
 			}
 			return n.sort((e, t) => t.voteCount - e.voteCount || e.createdAt - t.createdAt), n.slice(0, t);
@@ -14801,8 +14857,9 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 		async listCommunityReadings(e, t = 24) {
 			let n = [];
 			for (let t of p.values()) {
-				if (I.get(t.requestId)?.fulfilledEpisodeId) continue;
-				let r = h.get(t.requestId), i = g.get(t.requestId), a = _.get(t.requestId), o = E.get(t.requestId);
+				let r = m.get(t.requestId);
+				if (r && r.status !== "ready" || I.get(t.requestId)?.fulfilledEpisodeId) continue;
+				let i = h.get(t.requestId), a = g.get(t.requestId), o = _.get(t.requestId), s = E.get(t.requestId);
 				n.push({
 					id: t.id,
 					requestId: t.requestId,
@@ -14817,13 +14874,13 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 					coverPalette: t.coverPalette,
 					coverEmblem: t.coverEmblem,
 					...t.coverImageUrl ? { coverImageUrl: t.coverImageUrl } : {},
-					likeCount: r ? r.size : 0,
-					likedByMe: !!(e && r?.has(e)),
+					likeCount: i ? i.size : 0,
+					likedByMe: !!(e && i?.has(e)),
 					shareCount: T.get(t.requestId) ?? 0,
-					commentCount: o ? o.length : 0,
-					readCount: i ? i.size : 0,
-					wantAudioCount: a ? a.size : 0,
-					wantAudioByMe: !!(e && a?.has(e)),
+					commentCount: s ? s.length : 0,
+					readCount: a ? a.size : 0,
+					wantAudioCount: o ? o.size : 0,
+					wantAudioByMe: !!(e && o?.has(e)),
 					createdAt: t.createdAt,
 					updatedAt: t.updatedAt
 				});
@@ -14846,17 +14903,19 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 		async getCommunityReadingFull(e, t) {
 			let n = p.get(e);
 			if (!n) return null;
-			let r = h.get(e), i = g.get(e), a = _.get(e), o = E.get(e), s = I.get(e);
+			let r = m.get(e);
+			if (r && r.status !== "ready") return null;
+			let i = h.get(e), a = g.get(e), o = _.get(e), s = E.get(e), c = I.get(e);
 			return {
 				...n,
-				likeCount: r ? r.size : 0,
-				likedByMe: !!(t && r?.has(t)),
+				likeCount: i ? i.size : 0,
+				likedByMe: !!(t && i?.has(t)),
 				shareCount: T.get(e) ?? 0,
-				commentCount: o ? o.length : 0,
-				readCount: i ? i.size : 0,
-				wantAudioCount: a ? a.size : 0,
-				wantAudioByMe: !!(t && a?.has(t)),
-				fulfilledEpisodeId: s?.fulfilledEpisodeId ?? null,
+				commentCount: s ? s.length : 0,
+				readCount: a ? a.size : 0,
+				wantAudioCount: o ? o.size : 0,
+				wantAudioByMe: !!(t && o?.has(t)),
+				fulfilledEpisodeId: c?.fulfilledEpisodeId ?? null,
 				sections: n.sections.map((e) => ({
 					...e,
 					paragraphs: [...e.paragraphs]
@@ -14955,10 +15014,14 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 		},
 		async countUserReadingsSince(e, t) {
 			let n = 0;
-			for (let r of p.values()) r.requestedByUserId === e && r.createdAt >= t && (n += 1);
+			for (let [r, i] of p.entries()) {
+				let a = m.get(r);
+				a && a.status !== "ready" && a.status !== "scheduled" || i.requestedByUserId === e && i.createdAt >= t && (n += 1);
+			}
 			return n;
 		},
-		async saveCommunityReading(e) {
+		async saveCommunityReading(e, t) {
+			let n = e.updatedAt || Date.now(), r = typeof t?.publishAt == "number" && Number.isFinite(t.publishAt) && t.publishAt > n ? Math.floor(t.publishAt) : null, i = r ? "scheduled" : "ready";
 			p.set(e.requestId, {
 				...e,
 				sections: e.sections.map((e) => ({
@@ -14966,12 +15029,43 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 					paragraphs: [...e.paragraphs]
 				}))
 			}), m.set(e.requestId, {
-				status: "ready",
+				status: i,
 				attempts: 1,
-				updatedAt: e.updatedAt || Date.now(),
+				updatedAt: n,
 				wordCount: e.wordCount,
-				userId: e.requestedByUserId
+				userId: e.requestedByUserId,
+				publishAt: r
 			});
+		},
+		async publishDueScheduledReadings(e = Date.now()) {
+			let t = [];
+			for (let [n, r] of m.entries()) {
+				if (r.status !== "scheduled" || Number(r.publishAt || 0) > e) continue;
+				let i = p.get(n);
+				if (!i) continue;
+				m.set(n, {
+					...r,
+					status: "ready",
+					publishAt: null,
+					updatedAt: e
+				}), p.set(n, {
+					...i,
+					createdAt: e,
+					updatedAt: e
+				});
+				let a = /* @__PURE__ */ new Set([i.requestedByUserId]);
+				for (let e of ce.get(n) ?? []) a.add(e);
+				let { sections: o, ...s } = i;
+				t.push({
+					reading: {
+						...s,
+						createdAt: e,
+						updatedAt: e
+					},
+					voterUserIds: Array.from(a).filter(Boolean)
+				});
+			}
+			return t;
 		},
 		async markCommunityReadingFailed({ requestId: e, userId: t, updatedAtMs: n }) {
 			let r = m.get(e);
