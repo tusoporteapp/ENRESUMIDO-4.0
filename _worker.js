@@ -2165,7 +2165,7 @@ var pi = /* @__PURE__ */ new Set([
 	"javascript",
 	"html",
 	"sql"
-]), mi = 18, hi = 24, gi = 4, _i = 3, vi = 4, yi = 20, bi = 200;
+]), mi = 30, hi = 24, gi = 4, _i = 3, vi = 4, yi = 20, bi = 200;
 function xi(e) {
 	if (!e || typeof e != "object") return;
 	let t = e, n = Si(t.imageUrl);
