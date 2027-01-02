@@ -6353,15 +6353,40 @@ function dl(e) {
 			let r = typeof n == "number" && Number.isFinite(n) ? n : Date.now();
 			await e.prepare("INSERT INTO episode_transcripts (\n             episode_id, title, subtitle, reading_minutes, word_count, sections_json,\n             status, attempts, updated_at\n           )\n           VALUES (?, '', '', 0, 0, '[]', 'failed', 1, ?)\n           ON CONFLICT(episode_id) DO UPDATE SET\n             status = 'failed',\n             attempts = episode_transcripts.attempts + 1,\n             updated_at = excluded.updated_at").bind(t, r).run().catch(() => void 0);
 		},
-		async listCommunityReadings(t, n = 2500) {
+		async listCommunityReadings(t, n) {
 			await uc(e);
-			let r = Math.max(1, Math.min(5e3, Math.floor(n))), i = await e.prepare("SELECT\n             rr.request_id,\n             rr.title,\n             rr.subtitle,\n             rr.category,\n             rr.requested_by_user_id,\n             rr.requested_by_username,\n             rr.reading_minutes,\n             rr.word_count,\n             rr.cover_palette,\n             rr.cover_emblem,\n             rr.cover_image_url,\n             rr.created_at,\n             rr.updated_at,\n             tr.fulfilled_episode_id AS fulfilled_episode_id,\n             p.avatar_seed AS avatar_seed,\n             (SELECT COUNT(*) FROM request_reading_likes rl WHERE rl.request_id = rr.request_id) AS like_count,\n             (SELECT COUNT(*) FROM request_reading_comments rc WHERE rc.request_id = rr.request_id) AS comment_count,\n             (SELECT COUNT(*) FROM request_reading_views rv WHERE rv.request_id = rr.request_id) AS read_count,\n             (SELECT COUNT(*) FROM request_reading_audio_votes ra WHERE ra.request_id = rr.request_id) AS audio_vote_count,\n             COALESCE((SELECT rs.share_count FROM request_reading_share_counts rs WHERE rs.request_id = rr.request_id), 0) AS share_count\n           FROM request_readings rr\n           LEFT JOIN topic_requests tr ON tr.id = rr.request_id\n           LEFT JOIN community_profiles p ON p.user_id = rr.requested_by_user_id\n           WHERE rr.status = 'ready'\n           ORDER BY rr.created_at DESC\n           LIMIT ?").bind(r).all().catch(() => ({ results: [] })), a = /* @__PURE__ */ new Set(), o = /* @__PURE__ */ new Set();
+			let r = typeof n == "number" && Number.isFinite(n) && n > 0, i = `SELECT
+             rr.request_id,
+             rr.title,
+             rr.subtitle,
+             rr.category,
+             rr.requested_by_user_id,
+             rr.requested_by_username,
+             rr.reading_minutes,
+             rr.word_count,
+             rr.cover_palette,
+             rr.cover_emblem,
+             rr.cover_image_url,
+             rr.created_at,
+             rr.updated_at,
+             tr.fulfilled_episode_id AS fulfilled_episode_id,
+             p.avatar_seed AS avatar_seed,
+             (SELECT COUNT(*) FROM request_reading_likes rl WHERE rl.request_id = rr.request_id) AS like_count,
+             (SELECT COUNT(*) FROM request_reading_comments rc WHERE rc.request_id = rr.request_id) AS comment_count,
+             (SELECT COUNT(*) FROM request_reading_views rv WHERE rv.request_id = rr.request_id) AS read_count,
+             (SELECT COUNT(*) FROM request_reading_audio_votes ra WHERE ra.request_id = rr.request_id) AS audio_vote_count,
+             COALESCE((SELECT rs.share_count FROM request_reading_share_counts rs WHERE rs.request_id = rr.request_id), 0) AS share_count
+           FROM request_readings rr
+           LEFT JOIN topic_requests tr ON tr.id = rr.request_id
+           LEFT JOIN community_profiles p ON p.user_id = rr.requested_by_user_id
+           WHERE rr.status = 'ready'
+           ORDER BY rr.created_at DESC${r ? "\n           LIMIT ?" : ""}`, a = e.prepare(i), o = await (r ? a.bind(Math.floor(n)) : a).all().catch(() => ({ results: [] })), s = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
 			if (t) {
 				let [n, r] = await Promise.all([e.prepare("SELECT request_id FROM request_reading_likes WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] })), e.prepare("SELECT request_id FROM request_reading_audio_votes WHERE user_id = ?").bind(t).all().catch(() => ({ results: [] }))]);
-				for (let e of n.results ?? []) e.request_id && a.add(e.request_id);
-				for (let e of r.results ?? []) e.request_id && o.add(e.request_id);
+				for (let e of n.results ?? []) e.request_id && s.add(e.request_id);
+				for (let e of r.results ?? []) e.request_id && c.add(e.request_id);
 			}
-			return (i.results ?? []).map((e) => {
+			return (o.results ?? []).map((e) => {
 				let t = String(e.request_id || ""), n = dc.has(String(e.category)) ? String(e.category) : "Libros", r = String(e.requested_by_user_id || ""), i = String(e.requested_by_username || "Oyente");
 				return {
 					id: t,
@@ -6378,21 +6403,24 @@ function dl(e) {
 					coverEmblem: String(e.cover_emblem || "") || wi(n),
 					...typeof e.cover_image_url == "string" && e.cover_image_url.trim().startsWith("https://") ? { coverImageUrl: e.cover_image_url.trim() } : {},
 					likeCount: Number(e.like_count || 0),
-					likedByMe: a.has(t),
+					likedByMe: s.has(t),
 					shareCount: Number(e.share_count || 0),
 					commentCount: Number(e.comment_count || 0),
 					readCount: Number(e.read_count || 0),
 					wantAudioCount: Number(e.audio_vote_count || 0),
-					wantAudioByMe: o.has(t),
+					wantAudioByMe: c.has(t),
 					fulfilledEpisodeId: e.fulfilled_episode_id ? String(e.fulfilled_episode_id) : null,
 					createdAt: Number(e.created_at || 0),
 					updatedAt: Number(e.updated_at || 0)
 				};
 			});
 		},
-		async listCommunityReadingHeadings(t = 2500) {
-			let n = Math.max(1, Math.min(5e3, Math.floor(t))), r = await e.prepare("SELECT request_id, sections_json\n           FROM request_readings\n           WHERE status = 'ready'\n           ORDER BY created_at DESC\n           LIMIT ?").bind(n).all().catch(() => ({ results: [] })), i = {};
-			for (let e of r.results ?? []) {
+		async listCommunityReadingHeadings(t) {
+			let n = typeof t == "number" && Number.isFinite(t) && t > 0, r = `SELECT request_id, sections_json
+           FROM request_readings
+           WHERE status = 'ready'
+           ORDER BY created_at DESC${n ? "\n           LIMIT ?" : ""}`, i = e.prepare(r), a = await (n ? i.bind(Math.floor(t)) : i).all().catch(() => ({ results: [] })), o = {};
+			for (let e of a.results ?? []) {
 				let t = String(e.request_id || "");
 				if (!t || !e.sections_json) continue;
 				let n = ua(String(e.sections_json)), r = [];
@@ -6401,9 +6429,9 @@ function dl(e) {
 					let t = typeof e.heading == "string" ? e.heading.trim().slice(0, 80) : "", n = typeof e.keyTakeaway == "string" ? e.keyTakeaway.trim().slice(0, 90) : "", i = n ? `${t} — ${n}` : t;
 					i && r.push(i);
 				}
-				r.length > 0 && (i[t] = r);
+				r.length > 0 && (o[t] = r);
 			}
-			return i;
+			return o;
 		},
 		async getCommunityReadingFull(t, n) {
 			if (!t) return null;
@@ -14855,7 +14883,7 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 				wordCount: n?.wordCount ?? 0
 			});
 		},
-		async listCommunityReadings(e, t = 2500) {
+		async listCommunityReadings(e, t) {
 			let n = [];
 			for (let t of p.values()) {
 				let r = m.get(t.requestId);
@@ -14887,20 +14915,20 @@ var c4 = 8, l4 = 6e5, u4 = 20, d4 = 6e4, f4 = 500, p4 = 16384, m4 = null, h4 = 0
 					updatedAt: t.updatedAt
 				});
 			}
-			return n.sort((e, t) => t.createdAt - e.createdAt), n.slice(0, Math.max(1, Math.min(5e3, Math.floor(t))));
+			return n.sort((e, t) => t.createdAt - e.createdAt), typeof t == "number" && Number.isFinite(t) && t > 0 ? n.slice(0, Math.floor(t)) : n;
 		},
-		async listCommunityReadingHeadings(e = 2500) {
-			let t = Math.max(1, Math.min(5e3, Math.floor(e))), n = Array.from(p.values()).slice().sort((e, t) => t.createdAt - e.createdAt).slice(0, t), r = {};
-			for (let e of n) {
+		async listCommunityReadingHeadings(e) {
+			let t = typeof e == "number" && Number.isFinite(e) && e > 0, n = Array.from(p.values()).slice().sort((e, t) => t.createdAt - e.createdAt), r = t ? n.slice(0, Math.floor(e)) : n, i = {};
+			for (let e of r) {
 				let t = [];
 				for (let n of e.sections ?? []) {
 					if (t.length >= 8) break;
 					let e = typeof n.heading == "string" ? n.heading.trim().slice(0, 80) : "", r = typeof n.keyTakeaway == "string" ? n.keyTakeaway.trim().slice(0, 90) : "", i = r ? `${e} — ${r}` : e;
 					i && t.push(i);
 				}
-				t.length > 0 && (r[e.requestId] = t);
+				t.length > 0 && (i[e.requestId] = t);
 			}
-			return r;
+			return i;
 		},
 		async getCommunityReadingFull(e, t) {
 			let n = p.get(e);
@@ -17103,8 +17131,8 @@ async function S3(n, u, d) {
 				e.listEpisodeInsights(),
 				e.listEpisodeGuideSummaries(),
 				e.listTopicRequests(r?.userId ?? null, 150),
-				e.listCommunityReadings(r?.userId ?? null, 2500),
-				e.listCommunityReadingHeadings(2500),
+				e.listCommunityReadings(r?.userId ?? null),
+				e.listCommunityReadingHeadings(),
 				r ? e.getUserCompanionName(r.userId) : Promise.resolve(null)
 			]), te = a0(_.companionName) || ee || "Crear tu EnResumido", M = r ? k.filter((e) => e.userId === r.userId).map((e) => `${e.title} (${e.category})`).slice(0, 8) : [], ne = Array.from(/* @__PURE__ */ new Set([...k.map((e) => e.title), ...T])), { episodes: N } = await C4(E.episodes, u), re = new Set(Object.entries(O).filter(([, e]) => Array.isArray(e) && e.length > 0).map(([e]) => e)), ie = [...N].sort((e, t) => t.pubTimestamp - e.pubTimestamp || t.editionNumber - e.editionNumber).slice(0, 3).map((e) => e.title), P = l?.preferredFormat, ae = gl(P) ? P : null, oe = typeof l?.preferredCategory == "string" ? l.preferredCategory.trim() : "", se = oe && oe !== "Todos" && F.includes(oe) ? oe : null, I = await t2(u, {
 				message: f ? d : p.cleaned || d,
@@ -17186,7 +17214,7 @@ async function S3(n, u, d) {
 	}
 	if (h === "/api/readings/list" && g === "GET") {
 		let e = await Q(n, u);
-		return Y({ readings: await J(u).listCommunityReadings(e?.userId ?? null, 2500) }, 200, { cacheControl: "no-store" });
+		return Y({ readings: await J(u).listCommunityReadings(e?.userId ?? null) }, 200, { cacheControl: "no-store" });
 	}
 	if (h === "/api/readings/read" && g === "GET") {
 		let e = f.searchParams.get("requestId")?.trim() || "";
@@ -17669,7 +17697,7 @@ async function S3(n, u, d) {
 				e.listEpisodeInsights(),
 				e.listEpisodeClips(),
 				e.listReadyTranscriptEpisodeIds(),
-				e.listCommunityReadings(null, 2500),
+				e.listCommunityReadings(null),
 				e.listEpisodeOriginCredits()
 			]);
 			return {
@@ -17721,7 +17749,7 @@ async function S3(n, u, d) {
 			e.listEpisodeInsights(),
 			e.listEpisodeClips(),
 			e.listReadyTranscriptEpisodeIds(),
-			e.listCommunityReadings(s.userId, 2500),
+			e.listCommunityReadings(s.userId),
 			e.listEpisodeOriginCredits(),
 			e.listUserUnlockedGuideIds(s.userId),
 			e.getUserCompanionName(s.userId)
@@ -18250,8 +18278,8 @@ async function S3(n, u, d) {
 			}
 			let [f, p, m, h] = await Promise.all([
 				e.listTopicRequests(r.userId, 150),
-				e.listCommunityReadings(r.userId, 2500),
-				e.listCommunityReadingHeadings(2500),
+				e.listCommunityReadings(r.userId),
+				e.listCommunityReadingHeadings(),
 				m4?.episodes?.length ? Promise.resolve(m4) : x3(!1).catch(() => ({ episodes: [] }))
 			]), g = h.episodes ?? [];
 			if (s || o) {
@@ -18878,7 +18906,7 @@ async function S3(n, u, d) {
 				blockedPolicy: !0,
 				error: am
 			}, 400);
-			let p = i.forceFormat === !0 || a.length < 2 ? null : Cl(a, c), [m, h] = a.length >= 2 ? await Promise.all([x3(!1).catch(() => ({ episodes: [] })), e.listCommunityReadings(r.userId, 2500)]) : [{ episodes: [] }, []], g = m.episodes ?? [], _ = null;
+			let p = i.forceFormat === !0 || a.length < 2 ? null : Cl(a, c), [m, h] = a.length >= 2 ? await Promise.all([x3(!1).catch(() => ({ episodes: [] })), e.listCommunityReadings(r.userId)]) : [{ episodes: [] }, []], g = m.episodes ?? [], _ = null;
 			if (a.length >= 2 && c !== "blog") {
 				let e = oa(a, g, d);
 				e && (_ = {
